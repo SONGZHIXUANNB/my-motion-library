@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <title>3D 扇形卡片阵 · carousel-3d-fan</title>
+  <link rel="stylesheet" href="../_lib/demo-shell.css" />
+  <style>
+    .head { position: absolute; top: 38px; left: 40px; right: 40px; text-align: center; }
+    .deck {
+      position: absolute; top: 120px; left: 40px; right: 40px; bottom: 48px;
+      display: flex; align-items: center; justify-content: center;
+      perspective: 1100px;
+    }
+    .card {
+      position: absolute; width: 168px; height: 215px; border-radius: 14px; padding: 14px;
+      background: var(--surface); border: 1.5px solid var(--border);
+      display: flex; flex-direction: column; justify-content: space-between;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.4);
+    }
+    .card.hero {
+      height: 242px; background: var(--surface-2); border-color: var(--accent);
+      box-shadow: 0 18px 42px rgba(0,0,0,0.5), 0 0 26px var(--accent-glow);
+    }
+    .slot {
+      height: 92px; border-radius: 10px; background: var(--bg); border: 1px solid var(--border);
+      background-image: radial-gradient(circle at 50% 50%, var(--accent-soft), transparent 72%);
+      display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 26px;
+    }
+  </style>
+</head>
+<body>
+  <div id="viewport">
+    <div id="stage">
+      <div class="head" id="head">
+        <div style="font-size:24px;font-weight:900;">五大口播场景 · 一套 3D 卡片阵</div>
+        <div style="font-size:12px;color:var(--text-2);margin-top:4px;">空间景深与透视倾角已锁定，可替换为任意截图或指标</div>
+      </div>
+      <div class="deck" id="deck"></div>
+    </div>
+  </div>
+  <script src="../_lib/skins.js"></script>
+  <script src="../_lib/demo-shell.js"></script>
+  <script>
+    const items = [
+      ["01","SPATIAL","3D","空间与运镜"],
+      ["02","COMPARE","VS","A/B评测"],
+      ["03","METRIC","98%","大字滚数"],
+      ["04","SYSTEM","03","三步闭环"],
+      ["05","DEMO","UI","实操演播"],
+    ];
+    const deck = document.getElementById("deck");
+    deck.innerHTML = items.map(([c,cat,m,t], idx) => {
+      const hero = idx === 2;
+      return `
+        <div class="card ${hero ? 'hero' : ''}">
+          <div style="display:flex;justify-content:space-between;font-size:10px;" class="mono">
+            <span style="padding:2px 6px;border-radius:4px;background:${hero?'var(--accent)':'var(--accent-soft)'};color:${hero?'var(--accent-ink)':'var(--accent-bright)'};font-weight:900;">${c}</span>
+            <span style="color:var(--muted)">${cat}</span>
+          </div>
+          <div class="slot mono" style="color:${hero?'var(--accent-bright)':'var(--text)'}">${m}</div>
+          <div>
+            <div style="font-size:14px;font-weight:800;">${t}</div>
+            <div class="mono" style="font-size:9px;color:var(--muted);margin-top:2px;">3D PERSPECTIVE</div>
+          </div>
+        </div>`;
+    }).join("");
+    const cards = [...deck.children];
+    const head = document.getElementById("head");
+
+    DemoShell.register({
+      durationSec: 3.6,
+      render(t) {
+        head.style.opacity = DemoShell.spring(t, 0, 0.4);
+        cards.forEach((el, idx) => {
+          const offset = idx - 2;
+          const sp = DemoShell.spring(t, Math.abs(offset) * 0.14, 0.5);
+          const tx = offset * 148 * sp;
+          const tz = -Math.abs(offset) * 46;
+          const ry = -offset * 13 * sp;
+          const fy = Math.sin(t * 2.2 + idx) * 3.5;
+          el.style.zIndex = 20 - Math.abs(offset);
+          el.style.opacity = sp;
+          el.style.transform = `translateX(${tx}px) translateY(${fy}px) translateZ(${tz}px) rotateY(${ry}deg) scale(${0.84 + 0.16 * sp})`;
+        });
+      },
+    });
+  </script>
+</body>
+</html>

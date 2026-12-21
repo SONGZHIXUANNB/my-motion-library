@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <title>大字滚数遥测 · metric-roll-telemetry</title>
+  <link rel="stylesheet" href="../_lib/demo-shell.css" />
+  <style>
+    .wrap {
+      position: absolute;
+      inset: 42px 54px;
+      border-radius: 20px;
+      background: var(--surface);
+      border: 1.5px solid var(--border-strong);
+      box-shadow: 0 20px 56px rgba(0,0,0,0.45), 0 0 28px var(--accent-soft);
+      padding: 26px 34px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .top { display: flex; justify-content: space-between; align-items: center; }
+    .badge { padding: 4px 10px; border-radius: 6px; background: var(--accent-soft); border: 1px solid var(--border-strong); color: var(--accent-bright); font-size: 11px; font-weight: 800; }
+    .mid { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .num-wrap { display: flex; align-items: baseline; gap: 14px; }
+    .num { font-size: 120px; line-height: 0.95; font-weight: 900; color: var(--accent-bright); text-shadow: 0 0 32px var(--accent-glow); font-variant-numeric: tabular-nums; }
+    .callout { width: 250px; padding: 16px 18px; border-radius: 14px; background: var(--bg); border: 1.5px solid var(--accent); }
+    .waves { display: flex; align-items: flex-end; gap: 5px; height: 40px; }
+    .wbar { flex: 1; border-radius: 3px; background: var(--surface-2); }
+  </style>
+</head>
+<body>
+  <div id="viewport">
+    <div id="stage">
+      <div class="wrap" id="wrap">
+        <div class="top">
+          <div style="display:flex;align-items:center;gap:10px;">
+            <span class="badge mono">DATA TELEMETRY</span>
+            <span style="font-size:18px;font-weight:800;">模板化复用后：单条动效稳定产出率</span>
+          </div>
+          <span class="mono" id="lock" style="font-size:12px;color:var(--accent-bright);">0% LOCKED</span>
+        </div>
+        <div class="mid">
+          <div class="num-wrap">
+            <span class="num mono" id="num">1</span>
+            <div>
+              <div style="font-size:24px;font-weight:900;">张动效卡</div>
+              <div style="font-size:12px;color:var(--text-2);margin-top:4px;">动作骨架锁死，只换数据与文案字段</div>
+            </div>
+          </div>
+          <div class="callout" id="callout">
+            <div class="mono" style="font-size:10px;color:var(--accent-bright);margin-bottom:6px;">TELEMETRY CALLOUT</div>
+            <div style="font-size:15px;font-weight:800;line-height:1.4;">一句点名即可精准调出，不抽卡、不走样</div>
+          </div>
+        </div>
+        <div class="waves" id="waves"></div>
+      </div>
+    </div>
+  </div>
+  <script src="../_lib/skins.js"></script>
+  <script src="../_lib/demo-shell.js"></script>
+  <script>
+    const waves = document.getElementById("waves");
+    for (let i = 0; i < 32; i++) waves.innerHTML += '<div class="wbar"></div>';
+    const wrap = document.getElementById("wrap");
+    const numEl = document.getElementById("num");
+    const lockEl = document.getElementById("lock");
+    const callout = document.getElementById("callout");
+
+    DemoShell.register({
+      durationSec: 3.0,
+      render(t) {
+        const e = DemoShell.spring(t, 0, 0.4);
+        wrap.style.opacity = e;
+        wrap.style.transform = `scale(${0.94 + 0.06 * e})`;
+
+        const cp = DemoShell.easeOut(DemoShell.clamp((t - 0.15) / 1.45, 0, 1));
+        numEl.textContent = Math.round(1 + cp * 95);
+        lockEl.textContent = `${Math.round(cp * 100)}% LOCKED`;
+
+        const cpop = DemoShell.spring(t, 0.75, 0.42);
+        callout.style.opacity = cpop;
+        callout.style.transform = `scale(${0.88 + 0.12 * cpop})`;
+
+        [...waves.children].forEach((bar, i) => {
+          const active = i / 32 <= cp;
+          const h = 25 + 75 * Math.abs(Math.sin(t * 4.5 + i * 0.42)) * (active ? 1 : 0.35);
+          bar.style.height = `${Math.round(h)}%`;
+          bar.style.background = active ? "var(--accent)" : "var(--surface-2)";
+        });
+      },
+    });
+  </script>
+</body>
+</html>

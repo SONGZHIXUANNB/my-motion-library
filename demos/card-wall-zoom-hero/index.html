@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <title>全景卡墙穿梭 · card-wall-zoom-hero</title>
+  <link rel="stylesheet" href="../_lib/demo-shell.css" />
+  <style>
+    .top { position: absolute; top: 28px; left: 40px; right: 40px; display: flex; justify-content: space-between; align-items: center; }
+    .badge { padding: 4px 10px; border-radius: 6px; background: var(--accent); color: var(--accent-ink); font-size: 12px; font-weight: 900; }
+    .grid {
+      position: absolute; top: 74px; left: 40px; right: 40px; bottom: 38px;
+      display: grid; grid-template-columns: repeat(4, 1fr); grid-template-rows: repeat(3, 1fr); gap: 11px;
+      transform-origin: center center;
+    }
+    .tile {
+      border-radius: 10px; padding: 10px 12px; background: var(--surface); border: 1px solid var(--border);
+      display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .tile.ac { background: var(--accent-soft); border-color: var(--border-strong); }
+    .reticle { position: absolute; inset: 0; pointer-events: none; }
+  </style>
+</head>
+<body>
+  <div id="viewport">
+    <div id="stage">
+      <div class="top" id="top">
+        <div style="display:flex;align-items:center;gap:10px;"><span class="badge mono">12 CARDS</span><span style="font-size:18px;font-weight:900;">我的专属口播动效图鉴</span></div>
+        <span class="mono" style="font-size:11px;color:var(--muted);">Z-DEPTH ZOOM READY</span>
+      </div>
+      <div class="grid" id="grid"></div>
+      <svg class="reticle" id="reticle" viewBox="0 0 960 540" style="opacity:0;">
+        <rect id="rbox" x="340" y="190" width="280" height="160" rx="12" fill="none" stroke="var(--accent-bright)" stroke-width="2"></rect>
+        <line x1="0" y1="0" x2="480" y2="270" stroke="var(--accent-glow)" stroke-width="1"></line>
+        <line x1="960" y1="0" x2="480" y2="270" stroke="var(--accent-glow)" stroke-width="1"></line>
+        <line x1="0" y1="540" x2="480" y2="270" stroke="var(--accent-glow)" stroke-width="1"></line>
+        <line x1="960" y1="540" x2="480" y2="270" stroke="var(--accent-glow)" stroke-width="1"></line>
+      </svg>
+    </div>
+  </div>
+  <script src="../_lib/skins.js"></script>
+  <script src="../_lib/demo-shell.js"></script>
+  <script>
+    const items = [
+      ["01","5×3D","扇形轮播",0],["02","00:08","A/B评测",1],["03","96+","大字滚数",0],["04","WAVE","波浪擦除",0],
+      ["05","PiP","缩角头像",1],["06","4 SKIN","一键换肤",1],["07","HUD","桌面活屏",1],["08","ZOOM","准星放大",0],
+      ["09","UI","真图演播",0],["10","3 STEP","工作流图",0],["11","IRIS","虹膜转场",0],["12","QUOTE","错落排版",0],
+    ];
+    const grid = document.getElementById("grid");
+    grid.innerHTML = items.map(([t,m,title,ac]) => `
+      <div class="tile ${ac ? 'ac' : ''}">
+        <span class="mono" style="font-size:10px;color:${ac ? 'var(--accent-bright)' : 'var(--muted)'}">${t}</span>
+        <span class="mono" style="font-size:22px;font-weight:900;color:${ac ? 'var(--accent-bright)' : 'var(--text)'}">${m}</span>
+        <span style="font-size:12px;font-weight:700;color:var(--text-2)">${title}</span>
+      </div>
+    `).join("");
+    const tiles = [...grid.children];
+    const topEl = document.getElementById("top");
+    const ret = document.getElementById("reticle");
+
+    DemoShell.register({
+      durationSec: 3.0,
+      render(t) {
+        const z = DemoShell.clamp((t - 2.25) / 0.75, 0, 1);
+        const ze = z * z * z;
+        const sc = 1 + ze * 1.35;
+        const op = z > 0.55 ? 1 - (z - 0.55) / 0.45 : 1;
+        grid.style.transform = `scale(${sc.toFixed(3)})`;
+        grid.style.opacity = op;
+        topEl.style.opacity = op;
+        ret.style.opacity = z > 0.05 ? (z < 0.7 ? z : (1 - z) * 2.5) : 0;
+
+        tiles.forEach((el, i) => {
+          const sp = DemoShell.spring(t, i * 0.05, 0.35);
+          el.style.opacity = sp;
+          el.style.transform = `translateY(${(1 - sp) * 14}px)`;
+        });
+      },
+    });
+  </script>
+</body>
+</html>

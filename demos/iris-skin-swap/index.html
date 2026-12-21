@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <title>调色盘虹膜换肤 · iris-skin-swap</title>
+  <link rel="stylesheet" href="../_lib/demo-shell.css" />
+  <style>
+    .layer {
+      position: absolute; inset: 0;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .panel {
+      width: 660px; padding: 34px 40px; border-radius: 18px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .dial {
+      position: absolute; right: 42px; top: 42px; width: 50px; height: 50px; border-radius: 50%;
+      display: grid; grid-template-columns: 1fr 1fr; padding: 9px; gap: 4px;
+      border: 2px solid #fff; z-index: 30;
+    }
+    .dial span { border-radius: 50%; }
+  </style>
+</head>
+<body>
+  <div id="viewport">
+    <div id="stage">
+      <div class="layer" id="fromLayer"></div>
+      <div class="layer" id="toLayer" style="clip-path:circle(0px at 892px 67px);"></div>
+      <div class="dial" id="dial">
+        <span style="background:#F59E0B"></span><span style="background:#22D3EE"></span>
+        <span style="background:#B8E92D"></span><span style="background:#2563EB"></span>
+      </div>
+    </div>
+  </div>
+  <script src="../_lib/skins.js"></script>
+  <script src="../_lib/demo-shell.js"></script>
+  <script>
+    const fromLayer = document.getElementById("fromLayer");
+    const toLayer = document.getElementById("toLayer");
+    const dial = document.getElementById("dial");
+
+    function buildMarkup(s) {
+      return `
+        <div style="position:absolute;inset:0;background-color:${s.bg};background-image:${s.radial},linear-gradient(to right,${s.grid} 1px,transparent 1px),linear-gradient(to bottom,${s.grid} 1px,transparent 1px);background-size:100% 100%,36px 36px,36px 36px;display:flex;align-items:center;justify-content:center;">
+          <div class="panel" style="background:${s.surface};border:1.5px solid ${s.borderStrong};box-shadow:0 16px 42px rgba(0,0,0,0.4),0 0 24px ${s.accentSoft};">
+            <div>
+              <div class="mono" style="font-size:11px;color:${s.accentBright};margin-bottom:6px;">SKIN · ${s.name}</div>
+              <div style="font-size:28px;font-weight:900;color:${s.text};">动作做骨架 · 颜色当外皮</div>
+            </div>
+            <div class="mono" style="padding:14px 20px;border-radius:12px;background:${s.accentSoft};border:1.5px solid ${s.accent};font-size:26px;font-weight:900;color:${s.accentBright};">4 SKINS</div>
+          </div>
+        </div>`;
+    }
+
+    let lastFromId = "";
+    DemoShell.register({
+      durationSec: 2.5,
+      render(t, _p, skin) {
+        const toId = skin.id === "neon" ? "deep-orange" : "neon";
+        const toSkin = window.MOTION_SKINS[toId];
+        if (lastFromId !== skin.id) {
+          lastFromId = skin.id;
+          fromLayer.innerHTML = buildMarkup(skin);
+          toLayer.innerHTML = buildMarkup(toSkin);
+          dial.style.background = toSkin.surface2;
+          dial.style.borderColor = toSkin.accent;
+        }
+        const p = DemoShell.easeInOut(DemoShell.clamp((t - 0.35) / 1.25, 0, 1));
+        const r = p * 1180;
+        toLayer.style.clipPath = `circle(${r.toFixed(1)}px at 892px 67px)`;
+        dial.style.transform = `rotate(${(p * 240).toFixed(1)}deg)`;
+      },
+    });
+  </script>
+</body>
+</html>

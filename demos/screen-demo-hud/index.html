@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <title>实操界面演播窗 · screen-demo-hud</title>
+  <link rel="stylesheet" href="../_lib/demo-shell.css" />
+  <style>
+    .wrap { position: absolute; inset: 42px 50px; display: flex; gap: 16px; }
+    .side { width: 156px; border-radius: 14px; background: var(--surface); border: 1px solid var(--border); padding: 14px 12px; display: flex; flex-direction: column; gap: 8px; }
+    .st { padding: 9px 10px; border-radius: 8px; border: 1px solid var(--border); font-size: 12px; font-weight: 700; color: var(--muted); }
+    .st.ac { background: var(--accent-soft); border-color: var(--accent); color: var(--text); }
+    .main { flex: 1; border-radius: 16px; background: var(--surface); border: 1.5px solid var(--border-strong); padding: 18px 22px; display: flex; flex-direction: column; justify-content: space-between; }
+    .inner { flex: 1; margin-top: 12px; border-radius: 12px; background: var(--bg); border: 1px solid var(--border); padding: 18px 20px; display: flex; flex-direction: column; justify-content: space-between; }
+    .box { padding: 14px 18px; border-radius: 10px; background: var(--surface-2); border: 1.5px solid var(--border-strong); font-size: 16px; font-weight: 700; line-height: 1.5; }
+    .chips { display: flex; gap: 10px; flex-wrap: wrap; }
+    .chip { padding: 6px 12px; border-radius: 8px; background: var(--accent-soft); border: 1px solid var(--accent); color: var(--accent-bright); font-size: 13px; font-weight: 800; }
+  </style>
+</head>
+<body>
+  <div id="viewport">
+    <div id="stage">
+      <div class="wrap" id="wrap">
+        <div class="side">
+          <div class="mono" style="font-size:10px;color:var(--accent-bright);margin-bottom:4px;">HOW TO USE</div>
+          <div class="st">01 · 选皮肤包</div>
+          <div class="st">02 · 装进智能体</div>
+          <div class="st ac">03 · 点名调用</div>
+          <div class="st">04 · 导出 MP4</div>
+        </div>
+        <div class="main">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <span style="font-size:19px;font-weight:900;">对话框里说一句话 · 精准调用动效卡</span>
+            <div style="display:flex;gap:6px;"><span style="width:9px;height:9px;border-radius:50%;background:var(--danger)"></span><span style="width:9px;height:9px;border-radius:50%;background:var(--accent)"></span><span style="width:9px;height:9px;border-radius:50%;background:var(--success)"></span></div>
+          </div>
+          <div class="inner">
+            <div>
+              <div class="mono" style="font-size:10px;color:var(--muted);margin-bottom:8px;">AGENT PROMPT INPUT</div>
+              <div class="box">用深橙风格，「A/B 耗时评测板」对比 "从零写" 和 "用动效卡"</div>
+            </div>
+            <div>
+              <div class="mono" style="font-size:10px;color:var(--accent-bright);margin-bottom:8px;">LOCKED PARAMETERS</div>
+              <div class="chips" id="chips">
+                <span class="chip">“深橙风格”</span>
+                <span class="chip">“A/B 耗时评测板”</span>
+                <span class="chip">“双引号锁字”</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="../_lib/skins.js"></script>
+  <script src="../_lib/demo-shell.js"></script>
+  <script>
+    const wrap = document.getElementById("wrap");
+    const chips = [...document.getElementById("chips").children];
+    DemoShell.register({
+      durationSec: 3.6,
+      render(t) {
+        const e = DemoShell.spring(t, 0, 0.42);
+        wrap.style.opacity = e;
+        wrap.style.transform = `translateY(${(1 - e) * 12}px)`;
+        chips.forEach((c, i) => {
+          const cp = DemoShell.spring(t, 0.45 + i * 0.16, 0.38);
+          c.style.opacity = cp;
+          c.style.transform = `scale(${0.86 + 0.14 * cp})`;
+        });
+      },
+    });
+  </script>
+</body>
+</html>

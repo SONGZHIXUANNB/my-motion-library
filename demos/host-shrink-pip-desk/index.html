@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <title>桌面活屏与缩角让位 · host-shrink-pip-desk</title>
+  <link rel="stylesheet" href="../_lib/demo-shell.css" />
+  <style>
+    .full-board {
+      position: absolute; inset: 46px 46px 60px 124px; border-radius: 16px;
+      background: var(--surface); border: 1.5px solid var(--border-strong);
+      padding: 28px 34px; display: flex; flex-direction: column; justify-content: center; gap: 10px;
+    }
+    .host-wrap { position: absolute; overflow: hidden; z-index: 20; }
+    .host-inner {
+      width: 960px; height: 540px; transform-origin: 0 0; position: relative;
+      background: linear-gradient(120deg, #2C221A 0%, #3E2F23 42%, #8C7F72 42.5%, #BEB5AA 100%);
+    }
+    .mon {
+      position: absolute; left: 40px; top: 54px; width: 390px; height: 234px;
+      border-radius: 10px; background: #0F161D; border: 6px solid #14171D;
+      padding: 14px 16px; display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .person {
+      position: absolute; right: 55px; bottom: 0; width: 310px; height: 460px;
+      display: flex; flex-direction: column; align-items: center; justify-content: flex-end;
+    }
+    .head { width: 106px; height: 122px; border-radius: 52px; background: #272220; display: flex; align-items: center; justify-content: center; }
+    .face { width: 74px; height: 90px; margin-top: 8px; border-radius: 36px; background: #F2CEB8; }
+    .body { width: 235px; height: 255px; margin-top: -12px; border-radius: 70px 70px 10px 10px; background: #414B46; }
+  </style>
+</head>
+<body>
+  <div id="viewport">
+    <div id="stage">
+      <div class="full-board" id="board">
+        <div class="mono" style="font-size:11px;color:var(--accent-bright);">FULL-STAGE CONTENT MODE</div>
+        <div style="font-size:24px;font-weight:900;">人物已让位至左下角 · 主画布全屏展示证据</div>
+        <div style="font-size:13px;color:var(--text-2);">核心画布腾出约 88% 空间，人物保留在左下角持续建立真人信任感</div>
+      </div>
+      <div class="host-wrap" id="hwrap">
+        <div class="host-inner" id="hinner">
+          <div class="mon">
+            <div style="display:flex;align-items:center;gap:8px;">
+              <span class="mono" style="padding:3px 8px;border-radius:6px;background:var(--accent);color:var(--accent-ink);font-weight:900;font-size:13px;">01</span>
+              <span style="font-size:16px;font-weight:800;color:#F8FAFC;">桌面活屏联动</span>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:6px;">
+              <div style="padding:6px 10px;border-radius:6px;background:rgba(255,255,255,0.06);color:#E2E8F0;font-size:11px;">01 · 人物居右 40% 安全区</div>
+              <div style="padding:6px 10px;border-radius:6px;background:rgba(255,255,255,0.06);color:#E2E8F0;font-size:11px;">02 · 左 60% 显示器切提纲</div>
+              <div style="padding:6px 10px;border-radius:6px;background:var(--accent-soft);border:1px solid var(--accent);color:#F8FAFC;font-size:11px;">03 · 讲到重点自动缩角</div>
+            </div>
+          </div>
+          <div class="person">
+            <div class="head"><div class="face"></div></div>
+            <div class="body"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="../_lib/skins.js"></script>
+  <script src="../_lib/demo-shell.js"></script>
+  <script>
+    const hwrap = document.getElementById("hwrap");
+    const hinner = document.getElementById("hinner");
+    const board = document.getElementById("board");
+
+    DemoShell.register({
+      durationSec: 4.5,
+      render(t) {
+        const m = t < 1.8 ? 0 : DemoShell.spring(t, 1.8, 0.65);
+        board.style.opacity = m;
+        const l = 0 + m * 22;
+        const top = 0 + m * 440;
+        const w = 960 - m * (960 - 78);
+        const h = 540 - m * (540 - 78);
+        hwrap.style.left = l + "px";
+        hwrap.style.top = top + "px";
+        hwrap.style.width = w + "px";
+        hwrap.style.height = h + "px";
+        hwrap.style.borderRadius = (m * 39) + "px";
+        hwrap.style.border = m > 0.15 ? "2px solid var(--accent)" : "none";
+        hwrap.style.boxShadow = m > 0.15 ? "0 8px 22px rgba(0,0,0,0.5), 0 0 14px var(--accent-glow)" : "none";
+
+        const sc = 1 - m * 0.66;
+        const tx = -216 * m;
+        const ty = -38 * m;
+        hinner.style.transform = `translate(${tx}px, ${ty}px) scale(${sc})`;
+      },
+    });
+  </script>
+</body>
+</html>

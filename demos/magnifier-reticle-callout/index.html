@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <title>放大镜准星标注 · magnifier-reticle-callout</title>
+  <link rel="stylesheet" href="../_lib/demo-shell.css" />
+  <style>
+    .bg-card {
+      position: absolute; inset: 66px 120px; border-radius: 18px;
+      background: var(--surface); border: 1px solid var(--border);
+      padding: 22px 28px; display: flex; flex-direction: column; justify-content: space-between; opacity: 0.6;
+    }
+    .viewport-box {
+      flex: 1; margin-top: 14px; border-radius: 12px; background: var(--bg); border: 1px solid var(--border);
+      display: flex; align-items: flex-end; justify-content: center; overflow: hidden;
+    }
+    .lens {
+      position: absolute; left: 46%; top: 56%; width: 170px; height: 170px; border-radius: 50%;
+      background: var(--surface-2); border: 3px solid var(--accent);
+      box-shadow: 0 14px 40px rgba(0,0,0,0.6), 0 0 26px var(--accent-glow);
+      overflow: hidden; display: flex; align-items: flex-end; justify-content: center;
+    }
+    .tag {
+      position: absolute; left: 615px; top: 200px; width: 230px; padding: 14px 16px; border-radius: 12px;
+      background: var(--surface-2); border: 1.5px solid var(--danger);
+      box-shadow: 0 14px 36px rgba(0,0,0,0.45);
+    }
+  </style>
+</head>
+<body>
+  <div id="viewport">
+    <div id="stage">
+      <div class="bg-card">
+        <div style="font-size:17px;font-weight:800;color:var(--text-2);">局部异常聚焦 · 放大镜标注</div>
+        <div class="viewport-box"><span class="mono" style="font-size:120px;font-weight:900;color:var(--muted);transform:translateY(26px);">37%</span></div>
+      </div>
+      <div class="lens" id="lens">
+        <span class="mono" style="font-size:150px;line-height:0.85;font-weight:900;color:var(--accent-bright);transform:translateY(28px);">37%</span>
+      </div>
+      <svg viewBox="0 0 960 540" style="position:absolute;inset:0;pointer-events:none;">
+        <line id="line" x1="526" y1="286" x2="526" y2="286" stroke="var(--accent-bright)" stroke-width="2"></line>
+      </svg>
+      <div class="tag" id="tag">
+        <div style="font-size:16px;font-weight:900;color:var(--danger);margin-bottom:4px;">底边裁切 ×</div>
+        <div style="font-size:12px;color:var(--text-2);line-height:1.4;">从零盲写未留安全边距，数字下缘被意外截断</div>
+      </div>
+    </div>
+  </div>
+  <script src="../_lib/skins.js"></script>
+  <script src="../_lib/demo-shell.js"></script>
+  <script>
+    const lens = document.getElementById("lens");
+    const line = document.getElementById("line");
+    const tag = document.getElementById("tag");
+
+    DemoShell.register({
+      durationSec: 3.0,
+      render(t) {
+        const lp = DemoShell.spring(t, 0.2, 0.45);
+        lens.style.opacity = lp;
+        lens.style.transform = `translate(-50%, -50%) scale(${0.55 + 0.45 * lp})`;
+
+        const rp = DemoShell.clamp((t - 0.55) / 0.45, 0, 1);
+        line.setAttribute("x2", (526 + 88 * rp).toFixed(1));
+        line.setAttribute("y2", (286 - 38 * rp).toFixed(1));
+
+        const tp = DemoShell.spring(t, 0.72, 0.42);
+        tag.style.opacity = tp;
+        tag.style.transform = `translateX(${(1 - tp) * 16}px)`;
+      },
+    });
+  </script>
+</body>
+</html>

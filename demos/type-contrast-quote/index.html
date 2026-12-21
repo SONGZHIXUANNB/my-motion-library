@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <title>错落金句卡 · type-contrast-quote</title>
+  <link rel="stylesheet" href="../_lib/demo-shell.css" />
+  <style>
+    .stage-center {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .quote-card {
+      width: 720px;
+      padding: 36px 42px;
+      border-radius: 20px;
+      background: var(--surface);
+      border: 1.5px solid var(--border-strong);
+      box-shadow: 0 20px 54px rgba(0, 0, 0, 0.44), 0 0 28px var(--accent-soft);
+    }
+    .top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 18px;
+    }
+    .tag {
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      border: 1px solid var(--border-strong);
+      color: var(--accent-bright);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+    }
+    .qmark { font-size: 40px; line-height: 0.5; font-weight: 900; color: var(--accent); }
+    .lead { font-size: 24px; color: var(--text-2); margin-bottom: 10px; font-weight: 500; }
+    .hero {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      font-size: 34px;
+      font-weight: 900;
+      color: var(--text);
+    }
+    .pill {
+      padding: 5px 15px;
+      border-radius: 12px;
+      background: var(--accent);
+      color: var(--accent-ink);
+      box-shadow: 0 8px 22px var(--accent-glow);
+    }
+    .foot {
+      margin-top: 24px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <div id="viewport">
+    <div id="stage">
+      <div class="stage-center">
+        <div class="quote-card" id="card">
+          <div class="top-row">
+            <span class="tag mono">THE CORE RULE</span>
+            <span class="qmark">“</span>
+          </div>
+          <div class="lead" id="l1">模型一直在换，</div>
+          <div class="hero" id="l2">
+            <span>你攒下的模板却是</span>
+            <span class="pill" id="pill">永远属于自己的</span>
+          </div>
+          <div class="foot mono">
+            <span>只做一次 · 长期资产复用</span>
+            <span style="color:var(--accent-bright)">● ASSET LOCKED</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="../_lib/skins.js"></script>
+  <script src="../_lib/demo-shell.js"></script>
+  <script>
+    const card = document.getElementById("card");
+    const l1 = document.getElementById("l1");
+    const l2 = document.getElementById("l2");
+    const pill = document.getElementById("pill");
+
+    DemoShell.register({
+      durationSec: 3.0,
+      render(t) {
+        const ce = DemoShell.spring(t, 0, 0.45);
+        card.style.opacity = ce;
+        card.style.transform = `scale(${0.92 + 0.08 * ce})`;
+
+        const p1 = DemoShell.spring(t, 0.25, 0.4);
+        l1.style.opacity = p1;
+        l1.style.transform = `translateY(${(1 - p1) * 12}px)`;
+
+        const p2 = DemoShell.spring(t, 0.48, 0.45);
+        l2.style.opacity = p2;
+        l2.style.transform = `translateY(${(1 - p2) * 14}px)`;
+
+        const pp = DemoShell.spring(t, 0.72, 0.45);
+        pill.style.opacity = pp;
+        pill.style.transform = `scale(${0.86 + 0.14 * pp})`;
+      },
+    });
+  </script>
+</body>
+</html>

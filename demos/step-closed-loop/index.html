@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <title>三步闭环流程 · step-closed-loop</title>
+  <link rel="stylesheet" href="../_lib/demo-shell.css" />
+  <style>
+    .wrap { position: absolute; inset: 42px 50px; display: flex; gap: 22px; }
+    .left { flex: 1.45; display: flex; flex-direction: column; justify-content: space-between; }
+    .head { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+    .ltag { padding: 4px 10px; border-radius: 6px; background: var(--accent); color: var(--accent-ink); font-size: 11px; font-weight: 900; }
+    .steps { flex: 1; display: flex; flex-direction: column; gap: 12px; justify-content: center; }
+    .step {
+      padding: 15px 18px;
+      border-radius: 14px;
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: border-color 0.2s;
+    }
+    .step.active { border-color: var(--accent); background: var(--surface-2); box-shadow: 0 10px 26px rgba(0,0,0,0.3), 0 0 16px var(--accent-soft); }
+    .num {
+      width: 36px; height: 36px; border-radius: 10px;
+      background: var(--accent-soft); color: var(--accent-bright);
+      display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 15px;
+    }
+    .step.active .num { background: var(--accent); color: var(--accent-ink); }
+    .right {
+      flex: 0.85; border-radius: 16px; background: var(--surface); border: 1.5px solid var(--border-strong);
+      padding: 20px; display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .pt { padding: 10px 12px; border-radius: 10px; background: var(--bg); border: 1px solid var(--border); font-size: 12px; color: var(--text-2); }
+  </style>
+</head>
+<body>
+  <div id="viewport">
+    <div id="stage">
+      <div class="wrap">
+        <div class="left">
+          <div class="head"><span class="ltag mono">3-STEP LOOP</span><span style="font-size:21px;font-weight:900;">口播动效工作流 · 三步闭环</span></div>
+          <div class="steps" id="steps">
+            <div class="step" data-i="0">
+              <div style="display:flex;align-items:center;gap:14px;">
+                <div class="num mono">01</div>
+                <div><div style="font-size:17px;font-weight:800;">建模板</div><div style="font-size:12px;color:var(--text-2);">强模型拆出骨架代码，只做这一次</div></div>
+              </div>
+              <span class="mono" style="font-size:11px;color:var(--accent-bright);">做一次</span>
+            </div>
+            <div class="step" data-i="1">
+              <div style="display:flex;align-items:center;gap:14px;">
+                <div class="num mono">02</div>
+                <div><div style="font-size:17px;font-weight:800;">起名字</div><div style="font-size:12px;color:var(--text-2);">按口播场景分类，一句点名不错选</div></div>
+              </div>
+              <span class="mono" style="font-size:11px;color:var(--accent-bright);">建词库</span>
+            </div>
+            <div class="step" data-i="2">
+              <div style="display:flex;align-items:center;gap:14px;">
+                <div class="num mono">03</div>
+                <div><div style="font-size:17px;font-weight:800;">交复制</div><div style="font-size:12px;color:var(--text-2);">只改 CONFIG 内容，动作节奏锁死</div></div>
+              </div>
+              <span class="mono" style="font-size:11px;color:var(--accent-bright);">高频用</span>
+            </div>
+          </div>
+        </div>
+        <div class="right" id="right">
+          <div>
+            <div class="mono" style="font-size:11px;color:var(--accent-bright);margin-bottom:6px;">LONG-TERM ASSET</div>
+            <div style="font-size:19px;font-weight:900;margin-bottom:14px;">攒下的模板永远是自己的</div>
+            <div style="display:flex;flex-direction:column;gap:10px;">
+              <div class="pt">▸ 动作骨架与颜色外皮彻底解耦</div>
+              <div class="pt">▸ 一套标准代码支持四套皮肤切换</div>
+              <div class="pt">▸ 随用随扩充，越攒越顺手</div>
+            </div>
+          </div>
+          <div style="padding:12px 14px;border-radius:10px;background:var(--accent-soft);border:1px solid var(--border-strong);display:flex;justify-content:space-between;align-items:center;">
+            <span style="font-size:12px;font-weight:700;">复刻稳定性</span>
+            <span class="mono" style="font-size:20px;font-weight:900;color:var(--accent-bright);">100%</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="../_lib/skins.js"></script>
+  <script src="../_lib/demo-shell.js"></script>
+  <script>
+    const stepEls = [...document.querySelectorAll(".step")];
+    const rightEl = document.getElementById("right");
+    DemoShell.register({
+      durationSec: 3.6,
+      render(t) {
+        const idx = Math.min(2, Math.floor(t / 1.0));
+        stepEls.forEach((el, i) => {
+          const sp = DemoShell.spring(t, i * 0.22, 0.42);
+          el.style.opacity = sp;
+          el.style.transform = `translateX(${(1 - sp) * -18}px)`;
+          el.classList.toggle("active", i === idx);
+        });
+        rightEl.style.opacity = DemoShell.spring(t, 0.1, 0.45);
+      },
+    });
+  </script>
+</body>
+</html>

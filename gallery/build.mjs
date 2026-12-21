@@ -1,0 +1,471 @@
+#!/usr/bin/env node
+import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { dirname, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
+const indexDoc = JSON.parse(readFileSync(resolve(root, 'references', 'cards-index.json'), 'utf8'));
+
+const enrichedCards = indexDoc.cards.map((c) => {
+  const tsxSource = readFileSync(resolve(root, c.codePath), 'utf8');
+  const recipeSource = readFileSync(resolve(root, c.recipePath), 'utf8').replace(/\r\n?/g, '\n');
+  return { ...c, tsxSource, recipeSource };
+});
+
+const payloadJson = JSON.stringify(enrichedCards).replace(/</g, '\\u003c');
+
+const buildDate = (indexDoc.generatedAt || new Date().toISOString()).slice(0, 10);
+
+function renderGalleryHtml({ assetPrefix, buildDate }) {
+  return `<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="My Motion Library · 个人动效图鉴画廊，支持 4 套皮肤实时切换、单卡直达分享与 Remotion TSX 源码复制" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230B0E14'/%3E%3Crect x='6' y='6' width='52' height='52' rx='10' fill='none' stroke='%23F59E0B' stroke-width='4'/%3E%3Cpath d='M25 20l22 12-22 12z' fill='%23F59E0B'/%3E%3C/svg%3E" />
+  <title>My Motion Library · 个人动效图鉴画廊 (${enrichedCards.length} Cards)</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #0B0E14;
+      --surface: #121722;
+      --surface-2: #181F2D;
+      --border: rgba(255, 255, 255, 0.10);
+      --border-strong: rgba(245, 158, 11, 0.55);
+      --accent: #F59E0B;
+      --accent-bright: #FFB84D;
+      --accent-soft: rgba(245, 158, 11, 0.15);
+      --accent-ink: #0B0E14;
+      --text: #F8FAFC;
+      --text-2: #CBD5E1;
+      --muted: #64748B;
+    }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif;
+      min-height: 100vh;
+    }
+    .mono { font-family: "JetBrains Mono", "Cascadia Code", Consolas, monospace; }
+
+    /* 顶部导航 */
+    header {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(11, 14, 20, 0.86);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 28px;
+      display: flex; align-items: center; justify-content: space-between; gap: 18px; flex-wrap: wrap;
+    }
+    body.light header { background: rgba(244, 247, 251, 0.9); }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-badge {
+      padding: 5px 12px; border-radius: 8px; background: var(--accent); color: var(--accent-ink);
+      font-weight: 900; font-size: 13px; letter-spacing: 0.04em;
+    }
+    .brand-title { font-size: 19px; font-weight: 900; }
+
+    .skin-bar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .skin-btn {
+      display: inline-flex; align-items: center; gap: 7px;
+      padding: 6px 13px; border-radius: 999px;
+      background: var(--surface); border: 1px solid var(--border);
+      color: var(--text-2); font-size: 13px; font-weight: 700; cursor: pointer;
+    }
+    .skin-btn.active { border-color: var(--accent); background: var(--accent-soft); color: var(--accent-bright); }
+    .swatch { width: 10px; height: 10px; border-radius: 50%; }
+
+    .main { max-width: 1420px; margin: 0 auto; padding: 22px 28px 64px; }
+
+    /* 主舞台：左大预览 + 右配方面板 */
+    .stage-panel {
+      display: grid; grid-template-columns: 1.55fr 1fr; gap: 22px;
+      background: var(--surface); border: 1.5px solid var(--border-strong); border-radius: 20px;
+      padding: 20px; margin-bottom: 24px;
+      box-shadow: 0 22px 60px rgba(0, 0, 0, 0.35);
+    }
+    @media (max-width: 1040px) { .stage-panel { grid-template-columns: 1fr; } }
+
+    .player-wrap { display: flex; flex-direction: column; gap: 12px; }
+    .iframe-box {
+      position: relative; width: 100%; aspect-ratio: 16 / 9;
+      border-radius: 14px; overflow: hidden; border: 1px solid var(--border); background: #000;
+    }
+    .iframe-box iframe { width: 100%; height: 100%; border: none; display: block; }
+    .player-controls { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+    .btn {
+      padding: 7px 14px; border-radius: 10px; background: var(--surface-2); border: 1px solid var(--border);
+      color: var(--text); font-size: 13px; font-weight: 700; cursor: pointer;
+    }
+    .btn:hover { border-color: var(--accent); color: var(--accent-bright); }
+    .btn.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+    .btn.primary:hover { opacity: 0.92; color: var(--accent-ink); }
+
+    .inspector { display: flex; flex-direction: column; justify-content: space-between; gap: 14px; }
+    .ins-tags { display: flex; gap: 8px; flex-wrap: wrap; }
+    .pill {
+      padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 700;
+      background: var(--surface-2); border: 1px solid var(--border); color: var(--text-2);
+    }
+    .pill.ac { background: var(--accent-soft); border-color: var(--border-strong); color: var(--accent-bright); }
+    .prompt-box {
+      padding: 12px 14px; border-radius: 12px; background: var(--bg); border: 1px solid var(--border);
+      font-size: 13px; color: var(--text-2); line-height: 1.55;
+    }
+    .code-drawer {
+      margin-top: 10px; padding: 14px; border-radius: 12px; background: var(--bg); border: 1px solid var(--border);
+      font-size: 12px; color: var(--text-2); max-height: 220px; overflow: auto; white-space: pre-wrap; display: none;
+    }
+    .code-drawer.open { display: block; }
+
+    /* 筛选栏 */
+    .filters {
+      display: flex; align-items: center; justify-content: space-between; gap: 14px;
+      margin-bottom: 18px; flex-wrap: wrap;
+    }
+    .cat-pills { display: flex; gap: 8px; flex-wrap: wrap; }
+    .cat-pill {
+      padding: 7px 14px; border-radius: 999px; background: var(--surface); border: 1px solid var(--border);
+      color: var(--text-2); font-size: 13px; font-weight: 700; cursor: pointer;
+    }
+    .cat-pill.active { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+    .search-box {
+      display: flex; gap: 10px; align-items: center;
+    }
+    .search-box input, .search-box select {
+      padding: 8px 14px; border-radius: 10px; background: var(--surface); border: 1px solid var(--border);
+      color: var(--text); font-size: 13px; outline: none;
+    }
+    .search-box input:focus { border-color: var(--accent); }
+
+    /* 卡片网格 */
+    .grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 18px;
+    }
+    .g-card {
+      border-radius: 16px; background: var(--surface); border: 1.5px solid var(--border);
+      overflow: hidden; cursor: pointer; transition: transform 0.16s, border-color 0.16s;
+      display: flex; flex-direction: column;
+    }
+    .g-card:hover { transform: translateY(-3px); border-color: var(--border-strong); }
+    .g-card.selected { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-soft); }
+    .g-thumb {
+      width: 100%; aspect-ratio: 16 / 9; background: #000; position: relative; overflow: hidden;
+      pointer-events: none;
+    }
+    .g-thumb iframe { width: 100%; height: 100%; border: none; display: block; }
+    .g-body { padding: 14px 16px; display: flex; flex-direction: column; gap: 8px; }
+    .g-title-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .g-title { font-size: 16px; font-weight: 800; }
+    .g-slug { font-size: 11px; color: var(--muted); }
+    .g-sum { font-size: 12px; color: var(--text-2); line-height: 1.45; }
+
+    #toast {
+      position: fixed; bottom: 24px; right: 24px; padding: 10px 18px; border-radius: 10px;
+      background: var(--accent); color: var(--accent-ink); font-weight: 800; font-size: 13px;
+      opacity: 0; transform: translateY(10px); transition: all 0.2s; pointer-events: none; z-index: 99;
+    }
+    #toast.show { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 720px) {
+      header { padding: 12px 14px; gap: 10px; }
+      .brand-title { font-size: 16px; }
+      .skin-bar { width: 100%; overflow-x: auto; flex-wrap: nowrap; padding-bottom: 2px; }
+      .skin-btn { flex: 0 0 auto; padding: 5px 11px; font-size: 12px; }
+      .main { padding: 14px 14px 48px; }
+      .stage-panel { padding: 14px; gap: 16px; border-radius: 14px; }
+      .search-box { width: 100%; }
+      .search-box input { flex: 1; min-width: 0; }
+      .grid { grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 14px; }
+    }
+    @media (max-width: 480px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <span class="brand-badge mono">${enrichedCards.length} CARDS</span>
+      <div>
+        <div class="brand-title">My Motion Library · 个人动效图鉴</div>
+        <div class="mono" style="font-size:11px;color:var(--muted);">1:1 video-talkcraft 架构 · 配方卡 + TSX + HTML Demo · 更新 ${buildDate}</div>
+      </div>
+    </div>
+    <div class="skin-bar" id="skinBar">
+      <button class="skin-btn active" data-skin="deep-orange"><span class="swatch" style="background:#F59E0B"></span>深橙</button>
+      <button class="skin-btn" data-skin="neon"><span class="swatch" style="background:#22D3EE"></span>霓虹</button>
+      <button class="skin-btn" data-skin="tactical-lime"><span class="swatch" style="background:#B8E92D"></span>黑绿</button>
+      <button class="skin-btn" data-skin="royal-blue"><span class="swatch" style="background:#2563EB"></span>宝蓝</button>
+    </div>
+  </header>
+
+  <main class="main">
+    <section class="stage-panel">
+      <div class="player-wrap">
+        <div class="iframe-box">
+          <iframe id="masterFrame" title="Master Stage"></iframe>
+        </div>
+        <div class="player-controls">
+          <div style="display:flex;gap:8px;">
+            <button class="btn" id="btnReplay">↻ 重播</button>
+            <button class="btn" id="btnPause">暂停</button>
+            <button class="btn" id="btnSpeed">1× 速度</button>
+          </div>
+          <a id="btnOpenStandalone" class="btn mono" target="_blank" rel="noreferrer" style="text-decoration:none;">独立窗口打开 ↗</a>
+        </div>
+      </div>
+
+      <div class="inspector">
+        <div>
+          <div style="display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:8px;">
+            <h2 id="insTitle" style="font-size:24px;font-weight:900;"></h2>
+            <span id="insSlug" class="mono" style="font-size:12px;color:var(--muted);"></span>
+          </div>
+          <div class="ins-tags" id="insTags" style="margin-bottom:12px;"></div>
+          <p id="insSummary" style="font-size:14px;color:var(--text-2);line-height:1.55;margin-bottom:10px;"></p>
+          <p id="insUsage" style="font-size:13px;color:var(--muted);line-height:1.45;margin-bottom:14px;"></p>
+
+          <div style="font-size:11px;color:var(--accent-bright);font-weight:800;margin-bottom:6px;" class="mono">AI 点名调用词</div>
+          <div class="prompt-box" id="insPrompt"></div>
+          <pre class="code-drawer mono" id="codeDrawer"></pre>
+        </div>
+
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:8px;">
+          <button class="btn primary" id="copyPrompt">复制 AI 调用词</button>
+          <button class="btn" id="copyConfig">复制 CONFIG</button>
+          <button class="btn" id="copyLink">复制卡片链接</button>
+          <button class="btn" id="toggleTsx">查看 / 复制 TSX 源码</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="filters">
+      <div class="cat-pills" id="catPills"></div>
+      <div class="search-box">
+        <select id="semFilter"><option value="">全部语义</option></select>
+        <input id="searchInput" type="search" placeholder="搜索卡名 / slug / 用途..." />
+      </div>
+    </section>
+
+    <section class="grid" id="cardGrid"></section>
+  </main>
+
+  <div id="toast">已复制到剪贴板</div>
+
+  <script src="${assetPrefix}demos/_lib/skins.js"></script>
+  <script>
+    const CARDS = ${payloadJson};
+    const ASSET_PREFIX = ${JSON.stringify(assetPrefix)};
+    const VALID_SKINS = ["deep-orange", "neon", "tactical-lime", "royal-blue"];
+    const urlParams = new URLSearchParams(window.location.search);
+    const paramSkin = urlParams.get("skin");
+    const paramCard = urlParams.get("card");
+    const initialSkin = VALID_SKINS.includes(paramSkin) ? paramSkin : "deep-orange";
+    const initialSlug = CARDS.some((c) => c.slug === paramCard) ? paramCard : (CARDS[0]?.slug || "");
+
+    let currentSkin = initialSkin;
+    let selectedSlug = initialSlug;
+    let activeCat = "全部";
+    let activeSem = "";
+    let searchQ = "";
+    let paused = false;
+    let speed = 1;
+
+    const masterFrame = document.getElementById("masterFrame");
+    const gridEl = document.getElementById("cardGrid");
+    const catPills = document.getElementById("catPills");
+    const semFilter = document.getElementById("semFilter");
+    const codeDrawer = document.getElementById("codeDrawer");
+
+    function buildShareUrl() {
+      const url = new URL(window.location.href);
+      if (selectedSlug) url.searchParams.set("card", selectedSlug);
+      url.searchParams.set("skin", currentSkin);
+      return url.toString();
+    }
+
+    function syncUrl() {
+      try {
+        history.replaceState(null, "", buildShareUrl());
+      } catch {}
+    }
+
+    function applyGalleryTheme(skinId, opts = {}) {
+      currentSkin = VALID_SKINS.includes(skinId) ? skinId : "deep-orange";
+      const s = window.applyMotionSkin(currentSkin);
+      document.body.classList.toggle("light", !!s.isLight);
+      document.querySelectorAll(".skin-btn").forEach((b) =>
+        b.classList.toggle("active", b.dataset.skin === currentSkin)
+      );
+      // 同步所有已挂载 iframe 的皮肤
+      document.querySelectorAll("iframe").forEach((fr) => {
+        try { fr.contentWindow.postMessage({ type: "set-skin", skin: currentSkin }, "*"); } catch {}
+      });
+      const sel = CARDS.find((c) => c.slug === selectedSlug);
+      if (sel) {
+        document.getElementById("btnOpenStandalone").href = ASSET_PREFIX + sel.demoPath + "?skin=" + currentSkin;
+      }
+      if (opts.syncUrl !== false) syncUrl();
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      setTimeout(() => t.classList.remove("show"), 1600);
+    }
+
+    async function copyText(text, label) {
+      try {
+        await navigator.clipboard.writeText(text);
+        showToast("已复制：" + label);
+      } catch {
+        showToast("复制失败，请手动展开复制");
+      }
+    }
+
+    function selectCard(slug, opts = {}) {
+      selectedSlug = slug;
+      const c = CARDS.find((item) => item.slug === slug);
+      if (!c) return;
+      masterFrame.src = ASSET_PREFIX + c.demoPath + "?embed=1&skin=" + currentSkin;
+      document.getElementById("btnOpenStandalone").href = ASSET_PREFIX + c.demoPath + "?skin=" + currentSkin;
+      document.getElementById("insTitle").textContent = c.title;
+      document.getElementById("insSlug").textContent = c.slug;
+      document.getElementById("insSummary").textContent = c.summary;
+      document.getElementById("insUsage").textContent = "适用：" + c.usage;
+      document.getElementById("insPrompt").textContent = c.aiPrompt;
+
+      const tags = [c.category, "输入: " + c.input, "能量: " + c.energy, c.duration, ...c.semantics];
+      document.getElementById("insTags").innerHTML = tags
+        .map((t, i) => \`<span class="pill \${i === 0 ? 'ac' : ''}">\${t}</span>\`)
+        .join("");
+
+      codeDrawer.textContent = c.tsxSource;
+      document.querySelectorAll(".g-card").forEach((el) =>
+        el.classList.toggle("selected", el.dataset.slug === slug)
+      );
+      if (opts.syncUrl !== false) syncUrl();
+    }
+
+    function renderFilters() {
+      const cats = ["全部", ...new Set(CARDS.map((c) => c.category))];
+      catPills.innerHTML = cats
+        .map((cat) => \`<button class="cat-pill \${cat === activeCat ? 'active' : ''}" data-cat="\${cat}">\${cat}</button>\`)
+        .join("");
+      catPills.querySelectorAll(".cat-pill").forEach((btn) => {
+        btn.onclick = () => {
+          activeCat = btn.dataset.cat;
+          renderFilters();
+          renderGrid();
+        };
+      });
+
+      const sems = [...new Set(CARDS.flatMap((c) => c.semantics))];
+      semFilter.innerHTML = '<option value="">全部语义</option>' + sems.map((s) => \`<option value="\${s}">\${s}</option>\`).join("");
+      semFilter.value = activeSem;
+    }
+
+    function renderGrid() {
+      const list = CARDS.filter((c) => {
+        if (activeCat !== "全部" && c.category !== activeCat) return false;
+        if (activeSem && !c.semantics.includes(activeSem)) return false;
+        if (searchQ) {
+          const hay = (c.title + " " + c.slug + " " + c.summary + " " + c.usage).toLowerCase();
+          if (!hay.includes(searchQ.toLowerCase())) return false;
+        }
+        return true;
+      });
+
+      gridEl.innerHTML = list
+        .map((c) => \`
+          <article class="g-card \${c.slug === selectedSlug ? 'selected' : ''}" data-slug="\${c.slug}">
+            <div class="g-thumb">
+              <iframe loading="lazy" src="\${ASSET_PREFIX}\${c.demoPath}?embed=1&mini=1&skin=\${currentSkin}" title="\${c.title}"></iframe>
+            </div>
+            <div class="g-body">
+              <div class="g-title-row">
+                <span class="g-title">\${c.title}</span>
+                <span class="pill ac">\${c.category}</span>
+              </div>
+              <div class="g-slug mono">\${c.slug} · \${c.input} · \${c.duration}</div>
+              <div class="g-sum">\${c.summary}</div>
+            </div>
+          </article>\`)
+        .join("");
+
+      gridEl.querySelectorAll(".g-card").forEach((el) => {
+        el.onclick = () => {
+          selectCard(el.dataset.slug);
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        };
+      });
+    }
+
+    document.querySelectorAll(".skin-btn").forEach((btn) => {
+      btn.onclick = () => applyGalleryTheme(btn.dataset.skin);
+    });
+    document.getElementById("btnReplay").onclick = () => {
+      paused = false;
+      document.getElementById("btnPause").textContent = "暂停";
+      masterFrame.contentWindow.postMessage({ type: "replay" }, "*");
+    };
+    document.getElementById("btnPause").onclick = () => {
+      paused = !paused;
+      document.getElementById("btnPause").textContent = paused ? "播放" : "暂停";
+      masterFrame.contentWindow.postMessage({ type: "toggle-play", paused }, "*");
+    };
+    document.getElementById("btnSpeed").onclick = () => {
+      speed = speed === 1 ? 0.5 : speed === 0.5 ? 1.5 : 1;
+      document.getElementById("btnSpeed").textContent = speed + "× 速度";
+      masterFrame.contentWindow.postMessage({ type: "set-speed", speed }, "*");
+    };
+    document.getElementById("copyPrompt").onclick = () => {
+      const c = CARDS.find((x) => x.slug === selectedSlug);
+      if (c) copyText(c.aiPrompt, "AI 点名调用词");
+    };
+    document.getElementById("copyConfig").onclick = () => {
+      const c = CARDS.find((x) => x.slug === selectedSlug);
+      if (c) copyText(c.configSnippet, "CONFIG 配置");
+    };
+    document.getElementById("copyLink").onclick = () => {
+      copyText(buildShareUrl(), "单卡直达链接");
+    };
+    document.getElementById("toggleTsx").onclick = () => {
+      codeDrawer.classList.toggle("open");
+      if (codeDrawer.classList.contains("open")) {
+        const c = CARDS.find((x) => x.slug === selectedSlug);
+        if (c) copyText(c.tsxSource, "Remotion TSX 源码");
+      }
+    };
+    semFilter.onchange = (e) => { activeSem = e.target.value; renderGrid(); };
+    document.getElementById("searchInput").oninput = (e) => { searchQ = e.target.value; renderGrid(); };
+
+    applyGalleryTheme(initialSkin, { syncUrl: false });
+    renderFilters();
+    renderGrid();
+    if (initialSlug) selectCard(initialSlug, { syncUrl: true });
+  </script>
+</body>
+</html>
+`;
+}
+
+const galleryHtml = renderGalleryHtml({ assetPrefix: '../', buildDate });
+writeFileSync(resolve(root, 'gallery', 'index.html'), galleryHtml, 'utf8');
+console.log(`✅ Built gallery/index.html (${enrichedCards.length} cards embedded)`);
+
+if (process.argv.includes('--site')) {
+  const distDir = resolve(root, 'dist');
+  rmSync(distDir, { recursive: true, force: true });
+  mkdirSync(distDir, { recursive: true });
+
+  const siteHtml = renderGalleryHtml({ assetPrefix: './', buildDate });
+  writeFileSync(resolve(distDir, 'index.html'), siteHtml, 'utf8');
+  cpSync(resolve(root, 'demos'), resolve(distDir, 'demos'), { recursive: true });
+  cpSync(resolve(root, 'references', 'cards-index.json'), resolve(distDir, 'cards-index.json'));
+  writeFileSync(resolve(distDir, '.nojekyll'), '', 'utf8');
+  console.log(`✅ Built static site dist/ (${enrichedCards.length} cards, GitHub Pages ready)`);
+}

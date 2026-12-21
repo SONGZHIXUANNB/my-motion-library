@@ -1,0 +1,240 @@
+{
+  "generatedAt": "2026-12-18T09:09:35.199Z",
+  "count": 12,
+  "skins": [
+    "deep-orange",
+    "neon",
+    "tactical-lime",
+    "royal-blue"
+  ],
+  "cards": [
+    {
+      "slug": "card-wall-zoom-hero",
+      "title": "全景卡墙穿梭",
+      "category": "素材呈现",
+      "input": "图 + 文",
+      "semantics": [
+        "钩子",
+        "列举"
+      ],
+      "energy": "高",
+      "duration": "3.0s (90 frames)",
+      "summary": "12 宫格高密卡片矩阵错峰弹入后，末尾触发 Z 轴穿梭推进直抵下一幕",
+      "usage": "视频前 3 秒高能开场、动效库能力盘点、功能矩阵速览",
+      "codePath": "template/cards/card-wall-zoom-hero.tsx",
+      "demoPath": "demos/card-wall-zoom-hero/index.html",
+      "recipePath": "references/cards/card-wall-zoom-hero.md",
+      "aiPrompt": "请用「全景卡墙穿梭（`card-wall-zoom-hero`）」做 3 秒开场，标题写 `\"我的专属口播动效图鉴\"`，格子填这 12 个功能点。",
+      "configSnippet": "```ts\n{\n  badge: \"12 CARDS\",\n  headline: \"我的专属口播动效图鉴\",\n  tiles: [\n    { tag: \"01\", metric: \"5×3D\", title: \"扇形轮播\", accent: false },\n    // ... 共 12 项\n  ],\n}\n```"
+    },
+    {
+      "slug": "carousel-3d-fan",
+      "title": "3D 扇形卡片阵",
+      "category": "素材呈现",
+      "input": "图 + 文",
+      "semantics": [
+        "列举",
+        "例证"
+      ],
+      "energy": "中",
+      "duration": "3.6s (108 frames)",
+      "summary": "五张卡片在透视空间里呈扇面弧形展开，中央主卡发光悬浮并支持多图/指标陈列",
+      "usage": "同时展示多组功能模块、多张对比截图或产品多视角集锦",
+      "codePath": "template/cards/carousel-3d-fan.tsx",
+      "demoPath": "demos/carousel-3d-fan/index.html",
+      "recipePath": "references/cards/carousel-3d-fan.md",
+      "aiPrompt": "请用「3D 扇形卡片阵（`carousel-3d-fan`）」把这 5 个卖点呈扇形展示出来。",
+      "configSnippet": "```ts\n{\n  headline: \"五大口播场景 · 一套 3D 卡片阵\",\n  subline: \"空间景深与透视倾角已锁定，可替换为任意截图或指标\",\n  items: [\n    { code: \"01\", category: \"SPATIAL\", metric: \"3D\", title: \"空间与运镜\" },\n    // ... 共 5 项\n  ],\n}\n```"
+    },
+    {
+      "slug": "host-shrink-pip-desk",
+      "title": "桌面活屏与缩角让位",
+      "category": "人物互动",
+      "input": "人(必需) + 文",
+      "semantics": [
+        "例证",
+        "过程演示"
+      ],
+      "energy": "中",
+      "duration": "4.5s (135 frames)",
+      "summary": "右侧 40% 人物与左 60% 桌面活屏联动展示，讲到重点时丝滑缩至左下角发光圆形 PiP",
+      "usage": "固定机位桌面口播的主视角 ↔ 重点全屏演示平滑切换",
+      "codePath": "template/cards/host-shrink-pip-desk.tsx",
+      "demoPath": "demos/host-shrink-pip-desk/index.html",
+      "recipePath": "references/cards/host-shrink-pip-desk.md",
+      "aiPrompt": "请用「桌面活屏与缩角让位（`host-shrink-pip-desk`）」在说到重点时把人物缩到左下角，左侧桌面看板写 `\"桌面活屏联动\"`。",
+      "configSnippet": "```ts\n{\n  chapterNum: \"01\",\n  deskTitle: \"桌面活屏联动\",\n  deskBullets: [\"人物居右 40% 安全区\", \"左 60% 显示器切提纲\", \"讲到重点自动缩角\"],\n  pipHeadline: \"人物已让位至左下角 · 主画布全屏展示证据\",\n  hostVideoSrc: \"\",\n}\n```"
+    },
+    {
+      "slug": "impact-keyword-slam",
+      "title": "冲击词锤标题",
+      "category": "字幕花字",
+      "input": "文",
+      "semantics": [
+        "钩子",
+        "标题"
+      ],
+      "energy": "高",
+      "duration": "2.5s (75 frames)",
+      "summary": "高能大字从前景重砸落定并触发发光冲击环，副标题随后滑出锁定记忆点",
+      "usage": "开场前 3 秒抢注意力、抛出颠覆性结论或大数字标题",
+      "codePath": "template/cards/impact-keyword-slam.tsx",
+      "demoPath": "demos/impact-keyword-slam/index.html",
+      "recipePath": "references/cards/impact-keyword-slam.md",
+      "aiPrompt": "请用「冲击词锤标题（`impact-keyword-slam`）」把 `\"从零开始 0\"` 作为主关键词重砸入场，副标题写 `\"问题不在提示词，而在于每次都让 AI 重新写一遍\"`。",
+      "configSnippet": "```ts\n{\n  kicker: \"CORE BREAKTHROUGH\",\n  keyword: \"从零开始 0\",\n  subline: \"问题不在提示词，而在于每次都让 AI 重新写一遍\",\n}\n```"
+    },
+    {
+      "slug": "iris-skin-swap",
+      "title": "调色盘虹膜换肤",
+      "category": "转场结构",
+      "input": "场",
+      "semantics": [
+        "转场",
+        "对比"
+      ],
+      "energy": "高",
+      "duration": "2.5s (75 frames)",
+      "summary": "右上角四色调色盘旋转触发圆形虹膜由角及全屏扫过，同一套组件瞬间换肤",
+      "usage": "演示皮肤系统/风格切换、从浅色教程风切换至深色硬核风",
+      "codePath": "template/cards/iris-skin-swap.tsx",
+      "demoPath": "demos/iris-skin-swap/index.html",
+      "recipePath": "references/cards/iris-skin-swap.md",
+      "aiPrompt": "请用「调色盘虹膜换肤（`iris-skin-swap`）」演示把画面从 `\"deep-orange\"` 切换到 `\"neon\"`。",
+      "configSnippet": "```ts\n{\n  fromSkin: \"deep-orange\",\n  toSkin: \"neon\",\n  headline: \"动作做骨架 · 颜色当外皮\",\n  metric: \"4 SKINS\",\n}\n```"
+    },
+    {
+      "slug": "magnifier-reticle-callout",
+      "title": "放大镜准星标注",
+      "category": "强调标注",
+      "input": "图 + 截图",
+      "semantics": [
+        "强调",
+        "例证"
+      ],
+      "energy": "高",
+      "duration": "3.0s (90 frames)",
+      "summary": "全屏背景压暗聚光，发光圆形放大镜锁定关键局部并拉出红/橙标注解释牌",
+      "usage": "指明页面细节 Bug、强调数据异常点、放大产品微工艺细节",
+      "codePath": "template/cards/magnifier-reticle-callout.tsx",
+      "demoPath": "demos/magnifier-reticle-callout/index.html",
+      "recipePath": "references/cards/magnifier-reticle-callout.md",
+      "aiPrompt": "请用「放大镜准星标注（`magnifier-reticle-callout`）」把 `\"37%\"` 的位置放大，并标注 `\"底边裁切 ×\"`。",
+      "configSnippet": "```ts\n{\n  headline: \"局部异常聚焦 · 放大镜标注\",\n  targetMetric: \"37%\",\n  calloutTitle: \"底边裁切 ×\",\n  calloutDesc: \"从零盲写未留安全边距，数字下缘被意外截断\",\n}\n```"
+    },
+    {
+      "slug": "metric-roll-telemetry",
+      "title": "大字滚数遥测",
+      "category": "数据信息图",
+      "input": "文",
+      "semantics": [
+        "数据",
+        "钩子"
+      ],
+      "energy": "高",
+      "duration": "3.0s (90 frames)",
+      "summary": "超大等宽数字从起始值平滑冲刺定格，搭配右侧聚焦解读框与底部动态频谱波形",
+      "usage": "强力抛出核心战绩、百分比、效率倍增或粉丝体量",
+      "codePath": "template/cards/metric-roll-telemetry.tsx",
+      "demoPath": "demos/metric-roll-telemetry/index.html",
+      "recipePath": "references/cards/metric-roll-telemetry.md",
+      "aiPrompt": "请用「大字滚数遥测（`metric-roll-telemetry`）」让数字从 `1` 滚到 `\"96\"`，单位写 `\"张动效卡\"`。",
+      "configSnippet": "```ts\n{\n  badge: \"DATA TELEMETRY\",\n  headline: \"模板化复用后：单条动效稳定产出率\",\n  startValue: 1,\n  targetValue: 96,\n  unit: \"张动效卡\",\n  subLabel: \"动作骨架锁死，只换数据与文案字段\",\n  calloutText: \"一句点名即可精准调出，不抽卡、不走样\",\n}\n```"
+    },
+    {
+      "slug": "screen-demo-hud",
+      "title": "实操界面演播窗",
+      "category": "素材呈现",
+      "input": "截图 + 文",
+      "semantics": [
+        "过程演示",
+        "例证"
+      ],
+      "energy": "中",
+      "duration": "3.6s (108 frames)",
+      "summary": "暗色战术浏览器外壳包裹实操界面或配置，左侧步骤导航联动高亮双引号锁定词",
+      "usage": "演示软件操作步骤、展示真实聊天框/提示词用法、网页导出流程",
+      "codePath": "template/cards/screen-demo-hud.tsx",
+      "demoPath": "demos/screen-demo-hud/index.html",
+      "recipePath": "references/cards/screen-demo-hud.md",
+      "aiPrompt": "请用「实操界面演播窗（`screen-demo-hud`）」演示第 3 步调用，提示词写 `...`，锁定词标这 3 个。",
+      "configSnippet": "```ts\n{\n  stepTag: \"HOW TO USE · 4 STEPS\",\n  headline: \"对话框里说一句话 · 精准调用动效卡\",\n  steps: [\"选皮肤包\", \"装进智能体\", \"点名调用\", \"导出 MP4\"],\n  activeStep: 2,\n  promptText: '用深橙风格，「A/B 耗时评测板」对比 \"从零写\" 和 \"用动效卡\"',\n  lockedTokens: [\"深橙风格\", \"A/B 耗时评测板\", \"原样锁定\"],\n}\n```"
+    },
+    {
+      "slug": "split-ab-benchmark",
+      "title": "A/B 耗时评测板",
+      "category": "数据信息图",
+      "input": "人(可选) + 文",
+      "semantics": [
+        "对比",
+        "数据"
+      ],
+      "energy": "中",
+      "duration": "4.5s (135 frames)",
+      "summary": "左右两栏同步展开并列对比指标、耗时数字与分格进度条，中央徽章弹跳连接",
+      "usage": "前后方案对比、新旧效率差距证明、错法 vs 正解评测",
+      "codePath": "template/cards/split-ab-benchmark.tsx",
+      "demoPath": "demos/split-ab-benchmark/index.html",
+      "recipePath": "references/cards/split-ab-benchmark.md",
+      "aiPrompt": "请用「A/B 耗时评测板（`split-ab-benchmark`）」对比 `\"每次从零写\"`（耗时 `\"14分22秒\"`）和 `\"使用动效卡\"`（耗时 `\"0分08秒\"`）。",
+      "configSnippet": "```ts\n{\n  headline: \"同一句需求 · 从零写 vs 复用动效卡\",\n  centerBadge: \"VS\",\n  left: { title: \"每次从零写代码\", metric: \"37%\", timeText: \"14分22秒\", ratio: 1.0, badge: \"底边裁切 ×\" },\n  right: { title: \"使用本套动效卡\", metric: \"37%\", timeText: \"0分08秒\", ratio: 0.12, badge: \"一次到位 ✓\" },\n}\n```"
+    },
+    {
+      "slug": "step-closed-loop",
+      "title": "三步闭环流程",
+      "category": "数据信息图",
+      "input": "人(可选) + 文",
+      "semantics": [
+        "步骤",
+        "机制"
+      ],
+      "energy": "中",
+      "duration": "3.6s (108 frames)",
+      "summary": "左侧三步卡片错峰滑入并随节拍依次点亮，右侧常驻长期资产总结面板",
+      "usage": "拆解工作流、三步方法论、教学路线图与复盘总结",
+      "codePath": "template/cards/step-closed-loop.tsx",
+      "demoPath": "demos/step-closed-loop/index.html",
+      "recipePath": "references/cards/step-closed-loop.md",
+      "aiPrompt": "请用「三步闭环流程（`step-closed-loop`）」把这三步做成画面：`\"建模板\"`、`\"起名字\"`、`\"交给智能体复制\"`。",
+      "configSnippet": "```ts\n{\n  loopTag: \"3-STEP LOOP\",\n  headline: \"口播动效工作流 · 三步闭环\",\n  steps: [\n    { num: \"01\", title: \"建模板\", desc: \"强模型拆出骨架代码，只做这一次\", badge: \"做一次\" },\n    { num: \"02\", title: \"起名字\", desc: \"按口播场景分类，一句点名不错选\", badge: \"建词库\" },\n    { num: \"03\", title: \"交复制\", desc: \"只改 CONFIG 内容，动作节奏锁死\", badge: \"高频用\" },\n  ],\n  summaryTitle: \"攒下的模板永远是自己的\",\n}\n```"
+    },
+    {
+      "slug": "type-contrast-quote",
+      "title": "错落金句卡",
+      "category": "字幕花字",
+      "input": "人(可选) + 文",
+      "semantics": [
+        "金句",
+        "转折"
+      ],
+      "energy": "中",
+      "duration": "3.0s (90 frames)",
+      "summary": "引号装饰框内大小字重错落排版，金句高亮词用主题色胶囊/底划线依次点亮",
+      "usage": "方法论总结、转折核心观点、留存记忆金句",
+      "codePath": "template/cards/type-contrast-quote.tsx",
+      "demoPath": "demos/type-contrast-quote/index.html",
+      "recipePath": "references/cards/type-contrast-quote.md",
+      "aiPrompt": "请用「错落金句卡（`type-contrast-quote`）」展示这句总结：前提写 `\"模型一直在换，\"`，高亮写 `\"永远属于自己的\"`。",
+      "configSnippet": "```ts\n{\n  tag: \"THE CORE RULE\",\n  leadLine: \"模型一直在换，\",\n  heroLinePrefix: \"你攒下的模板却是\",\n  heroHighlight: \"永远属于自己的\",\n  footer: \"只做一次 · 长期资产复用\",\n}\n```"
+    },
+    {
+      "slug": "wave-curtain-wipe",
+      "title": "液体波浪擦除",
+      "category": "转场结构",
+      "input": "场",
+      "semantics": [
+        "转场",
+        "章节"
+      ],
+      "energy": "高",
+      "duration": "2.0s (60 frames)",
+      "summary": "一条发光液体正弦波浪线自上而下掀开旧画面，无缝揭示下一章节新舞台",
+      "usage": "桌面实拍切入全屏技能包、大章节转换、制造强烈的视觉记忆拐点",
+      "codePath": "template/cards/wave-curtain-wipe.tsx",
+      "demoPath": "demos/wave-curtain-wipe/index.html",
+      "recipePath": "references/cards/wave-curtain-wipe.md",
+      "aiPrompt": "请用「液体波浪擦除（`wave-curtain-wipe`）」把上一个镜头掀开，引出 `\"96 张动效卡 · 一键封装成技能包\"`。",
+      "configSnippet": "```ts\n{\n  fromLabel: \"OLD SCENE · 实拍口播\",\n  toLabel: \"NEW CHAPTER · 动效技能包\",\n  toHeadline: \"96 张动效卡 · 一键封装成技能包\",\n}\n```"
+    }
+  ]
+}

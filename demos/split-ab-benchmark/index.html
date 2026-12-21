@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <title>A/B 耗时评测板 · split-ab-benchmark</title>
+  <link rel="stylesheet" href="../_lib/demo-shell.css" />
+  <style>
+    .wrap {
+      position: absolute;
+      inset: 34px 44px 44px;
+      display: flex;
+      flex-direction: column;
+    }
+    .head { font-size: 22px; font-weight: 900; margin-bottom: 16px; color: var(--text); }
+    .cols { flex: 1; display: flex; gap: 20px; position: relative; }
+    .col {
+      flex: 1;
+      border-radius: 16px;
+      padding: 18px 20px;
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .col.right { border-color: var(--border-strong); box-shadow: 0 14px 36px rgba(0,0,0,0.35), 0 0 20px var(--accent-soft); }
+    .col.left { border-color: rgba(239, 68, 68, 0.35); }
+    .row-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; font-size: 11px; font-weight: 800; }
+    .tag { padding: 3px 9px; border-radius: 6px; }
+    .left .tag { background: rgba(239,68,68,0.14); color: var(--danger); }
+    .right .tag { background: var(--accent-soft); color: var(--accent-bright); }
+    .title { font-size: 18px; font-weight: 800; margin-bottom: 10px; }
+    .box {
+      height: 120px;
+      border-radius: 12px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      font-size: 52px;
+      font-weight: 900;
+    }
+    .left .box span { color: var(--muted); transform: translateY(24px); }
+    .right .box span { color: var(--accent-bright); text-shadow: 0 0 18px var(--accent-glow); }
+    .note { font-size: 12px; color: var(--text-2); margin-top: 10px; }
+    .foot {
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .time { font-size: 20px; font-weight: 900; }
+    .left .time { color: var(--danger); }
+    .right .time { color: var(--accent-bright); }
+    .bars { flex: 1; display: flex; gap: 4px; }
+    .bar { flex: 1; height: 10px; border-radius: 3px; background: var(--surface-2); }
+    .vs {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: var(--accent-ink);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 15px;
+      box-shadow: 0 8px 22px var(--accent-glow);
+      z-index: 10;
+    }
+  </style>
+</head>
+<body>
+  <div id="viewport">
+    <div id="stage">
+      <div class="wrap">
+        <div class="head" id="head">同一句需求 · 从零写 vs 复用动效卡</div>
+        <div class="cols">
+          <div class="col left" id="col-l">
+            <div>
+              <div class="row-top"><span class="tag mono">FROM SCRATCH</span><span style="color:var(--danger)">底边裁切 ×</span></div>
+              <div class="title">每次从零写代码</div>
+              <div class="box mono"><span>37%</span></div>
+              <div class="note">反复抽卡修改，字号与排版每次走样</div>
+            </div>
+            <div class="foot">
+              <div class="time mono">14分22秒</div>
+              <div class="bars" id="bars-l"></div>
+            </div>
+          </div>
+          <div class="vs mono" id="vs">VS</div>
+          <div class="col right" id="col-r">
+            <div>
+              <div class="row-top"><span class="tag mono">MOTION CARD</span><span style="color:var(--accent-bright)">一次到位 ✓</span></div>
+              <div class="title">使用本套动效卡</div>
+              <div class="box mono"><span>37%</span></div>
+              <div class="note">动作骨架锁死，只换数据与文案字段</div>
+            </div>
+            <div class="foot">
+              <div class="time mono">0分08秒</div>
+              <div class="bars" id="bars-r"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="../_lib/skins.js"></script>
+  <script src="../_lib/demo-shell.js"></script>
+  <script>
+    const bl = document.getElementById("bars-l");
+    const br = document.getElementById("bars-r");
+    for (let i = 0; i < 10; i++) {
+      bl.innerHTML += '<div class="bar"></div>';
+      br.innerHTML += '<div class="bar"></div>';
+    }
+    const cl = document.getElementById("col-l");
+    const cr = document.getElementById("col-r");
+    const vs = document.getElementById("vs");
+
+    DemoShell.register({
+      durationSec: 4.5,
+      render(t) {
+        const e = DemoShell.spring(t, 0, 0.45);
+        cl.style.opacity = e;
+        cr.style.opacity = e;
+        cl.style.transform = `translateX(${(1 - e) * -24}px)`;
+        cr.style.transform = `translateX(${(1 - e) * 24}px)`;
+
+        const vp = DemoShell.spring(t, 0.35, 0.4);
+        vs.style.transform = `translate(-50%, -50%) scale(${vp})`;
+
+        const bp = DemoShell.clamp((t - 0.5) / 1.8, 0, 1);
+        const litL = Math.round(10 * bp);
+        const litR = Math.round(2 * bp);
+        [...bl.children].forEach((b, i) => (b.style.background = i < litL ? "var(--danger)" : "var(--surface-2)"));
+        [...br.children].forEach((b, i) => (b.style.background = i < litR ? "var(--accent)" : "var(--surface-2)"));
+      },
+    });
+  </script>
+</body>
+</html>

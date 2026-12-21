@@ -1,0 +1,28 @@
+{
+  "name": "my-motion-library",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "个人可复刻动效技能库（1:1 复刻 video-talkcraft 三件套架构：配方卡 .md + Remotion .tsx + 离线 HTML Demo + 4 套皮肤 + 可视化画廊）",
+  "scripts": {
+    "build": "node scripts/build-index.mjs && node gallery/build.mjs",
+    "build:site": "node scripts/build-index.mjs && node gallery/build.mjs --site",
+    "index": "node scripts/build-index.mjs",
+    "gallery": "node gallery/build.mjs",
+    "serve": "node gallery/server.mjs",
+    "preview:site": "node gallery/server.mjs --dist",
+    "deploy": "node scripts/deploy.mjs",
+    "new-card": "node scripts/new-card.mjs",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "react": "19.2.8",
+    "react-dom": "19.2.8",
+    "remotion": "4.0.519"
+  },
+  "devDependencies": {
+    "@types/react": "19.2.14",
+    "@types/react-dom": "19.2.3",
+    "typescript": "5.9.3"
+  }
+}

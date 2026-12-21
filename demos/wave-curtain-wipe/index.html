@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <title>液体波浪擦除 · wave-curtain-wipe</title>
+  <link rel="stylesheet" href="../_lib/demo-shell.css" />
+  <style>
+    .old-scene {
+      position: absolute; inset: 0; background: var(--surface-2);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 24px; font-weight: 800; color: var(--muted);
+    }
+    .new-scene {
+      position: absolute; inset: 0;
+      background-color: var(--bg);
+      background-image: var(--radial), linear-gradient(to right, var(--grid) 1px, transparent 1px), linear-gradient(to bottom, var(--grid) 1px, transparent 1px);
+      background-size: 100% 100%, 36px 36px, 36px 36px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px;
+    }
+  </style>
+</head>
+<body>
+  <div id="viewport">
+    <div id="stage">
+      <div class="old-scene">OLD SCENE · 实拍桌面</div>
+      <svg width="0" height="0" style="position:absolute;"><defs><clipPath id="wclip" clipPathUnits="userSpaceOnUse"><path id="cpath" d="" /></clipPath></defs></svg>
+      <div class="new-scene" id="newScene" style="clip-path:url(#wclip);">
+        <span class="hud-pill mono">NEW CHAPTER · 动效技能包</span>
+        <div style="font-size:34px;font-weight:900;">96 张动效卡 · 一键封装成技能包</div>
+      </div>
+      <svg viewBox="0 0 960 540" style="position:absolute;inset:0;pointer-events:none;">
+        <path id="wglow" fill="none" stroke="var(--accent-glow)" stroke-width="11" stroke-linecap="round" />
+        <path id="wcore" fill="none" stroke="var(--accent-bright)" stroke-width="3" stroke-linecap="round" />
+      </svg>
+    </div>
+  </div>
+  <script src="../_lib/skins.js"></script>
+  <script src="../_lib/demo-shell.js"></script>
+  <script>
+    const cpath = document.getElementById("cpath");
+    const wglow = document.getElementById("wglow");
+    const wcore = document.getElementById("wcore");
+    const ns = document.getElementById("newScene");
+
+    DemoShell.register({
+      durationSec: 2.0,
+      render(t) {
+        const p = DemoShell.easeInOut(DemoShell.clamp((t - 0.25) / 0.85, 0, 1));
+        if (p >= 1) {
+          ns.style.clipPath = "none";
+          wglow.setAttribute("d", "");
+          wcore.setAttribute("d", "");
+          return;
+        }
+        ns.style.clipPath = "url(#wclip)";
+        const baseY = -40 + p * 620;
+        const amp = 26 * Math.sin(p * Math.PI);
+        const phase = p * 6;
+        const pts = [];
+        for (let i = 0; i <= 24; i++) {
+          const x = (i / 24) * 960;
+          const y = baseY + Math.sin((i / 24) * Math.PI * 3 + phase) * amp;
+          pts.push(`${x.toFixed(1)},${y.toFixed(1)}`);
+        }
+        const line = `M ${pts.join(" L ")}`;
+        const poly = `M 0,0 L 960,0 L 960,${baseY.toFixed(1)} L ${[...pts].reverse().join(" L ")} L 0,0 Z`;
+        cpath.setAttribute("d", poly);
+        wglow.setAttribute("d", p > 0 ? line : "");
+        wcore.setAttribute("d", p > 0 ? line : "");
+      },
+    });
+  </script>
+</body>
+</html>
