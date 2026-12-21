@@ -112,6 +112,26 @@
       if (x >= 1) return 1;
       return 1 - Math.pow(2, -10 * x) * Math.cos((x * 10 - 0.75) * ((2 * Math.PI) / 3));
     },
+    cubicBezier: (x1, y1, x2, y2) => {
+      const sample = (u, p1, p2) => {
+        const inv = 1 - u;
+        return 3 * inv * inv * u * p1 + 3 * inv * u * u * p2 + u * u * u;
+      };
+      return (t) => {
+        if (t <= 0) return 0;
+        if (t >= 1) return 1;
+        let lo = 0;
+        let hi = 1;
+        let mid = t;
+        for (let i = 0; i < 12; i++) {
+          mid = (lo + hi) * 0.5;
+          const x = sample(mid, x1, x2);
+          if (x < t) lo = mid;
+          else hi = mid;
+        }
+        return sample(mid, y1, y2);
+      };
+    },
     register(opts) {
       durationSec = opts.durationSec || 3.2;
       renderFn = opts.render;

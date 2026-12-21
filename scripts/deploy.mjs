@@ -25,7 +25,7 @@ function parsePagesUrl(remoteUrl) {
     repo,
     repoUrl: `https://github.com/${owner}/${repo}`,
     actionsUrl: `https://github.com/${owner}/${repo}/actions`,
-    pagesUrl: isUserSite ? `https://${owner}.github.io/` : `https://${owner}.github.io/${repo}/`,
+    pagesUrl: isUserSite ? `https://${owner.toLowerCase()}.github.io/` : `https://${owner.toLowerCase()}.github.io/${repo}/`,
   };
 }
 

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-18T09:09:35.199Z",
+  "generatedAt": "2026-12-21T07:19:52.961Z",
   "count": 12,
   "skins": [
     "deep-orange",
@@ -56,14 +56,14 @@
         "过程演示"
       ],
       "energy": "中",
-      "duration": "4.5s (135 frames)",
-      "summary": "右侧 40% 人物与左 60% 桌面活屏联动展示，讲到重点时丝滑缩至左下角发光圆形 PiP",
+      "duration": "5.8s (174 frames)",
+      "summary": "右侧 40% 人物与左 60% 桌面活屏联动展示，讲到重点时以无回弹弧线缓动丝滑缩至左下角发光圆形 PiP",
       "usage": "固定机位桌面口播的主视角 ↔ 重点全屏演示平滑切换",
       "codePath": "template/cards/host-shrink-pip-desk.tsx",
       "demoPath": "demos/host-shrink-pip-desk/index.html",
       "recipePath": "references/cards/host-shrink-pip-desk.md",
       "aiPrompt": "请用「桌面活屏与缩角让位（`host-shrink-pip-desk`）」在说到重点时把人物缩到左下角，左侧桌面看板写 `\"桌面活屏联动\"`。",
-      "configSnippet": "```ts\n{\n  chapterNum: \"01\",\n  deskTitle: \"桌面活屏联动\",\n  deskBullets: [\"人物居右 40% 安全区\", \"左 60% 显示器切提纲\", \"讲到重点自动缩角\"],\n  pipHeadline: \"人物已让位至左下角 · 主画布全屏展示证据\",\n  hostVideoSrc: \"\",\n}\n```"
+      "configSnippet": "```ts\n{\n  chapterNum: \"01\",\n  deskTitle: \"桌面活屏联动\",\n  deskBullets: [\"人物居右 40% 安全区\", \"左 60% 显示器切提纲\", \"讲到重点自动缩角\"],\n  pipHeadline: \"人物已让位至左下角 · 主画布全屏展示证据\",\n  hostVideoSrc: \"\",\n  returnToFull: true,\n}\n```"
     },
     {
       "slug": "impact-keyword-slam",

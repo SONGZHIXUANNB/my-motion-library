@@ -1,12 +1,11 @@
 import React from 'react';
 import {
   AbsoluteFill,
+  Easing,
   OffthreadVideo,
   interpolate,
-  spring,
   staticFile,
   useCurrentFrame,
-  useVideoConfig,
 } from 'remotion';
 import { getSkin, SkinId } from '../skins';
 
@@ -16,14 +15,26 @@ export const CONFIG = {
   deskBullets: ['人物居右 40% 安全区', '左 60% 显示器切提纲', '讲到重点自动缩角'],
   pipHeadline: '人物已让位至左下角 · 主画布全屏展示证据',
   hostVideoSrc: '',
+  returnToFull: true,
 };
 
 export const meta = {
   width: 1920,
   height: 1080,
   fps: 30,
-  durationInFrames: 135,
+  durationInFrames: 174,
 };
+
+const BEZIER_MAIN = Easing.bezier(0.32, 0.04, 0.16, 1);
+const BEZIER_X = Easing.bezier(0.28, 0.08, 0.14, 1);
+const BEZIER_Y = Easing.bezier(0.38, 0.02, 0.18, 1);
+const BEZIER_R = Easing.bezier(0.42, 0, 0.2, 1);
+const FACE_X = 1500;
+const FACE_Y = 472;
+const PIP_SIZE = 164;
+const PIP_LEFT = 44;
+const PIP_TOP = 872;
+const PIP_SCALE = 0.35;
 
 export default function HostShrinkPipDesk({
   config = CONFIG,
@@ -33,22 +44,41 @@ export default function HostShrinkPipDesk({
   skin?: SkinId;
 }) {
   const frame = useCurrentFrame();
-  const { fps } = useVideoConfig();
   const skin = getSkin(skinId);
 
-  const morph =
-    frame < 60
-      ? 0
-      : spring({ frame: frame - 60, fps, config: { damping: 18, stiffness: 150, mass: 0.9 } });
+  // 0–38f (0–1.27s) 桌面全屏 -> 38–80f (1.40s) 丝滑弧线缩角 -> 80–129f 稳态 -> 129–168f (1.30s) 可选展开
+  let u = 0;
+  if (frame >= 38 && frame < 80) {
+    u = (frame - 38) / 42;
+  } else if (frame >= 80 && frame < 129) {
+    u = 1;
+  } else if (frame >= 129 && frame < 168) {
+    u = config.returnToFull ? 1 - (frame - 129) / 39 : 1;
+  } else if (frame >= 168) {
+    u = config.returnToFull ? 0 : 1;
+  }
 
-  const left = interpolate(morph, [0, 1], [0, 44]);
-  const top = interpolate(morph, [0, 1], [0, 882]);
-  const width = interpolate(morph, [0, 1], [1920, 156]);
-  const height = interpolate(morph, [0, 1], [1080, 156]);
-  const radius = interpolate(morph, [0, 1], [0, 78]);
-  const innerScale = interpolate(morph, [0, 1], [1, 0.34]);
-  const innerTx = interpolate(morph, [0, 1], [0, -432]);
-  const innerTy = interpolate(morph, [0, 1], [0, -76]);
+  const m = BEZIER_MAIN(u);
+  const mx = BEZIER_X(u);
+  const my = BEZIER_Y(u);
+  const mr = BEZIER_R(u);
+
+  const mBoard = Easing.out(Easing.cubic)(interpolate(m, [0.12, 1], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' }));
+  const left = PIP_LEFT * mx;
+  const top = PIP_TOP * my;
+  const width = interpolate(m, [0, 1], [1920, PIP_SIZE]);
+  const height = interpolate(m, [0, 1], [1080, PIP_SIZE]);
+  const radius = (PIP_SIZE / 2) * mr;
+
+  // 镜头级人脸锁定缩放：从原构图位置平滑收敛到圆形框中心
+  const innerScale = interpolate(m, [0, 1], [1, PIP_SCALE]);
+  const targetFaceX = width * interpolate(m, [0, 1], [FACE_X / 1920, 0.5]);
+  const targetFaceY = height * interpolate(m, [0, 1], [FACE_Y / 1080, 0.524]);
+  const innerTx = targetFaceX - FACE_X * innerScale;
+  const innerTy = targetFaceY - FACE_Y * innerScale;
+
+  const ringAlpha = interpolate(m, [0.22, 0.94], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
+  const breath = frame >= 80 && frame < 129 ? 0.5 + 0.5 * Math.sin(((frame - 80) / 49) * Math.PI * 2) : 0.4;
 
   const resolved = config.hostVideoSrc
     ? config.hostVideoSrc.startsWith('http') || config.hostVideoSrc.startsWith('/')
@@ -78,7 +108,8 @@ export default function HostShrinkPipDesk({
           flexDirection: 'column',
           justifyContent: 'center',
           gap: 18,
-          opacity: morph,
+          opacity: mBoard,
+          transform: `translateY(${(1 - mBoard) * 36}px) scale(${0.955 + mBoard * 0.045})`,
         }}
       >
         <div style={{ fontSize: 16, fontFamily: skin.fontMono, color: skin.accentBright }}>
@@ -90,7 +121,23 @@ export default function HostShrinkPipDesk({
         </div>
       </div>
 
-      {/* 人物 + 桌面背景层（平滑形变至左下角 PiP） */}
+      {/* 独立外发光层（透明度渐变，避免硬跳变） */}
+      <div
+        style={{
+          position: 'absolute',
+          left,
+          top,
+          width,
+          height,
+          borderRadius: radius,
+          boxShadow: `0 24px 56px rgba(0,0,0,0.55), 0 0 44px ${skin.accentGlow}`,
+          opacity: ringAlpha * (0.72 + 0.28 * breath),
+          pointerEvents: 'none',
+          zIndex: 18,
+        }}
+      />
+
+      {/* 人物 + 桌面背景层（丝滑弧线形变至左下角 PiP） */}
       <div
         style={{
           position: 'absolute',
@@ -100,8 +147,6 @@ export default function HostShrinkPipDesk({
           height,
           borderRadius: radius,
           overflow: 'hidden',
-          border: morph > 0.15 ? `3px solid ${skin.accent}` : 'none',
-          boxShadow: morph > 0.15 ? `0 12px 32px rgba(0,0,0,0.55), 0 0 24px ${skin.accentGlow}` : 'none',
           zIndex: 20,
         }}
       >
@@ -222,6 +267,18 @@ export default function HostShrinkPipDesk({
             </AbsoluteFill>
           )}
         </div>
+        {/* 叠加式发光边框（无布局抖动、无硬切换） */}
+        <div
+          style={{
+            position: 'absolute',
+            inset: 0,
+            borderRadius: 'inherit',
+            border: `4px solid ${skin.accent}`,
+            opacity: ringAlpha * (0.85 + 0.15 * breath),
+            pointerEvents: 'none',
+            zIndex: 5,
+          }}
+        />
       </div>
     </AbsoluteFill>
   );
