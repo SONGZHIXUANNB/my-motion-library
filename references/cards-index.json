@@ -1,6 +1,9 @@
 {
-  "generatedAt": "2026-12-22T03:02:05.306Z",
+  "generatedAt": "2026-12-22T05:28:37.920Z",
   "count": 12,
+  "projects": [
+    "旧动效"
+  ],
   "skins": [
     "deep-orange",
     "neon",
@@ -11,6 +14,7 @@
     {
       "slug": "card-wall-zoom-hero",
       "title": "全景卡墙穿梭",
+      "project": "旧动效",
       "category": "素材呈现",
       "input": "图 + 文",
       "semantics": [
@@ -30,6 +34,7 @@
     {
       "slug": "carousel-3d-fan",
       "title": "3D 扇形卡片阵",
+      "project": "旧动效",
       "category": "素材呈现",
       "input": "图 + 文",
       "semantics": [
@@ -49,6 +54,7 @@
     {
       "slug": "host-shrink-pip-desk",
       "title": "桌面活屏与缩角让位",
+      "project": "旧动效",
       "category": "人物互动",
       "input": "人(必需) + 文",
       "semantics": [
@@ -68,6 +74,7 @@
     {
       "slug": "impact-keyword-slam",
       "title": "冲击词锤标题",
+      "project": "旧动效",
       "category": "字幕花字",
       "input": "文",
       "semantics": [
@@ -87,6 +94,7 @@
     {
       "slug": "iris-skin-swap",
       "title": "调色盘虹膜换肤",
+      "project": "旧动效",
       "category": "转场结构",
       "input": "场",
       "semantics": [
@@ -106,6 +114,7 @@
     {
       "slug": "magnifier-reticle-callout",
       "title": "放大镜准星标注",
+      "project": "旧动效",
       "category": "强调标注",
       "input": "图 + 截图",
       "semantics": [
@@ -125,6 +134,7 @@
     {
       "slug": "metric-roll-telemetry",
       "title": "大字滚数遥测",
+      "project": "旧动效",
       "category": "数据信息图",
       "input": "文",
       "semantics": [
@@ -144,6 +154,7 @@
     {
       "slug": "screen-demo-hud",
       "title": "实操界面演播窗",
+      "project": "旧动效",
       "category": "素材呈现",
       "input": "截图 + 文",
       "semantics": [
@@ -163,6 +174,7 @@
     {
       "slug": "split-ab-benchmark",
       "title": "A/B 耗时评测板",
+      "project": "旧动效",
       "category": "数据信息图",
       "input": "人(可选) + 文",
       "semantics": [
@@ -182,6 +194,7 @@
     {
       "slug": "step-closed-loop",
       "title": "三步闭环流程",
+      "project": "旧动效",
       "category": "数据信息图",
       "input": "人(可选) + 文",
       "semantics": [
@@ -201,6 +214,7 @@
     {
       "slug": "type-contrast-quote",
       "title": "错落金句卡",
+      "project": "旧动效",
       "category": "字幕花字",
       "input": "人(可选) + 文",
       "semantics": [
@@ -220,6 +234,7 @@
     {
       "slug": "wave-curtain-wipe",
       "title": "液体波浪擦除",
+      "project": "旧动效",
       "category": "转场结构",
       "input": "场",
       "semantics": [

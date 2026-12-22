@@ -1,6 +1,12 @@
 # 个人动效库分类体系与总索引（Taxonomy）
 
-> 自动生成自 `references/cards/*.md`，当前共收录 **12 张** 动效卡（全部配套配方卡 `.md` + 自包含 Remotion `.tsx` + 离线 `HTML Demo`，支持 4 套皮肤）。
+> 自动生成自 `references/cards/*.md`，当前共收录 **12 张** 动效卡，覆盖 **1 个项目**（全部配套配方卡 `.md` + 自包含 Remotion `.tsx` + 离线 `HTML Demo`，支持 4 套皮肤）。
+
+## 0. 按项目总览
+
+| 项目 | 数量 | 卡片列表（中文名 · slug） |
+| --- | --- | --- |
+| **旧动效** | 12 | 全景卡墙穿梭 (`card-wall-zoom-hero`) · 3D 扇形卡片阵 (`carousel-3d-fan`) · 桌面活屏与缩角让位 (`host-shrink-pip-desk`) · 冲击词锤标题 (`impact-keyword-slam`) · 调色盘虹膜换肤 (`iris-skin-swap`) · 放大镜准星标注 (`magnifier-reticle-callout`) · 大字滚数遥测 (`metric-roll-telemetry`) · 实操界面演播窗 (`screen-demo-hud`) · A/B 耗时评测板 (`split-ab-benchmark`) · 三步闭环流程 (`step-closed-loop`) · 错落金句卡 (`type-contrast-quote`) · 液体波浪擦除 (`wave-curtain-wipe`) |
 
 ## 1. 按类别总览
 

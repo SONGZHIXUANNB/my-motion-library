@@ -120,6 +120,30 @@ function renderGalleryHtml({ assetPrefix, buildDate, buildVer }) {
     }
     .code-drawer.open { display: block; }
 
+    /* 项目切换栏 */
+    .project-bar {
+      display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+      margin-bottom: 16px; padding: 12px 16px;
+      border-radius: 14px; background: var(--surface); border: 1px solid var(--border);
+    }
+    .project-label {
+      font-size: 12px; font-weight: 800; color: var(--muted); letter-spacing: 0.04em;
+      margin-right: 4px;
+    }
+    .proj-tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+    .proj-tab {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 7px 14px; border-radius: 10px;
+      background: var(--surface-2); border: 1px solid var(--border);
+      color: var(--text-2); font-size: 13px; font-weight: 800; cursor: pointer;
+    }
+    .proj-tab:hover { border-color: var(--border-strong); color: var(--text); }
+    .proj-tab.active { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+    .proj-count {
+      font-size: 11px; padding: 1px 6px; border-radius: 999px;
+      background: rgba(0, 0, 0, 0.22); color: inherit;
+    }
+
     /* 筛选栏 */
     .filters {
       display: flex; align-items: center; justify-content: space-between; gap: 14px;
@@ -242,6 +266,11 @@ function renderGalleryHtml({ assetPrefix, buildDate, buildVer }) {
       </div>
     </section>
 
+    <section class="project-bar">
+      <span class="project-label mono">PROJECT · 项目</span>
+      <div class="proj-tabs" id="projTabs"></div>
+    </section>
+
     <section class="filters">
       <div class="cat-pills" id="catPills"></div>
       <div class="search-box">
@@ -264,11 +293,15 @@ function renderGalleryHtml({ assetPrefix, buildDate, buildVer }) {
     const urlParams = new URLSearchParams(window.location.search);
     const paramSkin = urlParams.get("skin");
     const paramCard = urlParams.get("card");
+    const paramProject = urlParams.get("project");
     const initialSkin = VALID_SKINS.includes(paramSkin) ? paramSkin : "deep-orange";
+    const allProjects = [...new Set(CARDS.map((c) => c.project || "未分组"))];
+    const initialProject = paramProject && allProjects.includes(paramProject) ? paramProject : "全部";
     const initialSlug = CARDS.some((c) => c.slug === paramCard) ? paramCard : (CARDS[0]?.slug || "");
 
     let currentSkin = initialSkin;
     let selectedSlug = initialSlug;
+    let activeProject = initialProject;
     let activeCat = "全部";
     let activeSem = "";
     let searchQ = "";
@@ -277,6 +310,7 @@ function renderGalleryHtml({ assetPrefix, buildDate, buildVer }) {
 
     const masterFrame = document.getElementById("masterFrame");
     const gridEl = document.getElementById("cardGrid");
+    const projTabs = document.getElementById("projTabs");
     const catPills = document.getElementById("catPills");
     const semFilter = document.getElementById("semFilter");
     const codeDrawer = document.getElementById("codeDrawer");
@@ -284,6 +318,11 @@ function renderGalleryHtml({ assetPrefix, buildDate, buildVer }) {
     function buildShareUrl() {
       const url = new URL(window.location.href);
       if (selectedSlug) url.searchParams.set("card", selectedSlug);
+      if (activeProject && activeProject !== "全部") {
+        url.searchParams.set("project", activeProject);
+      } else {
+        url.searchParams.delete("project");
+      }
       url.searchParams.set("skin", currentSkin);
       return url.toString();
     }
@@ -340,9 +379,9 @@ function renderGalleryHtml({ assetPrefix, buildDate, buildVer }) {
       document.getElementById("insUsage").textContent = "适用：" + c.usage;
       document.getElementById("insPrompt").textContent = c.aiPrompt;
 
-      const tags = [c.category, "输入: " + c.input, "能量: " + c.energy, c.duration, ...c.semantics];
+      const tags = ["项目: " + (c.project || "未分组"), c.category, "输入: " + c.input, "能量: " + c.energy, c.duration, ...c.semantics];
       document.getElementById("insTags").innerHTML = tags
-        .map((t, i) => \`<span class="pill \${i === 0 ? 'ac' : ''}">\${t}</span>\`)
+        .map((t, i) => \`<span class="pill \${i <= 1 ? 'ac' : ''}">\${t}</span>\`)
         .join("");
 
       codeDrawer.textContent = c.tsxSource;
@@ -352,8 +391,42 @@ function renderGalleryHtml({ assetPrefix, buildDate, buildVer }) {
       if (opts.syncUrl !== false) syncUrl();
     }
 
+    function getProjectCards() {
+      return activeProject === "全部"
+        ? CARDS
+        : CARDS.filter((c) => (c.project || "未分组") === activeProject);
+    }
+
     function renderFilters() {
-      const cats = ["全部", ...new Set(CARDS.map((c) => c.category))];
+      const projList = ["全部", ...new Set(CARDS.map((c) => c.project || "未分组"))];
+      projTabs.innerHTML = projList
+        .map((proj) => {
+          const cnt = proj === "全部"
+            ? CARDS.length
+            : CARDS.filter((c) => (c.project || "未分组") === proj).length;
+          const label = proj === "全部" ? "全部项目" : proj;
+          return \`<button class="proj-tab \${proj === activeProject ? 'active' : ''}" data-proj="\${proj}">\${label}<span class="proj-count mono">\${cnt}</span></button>\`;
+        })
+        .join("");
+      projTabs.querySelectorAll(".proj-tab").forEach((btn) => {
+        btn.onclick = () => {
+          activeProject = btn.dataset.proj;
+          activeCat = "全部";
+          activeSem = "";
+          renderFilters();
+          renderGrid();
+          const scoped = getProjectCards();
+          if (scoped.length && !scoped.some((c) => c.slug === selectedSlug)) {
+            selectCard(scoped[0].slug);
+          } else {
+            syncUrl();
+          }
+        };
+      });
+
+      const scopedCards = getProjectCards();
+      const cats = ["全部", ...new Set(scopedCards.map((c) => c.category))];
+      if (!cats.includes(activeCat)) activeCat = "全部";
       catPills.innerHTML = cats
         .map((cat) => \`<button class="cat-pill \${cat === activeCat ? 'active' : ''}" data-cat="\${cat}">\${cat}</button>\`)
         .join("");
@@ -365,17 +438,18 @@ function renderGalleryHtml({ assetPrefix, buildDate, buildVer }) {
         };
       });
 
-      const sems = [...new Set(CARDS.flatMap((c) => c.semantics))];
+      const sems = [...new Set(scopedCards.flatMap((c) => c.semantics))];
+      if (activeSem && !sems.includes(activeSem)) activeSem = "";
       semFilter.innerHTML = '<option value="">全部语义</option>' + sems.map((s) => \`<option value="\${s}">\${s}</option>\`).join("");
       semFilter.value = activeSem;
     }
 
     function renderGrid() {
-      const list = CARDS.filter((c) => {
+      const list = getProjectCards().filter((c) => {
         if (activeCat !== "全部" && c.category !== activeCat) return false;
         if (activeSem && !c.semantics.includes(activeSem)) return false;
         if (searchQ) {
-          const hay = (c.title + " " + c.slug + " " + c.summary + " " + c.usage).toLowerCase();
+          const hay = ((c.project || "") + " " + c.title + " " + c.slug + " " + c.summary + " " + c.usage).toLowerCase();
           if (!hay.includes(searchQ.toLowerCase())) return false;
         }
         return true;
@@ -390,7 +464,10 @@ function renderGalleryHtml({ assetPrefix, buildDate, buildVer }) {
             <div class="g-body">
               <div class="g-title-row">
                 <span class="g-title">\${c.title}</span>
-                <span class="pill ac">\${c.category}</span>
+                <div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;">
+                  <span class="pill">\${c.project || "未分组"}</span>
+                  <span class="pill ac">\${c.category}</span>
+                </div>
               </div>
               <div class="g-slug mono">\${c.slug} · \${c.input} · \${c.duration}</div>
               <div class="g-sum">\${c.summary}</div>

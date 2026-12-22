@@ -50,6 +50,7 @@ for (const file of files) {
   cards.push({
     slug,
     title: meta['标题'] || slug,
+    project: meta['项目'] || '未分组',
     category: meta['类别'] || '未分类',
     input: meta['输入'] || '文',
     semantics,
@@ -71,20 +72,26 @@ if (errors.length > 0) {
 }
 
 // 1. 输出 cards-index.json
+const projects = [...new Set(cards.map((c) => c.project))];
 const indexDoc = {
   generatedAt: new Date().toISOString(),
   count: cards.length,
+  projects,
   skins: ['deep-orange', 'neon', 'tactical-lime', 'royal-blue'],
   cards,
 };
 writeFileSync(resolve(root, 'references', 'cards-index.json'), JSON.stringify(indexDoc, null, 2) + '\n', 'utf8');
 
 // 2. 生成 taxonomy.md
+const byProject = new Map();
 const byCategory = new Map();
 const byInput = new Map();
 const bySemantic = new Map();
 
 for (const c of cards) {
+  if (!byProject.has(c.project)) byProject.set(c.project, []);
+  byProject.get(c.project).push(c);
+
   if (!byCategory.has(c.category)) byCategory.set(c.category, []);
   byCategory.get(c.category).push(c);
 
@@ -100,7 +107,15 @@ for (const c of cards) {
 const lines = [
   '# 个人动效库分类体系与总索引（Taxonomy）',
   '',
-  `> 自动生成自 \`references/cards/*.md\`，当前共收录 **${cards.length} 张** 动效卡（全部配套配方卡 \`.md\` + 自包含 Remotion \`.tsx\` + 离线 \`HTML Demo\`，支持 4 套皮肤）。`,
+  `> 自动生成自 \`references/cards/*.md\`，当前共收录 **${cards.length} 张** 动效卡，覆盖 **${projects.length} 个项目**（全部配套配方卡 \`.md\` + 自包含 Remotion \`.tsx\` + 离线 \`HTML Demo\`，支持 4 套皮肤）。`,
+  '',
+  '## 0. 按项目总览',
+  '',
+  '| 项目 | 数量 | 卡片列表（中文名 · slug） |',
+  '| --- | --- | --- |',
+  ...[...byProject.entries()].map(
+    ([proj, list]) => `| **${proj}** | ${list.length} | ${list.map((c) => `${c.title} (\`${c.slug}\`)`).join(' · ')} |`
+  ),
   '',
   '## 1. 按类别总览',
   '',

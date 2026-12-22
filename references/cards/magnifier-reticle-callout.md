@@ -1,6 +1,7 @@
 ---
 name: magnifier-reticle-callout
 标题: 放大镜准星标注
+项目: 旧动效
 类别: 强调标注
 输入: 图 + 截图
 语义: 强调, 例证

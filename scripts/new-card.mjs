@@ -4,10 +4,10 @@ import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-const [slug, title = '新动效卡', category = '数据信息图'] = process.argv.slice(2);
+const [slug, title = '新动效卡', category = '数据信息图', project = '视频工作流'] = process.argv.slice(2);
 
 if (!slug || !/^[a-z0-9-]+$/.test(slug)) {
-  console.error('用法: npm run new-card <slug-kebab-case> "<中文标题>" "<类别>"');
+  console.error('用法: npm run new-card <slug-kebab-case> "<中文标题>" "<类别>" "[项目名]"');
   process.exit(1);
 }
 
@@ -31,6 +31,7 @@ writeFileSync(
   `---
 name: ${slug}
 标题: ${title}
+项目: ${project}
 类别: ${category}
 输入: 文
 语义: 论点
