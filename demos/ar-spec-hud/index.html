@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="zh-CN" translate="no" class="notranslate">
+<head>
+  <meta charset="UTF-8" />
+  <title>实景微倾 AR 规格铭牌 · ar-spec-hud</title>
+  <link rel="stylesheet" href="../_lib/demo-shell.css" />
+  <style>
+    #stage { perspective: 900px; }
+    .live-pill {
+      position: absolute; top: 26px; left: 36px; display: flex; align-items: center; gap: 7px;
+      padding: 5px 11px; border-radius: 5px; background: var(--surface); border: 1px solid var(--border);
+      font-family: var(--mono); font-size: 10px; font-weight: 700; letter-spacing: 0.14em;
+    }
+    .live-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 8px var(--accent); }
+    .subject-hint {
+      position: absolute; left: 110px; top: 100px; width: 280px; height: 360px; border-radius: 16px;
+      border: 1px dashed var(--border); display: flex; flex-direction: column; align-items: center; justify-content: center;
+      color: var(--muted); font-size: 11px; font-family: var(--mono); gap: 8px; opacity: 0.55;
+    }
+    .ar-wrap { position: absolute; top: 138px; right: 56px; width: 325px; }
+    .ar-card {
+      position: relative; background: var(--surface); border: 1.5px solid var(--border-strong); border-radius: 12px;
+      padding: 18px 20px; overflow: hidden; box-shadow: 0 18px 42px rgba(0,0,0,0.45), 0 0 22px var(--accent-soft);
+    }
+    .c { position: absolute; width: 12px; height: 12px; }
+    .tl { top: 6px; left: 6px; border-top: 2px solid var(--accent); border-left: 2px solid var(--accent); }
+    .tr { top: 6px; right: 6px; border-top: 2px solid var(--accent); border-right: 2px solid var(--accent); }
+    .bl { bottom: 6px; left: 6px; border-bottom: 2px solid var(--accent); border-left: 2px solid var(--accent); }
+    .br { bottom: 6px; right: 6px; border-bottom: 2px solid var(--accent); border-right: 2px solid var(--accent); }
+    .scan { position: absolute; left: 0; right: 0; height: 2px; background: linear-gradient(90deg, transparent, var(--accent), transparent); box-shadow: 0 0 12px var(--accent); }
+    .top-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+    .tag { font-family: var(--mono); font-size: 9px; font-weight: 800; letter-spacing: 0.16em; color: var(--accent); background: var(--accent-soft); padding: 3px 8px; border-radius: 4px; }
+    .meta { font-family: var(--mono); font-size: 9px; color: var(--muted); }
+    .hero { font-size: 38px; font-weight: 900; line-height: 1; letter-spacing: -0.02em; color: var(--text); }
+    .specs { display: flex; gap: 6px; margin-top: 14px; flex-wrap: wrap; }
+    .pill { font-family: var(--mono); font-size: 9px; font-weight: 700; padding: 4px 8px; border-radius: 4px; background: var(--surface-2); border: 1px solid var(--secondary); color: var(--secondary); }
+    .pill.primary { border-color: var(--accent); color: var(--accent); }
+  </style>
+</head>
+<body>
+  <div id="viewport">
+    <div id="stage">
+      <div class="live-pill" id="live"><span class="live-dot"></span>BODOR · P-SERIES</div>
+      <div class="subject-hint"><span>[ 实拍人物安全区 ]</span><span>ZERO OCCLUSION</span></div>
+      <div class="ar-wrap" id="wrap">
+        <div class="ar-card">
+          <div class="c tl"></div><div class="c tr"></div><div class="c bl"></div><div class="c br"></div>
+          <div class="scan" id="scan"></div>
+          <div class="top-row"><span class="tag">NEWLY UPGRADED</span><span class="meta">SHEET LASER</span></div>
+          <div class="hero">P-SERIES</div>
+          <div class="specs">
+            <span class="pill primary" id="s0">HIGH-SPEED</span>
+            <span class="pill" id="s1">THIN SHEET</span>
+            <span class="pill" id="s2">PRECISION</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="../_lib/skins.js"></script>
+  <script src="../_lib/demo-shell.js"></script>
+  <script>
+    const live = document.getElementById("live");
+    const wrap = document.getElementById("wrap");
+    const scan = document.getElementById("scan");
+    const pills = [0, 1, 2].map((i) => document.getElementById("s" + i));
+    DemoShell.register({
+      durationSec: 3.5,
+      render(t) {
+        live.style.opacity = DemoShell.clamp(t / 0.4, 0, 1);
+        const en = DemoShell.spring(t, 0.35, 0.55);
+        const fy = Math.sin(t * 2.2) * 3;
+        wrap.style.opacity = DemoShell.clamp(en, 0, 1);
+        wrap.style.transform = `translate3d(${(1 - en) * 44}px, ${fy}px, 0) rotateY(-10deg) rotateX(3deg)`;
+        const sp = DemoShell.clamp((t - 0.5) / 1.1, 0, 1);
+        scan.style.top = (-10 + sp * 120) + "%";
+        scan.style.opacity = sp > 0 && sp < 1 ? Math.sin(sp * Math.PI) : 0;
+        pills.forEach((el, i) => {
+          const p = DemoShell.spring(t, 0.8 + i * 0.2, 0.38);
+          el.style.opacity = DemoShell.clamp(p, 0, 1);
+          el.style.transform = `translateY(${(1 - p) * 8}px)`;
+        });
+      },
+    });
+  </script>
+</body>
+</html>

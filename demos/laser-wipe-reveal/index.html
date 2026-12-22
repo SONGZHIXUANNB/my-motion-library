@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="zh-CN" translate="no" class="notranslate">
+<head>
+  <meta charset="UTF-8" />
+  <title>激光竖向扫屏转场 · laser-wipe-reveal</title>
+  <link rel="stylesheet" href="../_lib/demo-shell.css" />
+  <style>
+    .old { position: absolute; inset: 0; background: var(--surface); display: flex; align-items: center; justify-content: center; font-family: var(--mono); font-size: 16px; color: var(--muted); letter-spacing: 0.14em; }
+    .next { position: absolute; inset: 0; background: var(--bg); background-image: var(--radial), linear-gradient(to right, var(--grid) 1px, transparent 1px), linear-gradient(to bottom, var(--grid) 1px, transparent 1px); background-size: 100% 100%, 40px 40px, 40px 40px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; }
+    .badge { font-family: var(--mono); font-size: 11px; font-weight: 800; letter-spacing: 0.24em; color: var(--accent); background: var(--accent-soft); border: 1px solid var(--border-strong); padding: 4px 12px; border-radius: 4px; }
+    .title { font-size: 34px; font-weight: 900; color: var(--text); }
+    .beam { position: absolute; top: 0; bottom: 0; width: 8px; margin-left: -4px; background: linear-gradient(180deg, var(--accent), #fff, var(--accent)); box-shadow: 0 0 28px 8px var(--accent-glow), 0 0 10px #fff; }
+  </style>
+</head>
+<body>
+  <div id="viewport">
+    <div id="stage">
+      <div class="old">PREVIOUS SCENE · 40/60 分屏对比</div>
+      <div class="next" id="next">
+        <div class="badge">INSIDE THE CHAMBER</div>
+        <div class="title">全屏高燃 3D 工作台已揭露</div>
+      </div>
+      <div class="beam" id="beam"></div>
+    </div>
+  </div>
+  <script src="../_lib/skins.js"></script>
+  <script src="../_lib/demo-shell.js"></script>
+  <script>
+    const next = document.getElementById("next");
+    const beam = document.getElementById("beam");
+    DemoShell.register({
+      durationSec: 1.6,
+      render(t) {
+        const p = DemoShell.easeInOut(DemoShell.clamp((t - 0.2) / 0.65, 0, 1));
+        const pct = p * 100;
+        next.style.clipPath = `inset(0 ${100 - pct}% 0 0)`;
+        beam.style.left = pct + "%";
+        beam.style.opacity = p > 0 && p < 1 ? Math.sin(p * Math.PI) : 0;
+      },
+    });
+  </script>
+</body>
+</html>

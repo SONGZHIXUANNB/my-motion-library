@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="zh-CN" translate="no" class="notranslate">
+<head>
+  <meta charset="UTF-8" />
+  <title>40/60 满高分屏同步量比 · split-speed-surge</title>
+  <link rel="stylesheet" href="../_lib/demo-shell.css" />
+  <style>
+    .host { position: absolute; left: 0; top: 0; height: 100%; background: var(--surface); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; }
+    .host-ring { width: 84px; height: 84px; border-radius: 50%; border: 1.5px dashed var(--border-strong); display: flex; align-items: center; justify-content: center; font-family: var(--mono); font-size: 10px; color: var(--muted); }
+    .panel { position: absolute; top: 0; width: 600px; height: 540px; background: var(--bg); border-left: 2px solid var(--accent); box-shadow: -12px 0 30px rgba(0,0,0,0.55); padding: 24px 26px; display: flex; flex-direction: column; justify-content: space-between; }
+    .hdr { display: flex; justify-content: space-between; align-items: center; font-family: var(--mono); font-size: 10px; }
+    .cards { display: flex; gap: 16px; flex: 1; margin-top: 16px; perspective: 800px; }
+    .card { flex: 1; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 16px; display: flex; flex-direction: column; justify-content: space-between; }
+    .card.up { background: var(--surface-2); border-color: var(--border-strong); }
+    .track { position: relative; height: 14px; background: var(--bg); border-radius: 4px; overflow: hidden; border: 1px solid var(--border); }
+    .bar { height: 100%; }
+    .num { font-family: var(--mono); font-size: 38px; font-weight: 900; line-height: 1; }
+    .delta { font-family: var(--mono); font-size: 14px; font-weight: 900; padding: 3px 8px; border-radius: 5px; background: var(--accent); color: var(--accent-ink); }
+  </style>
+</head>
+<body>
+  <div id="viewport">
+    <div id="stage">
+      <div class="host" id="host"><div class="host-ring">40% HOST</div><span style="font-family:var(--mono);font-size:9px;color:var(--muted);">FULL-HEIGHT SPLIT</span></div>
+      <div class="panel" id="panel">
+        <div class="hdr"><span style="color:var(--text-2);font-weight:700;">● MAX CUTTING SPEED</span><span style="color:var(--accent);background:var(--accent-soft);padding:2px 8px;border-radius:4px;">BODOR · P-SERIES</span></div>
+        <div class="cards">
+          <div class="card" style="transform:rotateY(4deg);">
+            <div><div style="font-family:var(--mono);font-size:9px;color:var(--secondary);">BASELINE · 01</div><div style="font-size:18px;font-weight:900;">STANDARD</div></div>
+            <div style="height:140px;border-radius:8px;background:var(--bg);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:12px;color:var(--secondary);" id="lBox">1.00x</div>
+            <div>
+              <div style="display:flex;justify-content:space-between;font-family:var(--mono);font-size:10px;margin-bottom:5px;"><span style="color:var(--muted);">SCALE</span><span style="color:var(--secondary);" id="lMult">0.00x</span></div>
+              <div class="track"><div class="bar" id="lBar" style="background:var(--secondary);"></div></div>
+              <div class="num" id="lNum" style="color:var(--secondary);margin-top:10px;">0%</div>
+            </div>
+          </div>
+          <div class="card up" style="transform:rotateY(-4deg);">
+            <div><div style="font-family:var(--mono);font-size:9px;color:var(--accent);">UPGRADED · 02</div><div style="font-size:18px;font-weight:900;">NEW P-SERIES</div></div>
+            <div style="height:140px;border-radius:8px;background:var(--bg);border:1px solid var(--border-strong);display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:13px;font-weight:800;color:var(--accent);" id="rBox">1.00x</div>
+            <div>
+              <div style="display:flex;justify-content:space-between;font-family:var(--mono);font-size:10px;margin-bottom:5px;"><span style="color:var(--text-2);">SPEED</span><span style="color:var(--accent);font-weight:700;" id="rMult">0.00x</span></div>
+              <div class="track"><div style="position:absolute;left:74%;top:0;bottom:0;width:1.5px;background:var(--secondary);z-index:2;"></div><div class="bar" id="rBar" style="background:var(--accent);"></div></div>
+              <div style="display:flex;align-items:baseline;gap:8px;margin-top:10px;"><span class="num" id="rNum" style="color:var(--accent);">0%</span><span class="delta" id="delta">+0%</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="../_lib/skins.js"></script>
+  <script src="../_lib/demo-shell.js"></script>
+  <script>
+    const host = document.getElementById("host");
+    const panel = document.getElementById("panel");
+    const lBar = document.getElementById("lBar"), rBar = document.getElementById("rBar");
+    const lNum = document.getElementById("lNum"), rNum = document.getElementById("rNum");
+    const lMult = document.getElementById("lMult"), rMult = document.getElementById("rMult");
+    const rBox = document.getElementById("rBox"), delta = document.getElementById("delta");
+    DemoShell.register({
+      durationSec: 4.2,
+      render(t) {
+        const sp = DemoShell.easeInOut(DemoShell.clamp(t / 0.65, 0, 1));
+        host.style.width = (960 - sp * 600) + "px";
+        panel.style.left = (960 - sp * 600) + "px";
+        const base = DemoShell.clamp((t - 1.0) / 1.15, 0, 1);
+        const boost = DemoShell.clamp((t - 2.15) / 0.9, 0, 1);
+        lBar.style.width = (74 * base) + "%";
+        rBar.style.width = (74 * base + 18 * boost) + "%";
+        lNum.textContent = Math.round(100 * base) + "%";
+        rNum.textContent = Math.round(100 * base + 15 * boost) + "%";
+        lMult.textContent = (1 * base).toFixed(2) + "x";
+        const rm = (1 * base + 0.15 * boost).toFixed(2) + "x";
+        rMult.textContent = rm;
+        rBox.textContent = rm + " SURGE";
+        delta.style.opacity = boost > 0.05 ? 1 : 0;
+        delta.textContent = "+" + Math.round(15 * boost) + "%";
+      },
+    });
+  </script>
+</body>
+</html>

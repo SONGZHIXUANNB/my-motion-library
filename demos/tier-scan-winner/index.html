@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="zh-CN" translate="no" class="notranslate">
+<head>
+  <meta charset="UTF-8" />
+  <title>三档扫描择优领跑卡 · tier-scan-winner</title>
+  <link rel="stylesheet" href="../_lib/demo-shell.css" />
+  <style>
+    #stage { display: flex; align-items: center; justify-content: center; }
+    .wrap { width: 520px; display: flex; flex-direction: column; gap: 14px; }
+    .hdr { display: flex; justify-content: space-between; align-items: center; }
+    .list { position: relative; display: flex; flex-direction: column; gap: 10px; }
+    .tier { background: var(--surface); border: 1.5px solid var(--border); border-radius: 12px; padding: 14px 16px; transition: none; }
+    .tier.win { background: var(--surface-2); border-color: var(--accent); box-shadow: 0 12px 30px rgba(0,0,0,0.4), 0 0 18px var(--accent-soft); }
+    .bar-bg { height: 9px; background: var(--bg); border-radius: 5px; overflow: hidden; margin-top: 8px; }
+    .bar { height: 100%; border-radius: 5px; }
+    .scan { position: absolute; top: -8px; bottom: -8px; width: 64px; background: linear-gradient(90deg, transparent, var(--accent-glow), transparent); pointer-events: none; }
+  </style>
+</head>
+<body>
+  <div id="viewport">
+    <div id="stage">
+      <div class="wrap" id="wrap">
+        <div class="hdr">
+          <div><div style="font-family:var(--mono);font-size:10px;font-weight:800;letter-spacing:0.16em;color:var(--accent);">PERFORMANCE TIER</div><div style="font-size:28px;font-weight:900;">INDUSTRY-LEADING</div></div>
+          <span id="topBadge" style="font-family:var(--mono);font-size:11px;font-weight:900;background:var(--accent);color:var(--accent-ink);padding:6px 12px;border-radius:6px;">✓ TOP TIER</span>
+        </div>
+        <div class="list">
+          <div class="tier" id="t0"><div style="display:flex;justify-content:space-between;font-weight:800;font-size:14px;"><span>01 · CONVENTIONAL</span><span style="font-family:var(--mono);font-size:10px;color:var(--muted);">STANDARD</span></div><div class="bar-bg"><div class="bar" id="b0" style="background:var(--muted);"></div></div></div>
+          <div class="tier" id="t1"><div style="display:flex;justify-content:space-between;font-weight:800;font-size:14px;"><span>02 · INDUSTRY AVG</span><span style="font-family:var(--mono);font-size:10px;color:var(--muted);">BASELINE</span></div><div class="bar-bg"><div class="bar" id="b1" style="background:var(--muted);"></div></div></div>
+          <div class="tier win" id="t2"><div style="display:flex;justify-content:space-between;font-weight:900;font-size:15px;"><span>✓ BODOR P-SERIES</span><span style="font-family:var(--mono);font-size:10px;color:var(--accent);">LEADING</span></div><div class="bar-bg"><div class="bar" id="b2" style="background:var(--accent);"></div></div><div id="claims" style="display:flex;gap:8px;margin-top:9px;font-family:var(--mono);font-size:9px;font-weight:800;"><span style="color:var(--accent);background:var(--bg);border:1px solid var(--border-strong);padding:3px 7px;border-radius:4px;">+15% MAX SPEED</span><span style="color:var(--secondary);background:var(--bg);border:1px solid var(--border);padding:3px 7px;border-radius:4px;">1s MULTI-PART</span></div></div>
+          <div class="scan" id="scan"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="../_lib/skins.js"></script>
+  <script src="../_lib/demo-shell.js"></script>
+  <script>
+    const tEls = [0, 1, 2].map((i) => document.getElementById("t" + i));
+    const bEls = [0, 1, 2].map((i) => document.getElementById("b" + i));
+    const pcts = [58, 74, 98];
+    const scan = document.getElementById("scan");
+    const claims = document.getElementById("claims");
+    const topBadge = document.getElementById("topBadge");
+    DemoShell.register({
+      durationSec: 2.8,
+      render(t) {
+        bEls.forEach((b, i) => {
+          const p = DemoShell.easeOut(DemoShell.clamp((t - 0.2 - i * 0.12) / 0.65, 0, 1));
+          b.style.width = (pcts[i] * p) + "%";
+        });
+        const sp = DemoShell.clamp((t - 0.45) / 0.72, 0, 1);
+        scan.style.left = (-15 + sp * 130) + "%";
+        scan.style.opacity = sp > 0 && sp < 1 ? Math.sin(sp * Math.PI) : 0;
+        const sel = DemoShell.spring(t, 0.95, 0.45);
+        tEls[0].style.opacity = 1 - 0.62 * sel;
+        tEls[1].style.opacity = 1 - 0.62 * sel;
+        tEls[2].style.transform = `translateX(${-sel * 8}px) scale(${1 + sel * 0.04})`;
+        claims.style.opacity = DemoShell.clamp(sel, 0, 1);
+        topBadge.style.opacity = 0.35 + 0.65 * DemoShell.clamp(sel, 0, 1);
+      },
+    });
+  </script>
+</body>
+</html>

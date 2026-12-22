@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="zh-CN" translate="no" class="notranslate">
+<head>
+  <meta charset="UTF-8" />
+  <title>柔焦底景四卡放大让位 · rack-focus-sector-fan</title>
+  <link rel="stylesheet" href="../_lib/demo-shell.css" />
+  <style>
+    .hdr { position: absolute; top: 22px; left: 42px; right: 42px; display: flex; justify-content: space-between; font-family: var(--mono); font-size: 10px; }
+    .fan { position: absolute; left: 42px; right: 42px; top: 72px; height: 300px; display: flex; align-items: center; justify-content: center; gap: 16px; perspective: 900px; }
+    .card { width: 196px; height: 242px; background: var(--surface); border: 1.5px solid var(--border); border-radius: 12px; padding: 14px; display: flex; flex-direction: column; justify-content: space-between; }
+    .card.active { background: var(--surface-2); border-color: var(--accent); box-shadow: 0 18px 36px rgba(0,0,0,0.5), 0 0 22px var(--accent-soft); }
+    .iconbox { height: 96px; border-radius: 8px; background: var(--bg); border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; font-family: var(--mono); font-size: 28px; font-weight: 900; color: var(--secondary); }
+    .card.active .iconbox { border-color: var(--border-strong); color: var(--accent); }
+    .bar { position: absolute; left: 42px; right: 42px; bottom: 44px; height: 64px; background: var(--surface); border: 1px solid var(--border-strong); border-radius: 10px; padding: 0 20px; display: flex; align-items: center; justify-content: space-between; }
+  </style>
+</head>
+<body>
+  <div id="viewport">
+    <div id="stage">
+      <div class="hdr"><span style="color:var(--text-2);font-weight:700;">● INDUSTRY APPLICATIONS · 行业精切应用</span><span style="color:var(--accent);background:var(--accent-soft);padding:2px 8px;border-radius:4px;">BODOR · P-SERIES</span></div>
+      <div class="fan" id="fan"></div>
+      <div class="bar">
+        <div style="display:flex;align-items:center;gap:12px;"><span id="bTag" style="font-family:var(--mono);font-size:10px;font-weight:800;background:var(--accent);color:var(--accent-ink);padding:4px 10px;border-radius:5px;">ALL</span><strong id="bTitle" style="font-size:16px;">全场景核心应用</strong></div>
+        <span id="bSpec" style="font-size:12px;color:var(--text-2);">家具制造 · 钣金加工坊 · 橱柜机柜 · 电梯制造</span>
+      </div>
+    </div>
+  </div>
+  <script src="../_lib/skins.js"></script>
+  <script src="../_lib/demo-shell.js"></script>
+  <script>
+    const items = [
+      { index: "01", en: "FURNITURE", zh: "家具制造", spec: "金属椅架 · 镂空装饰板精切" },
+      { index: "02", en: "JOB SHOPS", zh: "钣金加工坊", spec: "多品种小批量 · 极速换产排料" },
+      { index: "03", en: "CABINETS", zh: "橱柜机柜", spec: "不锈钢门板 · 精密散热开孔" },
+      { index: "04", en: "ELEVATORS", zh: "电梯制造", spec: "镜面轿厢板 · 零毛刺高光切面" },
+    ];
+    const fan = document.getElementById("fan");
+    const bTag = document.getElementById("bTag"), bTitle = document.getElementById("bTitle"), bSpec = document.getElementById("bSpec");
+    const els = items.map((it) => {
+      const d = document.createElement("div");
+      d.className = "card";
+      d.innerHTML = `<div style="display:flex;justify-content:space-between;font-family:var(--mono);font-size:9px;font-weight:800;"><span style="color:var(--accent);">SECTOR ${it.index}</span><span>●</span></div>
+        <div class="iconbox">${it.index}</div>
+        <div><div style="font-size:16px;font-weight:900;">${it.en}</div><div style="font-size:12px;font-weight:700;color:var(--text-2);margin-top:2px;">${it.zh}</div></div>`;
+      fan.appendChild(d);
+      return d;
+    });
+    DemoShell.register({
+      durationSec: 4.8,
+      render(t) {
+        const start = 0.4, slot = 0.85, fin = start + items.length * slot;
+        const isFin = t >= fin;
+        const active = isFin ? -1 : items.findIndex((_, i) => t >= start + i * slot && t < start + (i + 1) * slot);
+        els.forEach((el, idx) => {
+          const st = start + idx * slot;
+          const appeared = t >= st - 0.12;
+          const foc = active === idx;
+          const fp = foc ? DemoShell.spring(t, st, 0.36) : 0;
+          const rp = DemoShell.spring(t, st - 0.12, 0.36);
+          const shiftX = active >= 0 && !foc ? (idx < active ? -16 : 16) : 0;
+          const rot = foc || isFin ? 0 : (idx - 1.5) * 3;
+          const liftY = foc ? -14 * fp : isFin ? -4 : appeared ? 4 : 22;
+          const sc = foc ? 1 + 0.15 * fp : isFin ? 1.02 : appeared ? 0.94 : 0.86;
+          el.classList.toggle("active", foc || isFin);
+          el.style.zIndex = foc ? 15 : 5;
+          el.style.opacity = isFin ? 1 : foc ? 1 : appeared ? 0.5 * DemoShell.clamp(rp, 0, 1) : 0;
+          el.style.transform = `translate3d(${shiftX}px, ${liftY}px, 0) rotate(${rot}deg) scale(${sc})`;
+        });
+        if (active >= 0) {
+          const cur = items[active];
+          bTag.textContent = "SECTOR " + cur.index;
+          bTitle.textContent = `${cur.en} · ${cur.zh}`;
+          bSpec.textContent = cur.spec;
+        } else {
+          bTag.textContent = "ALL SECTORS";
+          bTitle.textContent = "全场景核心应用 · 一站式覆盖";
+          bSpec.textContent = "家具制造 · 钣金加工坊 · 橱柜机柜 · 电梯制造";
+        }
+      },
+    });
+  </script>
+</body>
+</html>

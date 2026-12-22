@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="zh-CN" translate="no" class="notranslate">
+<head>
+  <meta charset="UTF-8" />
+  <title>激光切痕金句冲击 · laser-slash-headline</title>
+  <link rel="stylesheet" href="../_lib/demo-shell.css" />
+  <style>
+    #stage { display: flex; flex-direction: column; align-items: center; justify-content: center; }
+    .beam {
+      position: absolute; top: 48%; width: 46%; height: 5px; transform: rotate(-3.5deg);
+      background: linear-gradient(90deg, transparent, var(--accent), #fff, var(--accent), transparent);
+      box-shadow: 0 0 26px 6px var(--accent-glow);
+    }
+    .kicker {
+      font-family: var(--mono); font-size: 12px; font-weight: 800; letter-spacing: 0.3em; color: var(--accent);
+      background: var(--surface); border: 1px solid var(--border-strong); padding: 5px 14px; border-radius: 5px; margin-bottom: 10px;
+    }
+    .hero {
+      font-size: 74px; font-weight: 900; font-style: italic; letter-spacing: 0.04em; line-height: 0.96; color: var(--text);
+      text-shadow: 0 8px 26px rgba(0,0,0,0.45), 0 0 22px var(--accent-glow);
+    }
+    .underline {
+      height: 3px; margin-top: 10px; border-radius: 2px;
+      background: linear-gradient(90deg, transparent, var(--accent), var(--accent-bright), var(--accent), transparent);
+      box-shadow: 0 0 14px var(--accent-glow);
+    }
+    .sub { margin-top: 12px; font-size: 20px; font-weight: 800; letter-spacing: 0.14em; color: var(--text-2); }
+  </style>
+</head>
+<body>
+  <div id="viewport">
+    <div id="stage">
+      <div class="beam" id="beam"></div>
+      <div class="kicker" id="kicker">THIN SHEET</div>
+      <div class="hero" id="hero">SPEEDSTER</div>
+      <div class="underline" id="line"></div>
+      <div class="sub" id="sub">薄板切割 · 速度之王</div>
+    </div>
+  </div>
+  <script src="../_lib/skins.js"></script>
+  <script src="../_lib/demo-shell.js"></script>
+  <script>
+    const beam = document.getElementById("beam");
+    const kicker = document.getElementById("kicker");
+    const hero = document.getElementById("hero");
+    const line = document.getElementById("line");
+    const sub = document.getElementById("sub");
+    DemoShell.register({
+      durationSec: 2.0,
+      render(t) {
+        const bp = DemoShell.clamp(t / 0.48, 0, 1);
+        beam.style.left = (-40 + bp * 135) + "%";
+        beam.style.opacity = bp > 0 && bp < 1 ? Math.sin(bp * Math.PI) : 0;
+        const pop = DemoShell.spring(t, 0.1, 0.42);
+        const sp = DemoShell.spring(t, 0.32, 0.42);
+        const ex = DemoShell.clamp((t - 1.65) / 0.35, 0, 1);
+        kicker.style.opacity = DemoShell.clamp(pop, 0, 1) * (1 - ex);
+        kicker.style.transform = `translateY(${(1 - pop) * 12}px)`;
+        hero.style.opacity = DemoShell.clamp(pop, 0, 1) * (1 - ex);
+        hero.style.transform = `scale(${0.84 + pop * 0.16}) skewX(-4deg)`;
+        line.style.width = (DemoShell.easeOut(DemoShell.clamp((t - 0.18) / 0.45, 0, 1)) * 300) + "px";
+        line.style.opacity = 1 - ex;
+        sub.style.opacity = DemoShell.clamp(sp, 0, 1) * (1 - ex);
+        sub.style.transform = `translateY(${(1 - sp) * 10}px)`;
+      },
+    });
+  </script>
+</body>
+</html>
