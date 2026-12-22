@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { cpSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -15,8 +15,9 @@ const enrichedCards = indexDoc.cards.map((c) => {
 const payloadJson = JSON.stringify(enrichedCards).replace(/</g, '\\u003c');
 
 const buildDate = (indexDoc.generatedAt || new Date().toISOString()).slice(0, 10);
+const buildVer = Date.now().toString(36);
 
-function renderGalleryHtml({ assetPrefix, buildDate }) {
+function renderGalleryHtml({ assetPrefix, buildDate, buildVer }) {
   return `<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
@@ -254,10 +255,11 @@ function renderGalleryHtml({ assetPrefix, buildDate }) {
 
   <div id="toast">已复制到剪贴板</div>
 
-  <script src="${assetPrefix}demos/_lib/skins.js"></script>
+  <script src="${assetPrefix}demos/_lib/skins.js?v=${buildVer}"></script>
   <script>
     const CARDS = ${payloadJson};
     const ASSET_PREFIX = ${JSON.stringify(assetPrefix)};
+    const BUILD_VER = ${JSON.stringify(buildVer)};
     const VALID_SKINS = ["deep-orange", "neon", "tactical-lime", "royal-blue"];
     const urlParams = new URLSearchParams(window.location.search);
     const paramSkin = urlParams.get("skin");
@@ -305,7 +307,7 @@ function renderGalleryHtml({ assetPrefix, buildDate }) {
       });
       const sel = CARDS.find((c) => c.slug === selectedSlug);
       if (sel) {
-        document.getElementById("btnOpenStandalone").href = ASSET_PREFIX + sel.demoPath + "?skin=" + currentSkin;
+        document.getElementById("btnOpenStandalone").href = ASSET_PREFIX + sel.demoPath + "?skin=" + currentSkin + "&v=" + BUILD_VER;
       }
       if (opts.syncUrl !== false) syncUrl();
     }
@@ -330,8 +332,8 @@ function renderGalleryHtml({ assetPrefix, buildDate }) {
       selectedSlug = slug;
       const c = CARDS.find((item) => item.slug === slug);
       if (!c) return;
-      masterFrame.src = ASSET_PREFIX + c.demoPath + "?embed=1&skin=" + currentSkin;
-      document.getElementById("btnOpenStandalone").href = ASSET_PREFIX + c.demoPath + "?skin=" + currentSkin;
+      masterFrame.src = ASSET_PREFIX + c.demoPath + "?embed=1&skin=" + currentSkin + "&v=" + BUILD_VER;
+      document.getElementById("btnOpenStandalone").href = ASSET_PREFIX + c.demoPath + "?skin=" + currentSkin + "&v=" + BUILD_VER;
       document.getElementById("insTitle").textContent = c.title;
       document.getElementById("insSlug").textContent = c.slug;
       document.getElementById("insSummary").textContent = c.summary;
@@ -383,7 +385,7 @@ function renderGalleryHtml({ assetPrefix, buildDate }) {
         .map((c) => \`
           <article class="g-card \${c.slug === selectedSlug ? 'selected' : ''}" data-slug="\${c.slug}">
             <div class="g-thumb">
-              <iframe loading="lazy" src="\${ASSET_PREFIX}\${c.demoPath}?embed=1&mini=1&skin=\${currentSkin}" title="\${c.title}"></iframe>
+              <iframe loading="lazy" src="\${ASSET_PREFIX}\${c.demoPath}?embed=1&mini=1&skin=\${currentSkin}&v=\${BUILD_VER}" title="\${c.title}"></iframe>
             </div>
             <div class="g-body">
               <div class="g-title-row">
@@ -453,19 +455,28 @@ function renderGalleryHtml({ assetPrefix, buildDate }) {
 `;
 }
 
-const galleryHtml = renderGalleryHtml({ assetPrefix: '../', buildDate });
+const galleryHtml = renderGalleryHtml({ assetPrefix: '../', buildDate, buildVer });
 writeFileSync(resolve(root, 'gallery', 'index.html'), galleryHtml, 'utf8');
-console.log(`✅ Built gallery/index.html (${enrichedCards.length} cards embedded)`);
+console.log(`✅ Built gallery/index.html (${enrichedCards.length} cards embedded, v=${buildVer})`);
 
 if (process.argv.includes('--site')) {
   const distDir = resolve(root, 'dist');
   rmSync(distDir, { recursive: true, force: true });
   mkdirSync(distDir, { recursive: true });
 
-  const siteHtml = renderGalleryHtml({ assetPrefix: './', buildDate });
+  const siteHtml = renderGalleryHtml({ assetPrefix: './', buildDate, buildVer });
   writeFileSync(resolve(distDir, 'index.html'), siteHtml, 'utf8');
   cpSync(resolve(root, 'demos'), resolve(distDir, 'demos'), { recursive: true });
+  // 给 dist 中所有 Demo 的 _lib 资源自动追加版本号，避免 GitHub Pages / 浏览器缓存旧脚本
+  const distDemosDir = resolve(distDir, 'demos');
+  for (const entry of readdirSync(distDemosDir, { withFileTypes: true })) {
+    if (!entry.isDirectory() || entry.name === '_lib') continue;
+    const htmlPath = resolve(distDemosDir, entry.name, 'index.html');
+    const raw = readFileSync(htmlPath, 'utf8');
+    const busted = raw.replace(/\.\.\/_lib\/(demo-shell\.css|demo-shell\.js|skins\.js)(?!\?)/g, `../_lib/$1?v=${buildVer}`);
+    writeFileSync(htmlPath, busted, 'utf8');
+  }
   cpSync(resolve(root, 'references', 'cards-index.json'), resolve(distDir, 'cards-index.json'));
   writeFileSync(resolve(distDir, '.nojekyll'), '', 'utf8');
-  console.log(`✅ Built static site dist/ (${enrichedCards.length} cards, GitHub Pages ready)`);
+  console.log(`✅ Built static site dist/ (${enrichedCards.length} cards, v=${buildVer}, GitHub Pages ready)`);
 }

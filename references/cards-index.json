@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-21T07:19:52.961Z",
+  "generatedAt": "2026-12-22T03:02:05.306Z",
   "count": 12,
   "skins": [
     "deep-orange",
@@ -56,8 +56,8 @@
         "过程演示"
       ],
       "energy": "中",
-      "duration": "5.8s (174 frames)",
-      "summary": "右侧 40% 人物与左 60% 桌面活屏联动展示，讲到重点时以无回弹弧线缓动丝滑缩至左下角发光圆形 PiP",
+      "duration": "6.4s (192 frames)",
+      "summary": "右侧 40% 人物与左 60% 桌面活屏联动展示，讲到重点时以光学等速指数缩放 + 中心锚定浮动弧线丝滑缩至左下角发光圆形 PiP",
       "usage": "固定机位桌面口播的主视角 ↔ 重点全屏演示平滑切换",
       "codePath": "template/cards/host-shrink-pip-desk.tsx",
       "demoPath": "demos/host-shrink-pip-desk/index.html",
