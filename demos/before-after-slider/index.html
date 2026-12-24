@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <title>前后对比拉杆清扫 · before-after-slider</title>
+  <link rel="stylesheet" href="../_lib/demo-shell.css" />
+  <style>
+    .wrap {
+      position: absolute; inset: 28px 46px 32px;
+      display: flex; flex-direction: column; gap: 14px;
+    }
+    .hdr { display: flex; justify-content: space-between; align-items: flex-end; }
+    .eyebrow { font-size: 10px; font-weight: 800; letter-spacing: 0.14em; color: var(--accent-bright); margin-bottom: 4px; }
+    .headline { font-size: 26px; font-weight: 900; color: var(--text); letter-spacing: -0.02em; }
+    .pct-pill {
+      padding: 5px 11px; border-radius: 8px; font-size: 11px; font-weight: 800;
+      background: var(--surface); border: 1px solid var(--border); color: var(--text-2);
+    }
+    .frame {
+      position: relative; flex: 1; border-radius: 16px; overflow: hidden;
+      border: 1.5px solid var(--border-strong);
+      box-shadow: 0 18px 48px rgba(0,0,0,0.34);
+    }
+    .layer {
+      position: absolute; inset: 0; padding: 26px 32px;
+      display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .layer.before {
+      background: var(--surface);
+      background-image: repeating-linear-gradient(135deg, rgba(148,163,184,0.06) 0 8px, transparent 8px 16px);
+      filter: saturate(0.25) contrast(0.92);
+    }
+    .layer.after {
+      background: var(--surface-2);
+      background-image:
+        radial-gradient(circle at 74% 36%, var(--accent-soft), transparent 58%),
+        linear-gradient(to right, var(--grid) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid) 1px, transparent 1px);
+      background-size: 100% 100%, 28px 28px, 28px 28px;
+      clip-path: inset(0 92% 0 0);
+    }
+    .top-row { display: flex; justify-content: space-between; align-items: center; }
+    .tag {
+      display: inline-flex; align-items: center; gap: 7px;
+      padding: 4px 11px; border-radius: 999px; font-size: 10px; font-weight: 800; letter-spacing: 0.06em;
+      background: rgba(100,116,139,0.16); border: 1px solid var(--border); color: var(--muted);
+    }
+    .layer.after .tag {
+      background: var(--accent-soft); border-color: var(--border-strong); color: var(--accent-bright);
+    }
+    .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--muted); }
+    .layer.after .dot { background: var(--accent); box-shadow: 0 0 8px var(--accent-glow); }
+    .grade { font-size: 10px; font-weight: 800; color: var(--muted); }
+    .layer.after .grade { color: var(--success); }
+
+    .body-grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: 26px; align-items: center; }
+    .scan-box {
+      height: 200px; border-radius: 12px; padding: 16px 18px;
+      background: var(--bg); border: 1px solid var(--border);
+      display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .layer.after .scan-box { border-color: var(--border-strong); }
+    .scan-cap { font-size: 9px; color: var(--muted); letter-spacing: 0.08em; }
+    .scan-foot { display: flex; justify-content: space-between; align-items: center; font-size: 12px; font-weight: 700; color: var(--muted); }
+    .layer.after .scan-foot { color: var(--text); }
+    .layer.after .scan-score { color: var(--accent-bright); }
+
+    .metric-col { display: flex; flex-direction: column; gap: 10px; }
+    .m-label { font-size: 10px; letter-spacing: 0.1em; color: var(--muted); }
+    .m-val { font-size: 56px; font-weight: 900; line-height: 1; letter-spacing: -0.03em; color: var(--muted); }
+    .layer.after .m-val { color: var(--accent-bright); }
+    .bar-bg { height: 7px; border-radius: 999px; background: rgba(148,163,184,0.18); overflow: hidden; }
+    .bar-fill { height: 100%; border-radius: 999px; background: var(--muted); width: 38%; }
+    .layer.after .bar-fill { background: var(--accent); width: 96%; box-shadow: 0 0 10px var(--accent-glow); }
+    .m-sub { font-size: 13px; font-weight: 600; color: var(--muted); }
+    .layer.after .m-sub { color: var(--text-2); }
+
+    .ruler {
+      display: flex; justify-content: space-between; font-size: 9px; color: var(--muted);
+      border-top: 1px solid var(--border); padding-top: 9px;
+    }
+    .divider {
+      position: absolute; top: 0; bottom: 0; left: 8%; width: 2.5px; margin-left: -1.25px;
+      background: var(--accent-bright); box-shadow: 0 0 14px var(--accent-glow); pointer-events: none;
+    }
+    .knob {
+      position: absolute; top: 50%; left: 50%; width: 40px; height: 40px; border-radius: 50%;
+      background: var(--accent); color: var(--accent-ink); border: 2.5px solid #FFFFFF;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.45), 0 0 14px var(--accent-glow);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 12px; font-weight: 900;
+      transform: translate(-50%, -50%) scaleX(1);
+    }
+  </style>
+</head>
+<body>
+  <div id="viewport">
+    <div id="stage">
+      <div class="wrap" id="wrap">
+        <div class="hdr">
+          <div>
+            <div class="eyebrow mono">PROCESS COMPARISON · REAL PRECISION</div>
+            <div class="headline">升级前后一镜实测</div>
+          </div>
+          <div class="pct-pill mono" id="pctLabel">SPLIT 8%</div>
+        </div>
+        <div class="frame">
+          <div class="layer before">
+            <div class="top-row">
+              <span class="tag mono"><span class="dot"></span>BEFORE · 传统工艺</span>
+              <span class="grade mono">LEGACY · REWORK REQ.</span>
+            </div>
+            <div class="body-grid">
+              <div class="scan-box">
+                <div class="scan-cap mono">SURFACE PROFILE · 100× MACRO SCAN</div>
+                <svg viewBox="0 0 520 170" style="width:100%;height:110px;">
+                  <line x1="0" y1="85" x2="520" y2="85" stroke="rgba(148,163,184,0.22)" stroke-dasharray="6 6" stroke-width="1.5"/>
+                  <path d="M 10 85 L 42 74 L 70 98 L 104 68 L 140 104 L 178 72 L 214 97 L 250 66 L 288 106 L 326 75 L 364 101 L 402 69 L 444 96 L 478 77 L 510 89" fill="none" stroke="#94A3B8" stroke-width="5" stroke-linejoin="round"/>
+                  <rect x="10" y="102" width="500" height="44" rx="6" fill="rgba(100,116,139,0.18)"/>
+                </svg>
+                <div class="scan-foot">
+                  <span>边缘挂渣 · 需二次人工打磨</span>
+                  <span class="mono">38%</span>
+                </div>
+              </div>
+              <div class="metric-col">
+                <div class="m-label mono">TOLERANCE READOUT</div>
+                <div class="m-val mono">±0.18 mm</div>
+                <div class="bar-bg"><div class="bar-fill"></div></div>
+                <div class="m-sub">公差漂移明显 · 良率受限</div>
+              </div>
+            </div>
+            <div class="ruler mono"><span>00 mm</span><span>25 mm</span><span>50 mm</span><span>75 mm</span><span>100 mm</span></div>
+          </div>
+
+          <div class="layer after" id="afterLayer">
+            <div class="top-row">
+              <span class="tag mono"><span class="dot"></span>AFTER · 新一代精密架构</span>
+              <span class="grade mono">PASS · GRADE A+</span>
+            </div>
+            <div class="body-grid">
+              <div class="scan-box">
+                <div class="scan-cap mono">SURFACE PROFILE · 100× MACRO SCAN</div>
+                <svg viewBox="0 0 520 170" style="width:100%;height:110px;">
+                  <line x1="0" y1="85" x2="520" y2="85" stroke="rgba(148,163,184,0.22)" stroke-dasharray="6 6" stroke-width="1.5"/>
+                  <path d="M 10 85 L 510 85" fill="none" stroke="var(--accent)" stroke-width="6" stroke-linecap="round"/>
+                  <rect x="10" y="88" width="500" height="58" rx="6" fill="var(--accent-soft)"/>
+                  <circle cx="90" cy="85" r="5" fill="var(--accent-bright)"/>
+                  <circle cx="190" cy="85" r="5" fill="var(--accent-bright)"/>
+                  <circle cx="290" cy="85" r="5" fill="var(--accent-bright)"/>
+                  <circle cx="390" cy="85" r="5" fill="var(--accent-bright)"/>
+                  <circle cx="470" cy="85" r="5" fill="var(--accent-bright)"/>
+                </svg>
+                <div class="scan-foot">
+                  <span>镜面零毛刺 · 一次成型直出</span>
+                  <span class="scan-score mono">100%</span>
+                </div>
+              </div>
+              <div class="metric-col">
+                <div class="m-label mono">TOLERANCE READOUT</div>
+                <div class="m-val mono">±0.02 mm</div>
+                <div class="bar-bg"><div class="bar-fill"></div></div>
+                <div class="m-sub">稳定性 +260% · 直接交付装配</div>
+              </div>
+            </div>
+            <div class="ruler mono"><span>00 mm</span><span>25 mm</span><span>50 mm</span><span>75 mm</span><span>100 mm</span></div>
+          </div>
+
+          <div class="divider" id="divider">
+            <div class="knob mono" id="knob">◀▶</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="../_lib/skins.js"></script>
+  <script src="../_lib/demo-shell.js"></script>
+  <script>
+    const afterLayer = document.getElementById("afterLayer");
+    const divider = document.getElementById("divider");
+    const knob = document.getElementById("knob");
+    const pctLabel = document.getElementById("pctLabel");
+    const wrap = document.getElementById("wrap");
+
+    function sliderAt(t) {
+      const f = t * 30;
+      if (f <= 10) return 8;
+      if (f <= 14) {
+        const u = (f - 10) / 4;
+        return 8 + (6.2 - 8) * (1 - (1 - u) * (1 - u));
+      }
+      if (f <= 26) {
+        const u = (f - 14) / 12;
+        return 6.2 + (76.5 - 6.2) * DemoShell.easeOut(u);
+      }
+      if (f <= 38) {
+        const u = (f - 26) / 12;
+        return 76.5 + (70 - 76.5) * DemoShell.easeOut(u);
+      }
+      if (f <= 56) return 70;
+      if (f <= 104) {
+        const u = (f - 56) / 48;
+        return 70 + (38 - 70) * DemoShell.easeInOut(u);
+      }
+      return 38;
+    }
+
+    DemoShell.register({
+      durationSec: 4.6,
+      render(t) {
+        const pct = sliderAt(t);
+        const prev = sliderAt(Math.max(0, t - 1 / 30));
+        const vel = Math.abs(pct - prev);
+        const stretch = 1 + Math.min(0.18, vel * 0.022);
+        wrap.style.opacity = DemoShell.clamp(t / 0.22, 0, 1);
+        afterLayer.style.clipPath = `inset(0 ${(100 - pct).toFixed(2)}% 0 0)`;
+        divider.style.left = `${pct.toFixed(2)}%`;
+        knob.style.transform = `translate(-50%, -50%) scaleX(${stretch.toFixed(3)})`;
+        pctLabel.textContent = `SPLIT ${Math.round(pct)}%`;
+      },
+    });
+  </script>
+</body>
+</html>

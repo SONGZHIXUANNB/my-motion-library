@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <title>大标题缩小退居眉标让位 · title-demote-label</title>
+  <link rel="stylesheet" href="../_lib/demo-shell.css" />
+  <style>
+    .eyebrow {
+      position: absolute; left: 50%; top: 196px; transform: translateX(-50%);
+      font-size: 11px; font-weight: 800; color: var(--accent-bright); white-space: nowrap;
+    }
+    .prefix {
+      position: absolute; left: 56px; top: 67px; transform: translateY(-50%);
+      font-size: 21px; font-weight: 900; color: var(--accent-bright);
+    }
+    .title-box {
+      position: absolute; transform-origin: left center; overflow: hidden; padding: 4px 3px;
+    }
+    .title-inner {
+      display: inline-flex; align-items: baseline;
+      font-size: 105px; font-weight: 900; letter-spacing: -0.035em; line-height: 1;
+      color: var(--text); white-space: nowrap;
+    }
+    .period { display: inline-block; color: var(--accent); transform-origin: center bottom; }
+    .rule-track {
+      position: absolute; left: 56px; top: 98px; width: 848px; height: 1.5px;
+      background: var(--border); overflow: hidden;
+    }
+    .rule-fill {
+      height: 100%; width: 0%;
+      background: linear-gradient(90deg, var(--accent), var(--border-strong));
+    }
+    .lead {
+      position: absolute; left: 56px; right: 56px; top: 126px;
+      font-size: 23px; font-weight: 800; line-height: 1.35; color: var(--text);
+    }
+    .cards {
+      position: absolute; left: 56px; right: 56px; top: 214px; bottom: 48px;
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px;
+    }
+    .card {
+      border-radius: 14px; background: var(--surface); border: 1.5px solid var(--border);
+      padding: 22px 20px; display: flex; flex-direction: column; justify-content: space-between;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.22);
+    }
+    .card.hi { border-color: var(--border-strong); }
+    .c-tag {
+      align-self: flex-start; padding: 3px 9px; border-radius: 999px;
+      background: var(--accent-soft); border: 1px solid var(--border-strong);
+      color: var(--accent-bright); font-size: 9px; font-weight: 800; letter-spacing: 0.1em;
+    }
+    .c-val { font-size: 36px; font-weight: 900; letter-spacing: -0.03em; color: var(--text); }
+    .c-desc { font-size: 12px; color: var(--text-2); line-height: 1.45; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <div id="viewport">
+    <div id="stage">
+      <div class="eyebrow mono" id="eyebrow">CHAPTER 01</div>
+      <div class="prefix mono" id="prefix">01 /</div>
+      <div class="title-box" id="titleBox">
+        <div class="title-inner" id="titleInner">Precision<span class="period" id="period">.</span></div>
+      </div>
+      <div class="rule-track"><div class="rule-fill" id="ruleFill"></div></div>
+      <div class="lead" id="lead">把核心主题钉在左上角，下方空间直接展开论据与产品证据</div>
+      <div class="cards">
+        <div class="card hi" id="c0">
+          <div class="c-tag mono">01 · SPEED</div>
+          <div class="c-val mono">230 r/min</div>
+          <div class="c-desc">双卡盘高频同步加速</div>
+        </div>
+        <div class="card" id="c1">
+          <div class="c-tag mono">02 · QUALITY</div>
+          <div class="c-val mono">±0.02 mm</div>
+          <div class="c-desc">镜面无毛刺一次成型</div>
+        </div>
+        <div class="card" id="c2">
+          <div class="c-tag mono">03 · UPTIME</div>
+          <div class="c-val mono">24/7</div>
+          <div class="c-desc">连续重载稳定交付</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="../_lib/skins.js"></script>
+  <script src="../_lib/demo-shell.js"></script>
+  <script>
+    const eyebrow = document.getElementById("eyebrow");
+    const prefix = document.getElementById("prefix");
+    const titleBox = document.getElementById("titleBox");
+    const titleInner = document.getElementById("titleInner");
+    const period = document.getElementById("period");
+    const ruleFill = document.getElementById("ruleFill");
+    const lead = document.getElementById("lead");
+    const cards = [document.getElementById("c0"), document.getElementById("c1"), document.getElementById("c2")];
+    const demoteCurve = DemoShell.cubicBezier(0.6, 0, 0.18, 1);
+
+    DemoShell.register({
+      durationSec: 4.2,
+      render(t) {
+        const f = t * 30;
+        const rise = DemoShell.easeOut(DemoShell.clamp(f / 16, 0, 1));
+        const pPop = DemoShell.spring(t, 8 / 30, 0.42);
+        const holdPush = 1 + 0.018 * DemoShell.clamp((f - 16) / 22, 0, 1);
+        const dem = demoteCurve(DemoShell.clamp((f - 38) / 26, 0, 1));
+
+        const ebIn = DemoShell.clamp(f / 12, 0, 1);
+        const ebOut = 1 - DemoShell.clamp((f - 38) / 7, 0, 1);
+        const ebTrack = 0.34 - 0.16 * DemoShell.easeOut(DemoShell.clamp(f / 18, 0, 1));
+        eyebrow.style.opacity = (ebIn * ebOut).toFixed(2);
+        eyebrow.style.letterSpacing = `${ebTrack.toFixed(3)}em`;
+
+        const tx = 480 + (112 - 480) * dem;
+        const ty = 270 + (67 - 270) * dem;
+        const sc = holdPush + (0.24 - holdPush) * dem;
+        const shiftX = -(1 - dem) * 50;
+        titleBox.style.left = `${tx.toFixed(1)}px`;
+        titleBox.style.top = `${ty.toFixed(1)}px`;
+        titleBox.style.transform = `translate(${shiftX.toFixed(2)}%, -50%) scale(${sc.toFixed(4)})`;
+        titleInner.style.transform = `translateY(${((1 - rise) * 115).toFixed(1)}%)`;
+        titleInner.style.opacity = rise.toFixed(2);
+        period.style.transform = `scale(${pPop.toFixed(3)})`;
+
+        const pw = DemoShell.easeOut(DemoShell.clamp((f - 52) / 14, 0, 1));
+        prefix.style.opacity = pw.toFixed(2);
+        prefix.style.clipPath = `inset(0 ${((1 - pw) * 100).toFixed(1)}% 0 0)`;
+
+        const rw = DemoShell.easeOut(DemoShell.clamp((f - 56) / 20, 0, 1)) * 100;
+        ruleFill.style.width = `${rw.toFixed(1)}%`;
+
+        const lp = DemoShell.easeOut(DemoShell.clamp((f - 50) / 18, 0, 1));
+        lead.style.opacity = lp.toFixed(2);
+        lead.style.transform = `translateY(${((1 - lp) * 14).toFixed(1)}px)`;
+
+        cards.forEach((el, idx) => {
+          const sf = 56 + idx * 7;
+          const cp = DemoShell.easeOut(DemoShell.clamp((f - sf) / 20, 0, 1));
+          el.style.opacity = cp.toFixed(2);
+          el.style.transform = `translateY(${((1 - cp) * 18).toFixed(1)}px)`;
+          el.style.clipPath = `inset(0 ${((1 - cp) * 35).toFixed(1)}% 0 0 round 14px)`;
+        });
+      },
+    });
+  </script>
+</body>
+</html>

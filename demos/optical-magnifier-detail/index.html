@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <title>光学玻璃放大镜局部特写 · optical-magnifier-detail</title>
+  <link rel="stylesheet" href="../_lib/demo-shell.css" />
+  <style>
+    .doc-canvas {
+      position: absolute; left: 0; top: 0; width: 960px; height: 540px;
+      background-color: var(--bg);
+      background-image:
+        var(--radial),
+        linear-gradient(to right, var(--grid) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid) 1px, transparent 1px);
+      background-size: 100% 100%, 36px 36px, 36px 36px;
+    }
+    .sheet {
+      position: absolute; left: 55px; top: 73px; width: 540px; height: 394px;
+      border-radius: 13px; background: var(--surface); border: 1px solid var(--border);
+      box-shadow: 0 14px 36px rgba(0,0,0,0.28); overflow: hidden;
+      display: flex; flex-direction: column;
+    }
+    .chrome {
+      height: 38px; padding: 0 18px; border-bottom: 1px solid var(--border);
+      background: var(--surface-2); display: flex; align-items: center; justify-content: space-between;
+    }
+    .dots { display: flex; align-items: center; gap: 6px; }
+    .d { width: 6px; height: 6px; border-radius: 50%; opacity: 0.72; }
+    .sh-title { margin-left: 7px; font-size: 9px; font-weight: 800; letter-spacing: 0.08em; color: var(--text); }
+    .sh-id { font-size: 8px; font-weight: 700; color: var(--muted); }
+
+    .col-hdr {
+      height: 32px;
+      display: grid; grid-template-columns: 48px 1fr 155px 65px;
+      align-items: center; padding: 0 18px; border-bottom: 1px solid var(--border);
+      font-size: 7.5px; font-weight: 800; letter-spacing: 0.1em; color: var(--muted);
+    }
+    .rows { display: flex; flex-direction: column; }
+    .row {
+      height: 81px; display: grid; grid-template-columns: 48px 1fr 155px 65px;
+      align-items: center; padding: 0 18px; border-bottom: 1px solid var(--border);
+    }
+    .row.target { background: var(--accent-soft); }
+    .r-code { font-size: 10px; font-weight: 700; color: var(--muted); }
+    .r-item { font-size: 14px; font-weight: 700; color: var(--text); }
+    .r-spec { text-align: center; font-size: 16px; font-weight: 900; color: var(--text-2); }
+    .row.target .r-spec { font-size: 20px; color: var(--accent-bright); }
+    .r-st { text-align: right; font-size: 8px; font-weight: 800; color: var(--success); }
+    .row.target .r-st { color: var(--accent-bright); }
+
+    .target-box {
+      position: absolute; left: 363px; top: 241.5px; width: 143px; height: 46px;
+      border-radius: 7px; border: 2px solid var(--accent-bright);
+      box-shadow: 0 0 14px var(--accent-glow); pointer-events: none; opacity: 0;
+    }
+    .loupe {
+      position: absolute; width: 220px; height: 220px; border-radius: 50%; overflow: hidden;
+      border: 2.5px solid var(--accent-bright);
+      box-shadow: 0 14px 38px rgba(0,0,0,0.46), inset 0 0 16px rgba(255,255,255,0.12);
+      background: var(--bg); opacity: 0; pointer-events: none;
+    }
+    .loupe-inner { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+    .lens-sheen {
+      position: absolute; inset: 0; border-radius: 50%; pointer-events: none;
+      background: linear-gradient(135deg, rgba(255,255,255,0.18) 0%, rgba(255,255,255,0.03) 34%, transparent 56%, rgba(0,0,0,0.18) 100%);
+    }
+    .loupe-cap {
+      position: absolute; left: 740px; top: 389.5px;
+      padding: 5px 12px; border-radius: 999px;
+      background: var(--surface); border: 1px solid var(--border-strong);
+      font-size: 8.5px; font-weight: 800; color: var(--accent-bright); letter-spacing: 0.08em;
+      white-space: nowrap; opacity: 0;
+    }
+  </style>
+</head>
+<body>
+  <div id="viewport">
+    <div id="stage">
+      <div id="baseWrap" style="position:absolute;inset:0;"></div>
+      <div class="target-box" id="targetBox"></div>
+      <svg viewBox="0 0 960 540" style="position:absolute;inset:0;width:960px;height:540px;pointer-events:none;">
+        <line id="leader" x1="510" y1="264.5" x2="626" y2="264.5" stroke="var(--accent-bright)" stroke-width="2" stroke-linecap="round"/>
+        <circle id="dotA" cx="510" cy="264.5" r="3.5" fill="var(--accent-bright)" opacity="0"/>
+        <circle id="dotB" cx="626" cy="264.5" r="3.5" fill="var(--accent-bright)" opacity="0"/>
+      </svg>
+      <div class="loupe" id="loupe">
+        <div class="loupe-inner" id="loupeInner"></div>
+        <div class="lens-sheen"></div>
+      </div>
+      <div class="loupe-cap mono" id="loupeCap">1.85× OPTICAL ZOOM · ZERO BURR</div>
+    </div>
+  </div>
+  <script src="../_lib/skins.js"></script>
+  <script src="../_lib/demo-shell.js"></script>
+  <script>
+    const docHtml = `
+      <div class="doc-canvas">
+        <div class="sheet">
+          <div class="chrome">
+            <div class="dots">
+              <span class="d" style="background:var(--danger)"></span>
+              <span class="d" style="background:var(--accent)"></span>
+              <span class="d" style="background:var(--success)"></span>
+              <span class="sh-title mono">BODOR QC REPORT · SPEC VERIFICATION</span>
+            </div>
+            <span class="sh-id mono">BATCH #2026-S9</span>
+          </div>
+          <div class="col-hdr mono">
+            <span>NO.</span><span>PARAMETER</span><span style="text-align:center;">MEASURED</span><span style="text-align:right;">STATUS</span>
+          </div>
+          <div class="rows">
+            <div class="row"><span class="r-code mono">01</span><span class="r-item">主轴最高转速</span><span class="r-spec mono">230 r/min</span><span class="r-st mono">PASS</span></div>
+            <div class="row target"><span class="r-code mono">02</span><span class="r-item">定位重复精度</span><span class="r-spec mono">±0.02 mm</span><span class="r-st mono">VERIFY ●</span></div>
+            <div class="row"><span class="r-code mono">03</span><span class="r-item">卡盘夹持范围</span><span class="r-spec mono">Ø10 – Ø350 mm</span><span class="r-st mono">PASS</span></div>
+            <div class="row"><span class="r-code mono">04</span><span class="r-item">切面粗糙度 Ra</span><span class="r-spec mono">≤ 1.6 μm</span><span class="r-st mono">PASS</span></div>
+          </div>
+        </div>
+      </div>`;
+
+    const baseWrap = document.getElementById("baseWrap");
+    const loupeInner = document.getElementById("loupeInner");
+    baseWrap.innerHTML = docHtml;
+    loupeInner.innerHTML = docHtml;
+
+    const targetBox = document.getElementById("targetBox");
+    const loupe = document.getElementById("loupe");
+    const leader = document.getElementById("leader");
+    const dotA = document.getElementById("dotA");
+    const dotB = document.getElementById("dotB");
+    const loupeCap = document.getElementById("loupeCap");
+
+    const TARGET_X = 434.5, TARGET_Y = 264.5;
+    const MAG_X = 740, MAG_Y = 264.5, MAG_R = 110, ZOOM = 1.85;
+    const lineLen = 626 - 510;
+    leader.setAttribute("stroke-dasharray", lineLen.toFixed(1));
+
+    DemoShell.register({
+      durationSec: 4.2,
+      render(t, _p, skin) {
+        const f = t * 30;
+        const pop = DemoShell.easeOut(DemoShell.clamp((f - 14) / 9, 0, 1));
+        const dimTo = skin.isLight ? 0.78 : 0.56;
+        baseWrap.style.filter = `brightness(${(1 + (dimTo - 1) * pop).toFixed(3)})`;
+        targetBox.style.opacity = DemoShell.clamp((f - 14) / 6, 0, 1).toFixed(2);
+
+        const lineP = DemoShell.easeOut(DemoShell.clamp((f - 21) / 8, 0, 1));
+        leader.setAttribute("stroke-dashoffset", (lineLen * (1 - lineP)).toFixed(1));
+        dotA.setAttribute("opacity", lineP > 0.05 ? "1" : "0");
+        dotB.setAttribute("opacity", lineP > 0.92 ? "1" : "0");
+
+        const panAct = DemoShell.clamp((f - 24) / 10, 0, 1);
+        const panPx = Math.sin(((Math.max(0, f - 24) / 30) * Math.PI) / 1.4) * 7 * panAct;
+
+        const cx = TARGET_X + (MAG_X - TARGET_X) * pop;
+        const cy = TARGET_Y + (MAG_Y - TARGET_Y) * pop;
+        const sc = 0.28 + 0.72 * pop;
+        loupe.style.left = `${(cx - MAG_R).toFixed(1)}px`;
+        loupe.style.top = `${(cy - MAG_R).toFixed(1)}px`;
+        loupe.style.transform = `scale(${sc.toFixed(3)})`;
+        loupe.style.opacity = pop > 0.01 ? "1" : "0";
+
+        const tx = MAG_R - ZOOM * TARGET_X + panPx;
+        const ty = MAG_R - ZOOM * TARGET_Y;
+        loupeInner.style.transform = `translate(${tx.toFixed(1)}px, ${ty.toFixed(1)}px) scale(${ZOOM})`;
+
+        loupeCap.style.opacity = lineP.toFixed(2);
+        loupeCap.style.transform = `translate(-50%, ${((1 - lineP) * 6).toFixed(1)}px)`;
+      },
+    });
+  </script>
+</body>
+</html>

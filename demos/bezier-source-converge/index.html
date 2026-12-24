@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <title>多源贝塞尔光丝汇流合一 · bezier-source-converge</title>
+  <link rel="stylesheet" href="../_lib/demo-shell.css" />
+  <style>
+    .eyebrow {
+      position: absolute; top: 26px; left: 42px;
+      font-size: 10px; font-weight: 800; letter-spacing: 0.14em; color: var(--accent-bright);
+    }
+    svg.conduits { position: absolute; inset: 0; width: 960px; height: 540px; overflow: visible; }
+    .chip {
+      position: absolute;
+      display: inline-flex; align-items: center; gap: 9px;
+      padding: 9px 16px; border-radius: 999px;
+      background: var(--surface); border: 1.5px solid var(--border);
+      box-shadow: 0 8px 22px rgba(0,0,0,0.28);
+      white-space: nowrap; pointer-events: none;
+    }
+    .chip-num {
+      width: 20px; height: 20px; border-radius: 50%;
+      background: var(--surface-2); border: 1px solid var(--border-strong);
+      color: var(--accent-bright); font-size: 9px; font-weight: 900;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .chip-txt { font-size: 13px; font-weight: 800; color: var(--text); }
+    .hub {
+      position: absolute; left: 680px; top: 260px; width: 138px; height: 138px;
+      border-radius: 50%;
+      background: var(--surface); border: 2px solid var(--accent);
+      box-shadow: 0 14px 40px rgba(0,0,0,0.42), 0 0 26px var(--accent-glow);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center;
+    }
+    .hub-title { font-size: 38px; font-weight: 900; line-height: 1; color: var(--accent-bright); letter-spacing: -0.03em; }
+    .hub-sub { font-size: 8.5px; font-weight: 800; letter-spacing: 0.13em; color: var(--text-2); margin-top: 6px; }
+    .end-cap {
+      position: absolute; left: 680px; top: 360px;
+      font-size: 17px; font-weight: 800; color: var(--text); white-space: nowrap;
+    }
+  </style>
+</head>
+<body>
+  <div id="viewport">
+    <div id="stage">
+      <div class="eyebrow mono" id="eyebrow">UNIFIED ARCHITECTURE · 4-IN-1 CONVERGENCE</div>
+      <svg class="conduits" viewBox="0 0 960 540" id="svg"></svg>
+      <div id="chips"></div>
+      <div class="hub" id="hub">
+        <div class="hub-title mono">ONE</div>
+        <div class="hub-sub mono">INTEGRATED CORE</div>
+      </div>
+      <div class="end-cap" id="endCap">四路工序归于一套智能架构</div>
+    </div>
+  </div>
+  <script src="../_lib/skins.js"></script>
+  <script src="../_lib/demo-shell.js"></script>
+  <script>
+    const START_X = -30, REST_X = 165, HUB_X = 680, HUB_Y = 260;
+    const LANES = [115, 212, 308, 405];
+    const LABELS = ["平面高速切割", "重型管材加工", "自动上下料", "AI 视觉质检"];
+
+    const svg = document.getElementById("svg");
+    const chipsWrap = document.getElementById("chips");
+    const hub = document.getElementById("hub");
+    const endCap = document.getElementById("endCap");
+    const eyebrow = document.getElementById("eyebrow");
+
+    function evalLane(y, frac) {
+      const sLen = REST_X - START_X;
+      const cLen = Math.hypot(HUB_X - REST_X, HUB_Y - y) * 1.07;
+      const dist = DemoShell.clamp(frac, 0, 1) * (sLen + cLen);
+      if (dist <= sLen) return { x: START_X + dist, y };
+      const u = (dist - sLen) / cLen, inv = 1 - u;
+      const x = inv*inv*inv*REST_X + 3*inv*inv*u*(REST_X+230) + 3*inv*u*u*(HUB_X-220) + u*u*u*HUB_X;
+      const py = inv*inv*inv*y + 3*inv*inv*u*y + 3*inv*u*u*HUB_Y + u*u*u*HUB_Y;
+      return { x, y: py };
+    }
+
+    const ns = "http://www.w3.org/2000/svg";
+    const laneObjs = LANES.map((y, i) => {
+      const path = document.createElementNS(ns, "path");
+      path.setAttribute("d", `M ${START_X} ${y} L ${REST_X} ${y} C ${REST_X+230} ${y} ${HUB_X-220} ${HUB_Y} ${HUB_X} ${HUB_Y}`);
+      path.setAttribute("fill", "none");
+      path.setAttribute("stroke", "rgba(203,213,225,0.26)");
+      path.setAttribute("stroke-width", "1.8");
+      path.setAttribute("stroke-linecap", "round");
+      svg.appendChild(path);
+
+      const halo = document.createElementNS(ns, "circle");
+      halo.setAttribute("r", "7"); halo.setAttribute("fill", "var(--accent-glow)");
+      svg.appendChild(halo);
+
+      const dot = document.createElementNS(ns, "circle");
+      dot.setAttribute("r", "3.2"); dot.setAttribute("fill", "var(--accent-bright)");
+      svg.appendChild(dot);
+
+      const chip = document.createElement("div");
+      chip.className = "chip";
+      chip.innerHTML = `<span class="chip-num mono">0${i+1}</span><span class="chip-txt">${LABELS[i]}</span>`;
+      chipsWrap.appendChild(chip);
+
+      let totalLen = 0, prev = evalLane(y, 0);
+      for (let k = 1; k <= 50; k++) {
+        const cur = evalLane(y, k / 50);
+        totalLen += Math.hypot(cur.x - prev.x, cur.y - prev.y);
+        prev = cur;
+      }
+      path.setAttribute("stroke-dasharray", totalLen.toFixed(1));
+      return { y, path, halo, dot, chip, totalLen };
+    });
+
+    const r1 = document.createElementNS(ns, "circle");
+    r1.setAttribute("cx", HUB_X); r1.setAttribute("cy", HUB_Y); r1.setAttribute("fill", "none"); r1.setAttribute("stroke", "var(--accent)");
+    const r2 = document.createElementNS(ns, "circle");
+    r2.setAttribute("cx", HUB_X); r2.setAttribute("cy", HUB_Y); r2.setAttribute("fill", "none"); r2.setAttribute("stroke", "var(--accent-bright)");
+    svg.appendChild(r1); svg.appendChild(r2);
+
+    const outBack = (u) => { const c1 = 1.70158, c3 = c1 + 1; return 1 + c3 * Math.pow(u - 1, 3) + c1 * Math.pow(u - 1, 2); };
+    const seg = (p, a, b, fn = (x) => x) => fn(DemoShell.clamp((p - a) / (b - a), 0, 1));
+
+    DemoShell.register({
+      durationSec: 5.2,
+      render(t, p, skin) {
+        eyebrow.style.opacity = seg(p, 0.02, 0.12);
+        const erase = seg(p, 0.78, 0.9, DemoShell.easeOut);
+        const lineStroke = skin.isLight ? "rgba(15,23,42,0.20)" : "rgba(203,213,225,0.24)";
+
+        laneObjs.forEach((o, i) => {
+          o.path.setAttribute("stroke", lineStroke);
+          const drawOn = seg(p, 0.04 + i * 0.045, 0.21 + i * 0.045, DemoShell.easeOut);
+          const offset = erase > 0 ? -erase * o.totalLen : o.totalLen * (1 - drawOn);
+          o.path.setAttribute("stroke-dashoffset", offset.toFixed(1));
+
+          const pkActive = p >= 0.1 && p <= 0.74;
+          const rawPk = DemoShell.clamp((p - 0.1) / 0.64, 0, 1) * 2;
+          const pkCycle = (rawPk + i * 0.13) % 1;
+          const pkPt = evalLane(o.y, pkCycle);
+          const pkOp = pkActive ? Math.max(0, 1 - Math.abs(pkCycle - 0.5) * 1.85) : 0;
+          o.halo.setAttribute("cx", pkPt.x.toFixed(1)); o.halo.setAttribute("cy", pkPt.y.toFixed(1)); o.halo.setAttribute("opacity", (pkOp * 0.55).toFixed(2));
+          o.dot.setAttribute("cx", pkPt.x.toFixed(1)); o.dot.setAttribute("cy", pkPt.y.toFixed(1)); o.dot.setAttribute("opacity", pkOp.toFixed(2));
+
+          const f0 = (REST_X - START_X) / o.totalLen;
+          const conv = seg(p, 0.34, 0.74, DemoShell.easeInOut);
+          const pt = evalLane(o.y, f0 + (1 - f0) * conv);
+          const app = seg(p, 0.08 + i * 0.045, 0.18 + i * 0.045, outBack);
+          const shrink = conv < 0.75 ? 1 - (conv / 0.75) * 0.66 : 0.34 * (1 - (conv - 0.75) / 0.25);
+          const sc = Math.max(0, app * shrink);
+          const op = conv > 0.94 ? 1 - (conv - 0.94) / 0.06 : DemoShell.clamp(app, 0, 1);
+          o.chip.style.left = `${pt.x.toFixed(1)}px`;
+          o.chip.style.top = `${pt.y.toFixed(1)}px`;
+          o.chip.style.transform = `translate(-50%, -50%) scale(${sc.toFixed(3)})`;
+          o.chip.style.opacity = sc <= 0.01 ? 0 : op.toFixed(2);
+        });
+
+        const hIn = seg(p, 0.14, 0.25, DemoShell.easeOut);
+        const pUp = seg(p, 0.7, 0.78, outBack);
+        const pDn = seg(p, 0.78, 0.87, DemoShell.easeOut);
+        const hSc = (0.74 + 0.26 * hIn) * (1 + 0.13 * pUp - 0.13 * pDn);
+        hub.style.opacity = hIn.toFixed(2);
+        hub.style.transform = `translate(-50%, -50%) scale(${hSc.toFixed(4)})`;
+
+        const rp1 = seg(p, 0.71, 0.92, DemoShell.easeOut);
+        r1.setAttribute("r", (69 + rp1 * 88).toFixed(1));
+        r1.setAttribute("stroke-width", (2.2 * (1 - rp1)).toFixed(2));
+        r1.setAttribute("opacity", (rp1 > 0 && rp1 < 1 ? (1 - rp1) * 0.85 : 0).toFixed(2));
+
+        const rp2 = seg(p, 0.75, 0.96, DemoShell.easeOut);
+        r2.setAttribute("r", (69 + rp2 * 130).toFixed(1));
+        r2.setAttribute("stroke-width", (1.4 * (1 - rp2)).toFixed(2));
+        r2.setAttribute("opacity", (rp2 > 0 && rp2 < 1 ? (1 - rp2) * 0.55 : 0).toFixed(2));
+
+        const ec = seg(p, 0.83, 0.93, DemoShell.easeOut);
+        endCap.style.opacity = ec.toFixed(2);
+        endCap.style.transform = `translate(-50%, ${(10 * (1 - ec)).toFixed(1)}px)`;
+      },
+    });
+  </script>
+</body>
+</html>

@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-24T03:18:09.432Z",
+  "generatedAt": "2026-12-24T03:37:39.806Z",
   "latestDate": "2026-12-24",
-  "count": 16,
+  "count": 21,
   "projects": [
     "视频工作流"
   ],
@@ -12,6 +12,126 @@
     "royal-blue"
   ],
   "cards": [
+    {
+      "slug": "optical-magnifier-detail",
+      "title": "光学玻璃放大镜局部特写",
+      "project": "视频工作流",
+      "category": "实景贴片",
+      "input": "图 + 截图",
+      "semantics": [
+        "强调",
+        "细节特写",
+        "证据指出"
+      ],
+      "energy": "中",
+      "duration": "4.2s (126 frames)",
+      "createdAt": "2026-12-24 11:34",
+      "createdDate": "2026-12-24",
+      "summary": "目标原位弹出一枚 1.85× 光学圆形放大镜滑向旁边留白区，底图同步压暗留出强调细框，随后引线由出处描回镜心并在停留期柔和扫视",
+      "usage": "评测截图、产品参数表、实拍机台切口/刀头特写等高密度画面中精准指出“看这里是什么细节”",
+      "codePath": "template/cards/optical-magnifier-detail.tsx",
+      "demoPath": "demos/optical-magnifier-detail/index.html",
+      "recipePath": "references/cards/optical-magnifier-detail.md",
+      "aiPrompt": "请用「光学玻璃放大镜局部特写（`optical-magnifier-detail`）」把参数表中的 `\"±0.02 mm\"` 局部放大 1.85 倍并连线指向原位。",
+      "configSnippet": "```ts\n{\n  sheetTitle: \"BODOR QC REPORT · SPEC VERIFICATION\",\n  sheetId: \"BATCH #2026-S9\",\n  rows: [\n    { code: \"01\", item: \"主轴最高转速\", spec: \"230 r/min\", status: \"OK\" },\n    { code: \"02\", item: \"定位重复精度\", spec: \"±0.02 mm\", status: \"TARGET\" },\n    { code: \"03\", item: \"卡盘夹持范围\", spec: \"Ø10 – Ø350 mm\", status: \"OK\" },\n    { code: \"04\", item: \"切面粗糙度 Ra\", spec: \"≤ 1.6 μm\", status: \"OK\" },\n  ],\n  calloutLabel: \"1.85× OPTICAL ZOOM · ZERO BURR\",\n}\n```",
+      "isLatest": true
+    },
+    {
+      "slug": "host-shrink-pip",
+      "title": "人物平滑缩小停泊角落让位",
+      "project": "视频工作流",
+      "category": "人物互动",
+      "input": "人 + 图 + 文",
+      "semantics": [
+        "让位",
+        "避疲劳",
+        "图文讲解"
+      ],
+      "energy": "中",
+      "duration": "4.2s (126 frames)",
+      "createdAt": "2026-12-24 11:33",
+      "createdDate": "2026-12-24",
+      "summary": "全屏口播讲者沿单一进度同步裁切并平滑缩小停泊到左下角圆形头像章，对侧图表/产品舞台错峰 0.15s 滑入接管 C 位，角标期位置死锁且人物保持鲜活口播",
+      "usage": "口播素材过长易视觉疲劳、或需要从“讲者直面镜头”平滑切入“产品实拍/数据拆解”的每一次让台交接",
+      "codePath": "template/cards/host-shrink-pip.tsx",
+      "demoPath": "demos/host-shrink-pip/index.html",
+      "recipePath": "references/cards/host-shrink-pip.md",
+      "aiPrompt": "请用「人物平滑缩小停泊角落让位（`host-shrink-pip`）」把过长口播人物缩到左下角圆窗，右侧主舞台展示 `\"全流程产能与精度实测\"`。",
+      "configSnippet": "```ts\n{\n  hostName: \"KEYNOTE HOST · LIVE\",\n  panelEyebrow: \"SYSTEM TELEMETRY · REAL-TIME OUTPUT\",\n  panelTitle: \"全流程产能与精度实测\",\n  panelSubtitle: \"人物停泊角落继续讲解，核心数据与产品视图占据 72% 主视觉舞台\",\n  metrics: [\n    { label: \"整机加速响应\", value: \"+165%\", pct: 92 },\n    { label: \"有效切割良率\", value: \"99.8%\", pct: 98 },\n    { label: \"单班综合效率\", value: \"2.4×\", pct: 84 },\n  ],\n  chipSide: \"left\",\n}\n```",
+      "isLatest": true
+    },
+    {
+      "slug": "title-demote-label",
+      "title": "大标题缩小退居眉标让位",
+      "project": "视频工作流",
+      "category": "字幕花字",
+      "input": "文",
+      "semantics": [
+        "章节开场",
+        "主题承接",
+        "版式让位"
+      ],
+      "energy": "低中",
+      "duration": "4.2s (126 frames)",
+      "createdAt": "2026-12-24 11:32",
+      "createdDate": "2026-12-24",
+      "summary": "巨型标题居中显影站稳一拍后，沿单一非对称缓动曲线连续缩小至 0.24× 并飞落左上角化身章节门牌，途中下方分隔线与三张要点卡无缝错峰生长",
+      "usage": "苹果发布会式章节开场与小节交接，避免传统“标题消失→黑场→正文重来”的割裂 PPT 感",
+      "codePath": "template/cards/title-demote-label.tsx",
+      "demoPath": "demos/title-demote-label/index.html",
+      "recipePath": "references/cards/title-demote-label.md",
+      "aiPrompt": "请用「大标题缩小退居眉标让位（`title-demote-label`）」做章节开场，大标题改成 `\"Precision\"`，下方三张卡填 `\"230 r/min / ±0.02 mm / 24/7\"`。",
+      "configSnippet": "```ts\n{\n  chapterCode: \"CHAPTER 01\",\n  prefix: \"01 /\",\n  title: \"Precision\",\n  period: \".\",\n  lead: \"把核心主题钉在左上角，下方空间直接展开论据与产品证据\",\n  cards: [\n    { tag: \"SPEED\", metric: \"230 r/min\", desc: \"双卡盘高频同步加速\" },\n    { tag: \"QUALITY\", metric: \"±0.02 mm\", desc: \"镜面无毛刺一次成型\" },\n    { tag: \"UPTIME\", metric: \"24/7\", desc: \"连续重载稳定交付\" },\n  ],\n}\n```",
+      "isLatest": true
+    },
+    {
+      "slug": "bezier-source-converge",
+      "title": "多源贝塞尔光丝汇流合一",
+      "project": "视频工作流",
+      "category": "数据信息图",
+      "input": "文 + 图",
+      "semantics": [
+        "整合",
+        "系统闭环",
+        "多合一"
+      ],
+      "energy": "中",
+      "duration": "5.2s (156 frames)",
+      "createdAt": "2026-12-24 11:31",
+      "createdDate": "2026-12-24",
+      "summary": "左侧 4 个独立来源节点沿不同曲率的三次贝塞尔光丝先错峰接通、再沿真实曲线加速吸入右侧单一旗舰徽标，吞并脉冲后反向擦除通路只留统一核心",
+      "usage": "讲解“多源整合 / 多机合一 / 系统闭环 / 统一入口”等抽象架构时，把整合过程具象成可看的物理汇流",
+      "codePath": "template/cards/bezier-source-converge.tsx",
+      "demoPath": "demos/bezier-source-converge/index.html",
+      "recipePath": "references/cards/bezier-source-converge.md",
+      "aiPrompt": "请用「多源贝塞尔光丝汇流合一（`bezier-source-converge`）」表现 `\"平面高速切割 / 重型管材加工 / 自动上下料 / AI 视觉质检\"` 汇聚进 `\"ONE · INTEGRATED CORE\"`。",
+      "configSnippet": "```ts\n{\n  eyebrow: \"UNIFIED ARCHITECTURE · 4-IN-1 CONVERGENCE\",\n  sources: [\"平面高速切割\", \"重型管材加工\", \"自动上下料\", \"AI 视觉质检\"],\n  hubTitle: \"ONE\",\n  hubSubtitle: \"INTEGRATED CORE\",\n  endCaption: \"四路工序归于一套智能架构\",\n}\n```",
+      "isLatest": true
+    },
+    {
+      "slug": "before-after-slider",
+      "title": "前后对比拉杆清扫",
+      "project": "视频工作流",
+      "category": "强调标注",
+      "input": "图 + 文",
+      "semantics": [
+        "对比",
+        "升级前后",
+        "工艺实证"
+      ],
+      "energy": "中",
+      "duration": "4.6s (138 frames)",
+      "createdAt": "2026-12-24 11:30",
+      "createdDate": "2026-12-24",
+      "summary": "同机位「旧态 / 升级态」双层精准叠放，金属拉杆先反向轻拉蓄力再 5:1 快甩过冲回弹，停顿一拍后慢扫回拉定格，快慢反差一眼证明升级幅度",
+      "usage": "工业切割断面对比、AI 优化前后、老工艺 vs 新方案、软件改版前后的高说服力一镜对比",
+      "codePath": "template/cards/before-after-slider.tsx",
+      "demoPath": "demos/before-after-slider/index.html",
+      "recipePath": "references/cards/before-after-slider.md",
+      "aiPrompt": "请用「前后对比拉杆清扫（`before-after-slider`）」对比 `\"传统工艺 ±0.18mm\"` 与 `\"新一代精密架构 ±0.02mm\"`，保持快甩慢扫节奏。",
+      "configSnippet": "```ts\n{\n  eyebrow: \"PROCESS COMPARISON · REAL PRECISION\",\n  headline: \"升级前后一镜实测\",\n  beforeTag: \"BEFORE · 传统工艺\",\n  afterTag: \"AFTER · 新一代精密架构\",\n  beforeMetric: \"±0.18 mm\",\n  afterMetric: \"±0.02 mm\",\n  beforeNote: \"边缘挂渣 · 需二次人工打磨\",\n  afterNote: \"镜面零毛刺 · 一次成型直出\",\n  beforeScore: \"38%\",\n  afterScore: \"100%\",\n}\n```",
+      "isLatest": true
+    },
     {
       "slug": "bottom-push-stack-wipe",
       "title": "刚性底边顶推换幕",
