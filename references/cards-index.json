@@ -1,8 +1,9 @@
 {
-  "generatedAt": "2026-12-24T03:46:09.295Z",
+  "generatedAt": "2026-12-24T03:55:06.691Z",
   "latestDate": "2026-12-24",
-  "count": 26,
+  "count": 31,
   "projects": [
+    "通用商业",
     "视频工作流"
   ],
   "skins": [
@@ -12,6 +13,126 @@
     "royal-blue"
   ],
   "cards": [
+    {
+      "slug": "long-page-scroll-tour",
+      "title": "网页/App 长页视差巡航特写",
+      "project": "通用商业",
+      "category": "素材呈现",
+      "input": "截图 + 图",
+      "semantics": [
+        "产品演示",
+        "长页滚动",
+        "交互聚焦"
+      ],
+      "energy": "中",
+      "duration": "5.2s (156 frames)",
+      "createdAt": "2026-12-24 11:54",
+      "createdDate": "2026-12-24",
+      "summary": "3D 微倾悬浮浏览器画框遵循「停稳→丝滑下滚→光标飞入点击高亮→轻微推近特写」节奏，把枯燥网页或 App 长截图变成发布会级产品交互演示",
+      "usage": "AI 工具发布、SaaS 官网演示、App 评测、长文/报告拆解，彻底告别静态贴整张截图（对应工作流 C09 长页巡航，支持直传 `screenshotSrc`）",
+      "codePath": "template/cards/long-page-scroll-tour.tsx",
+      "demoPath": "demos/long-page-scroll-tour/index.html",
+      "recipePath": "references/cards/long-page-scroll-tour.md",
+      "aiPrompt": "请用「网页/App 长页视差巡航特写（`long-page-scroll-tour`）」演示 `\"app.workspace.ai/studio\"` 的长页滚动并让光标点击高亮 `\"Auto-Sync Pipeline\"`。",
+      "configSnippet": "```ts\n{\n  url: \"app.workspace.ai/studio\",\n  heroTitle: \"Automate Every Creative Flow\",\n  heroSub: \"统一创意工作台 · 实时协作、版本追踪与一键发布\",\n  featureTitle: \"智能工作流引擎\",\n  highlightCard: \"Auto-Sync Pipeline\",\n  highlightMetric: \"3.8× FASTER\",\n  screenshotSrc: \"\",\n}\n```",
+      "isLatest": true
+    },
+    {
+      "slug": "story-line-chart-draw",
+      "title": "叙事折线生长与拐点揭秘",
+      "project": "通用商业",
+      "category": "数据信息图",
+      "input": "文",
+      "semantics": [
+        "趋势增长",
+        "关键拐点",
+        "商业财经"
+      ],
+      "energy": "中",
+      "duration": "4.8s (144 frames)",
+      "createdAt": "2026-12-24 11:53",
+      "createdDate": "2026-12-24",
+      "summary": "商业财经风格平滑曲线由光点领跑自左向右生长，途径关键拐点自动触发竖向标尺线与里程碑浮标，随后加速冲顶并同步滚出核心增幅结论",
+      "usage": "商业分析、财报解读、增长复盘、宏观科普、SaaS 指标趋势等需要讲清“前平后爆”拐点故事的数据段落（对应工作流 D02 柱折生长）",
+      "codePath": "template/cards/story-line-chart-draw.tsx",
+      "demoPath": "demos/story-line-chart-draw/index.html",
+      "recipePath": "references/cards/story-line-chart-draw.md",
+      "aiPrompt": "请用「叙事折线生长与拐点揭秘（`story-line-chart-draw`）」讲 `\"AI 原生工具企业渗透率拐点\"`，拐点标 `\"Q2 2025 · 关键拐点突破\"`，峰顶增幅写 `\"+312%\"`。",
+      "configSnippet": "```ts\n{\n  eyebrow: \"MARKET INTELLIGENCE · GROWTH TRAJECTORY\",\n  headline: \"AI 原生工具企业渗透率拐点\",\n  heroNumber: 312,\n  heroPrefix: \"+\",\n  heroSuffix: \"%\",\n  heroLabel: \"两年累计复合增幅\",\n  milestoneLabel: \"Q2 2025 · 关键拐点突破\",\n  milestoneValue: \"48.6%\",\n  xLabels: [\"2023\", \"2024 H1\", \"2024 H2\", \"2025 Q2\", \"2025 Q4\", \"2026 Q2\", \"2026 Q4\"],\n}\n```",
+      "isLatest": true
+    },
+    {
+      "slug": "editorial-page-turn",
+      "title": "杂志折页立体翻页转场",
+      "project": "通用商业",
+      "category": "转场结构",
+      "input": "场 + 图",
+      "semantics": [
+        "转场",
+        "章节切换",
+        "杂志画册"
+      ],
+      "energy": "中",
+      "duration": "4.0s (120 frames)",
+      "createdAt": "2026-12-24 11:52",
+      "createdDate": "2026-12-24",
+      "summary": "建筑/品牌杂志风跨页沿左侧书脊真实 3D 翻过 180°，翻页过程伴随折痕受光扫过与下方新页投影压暗，无任何科技光带，呈现高级实体画册质感",
+      "usage": "建筑设计、生活方式、品牌纪录片、年报故事、人文摄影集等偏高级文艺与杂志排版的章节切换（避开 Chromium 3D 压平坑）",
+      "codePath": "template/cards/editorial-page-turn.tsx",
+      "demoPath": "demos/editorial-page-turn/index.html",
+      "recipePath": "references/cards/editorial-page-turn.md",
+      "aiPrompt": "请用「杂志折页立体翻页转场（`editorial-page-turn`）」把 `\"01 · 光影与木构的静谧秩序\"` 立体翻页切换到 `\"02 · 海岸极简玻璃悬挑宅\"`。",
+      "configSnippet": "```ts\n{\n  issue: \"MONOGRAPH · ISSUE 04\",\n  pageA: {\n    chapter: \"01 · KYOTO TIMBER\",\n    title: \"光影与木构的静谧秩序\",\n    caption: \"自然采光穿过多层格栅，在室内投出随时间游走的几何节律\",\n    imageSrc: \"\",\n  },\n  pageB: {\n    chapter: \"02 · NORDIC GLASS\",\n    title: \"海岸极简玻璃悬挑宅\",\n    caption: \"大跨度超白玻消弭建筑与海平线的边界，留白即风景\",\n    imageSrc: \"\",\n  },\n}\n```",
+      "isLatest": true
+    },
+    {
+      "slug": "vertical-word-roll-hero",
+      "title": "垂直动态模糊滚轮金句",
+      "project": "通用商业",
+      "category": "字幕花字",
+      "input": "文",
+      "semantics": [
+        "卖点连切",
+        "品牌宣言",
+        "钩子开场"
+      ],
+      "energy": "高",
+      "duration": "4.2s (126 frames)",
+      "createdAt": "2026-12-24 11:51",
+      "createdDate": "2026-12-24",
+      "summary": "句干锚死居中，右侧胶囊词槽像精密机械滚轮带纵向模糊与弹性拉伸高速连切 4 个核心卖点词，最终重锤定格主打词并点亮强调色底光",
+      "usage": "AI / SaaS 发布会开场、品牌价值宣言、多卖点高密度口播钩子（对应工作流 D11 词槽轮换）",
+      "codePath": "template/cards/vertical-word-roll-hero.tsx",
+      "demoPath": "demos/vertical-word-roll-hero/index.html",
+      "recipePath": "references/cards/vertical-word-roll-hero.md",
+      "aiPrompt": "请用「垂直动态模糊滚轮金句（`vertical-word-roll-hero`）」做开场钩子，前导写 `\"让每一次表达自带\"`，滚轮词依次切 `\"清晰度 / 节奏感 / 辨识度 / 电影感\"`。",
+      "configSnippet": "```ts\n{\n  eyebrow: \"NEXT-GEN CREATIVE WORKFLOW\",\n  prefix: \"让每一次表达自带\",\n  words: [\"清晰度\", \"节奏感\", \"辨识度\", \"电影感\"],\n  subline: \"从品牌发布会到深度科普 · 一句话锁死观众注意力\",\n}\n```",
+      "isLatest": true
+    },
+    {
+      "slug": "carousel-3d-showcase",
+      "title": "3D 弧面产品轮转展台",
+      "project": "通用商业",
+      "category": "素材呈现",
+      "input": "图 + 文",
+      "semantics": [
+        "产品矩阵",
+        "轮转展示",
+        "发布会焦点"
+      ],
+      "energy": "中高",
+      "duration": "5.2s (156 frames)",
+      "createdAt": "2026-12-24 11:50",
+      "createdDate": "2026-12-24",
+      "summary": "5 款产品/作品卡排布在真实 3D 圆柱弧面上并配展台底光，顺滑分步轮转依次把 3 款主角送入 C 位放大锐化，两侧自然景深后退压暗，底部规格条同步切换",
+      "usage": "消费电子、智能硬件、汽车车型、App 功能模块、设计作品集等需要优雅轮转展示多款主打产品的发布会段落（支持直传 `imageSrc`）",
+      "codePath": "template/cards/carousel-3d-showcase.tsx",
+      "demoPath": "demos/carousel-3d-showcase/index.html",
+      "recipePath": "references/cards/carousel-3d-showcase.md",
+      "aiPrompt": "请用「3D 弧面产品轮转展台（`carousel-3d-showcase`）」轮转展示 5 款消费电子硬件新品，停靠展示前 3 款并同步底部参数条。",
+      "configSnippet": "```ts\n{\n  eyebrow: \"FLAGSHIP LINEUP · 3D SHOWCASE\",\n  headline: \"新一代全场景消费硬件矩阵\",\n  items: [\n    { badge: \"AUDIO\", name: \"Studio Air Pro\", spec: \"空间音频 · 42h 续航\", price: \"$349\", imageSrc: \"\" },\n    { badge: \"WEARABLE\", name: \"Chrono Watch X\", spec: \"蓝宝石镜面 · 双频定位\", price: \"$499\", imageSrc: \"\" },\n    { badge: \"CAMERA\", name: \"Leica-Style M1\", spec: \"全画幅传感器 · 4K120\", price: \"$1,899\", imageSrc: \"\" },\n    { badge: \"COMPUTE\", name: \"Book Air 14\", spec: \"CNC 阳极铝 · 1.18 kg\", price: \"$1,299\", imageSrc: \"\" },\n    { badge: \"MOBILE\", name: \"Pocket Fold\", spec: \"超薄铰链 · 6.9 英寸屏\", price: \"$1,099\", imageSrc: \"\" },\n  ],\n}\n```",
+      "isLatest": true
+    },
     {
       "slug": "whip-pan-video-cut",
       "title": "双视频同向动量横甩转场",

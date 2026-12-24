@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <title>网页/App 长页视差巡航特写 · long-page-scroll-tour</title>
+  <link rel="stylesheet" href="../_lib/demo-shell.css" />
+  <style>
+    .stage-3d {
+      position: absolute; inset: 0; perspective: 900px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .browser {
+      width: 740px; height: 430px; border-radius: 14px; overflow: hidden;
+      background: var(--surface); border: 1.5px solid var(--border-strong);
+      box-shadow: 0 24px 60px rgba(0,0,0,0.48);
+      display: flex; flex-direction: column; position: relative;
+    }
+    .chrome {
+      height: 32px; padding: 0 14px; background: var(--surface-2); border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between; z-index: 10;
+    }
+    .dots { display: flex; gap: 5px; }
+    .d { width: 7px; height: 7px; border-radius: 50%; opacity: 0.85; }
+    .url {
+      padding: 3px 18px; border-radius: 6px; background: var(--bg); border: 1px solid var(--border);
+      font-size: 8.5px; color: var(--text-2);
+    }
+    .ver { font-size: 8px; font-weight: 800; color: var(--accent-bright); }
+    .vp { position: relative; flex: 1; overflow: hidden; }
+    .page-flow { padding: 28px 38px 60px; display: flex; flex-direction: column; gap: 34px; }
+    .hero {
+      padding: 30px 28px; border-radius: 13px;
+      background: radial-gradient(circle at 82% 24%, var(--accent-soft) 0%, transparent 56%), var(--surface-2);
+      border: 1px solid var(--border);
+    }
+    .h-pill {
+      display: inline-block; padding: 3px 8px; border-radius: 999px;
+      background: var(--accent-soft); color: var(--accent-bright); font-size: 7.5px; font-weight: 800; margin-bottom: 10px;
+    }
+    .h-ttl { font-size: 31px; font-weight: 900; color: var(--text); letter-spacing: -0.03em; line-height: 1.08; }
+    .h-sub { font-size: 12px; color: var(--text-2); margin-top: 9px; }
+
+    .sec-hdr { display: flex; justify-content: space-between; align-items: center; margin-bottom: 13px; }
+    .sec-t { font-size: 17px; font-weight: 900; color: var(--text); }
+    .sec-s { font-size: 8px; color: var(--muted); }
+    .mods { display: grid; grid-template-columns: 1fr 1.18fr 1fr; gap: 13px; }
+    .mod {
+      padding: 17px 15px; border-radius: 11px; background: var(--bg); border: 1.5px solid var(--border);
+      min-height: 140px; display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .mod.active {
+      background: var(--surface-2); border-color: var(--accent-bright);
+      box-shadow: 0 12px 30px rgba(0,0,0,0.34), 0 0 16px var(--accent-glow);
+    }
+    .m-top { display: flex; justify-content: space-between; align-items: center; }
+    .m-tag { font-size: 7px; font-weight: 800; color: var(--muted); }
+    .mod.active .m-tag { color: var(--accent-bright); }
+    .sw {
+      width: 24px; height: 13px; border-radius: 99px; padding: 1.5px;
+      background: rgba(148,163,184,0.24); display: flex; justify-content: flex-start;
+    }
+    .mod.active .sw { background: var(--accent); justify-content: flex-end; }
+    .sw-k { width: 10px; height: 10px; border-radius: 50%; background: #FFF; }
+    .m-name { font-size: 14px; font-weight: 900; color: var(--text); margin-bottom: 4px; }
+    .m-val { font-size: 17px; font-weight: 900; color: var(--text-2); }
+    .mod.active .m-val { color: var(--accent-bright); }
+    .m-st { font-size: 7.5px; font-weight: 800; color: var(--muted); }
+    .mod.active .m-st { color: var(--success); }
+
+    .ripple {
+      position: absolute; left: 374px; top: 228px; border-radius: 50%;
+      transform: translate(-50%, -50%); border: 2px solid var(--accent-bright);
+      pointer-events: none; opacity: 0;
+    }
+    #cursor {
+      position: absolute; width: 20px; height: 20px; pointer-events: none; z-index: 30; opacity: 0;
+      filter: drop-shadow(0 3px 6px rgba(0,0,0,0.45));
+    }
+  </style>
+</head>
+<body>
+  <div id="viewport">
+    <div id="stage">
+      <div class="stage-3d">
+        <div class="browser" id="browser">
+          <div class="chrome">
+            <div class="dots">
+              <span class="d" style="background:#EF4444"></span>
+              <span class="d" style="background:#F59E0B"></span>
+              <span class="d" style="background:#22C55E"></span>
+            </div>
+            <div class="url mono">https://app.workspace.ai/studio</div>
+            <div class="ver mono">v2.4 LIVE</div>
+          </div>
+          <div class="vp">
+            <div class="page-flow" id="flow">
+              <div class="hero">
+                <div class="h-pill mono">WORKSPACE STUDIO · 2026 RELEASE</div>
+                <div class="h-ttl">Automate Every Creative Flow</div>
+                <div class="h-sub">统一创意工作台 · 实时协作、版本追踪与一键发布</div>
+              </div>
+              <div>
+                <div class="sec-hdr">
+                  <div class="sec-t">智能工作流引擎</div>
+                  <div class="sec-s mono">SELECT MODULE TO ENABLE</div>
+                </div>
+                <div class="mods">
+                  <div class="mod">
+                    <div class="m-top"><span class="m-tag mono">LIBRARY</span><div class="sw"><span class="sw-k"></span></div></div>
+                    <div><div class="m-name">Asset Indexing</div><div class="m-val mono">12ms</div></div>
+                    <div class="m-st mono">STANDBY</div>
+                  </div>
+                  <div class="mod" id="targetMod">
+                    <div class="m-top"><span class="m-tag mono">RECOMMENDED</span><div class="sw"><span class="sw-k"></span></div></div>
+                    <div><div class="m-name">Auto-Sync Pipeline</div><div class="m-val mono">3.8× FASTER</div></div>
+                    <div class="m-st mono" id="targetSt">STANDBY</div>
+                  </div>
+                  <div class="mod">
+                    <div class="m-top"><span class="m-tag mono">EXPORT</span><div class="sw"><span class="sw-k"></span></div></div>
+                    <div><div class="m-name">Cloud Render</div><div class="m-val mono">4K 60fps</div></div>
+                    <div class="m-st mono">STANDBY</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="ripple" id="ripple"></div>
+            <svg id="cursor" viewBox="0 0 36 36">
+              <path d="M 5 3 L 5 30 L 13 23 L 18 33 L 22 31 L 17 21 L 28 21 Z" fill="#FFFFFF" stroke="#0F172A" stroke-width="2.4" stroke-linejoin="round"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="../_lib/skins.js"></script>
+  <script src="../_lib/demo-shell.js"></script>
+  <script>
+    const browser = document.getElementById("browser");
+    const flow = document.getElementById("flow");
+    const targetMod = document.getElementById("targetMod");
+    const targetSt = document.getElementById("targetSt");
+    const rippleEl = document.getElementById("ripple");
+    const cursor = document.getElementById("cursor");
+    const curCurve = DemoShell.cubicBezier(0.22, 1, 0.36, 1);
+
+    DemoShell.register({
+      durationSec: 5.2,
+      render(t) {
+        const f = t * 30;
+        const en = DemoShell.easeOut(DemoShell.clamp(f / 18, 0, 1));
+        const sp = DemoShell.easeInOut(DemoShell.clamp((f - 26) / 36, 0, 1));
+        const push = 1 + 0.1 * DemoShell.easeOut(DemoShell.clamp((f - 82) / 30, 0, 1));
+        const pShift = -16 * DemoShell.easeOut(DemoShell.clamp((f - 82) / 30, 0, 1));
+
+        browser.style.opacity = en.toFixed(2);
+        browser.style.transform = `translateY(${((1 - en) * 22 + pShift).toFixed(1)}px) rotateX(${(6.5 - sp * 3).toFixed(2)}deg) rotateY(${(-6 + sp * 9.5).toFixed(2)}deg) scale(${push.toFixed(4)})`;
+        flow.style.transform = `translateY(${(-220 * sp).toFixed(1)}px)`;
+
+        const cp = curCurve(DemoShell.clamp((f - 60) / 20, 0, 1));
+        const cop = DemoShell.clamp((f - 56) / 8, 0, 1);
+        const cx = 580 + (374 - 580) * cp;
+        const cy = 335 + (228 - 335) * cp - Math.sin(cp * Math.PI) * 35;
+        let press = 1;
+        if (f >= 80 && f <= 83) press = 1 - 0.16 * ((f - 80) / 3);
+        else if (f > 83 && f <= 87) press = 0.84 + 0.16 * ((f - 83) / 4);
+        cursor.style.opacity = cop.toFixed(2);
+        cursor.style.left = `${cx.toFixed(1)}px`;
+        cursor.style.top = `${cy.toFixed(1)}px`;
+        cursor.style.transform = `scale(${press.toFixed(3)})`;
+
+        const active = f >= 83;
+        const ap = DemoShell.spring(t, 83 / 30, 0.45);
+        targetMod.classList.toggle("active", active);
+        targetMod.style.transform = active ? `scale(${(1 + 0.035 * ap).toFixed(3)})` : "scale(1)";
+        targetSt.textContent = active ? "● ENABLED · ACTIVE" : "STANDBY";
+
+        const rp = DemoShell.easeOut(DemoShell.clamp((f - 82) / 16, 0, 1));
+        rippleEl.style.opacity = (rp > 0 && rp < 1 ? 1 - rp : 0).toFixed(2);
+        const sz = 12 + rp * 58;
+        rippleEl.style.width = `${sz.toFixed(1)}px`;
+        rippleEl.style.height = `${sz.toFixed(1)}px`;
+      },
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <title>3D 弧面产品轮转展台 · carousel-3d-showcase</title>
+  <link rel="stylesheet" href="../_lib/demo-shell.css" />
+  <style>
+    .hdr {
+      position: absolute; top: 24px; left: 48px; right: 48px; z-index: 40;
+      display: flex; justify-content: space-between; align-items: flex-end;
+    }
+    .eyebrow { font-size: 9px; font-weight: 800; letter-spacing: 0.14em; color: var(--accent-bright); margin-bottom: 4px; }
+    .headline { font-size: 23px; font-weight: 900; color: var(--text); }
+    .dots { display: flex; gap: 5px; }
+    .pdot { width: 6px; height: 6px; border-radius: 99px; background: var(--border); transition: width 0.25s, background 0.25s; }
+    .pdot.on { width: 20px; background: var(--accent); }
+    .pedestal {
+      position: absolute; left: 50%; bottom: 64px; width: 560px; height: 80px;
+      transform: translateX(-50%); border-radius: 50%;
+      background: radial-gradient(ellipse at center, var(--accent-soft) 0%, transparent 72%);
+      pointer-events: none;
+    }
+    .arc { position: absolute; inset: 0; perspective: 800px; perspective-origin: 50% 50%; }
+    .p-card {
+      position: absolute; left: 50%; top: 51%;
+      width: 240px; height: 270px; margin-left: -120px; margin-top: -135px;
+      border-radius: 15px; overflow: hidden; background: var(--surface);
+      border: 1.5px solid var(--border); box-shadow: 0 14px 36px rgba(0,0,0,0.36);
+      display: flex; flex-direction: column;
+    }
+    .p-card.center {
+      border-color: var(--accent-bright);
+      box-shadow: 0 20px 50px rgba(0,0,0,0.5), 0 0 22px var(--accent-glow);
+    }
+    .p-media { flex: 1; position: relative; display: flex; align-items: center; justify-content: center; }
+    .p-badge {
+      position: absolute; top: 11px; left: 12px; padding: 3px 8px; border-radius: 999px;
+      background: rgba(11,14,20,0.72); border: 1px solid rgba(255,255,255,0.16);
+      font-size: 7.5px; font-weight: 800; letter-spacing: 0.12em; color: var(--accent-bright);
+    }
+    .p-foot {
+      padding: 13px 15px 14px; background: var(--surface); border-top: 1px solid var(--border);
+      display: flex; justify-content: space-between; align-items: flex-end;
+    }
+    .p-name { font-size: 15px; font-weight: 900; color: var(--text); }
+    .p-spec { font-size: 9px; color: var(--text-2); margin-top: 3px; font-weight: 600; }
+    .p-price { font-size: 13px; font-weight: 900; color: var(--accent-bright); }
+    .bottom-pill {
+      position: absolute; left: 50%; bottom: 22px; transform: translateX(-50%); z-index: 50;
+      padding: 7px 18px; border-radius: 999px;
+      background: var(--surface); border: 1px solid var(--border-strong);
+      display: inline-flex; align-items: center; gap: 10px; white-space: nowrap;
+      font-size: 11px; color: var(--text);
+    }
+  </style>
+</head>
+<body>
+  <div id="viewport">
+    <div id="stage">
+      <div class="hdr">
+        <div>
+          <div class="eyebrow mono">FLAGSHIP LINEUP · 3D SHOWCASE</div>
+          <div class="headline">新一代全场景消费硬件矩阵</div>
+        </div>
+        <div class="dots"><span class="pdot on" id="d0"></span><span class="pdot" id="d1"></span><span class="pdot" id="d2"></span></div>
+      </div>
+      <div class="pedestal"></div>
+      <div class="arc" id="arc"></div>
+      <div class="bottom-pill" id="bp"></div>
+    </div>
+  </div>
+  <script src="../_lib/skins.js"></script>
+  <script src="../_lib/demo-shell.js"></script>
+  <script>
+    const ITEMS = [
+      { badge: "AUDIO", name: "Studio Air Pro", spec: "空间音频 · 42h 续航", price: "$349", g1: "#1F2430", g2: "#11141C",
+        svg: `<path d="M 66 132 A 74 74 0 0 1 214 132" fill="none" stroke="#E2E8F0" stroke-width="14" stroke-linecap="round"/><rect x="46" y="116" width="38" height="72" rx="18" fill="#1E293B" stroke="var(--accent-bright)" stroke-width="3"/><rect x="196" y="116" width="38" height="72" rx="18" fill="#1E293B" stroke="var(--accent-bright)" stroke-width="3"/>` },
+      { badge: "WEARABLE", name: "Chrono Watch X", spec: "蓝宝石镜面 · 双频定位", price: "$499", g1: "#231F2D", g2: "#12101A",
+        svg: `<rect x="112" y="14" width="56" height="192" rx="14" fill="#334155"/><rect x="86" y="54" width="108" height="112" rx="28" fill="#0F172A" stroke="#E2E8F0" stroke-width="4"/><circle cx="140" cy="110" r="34" fill="none" stroke="var(--accent-bright)" stroke-width="5" stroke-dasharray="165 55"/><line x1="140" y1="110" x2="140" y2="86" stroke="#F8FAFC" stroke-width="4" stroke-linecap="round"/><line x1="140" y1="110" x2="160" y2="118" stroke="var(--accent)" stroke-width="3.5" stroke-linecap="round"/>` },
+      { badge: "CAMERA", name: "Optic Compact M1", spec: "全画幅传感器 · 4K120", price: "$1,899", g1: "#1B272B", g2: "#0D1418",
+        svg: `<rect x="44" y="62" width="192" height="114" rx="18" fill="#1E293B" stroke="#CBD5E1" stroke-width="3"/><rect x="66" y="46" width="44" height="18" rx="5" fill="#94A3B8"/><circle cx="146" cy="119" r="44" fill="#0B0F19" stroke="#E2E8F0" stroke-width="4"/><circle cx="146" cy="119" r="26" fill="none" stroke="var(--accent-bright)" stroke-width="3.5"/><circle cx="136" cy="109" r="6" fill="rgba(255,255,255,0.5)"/><circle cx="208" cy="86" r="6" fill="var(--accent)"/>` },
+      { badge: "COMPUTE", name: "Feather Book 14", spec: "CNC 阳极铝 · 1.18 kg", price: "$1,299", g1: "#29231E", g2: "#14110E",
+        svg: `<rect x="50" y="42" width="180" height="116" rx="12" fill="#0F172A" stroke="#CBD5E1" stroke-width="3.5"/><rect x="64" y="56" width="152" height="88" rx="6" fill="var(--accent-soft)"/><path d="M 28 164 L 252 164 L 238 178 L 42 178 Z" fill="#CBD5E1"/>` },
+      { badge: "MOBILE", name: "Horizon Fold", spec: "超薄铰链 · 6.9 英寸屏", price: "$1,099", g1: "#1E2634", g2: "#0F131C",
+        svg: `<rect x="66" y="34" width="72" height="152" rx="14" fill="#1E293B" stroke="#E2E8F0" stroke-width="3"/><rect x="142" y="34" width="72" height="152" rx="14" fill="#0F172A" stroke="var(--accent-bright)" stroke-width="3"/><line x1="140" y1="42" x2="140" y2="178" stroke="#94A3B8" stroke-width="2"/>` },
+    ];
+    const arc = document.getElementById("arc");
+    const bp = document.getElementById("bp");
+    const dots = [0,1,2].map((i) => document.getElementById("d"+i));
+    const cards = ITEMS.map((it) => {
+      const el = document.createElement("div");
+      el.className = "p-card";
+      el.innerHTML = `
+        <div class="p-media" style="background:radial-gradient(circle at 50% 34%, ${it.g1}, ${it.g2} 80%);">
+          <svg viewBox="0 0 280 220" style="width:74%;height:74%;">${it.svg}</svg>
+          <span class="p-badge mono">${it.badge}</span>
+        </div>
+        <div class="p-foot">
+          <div><div class="p-name">${it.name}</div><div class="p-spec">${it.spec}</div></div>
+          <div class="p-price mono">${it.price}</div>
+        </div>`;
+      arc.appendChild(el);
+      return el;
+    });
+    const stepCurve = DemoShell.cubicBezier(0.22, 1, 0.36, 1);
+
+    DemoShell.register({
+      durationSec: 5.2,
+      render(t) {
+        const f = t * 30;
+        const s1 = stepCurve(DemoShell.clamp((f - 33) / 24, 0, 1));
+        const s2 = stepCurve(DemoShell.clamp((f - 87) / 26, 0, 1));
+        const af = s1 + s2;
+        const ar = Math.round(af);
+        dots.forEach((d, i) => d.classList.toggle("on", i === ar));
+        const cur = ITEMS[ar] || ITEMS[0];
+        bp.innerHTML = `<span class="mono" style="font-size:9px;font-weight:800;color:var(--accent-bright);">0${ar+1} · ${cur.badge}</span><strong>${cur.name}</strong><span style="color:var(--text-2);">${cur.spec}</span>`;
+
+        cards.forEach((el, idx) => {
+          let rel = idx - af;
+          if (rel > 2.5) rel -= ITEMS.length;
+          if (rel < -2.5) rel += ITEMS.length;
+          const deg = rel * 34;
+          const rad = (deg * Math.PI) / 180;
+          const x = Math.sin(rad) * 420;
+          const z = (Math.cos(rad) - 1) * 420;
+          const dist = Math.abs(rel);
+          const sc = 1.06 - DemoShell.clamp(dist / 1.5, 0, 1) * 0.24;
+          const br = 1.02 - DemoShell.clamp(dist / 1.4, 0, 1) * 0.5;
+          const bl = DemoShell.clamp((dist - 0.25) / 1.35, 0, 1) * 2.2;
+          const op = 1 - DemoShell.clamp((dist - 1.5) / 0.9, 0, 1) * 0.8;
+          el.style.zIndex = String(Math.round(100 - dist * 30));
+          el.classList.toggle("center", dist < 0.35);
+          el.style.transform = `translate3d(${x.toFixed(1)}px, 0px, ${z.toFixed(1)}px) rotateY(${(-deg * 0.72).toFixed(1)}deg) scale(${sc.toFixed(3)})`;
+          el.style.opacity = op.toFixed(2);
+          el.style.filter = `brightness(${br.toFixed(2)})${bl > 0.1 ? ` blur(${bl.toFixed(1)}px)` : ""}`;
+        });
+      },
+    });
+  </script>
+</body>
+</html>

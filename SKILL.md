@@ -23,7 +23,9 @@ description: 个人专属口播与产品展示动效技能库（配方卡 + 自�
 4. **如果库里没有想要的效果（原语自主创招 → 择优入库）**：
    - 不要硬凑不匹配的卡，也不要退化成生硬的匀速淡入 PPT 动画；
    - 先读 `references/motion-primitives.md`（五大运动公理 + 24 个正交原语 + 4 步合成公式），仅用 `react` + `remotion` + `skins.ts` 现场组合创作高质感原创动效；
-   - 若该原创动效跨项目复用价值高，运行 `npm run new-card <slug> "<中文标题>" "<类别>"` 脚手架，按 `references/demo-spec.md` 补全三件套并执行 `npm run build && npm run typecheck` 收编入库。
+   - 若该原创动效跨项目复用价值高，运行 `npm run new-card <slug> "<中文标题>" "<类别>" "[项目名]"` 脚手架，按 `references/demo-spec.md` 补全三件套并执行 `npm run build && npm run typecheck` 收编入库。
+5. **跨题材通用示范，不局限于单一行业**：
+   - 新增通用动效卡的默认 `CONFIG` 与 Demo 视觉须覆盖多元商业题材（消费电子、AI/SaaS 产品、财经研报、建筑与时尚杂志、汽车出行、生活方式等），**严禁把通用卡全部写成激光/单一工业主题**；通用新卡默认归入 `项目: 通用商业`，并先在本地画廊预览经用户审核后再推送 GitHub。
 
 ## 与「视频工作流」协同
 

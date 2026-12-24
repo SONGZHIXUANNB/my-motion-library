@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <title>叙事折线生长与拐点揭秘 · story-line-chart-draw</title>
+  <link rel="stylesheet" href="../_lib/demo-shell.css" />
+  <style>
+    .wrap {
+      position: absolute; inset: 30px 52px 28px;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 16px;
+    }
+    .hdr { display: flex; justify-content: space-between; align-items: flex-start; }
+    .eb { font-size: 9.5px; font-weight: 800; letter-spacing: 0.14em; color: var(--accent-bright); margin-bottom: 5px; }
+    .ttl { font-size: 27px; font-weight: 900; color: var(--text); letter-spacing: -0.025em; }
+    .kpi {
+      text-align: right; padding: 9px 16px; border-radius: 11px;
+      background: var(--surface); border: 1px solid var(--border);
+    }
+    .kpi.lit { border-color: var(--accent-bright); box-shadow: 0 10px 26px rgba(0,0,0,0.3), 0 0 18px var(--accent-glow); }
+    .kpi-v { font-size: 36px; font-weight: 900; line-height: 1; color: var(--accent-bright); }
+    .kpi-l { font-size: 9.5px; font-weight: 700; color: var(--text-2); margin-top: 4px; }
+    .chart-card {
+      flex: 1; border-radius: 14px; background: var(--surface); border: 1px solid var(--border);
+      padding: 16px 12px 12px; box-shadow: 0 14px 36px rgba(0,0,0,0.24);
+    }
+  </style>
+</head>
+<body>
+  <div id="viewport">
+    <div id="stage">
+      <div class="wrap">
+        <div class="hdr" id="hdr">
+          <div>
+            <div class="eb mono">MARKET INTELLIGENCE · GROWTH TRAJECTORY</div>
+            <div class="ttl">AI 原生工具企业渗透率拐点</div>
+          </div>
+          <div class="kpi" id="kpi">
+            <div class="kpi-v mono" id="kpiVal">+0%</div>
+            <div class="kpi-l">两年累计复合增幅</div>
+          </div>
+        </div>
+        <div class="chart-card">
+          <svg viewBox="0 0 1680 560" style="width:100%;height:100%;overflow:visible;">
+            <defs>
+              <linearGradient id="ag" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="var(--accent)" stop-opacity="0.34"/>
+                <stop offset="100%" stop-color="var(--accent)" stop-opacity="0.01"/>
+              </linearGradient>
+              <clipPath id="rc"><rect id="clipRect" x="0" y="0" width="60" height="560"/></clipPath>
+            </defs>
+            <g id="grids">
+              <line x1="60" y1="90" x2="1620" y2="90" stroke="var(--border)" stroke-width="1.5" stroke-dasharray="6 8"/>
+              <line x1="60" y1="200" x2="1620" y2="200" stroke="var(--border)" stroke-width="1.5" stroke-dasharray="6 8"/>
+              <line x1="60" y1="310" x2="1620" y2="310" stroke="var(--border)" stroke-width="1.5" stroke-dasharray="6 8"/>
+              <line x1="60" y1="420" x2="1620" y2="420" stroke="var(--border)" stroke-width="1.5" stroke-dasharray="6 8"/>
+              <line x1="60" y1="510" x2="1620" y2="510" stroke="var(--border-strong)" stroke-width="2"/>
+            </g>
+            <g clip-path="url(#rc)">
+              <path id="areaPath" fill="url(#ag)"/>
+              <path id="linePath" fill="none" stroke="var(--accent-bright)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+            </g>
+            <g id="mile" opacity="0">
+              <line x1="840" y1="354" x2="840" y2="510" stroke="var(--accent)" stroke-width="2.5" stroke-dasharray="7 6"/>
+              <circle cx="840" cy="354" r="11" fill="var(--surface)" stroke="var(--accent-bright)" stroke-width="4.5"/>
+              <g id="mileBox">
+                <rect x="688" y="226" width="304" height="72" rx="14" fill="var(--surface-2)" stroke="var(--border-strong)" stroke-width="2"/>
+                <text x="840" y="256" text-anchor="middle" fill="var(--accent-bright)" font-size="16" font-weight="800" class="mono">Q2 2025 · 关键拐点突破</text>
+                <text x="840" y="284" text-anchor="middle" fill="var(--text)" font-size="24" font-weight="900" class="mono">48.6%</text>
+              </g>
+            </g>
+            <g id="beacon">
+              <circle id="bHalo" cx="60" cy="470" r="22" fill="var(--accent-glow)" opacity="0.48"/>
+              <circle id="bDot" cx="60" cy="470" r="9" fill="var(--accent-bright)" stroke="#FFFFFF" stroke-width="3"/>
+            </g>
+            <g id="peak" opacity="0" transform="translate(1510, 24)">
+              <rect x="-78" y="-22" width="156" height="44" rx="22" fill="var(--accent)"/>
+              <text x="0" y="7" text-anchor="middle" fill="var(--accent-ink)" font-size="20" font-weight="900" class="mono">PEAK +312%</text>
+            </g>
+            <g class="mono" font-size="18" font-weight="700" fill="var(--muted)" id="xlabels">
+              <text x="60" y="546" text-anchor="middle">2023</text>
+              <text x="320" y="546" text-anchor="middle">2024 H1</text>
+              <text x="580" y="546" text-anchor="middle">2024 H2</text>
+              <text x="840" y="546" text-anchor="middle" id="xl3">2025 Q2</text>
+              <text x="1100" y="546" text-anchor="middle">2025 Q4</text>
+              <text x="1360" y="546" text-anchor="middle">2026 Q2</text>
+              <text x="1620" y="546" text-anchor="middle">2026 Q4</text>
+            </g>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="../_lib/skins.js"></script>
+  <script src="../_lib/demo-shell.js"></script>
+  <script>
+    const PTS = [[60,470],[320,452],[580,424],[840,354],[1100,232],[1360,134],[1620,68]];
+    function sampleX(tx) {
+      for (let i = 0; i < PTS.length - 1; i++) {
+        const [x0, y0] = PTS[i], [x1, y1] = PTS[i+1];
+        if (tx <= x1 || i === PTS.length - 2) {
+          const u = DemoShell.clamp((tx - x0) / (x1 - x0), 0, 1);
+          const s = u * u * (3 - 2 * u);
+          return { x: tx, y: y0 + (y1 - y0) * s };
+        }
+      }
+      return { x: 1620, y: 68 };
+    }
+    let ld = "";
+    for (let i = 0; i <= 120; i++) {
+      const pt = sampleX(60 + (1560 * i) / 120);
+      ld += `${i === 0 ? "M" : "L"} ${pt.x.toFixed(1)} ${pt.y.toFixed(1)} `;
+    }
+    document.getElementById("linePath").setAttribute("d", ld);
+    document.getElementById("areaPath").setAttribute("d", ld + "L 1620 510 L 60 510 Z");
+
+    const clipRect = document.getElementById("clipRect");
+    const bHalo = document.getElementById("bHalo");
+    const bDot = document.getElementById("bDot");
+    const mile = document.getElementById("mile");
+    const mileBox = document.getElementById("mileBox");
+    const peak = document.getElementById("peak");
+    const kpi = document.getElementById("kpi");
+    const kpiVal = document.getElementById("kpiVal");
+    const hdr = document.getElementById("hdr");
+    const xl3 = document.getElementById("xl3");
+
+    DemoShell.register({
+      durationSec: 4.8,
+      render(t) {
+        const f = t * 30;
+        hdr.style.opacity = DemoShell.easeOut(DemoShell.clamp(f / 14, 0, 1)).toFixed(2);
+        const sA = DemoShell.easeInOut(DemoShell.clamp((f - 12) / 48, 0, 1)) * 0.5;
+        const sB = DemoShell.easeOut(DemoShell.clamp((f - 62) / 40, 0, 1)) * 0.5;
+        const p = sA + sB;
+        const hx = 60 + 1560 * p;
+        const pt = sampleX(hx);
+
+        clipRect.setAttribute("width", hx.toFixed(1));
+        bHalo.setAttribute("cx", pt.x.toFixed(1)); bHalo.setAttribute("cy", pt.y.toFixed(1));
+        bDot.setAttribute("cx", pt.x.toFixed(1)); bDot.setAttribute("cy", pt.y.toFixed(1));
+
+        kpiVal.textContent = `+${Math.round(312 * p)}%`;
+        kpi.classList.toggle("lit", p > 0.95);
+
+        const mp = DemoShell.spring(t, 56 / 30, 0.52);
+        mile.setAttribute("opacity", DemoShell.clamp(mp, 0, 1).toFixed(2));
+        mileBox.setAttribute("transform", `translate(0, ${((1 - mp) * 18).toFixed(1)})`);
+        xl3.setAttribute("fill", mp > 0.3 ? "var(--accent-bright)" : "var(--muted)");
+
+        const pp = DemoShell.spring(t, 98 / 30, 0.45);
+        peak.setAttribute("opacity", DemoShell.clamp(pp, 0, 1).toFixed(2));
+      },
+    });
+  </script>
+</body>
+</html>

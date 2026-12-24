@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <title>垂直动态模糊滚轮金句 · vertical-word-roll-hero</title>
+  <link rel="stylesheet" href="../_lib/demo-shell.css" />
+  <style>
+    .center-col {
+      position: absolute; inset: 0;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px;
+    }
+    .eyebrow { font-size: 10.5px; font-weight: 800; letter-spacing: 0.18em; color: var(--accent-bright); }
+    .row { display: flex; align-items: center; gap: 16px; }
+    .prefix { font-size: 48px; font-weight: 900; letter-spacing: -0.025em; color: var(--text); white-space: nowrap; }
+    .slot {
+      position: relative; height: 74px; min-width: 196px; padding: 0 22px;
+      border-radius: 15px; overflow: hidden;
+      background: var(--surface); border: 2px solid var(--border-strong);
+      box-shadow: 0 12px 30px rgba(0,0,0,0.34);
+    }
+    .slot.locked {
+      background: var(--accent); border-color: var(--accent-bright);
+      box-shadow: 0 14px 36px rgba(0,0,0,0.42), 0 0 26px var(--accent-glow);
+    }
+    .ribbon { will-change: transform, filter; }
+    .w-item {
+      height: 74px; display: flex; align-items: center; justify-content: center;
+      font-size: 46px; font-weight: 900; color: var(--accent-bright); white-space: nowrap;
+    }
+    .slot.locked .w-item.last { color: var(--accent-ink); }
+    .slot-shade {
+      position: absolute; inset: 0; pointer-events: none;
+      background: linear-gradient(to bottom, rgba(0,0,0,0.22) 0%, transparent 24%, transparent 76%, rgba(0,0,0,0.22) 100%);
+    }
+    .dots { display: flex; gap: 6px; }
+    .dot { width: 6px; height: 5px; border-radius: 99px; background: var(--border); transition: width 0.2s, background 0.2s; }
+    .dot.on { width: 22px; background: var(--accent); }
+    .subline { font-size: 14px; font-weight: 600; color: var(--text-2); opacity: 0; }
+  </style>
+</head>
+<body>
+  <div id="viewport">
+    <div id="stage">
+      <div class="center-col">
+        <div class="eyebrow mono" id="eb">NEXT-GEN CREATIVE WORKFLOW</div>
+        <div class="row" id="row">
+          <div class="prefix">让每一次表达自带</div>
+          <div class="slot" id="slot">
+            <div class="ribbon" id="ribbon">
+              <div class="w-item">清晰度</div>
+              <div class="w-item">节奏感</div>
+              <div class="w-item">辨识度</div>
+              <div class="w-item last">电影感</div>
+            </div>
+            <div class="slot-shade"></div>
+          </div>
+        </div>
+        <div class="dots" id="dots">
+          <span class="dot on"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span>
+        </div>
+        <div class="subline" id="sub">从品牌发布会到深度科普 · 一句话锁死观众注意力</div>
+      </div>
+    </div>
+  </div>
+  <script src="../_lib/skins.js"></script>
+  <script src="../_lib/demo-shell.js"></script>
+  <script>
+    const eb = document.getElementById("eb");
+    const row = document.getElementById("row");
+    const slot = document.getElementById("slot");
+    const ribbon = document.getElementById("ribbon");
+    const sub = document.getElementById("sub");
+    const dots = [...document.querySelectorAll(".dot")];
+
+    const c1 = DemoShell.cubicBezier(0.55, 0, 0.25, 1);
+    const c2 = DemoShell.cubicBezier(0.45, 0, 0.2, 1);
+    const c3 = DemoShell.cubicBezier(0.22, 1.14, 0.36, 1);
+
+    function rollAt(f) {
+      if (f < 18) return 0;
+      const s1 = c1(DemoShell.clamp((f - 18) / 12, 0, 1));
+      const s2 = c2(DemoShell.clamp((f - 38) / 15, 0, 1));
+      const s3 = c3(DemoShell.clamp((f - 62) / 22, 0, 1));
+      return Math.min(3.14, s1 + s2 + s3);
+    }
+
+    DemoShell.register({
+      durationSec: 4.2,
+      render(t) {
+        const f = t * 30;
+        const en = DemoShell.easeOut(DemoShell.clamp(f / 14, 0, 1));
+        eb.style.opacity = en.toFixed(2);
+        eb.style.transform = `translateY(${(8 * (1 - en)).toFixed(1)}px)`;
+        row.style.opacity = en.toFixed(2);
+        row.style.transform = `translateY(${(12 * (1 - en)).toFixed(1)}px)`;
+
+        const pos = rollAt(f);
+        const prev = rollAt(Math.max(0, f - 1));
+        const vel = Math.abs(pos - prev);
+        const blur = Math.min(5, vel * 30);
+        const sy = 1 + Math.min(0.18, vel * 0.9);
+        const lock = DemoShell.easeOut(DemoShell.clamp((f - 78) / 12, 0, 1));
+
+        slot.classList.toggle("locked", lock > 0.5);
+        slot.style.transform = `scale(${(1 + 0.04 * Math.sin(lock * Math.PI)).toFixed(3)})`;
+        ribbon.style.transform = `translateY(${(-pos * 74).toFixed(1)}px) scaleY(${sy.toFixed(3)})`;
+        ribbon.style.filter = blur > 0.15 ? `blur(${blur.toFixed(1)}px)` : "none";
+
+        const cur = Math.min(3, Math.round(pos));
+        dots.forEach((d, i) => d.classList.toggle("on", i === cur));
+
+        const so = DemoShell.clamp((f - 84) / 14, 0, 1);
+        sub.style.opacity = so.toFixed(2);
+        sub.style.transform = `translateY(${(8 * (1 - so)).toFixed(1)}px)`;
+      },
+    });
+  </script>
+</body>
+</html>
