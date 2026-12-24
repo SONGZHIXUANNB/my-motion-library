@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <title>星链知识网络脉冲图谱 · network-constellation-graph</title>
+  <link rel="stylesheet" href="../_lib/demo-shell.css" />
+  <style>
+    .wrap { position: absolute; inset: 28px 52px 26px; display: flex; flex-direction: column; justify-content: space-between; gap: 12px; }
+    .hdr { display: flex; justify-content: space-between; align-items: flex-start; }
+    .eb { font-size: 9.5px; font-weight: 800; letter-spacing: 0.16em; color: var(--accent-bright); margin-bottom: 4px; }
+    .ttl { font-size: 27px; font-weight: 900; color: var(--text); }
+    .stats {
+      display: flex; gap: 16px; padding: 8px 16px; border-radius: 10px;
+      background: var(--surface-glass); border: 1px solid var(--border-strong);
+    }
+    .sv { font-size: 19px; font-weight: 900; line-height: 1; color: var(--accent-bright); }
+    .sv.sec { color: var(--secondary); }
+    .sl { font-size: 8.5px; font-weight: 700; color: var(--text-2); margin-top: 3px; }
+    .canvas {
+      flex: 1; border-radius: 14px; background: var(--surface-glass);
+      border: 1px solid var(--border); overflow: hidden;
+    }
+  </style>
+</head>
+<body>
+  <div id="viewport">
+    <div id="stage">
+      <div class="wrap">
+        <div class="hdr" id="hdr">
+          <div>
+            <div class="eb mono">TOPOLOGY GRAPH · ECOSYSTEM NETWORK</div>
+            <div class="ttl">全球 AI 算力供应链：核心枢纽与生态网络</div>
+          </div>
+          <div class="stats">
+            <div><div class="sv mono" id="sN">0</div><div class="sl">活跃生态节点</div></div>
+            <div style="width:1px;background:var(--border);"></div>
+            <div><div class="sv sec mono" id="sL">0</div><div class="sl">实时协同关联</div></div>
+          </div>
+        </div>
+        <div class="canvas">
+          <svg id="svg" viewBox="0 0 1680 640" style="width:100%;height:100%;"></svg>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="../_lib/skins.js"></script>
+  <script src="../_lib/demo-shell.js"></script>
+  <script>
+    const HUB = { x: 840, y: 310 };
+    const SATS = [[360,140],[1290,130],[260,380],[1400,360],[500,520],[1160,510]];
+    const NAMES = ["晶圆代工","HBM 存储","高速互连","模型生态","云端集群","端侧终端"];
+    const CROSS = [[0,2],[1,3],[2,4],[3,5],[4,5],[0,1]];
+    const svg = document.getElementById("svg");
+    const NS = "http://www.w3.org/2000/svg";
+    const el = (tag, attrs) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); return e; };
+
+    const crossLines = CROSS.map(([a,b]) => {
+      const l = el("line", { x1: SATS[a][0], y1: SATS[a][1], x2: SATS[b][0], y2: SATS[b][1], stroke: "var(--border-strong)", "stroke-width": 2, "stroke-dasharray": "6 8", opacity: 0 });
+      svg.appendChild(l); return l;
+    });
+    const spokes = SATS.map(() => {
+      const l = el("line", { x1: HUB.x, y1: HUB.y, x2: HUB.x, y2: HUB.y, stroke: "var(--accent-bright)", "stroke-width": 3.5, opacity: 0 });
+      svg.appendChild(l); return l;
+    });
+    const pkts = SATS.map(() => {
+      const c = el("circle", { cx: HUB.x, cy: HUB.y, r: 6.5, fill: "var(--secondary)", opacity: 0 });
+      svg.appendChild(c); return c;
+    });
+    const satNodes = SATS.map(([sx, sy], i) => {
+      const g = el("g", { transform: `translate(${sx}, ${sy}) scale(0)`, opacity: 0 });
+      g.appendChild(el("circle", { r: 36, fill: "var(--surface-2)", stroke: "var(--secondary)", "stroke-width": 3 }));
+      g.appendChild(el("circle", { r: 12, fill: "var(--secondary)" }));
+      g.appendChild(el("rect", { x: -86, y: 46, width: 172, height: 44, rx: 12, fill: "var(--surface)", stroke: "var(--border-strong)", "stroke-width": 1.5 }));
+      const txt = el("text", { x: 0, y: 75, "text-anchor": "middle", fill: "var(--text)", "font-size": 22, "font-weight": 800 });
+      txt.textContent = NAMES[i];
+      g.appendChild(txt);
+      svg.appendChild(g); return g;
+    });
+    const hubG = el("g", { transform: `translate(${HUB.x}, ${HUB.y}) scale(0)` });
+    const hubHalo = el("circle", { r: 98, fill: "var(--accent-soft)", opacity: 0.55 });
+    hubG.appendChild(hubHalo);
+    hubG.appendChild(el("circle", { r: 68, fill: "var(--surface-2)", stroke: "var(--accent-bright)", "stroke-width": 5 }));
+    hubG.appendChild(el("circle", { r: 18, fill: "var(--accent-bright)" }));
+    hubG.appendChild(el("rect", { x: -112, y: 84, width: 224, height: 48, rx: 24, fill: "var(--accent)" }));
+    const hTxt = el("text", { x: 0, y: 116, "text-anchor": "middle", fill: "var(--accent-ink)", "font-size": 24, "font-weight": 900 });
+    hTxt.textContent = "核心算力底座";
+    hubG.appendChild(hTxt);
+    svg.appendChild(hubG);
+
+    const hdr = document.getElementById("hdr"), sN = document.getElementById("sN"), sL = document.getElementById("sL");
+
+    DemoShell.register({
+      durationSec: 4.8,
+      render(t) {
+        const f = t * 30;
+        hdr.style.opacity = DemoShell.easeOut(DemoShell.clamp(f / 14, 0, 1)).toFixed(2);
+        const hp = DemoShell.spring(t, 6 / 30, 0.52);
+        hubG.setAttribute("transform", `translate(${HUB.x}, ${HUB.y}) scale(${DemoShell.clamp(hp, 0, 1.05).toFixed(3)})`);
+        hubHalo.setAttribute("r", (98 * (1 + Math.sin(f * 0.12) * 0.06)).toFixed(1));
+
+        const cp = DemoShell.easeOut(DemoShell.clamp((f - 74) / 32, 0, 1));
+        crossLines.forEach(l => l.setAttribute("opacity", (cp * 0.6).toFixed(2)));
+
+        const cntP = DemoShell.easeOut(DemoShell.clamp((f - 20) / 88, 0, 1));
+        sN.textContent = Math.round(1480 * cntP).toLocaleString();
+        sL.textContent = Math.round(8620 * cntP).toLocaleString();
+
+        SATS.forEach(([sx, sy], i) => {
+          const p = DemoShell.easeOut(DemoShell.clamp((f - (20 + i * 8)) / 26, 0, 1));
+          spokes[i].setAttribute("x2", (HUB.x + (sx - HUB.x) * p).toFixed(1));
+          spokes[i].setAttribute("y2", (HUB.y + (sy - HUB.y) * p).toFixed(1));
+          spokes[i].setAttribute("opacity", (p * 0.85).toFixed(2));
+
+          const pktT = ((f - 20 - i * 8) % 45) / 45;
+          if (p > 0.95 && pktT >= 0) {
+            pkts[i].setAttribute("cx", (HUB.x + (sx - HUB.x) * pktT).toFixed(1));
+            pkts[i].setAttribute("cy", (HUB.y + (sy - HUB.y) * pktT).toFixed(1));
+            pkts[i].setAttribute("opacity", Math.sin(pktT * Math.PI).toFixed(2));
+          } else {
+            pkts[i].setAttribute("opacity", "0");
+          }
+
+          const np = DemoShell.spring(t, (38 + i * 8) / 30, 0.45);
+          satNodes[i].setAttribute("transform", `translate(${sx}, ${sy}) scale(${DemoShell.clamp(np, 0, 1.05).toFixed(3)})`);
+          satNodes[i].setAttribute("opacity", DemoShell.clamp(np, 0, 1).toFixed(2));
+        });
+      },
+    });
+  </script>
+</body>
+</html>

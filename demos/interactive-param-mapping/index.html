@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <title>交互参数映射联动台 · interactive-param-mapping</title>
+  <link rel="stylesheet" href="../_lib/demo-shell.css" />
+  <style>
+    .wrap { position: absolute; inset: 28px 50px 28px; display: flex; flex-direction: column; }
+    .eb { font-size: 9.5px; font-weight: 800; letter-spacing: 0.16em; color: var(--accent-bright); margin-bottom: 4px; }
+    .ttl { font-size: 27px; font-weight: 900; color: var(--text); margin-bottom: 16px; }
+    .row { flex: 1; display: flex; gap: 20px; align-items: stretch; perspective: 700px; }
+    .deck {
+      flex: 0 0 300px; padding: 16px 18px; border-radius: 14px;
+      background: var(--surface-glass); border: 1px solid var(--border-strong);
+      display: flex; flex-direction: column; justify-content: space-between;
+      box-shadow: 0 12px 28px rgba(0,0,0,0.3);
+    }
+    .view {
+      flex: 1; padding: 16px 20px; border-radius: 14px;
+      background: var(--surface-glass); border: 1.5px solid var(--border);
+      display: flex; flex-direction: column; justify-content: space-between;
+      box-shadow: 0 12px 28px rgba(0,0,0,0.3); position: relative;
+    }
+    .view.lit { background: var(--surface-2); border-color: var(--accent-bright); box-shadow: 0 16px 36px rgba(0,0,0,0.4), 0 0 22px var(--accent-glow); }
+    .klabel { font-size: 9.5px; font-weight: 900; color: var(--accent-bright); }
+    .vhead { display: flex; justify-content: space-between; align-items: center; }
+    .vtag { font-size: 9.5px; font-weight: 900; color: var(--secondary); }
+    .fnum { font-size: 10px; font-weight: 900; color: var(--accent-bright); padding: 3px 8px; border-radius: 6px; background: var(--accent-soft); }
+    .srow { margin-top: 8px; }
+    .shead { display: flex; justify-content: space-between; font-size: 10px; font-weight: 700; color: var(--text-2); margin-bottom: 4px; }
+    .shead b { color: var(--accent-bright); }
+    .strack { height: 6px; border-radius: 999px; background: var(--grid); position: relative; border: 1px solid var(--border); }
+    .sfill { height: 100%; border-radius: 999px; background: var(--accent-bright); }
+    .sthumb { position: absolute; top: 50%; transform: translate(-50%, -50%); width: 12px; height: 12px; border-radius: 999px; background: #fff; border: 2.5px solid var(--accent); }
+    .link { display: flex; align-items: center; width: 22px; }
+    .link-bar { width: 22px; height: 2.5px; border-radius: 4px; background: linear-gradient(90deg, var(--accent), var(--secondary)); }
+    .lens { flex: 1; display: flex; align-items: center; justify-content: center; position: relative; }
+    .lock {
+      position: absolute; bottom: 4px; padding: 5px 12px; border-radius: 999px;
+      background: var(--accent); color: var(--accent-ink); font-size: 10px; font-weight: 900; opacity: 0;
+    }
+    .hist { display: flex; align-items: flex-end; gap: 4px; height: 64px; padding-top: 8px; border-top: 1px solid var(--border); }
+    .hbar { flex: 1; border-radius: 3px 3px 1px 1px; background: var(--secondary); }
+  </style>
+</head>
+<body>
+  <div id="viewport">
+    <div id="stage">
+      <div class="wrap">
+        <div id="hdr">
+          <div class="eb mono">INTERACTIVE MAPPING · LIVE CONTROL</div>
+          <div class="ttl">动一个参数，画面如何毫秒级联动响应</div>
+        </div>
+        <div class="row">
+          <div class="deck" id="deck">
+            <div class="klabel mono">主控增益 · EXPOSURE</div>
+            <div style="display:flex;justify-content:center;">
+              <svg viewBox="0 0 280 280" style="width:130px;height:130px;">
+                <circle cx="140" cy="140" r="112" fill="none" stroke="var(--border)" stroke-width="10" stroke-dasharray="528 704" transform="rotate(135 140 140)" stroke-linecap="round"/>
+                <circle id="kArc" cx="140" cy="140" r="112" fill="none" stroke="var(--accent-bright)" stroke-width="10" stroke-dasharray="100 704" transform="rotate(135 140 140)" stroke-linecap="round"/>
+                <circle cx="140" cy="140" r="82" fill="var(--surface-2)" stroke="var(--border-strong)" stroke-width="2.5"/>
+                <g id="kPtr"><line x1="140" y1="74" x2="140" y2="108" stroke="var(--accent-bright)" stroke-width="7" stroke-linecap="round"/><circle cx="140" cy="74" r="6" fill="#fff"/></g>
+                <text id="kTxt" x="140" y="152" text-anchor="middle" fill="var(--text)" font-size="36" font-weight="900" class="mono">18%</text>
+              </svg>
+            </div>
+            <div>
+              <div class="srow">
+                <div class="shead"><span>景深虚化</span><b class="mono" id="sAVal">f/6.8</b></div>
+                <div class="strack"><div class="sfill" id="sAFill"></div><div class="sthumb" id="sAThumb"></div></div>
+              </div>
+              <div class="srow">
+                <div class="shead"><span>色彩暖度</span><b class="mono" id="sBVal">4068K</b></div>
+                <div class="strack"><div class="sfill" id="sBFill"></div><div class="sthumb" id="sBThumb"></div></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="link"><div class="link-bar"></div></div>
+
+          <div class="view" id="view">
+            <div class="vhead">
+              <span class="vtag mono">LIVE VIEWFINDER · 实时映射输出</span>
+              <span class="fnum mono" id="fnum">FRAME #053</span>
+            </div>
+            <div class="lens">
+              <svg viewBox="0 0 420 260" style="width:210px;height:130px;">
+                <circle id="cOuter" cx="210" cy="130" r="72" fill="var(--accent-soft)" stroke="var(--accent-bright)" stroke-width="3" opacity="0.65"/>
+                <circle id="cMid" cx="210" cy="130" r="46" fill="none" stroke="var(--secondary)" stroke-width="2.5" stroke-dasharray="10 8"/>
+                <circle id="cCore" cx="210" cy="130" r="26" fill="var(--accent)" opacity="0.9"/>
+                <line x1="120" y1="130" x2="300" y2="130" stroke="var(--border-strong)" stroke-width="1.5"/>
+                <line x1="210" y1="45" x2="210" y2="215" stroke="var(--border-strong)" stroke-width="1.5"/>
+              </svg>
+              <div class="lock" id="lock">✓ 黄金映射区间已锁定</div>
+            </div>
+            <div class="hist" id="hist"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="../_lib/skins.js"></script>
+  <script src="../_lib/demo-shell.js"></script>
+  <script>
+    const histEl = document.getElementById("hist");
+    const hbars = [];
+    for (let i = 0; i < 18; i++) {
+      const b = document.createElement("div");
+      b.className = "hbar";
+      b.style.background = i > 10 ? "var(--accent-bright)" : "var(--secondary)";
+      histEl.appendChild(b);
+      hbars.push(b);
+    }
+    const hdr = document.getElementById("hdr"), deck = document.getElementById("deck"), view = document.getElementById("view");
+    const kArc = document.getElementById("kArc"), kPtr = document.getElementById("kPtr"), kTxt = document.getElementById("kTxt");
+    const sAVal = document.getElementById("sAVal"), sAFill = document.getElementById("sAFill"), sAThumb = document.getElementById("sAThumb");
+    const sBVal = document.getElementById("sBVal"), sBFill = document.getElementById("sBFill"), sBThumb = document.getElementById("sBThumb");
+    const fnum = document.getElementById("fnum"), cOuter = document.getElementById("cOuter"), cMid = document.getElementById("cMid"), cCore = document.getElementById("cCore"), lock = document.getElementById("lock");
+
+    DemoShell.register({
+      durationSec: 4.8,
+      render(t) {
+        const f = t * 30;
+        hdr.style.opacity = DemoShell.easeOut(DemoShell.clamp(f / 14, 0, 1)).toFixed(2);
+        const pIn = DemoShell.spring(t, 6 / 30, 0.55);
+        deck.style.opacity = view.style.opacity = DemoShell.clamp(pIn, 0, 1).toFixed(2);
+        deck.style.transform = `rotateY(4deg) translateY(${((1 - pIn) * 14).toFixed(1)}px)`;
+        view.style.transform = `rotateY(-4deg) translateY(${((1 - pIn) * 14).toFixed(1)}px)`;
+
+        const p1 = 0.18 + DemoShell.easeInOut(DemoShell.clamp((f - 16) / 44, 0, 1)) * 0.38;
+        const p2 = DemoShell.easeOut(DemoShell.clamp((f - 64) / 44, 0, 1)) * 0.32;
+        const v = p1 + p2;
+
+        kArc.setAttribute("stroke-dasharray", `${(v * 528).toFixed(1)} 704`);
+        kPtr.setAttribute("transform", `rotate(${(-135 + v * 270).toFixed(1)} 140 140)`);
+        kTxt.textContent = `${Math.round(v * 100)}%`;
+
+        const pA = v * 100, pB = (0.2 + v * 0.72) * 100;
+        sAVal.textContent = `f/${(1.4 + (1 - v) * 6.6).toFixed(1)}`;
+        sAFill.style.width = sAThumb.style.left = `${pA.toFixed(1)}%`;
+        sBVal.textContent = `${Math.round(3600 + v * 2600)}K`;
+        sBFill.style.width = sBThumb.style.left = `${pB.toFixed(1)}%`;
+
+        fnum.textContent = `FRAME #${String(Math.round(1 + v * 289)).padStart(3, "0")}`;
+        cOuter.setAttribute("r", (54 + v * 58).toFixed(1));
+        cMid.setAttribute("r", (34 + v * 38).toFixed(1));
+        cMid.setAttribute("transform", `rotate(${(v * 160).toFixed(1)} 210 130)`);
+        cCore.setAttribute("r", (18 + v * 20).toFixed(1));
+
+        const center = 4 + v * 10;
+        hbars.forEach((b, i) => {
+          const d = Math.abs(i - center);
+          const h = Math.max(8, Math.round(56 * Math.exp(-(d * d) / 14) + Math.sin(i * 1.4 + v * 6) * 7));
+          b.style.height = `${h}px`;
+          b.style.opacity = (0.45 + (h / 64) * 0.55).toFixed(2);
+        });
+
+        const lp = DemoShell.spring(t, 108 / 30, 0.45);
+        view.classList.toggle("lit", f >= 108);
+        lock.style.opacity = DemoShell.clamp(lp, 0, 1).toFixed(2);
+        lock.style.transform = `scale(${DemoShell.clamp(lp, 0.6, 1.04).toFixed(3)})`;
+      },
+    });
+  </script>
+</body>
+</html>

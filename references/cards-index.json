@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-24T03:55:06.691Z",
+  "generatedAt": "2026-12-24T07:42:57.351Z",
   "latestDate": "2026-12-24",
-  "count": 31,
+  "count": 37,
   "projects": [
     "通用商业",
     "视频工作流"
@@ -13,6 +13,150 @@
     "royal-blue"
   ],
   "cards": [
+    {
+      "slug": "network-constellation-graph",
+      "title": "星链知识网络脉冲图谱",
+      "project": "通用商业",
+      "category": "数据信息图",
+      "input": "文",
+      "semantics": [
+        "网络连接",
+        "生态关联",
+        "知识图谱"
+      ],
+      "energy": "中高",
+      "duration": "4.8s (144 frames)",
+      "createdAt": "2026-12-24 15:17",
+      "createdDate": "2026-12-24",
+      "summary": "暗场多节点星团网络随口播依次点亮核心枢纽，光脉冲沿拓扑连线向外辐射激活周边生态节点，底部同步滚动节点与关联总数",
+      "usage": "知识库/Obsidian 双向链接、产业链生态图谱、组织协作网络、多模块系统联动等「网络与连接」口播段落",
+      "codePath": "template/cards/network-constellation-graph.tsx",
+      "demoPath": "demos/network-constellation-graph/index.html",
+      "recipePath": "references/cards/network-constellation-graph.md",
+      "aiPrompt": "请用「星链知识网络脉冲图谱（`network-constellation-graph`）」展示 `\"我的知识库/产业链生态网络\"`，把中心枢纽与 6 个周边节点文案替换掉。",
+      "configSnippet": "```ts\n{\n  eyebrow: \"TOPOLOGY GRAPH · ECOSYSTEM NETWORK\",\n  headline: \"全球 AI 算力供应链：核心枢纽与生态网络\",\n  hubLabel: \"核心算力底座\",\n  nodes: [\"晶圆代工\", \"HBM 存储\", \"高速互连\", \"模型生态\", \"云端集群\", \"端侧终端\"],\n  statNodes: 1480,\n  statLinks: 8620,\n  statNodesLabel: \"活跃生态节点\",\n  statLinksLabel: \"实时协同关联\",\n}\n```",
+      "isLatest": true
+    },
+    {
+      "slug": "problem-fix-callout",
+      "title": "病灶标红→一键修正卡",
+      "project": "通用商业",
+      "category": "强调标注",
+      "input": "文",
+      "semantics": [
+        "问题与修正",
+        "痛点解决",
+        "前后对比"
+      ],
+      "energy": "中高",
+      "duration": "4.6s (138 frames)",
+      "createdAt": "2026-12-24 15:16",
+      "createdDate": "2026-12-24",
+      "summary": "先用高亮红框与警告标签精准圈出错误版式/流程病灶，随后一道纵贯扫光瞬间清扫修复为高转化正确状态并弹出绿色确认徽章",
+      "usage": "吐槽常见误区、设计排错、代码 Bug 修复、流程堵点优化等「问题与修正」口播段落（对应工作流“讲问题必配前后修正”）",
+      "codePath": "template/cards/problem-fix-callout.tsx",
+      "demoPath": "demos/problem-fix-callout/index.html",
+      "recipePath": "references/cards/problem-fix-callout.md",
+      "aiPrompt": "请用「病灶标红→一键修正卡（`problem-fix-callout`）」讲 `\"常见问题与修正方案\"`，先标红错误病灶再扫光修正打绿勾。",
+      "configSnippet": "```ts\n{\n  eyebrow: \"DIAGNOSTIC & FIX · BEFORE → AFTER\",\n  headline: \"落地页首屏转化暴跌：一键定位与修复\",\n  errorBadge: \"✗ 病灶：CTA 按钮被浮层遮挡 · 跳出率 68%\",\n  fixedBadge: \"✓ 已修正：层级重构留白 · 转化率 +42%\",\n  issueTitle: \"信息堆叠 + 核心按钮被遮挡\",\n  issueNote: \"视觉焦点冲突\",\n  fixTitle: \"单焦视觉动线 + 首屏强对比 CTA\",\n  fixNote: \"3 秒看清核心价值\",\n}\n```",
+      "isLatest": true
+    },
+    {
+      "slug": "interactive-param-mapping",
+      "title": "交互参数映射联动台",
+      "project": "通用商业",
+      "category": "素材呈现",
+      "input": "文",
+      "semantics": [
+        "映射控制",
+        "交互演示",
+        "原理联动"
+      ],
+      "energy": "中高",
+      "duration": "4.8s (144 frames)",
+      "createdAt": "2026-12-24 15:15",
+      "createdDate": "2026-12-24",
+      "summary": "左侧发光旋钮与参数滑杆被虚拟光标真实拨动，右侧视窗里的光学焦环、实时曲线与数值同步响应，把抽象原理变成“像亲手在操作”的交互演示",
+      "usage": "软件调参演示、算法权重联动、光学/声学/金融模型敏感度演示、AI 控图参数教学等「映射与控制」口播段落",
+      "codePath": "template/cards/interactive-param-mapping.tsx",
+      "demoPath": "demos/interactive-param-mapping/index.html",
+      "recipePath": "references/cards/interactive-param-mapping.md",
+      "aiPrompt": "请用「交互参数映射联动台（`interactive-param-mapping`）」演示 `\"旋钮参数如何实时驱动右侧画面联动变化\"`，把左侧旋钮与滑杆标签改成我的业务参数。",
+      "configSnippet": "```ts\n{\n  eyebrow: \"INTERACTIVE MAPPING · LIVE CONTROL\",\n  headline: \"动一个参数，画面如何毫秒级联动响应\",\n  knobLabel: \"主控增益 · EXPOSURE\",\n  sliderALabel: \"景深虚化\",\n  sliderBLabel: \"色彩暖度\",\n  previewTitle: \"LIVE VIEWFINDER · 实时映射输出\",\n  lockBadge: \"✓ 黄金映射区间已锁定\",\n}\n```",
+      "isLatest": true
+    },
+    {
+      "slug": "dual-metric-scorecard",
+      "title": "双栏 3D 多维评测进度卡",
+      "project": "通用商业",
+      "category": "数据信息图",
+      "input": "文",
+      "semantics": [
+        "对比",
+        "A/B 评测",
+        "跑分复盘"
+      ],
+      "energy": "中高",
+      "duration": "4.8s (144 frames)",
+      "createdAt": "2026-12-24 15:14",
+      "createdDate": "2026-12-24",
+      "summary": "左右两张微倾 3D 玻璃评测卡同屏展开，三条维度进度条错峰推进并与底部双轨耗时竞速条联动，最终高亮锁定综合胜出者",
+      "usage": "模型盲测、旗舰芯片/硬件横评、双方案 KPI 复盘、A/B 商业实验结论等「对比与数量」口播段落（对应工作流 M06/D01）",
+      "codePath": "template/cards/dual-metric-scorecard.tsx",
+      "demoPath": "demos/dual-metric-scorecard/index.html",
+      "recipePath": "references/cards/dual-metric-scorecard.md",
+      "aiPrompt": "请用「双栏 3D 多维评测进度卡（`dual-metric-scorecard`）」对比 `\"方案 A\"` 和 `\"方案 B\"` 的三项实测维度与底部耗时差。",
+      "configSnippet": "```ts\n{\n  eyebrow: \"BENCHMARK LAB · HEAD-TO-HEAD REVIEW\",\n  headline: \"旗舰端侧芯片实测：三维度盲测复盘\",\n  left: {\n    badge: \"MODEL A · WINNER\",\n    name: \"A19 Pro 旗舰架构\",\n    subtitle: \"高能效 · 强表现力\",\n    metrics: [\n      { label: \"能效表现\", value: 94 },\n      { label: \"图形渲染\", value: 89 },\n      { label: \"端侧推理\", value: 92 },\n    ],\n    timeLabel: \"单轮实测耗时\",\n    timeText: \"25 分钟\",\n    timePct: 68,\n  },\n  right: {\n    badge: \"MODEL B\",\n    name: \"X-Gen Ultra 平台\",\n    subtitle: \"稳健 · 工程向\",\n    metrics: [\n      { label: \"能效表现\", value: 81 },\n      { label: \"图形渲染\", value: 86 },\n      { label: \"端侧推理\", value: 78 },\n    ],\n    timeLabel: \"单轮实测耗时\",\n    timeText: \"35 分钟\",\n    timePct: 95,\n  },\n}\n```",
+      "isLatest": true
+    },
+    {
+      "slug": "balance-scale-verdict",
+      "title": "物理杠杆动态天平秤",
+      "project": "通用商业",
+      "category": "强调标注",
+      "input": "文",
+      "semantics": [
+        "对比",
+        "权衡决策",
+        "选型判断"
+      ],
+      "energy": "中",
+      "duration": "4.5s (135 frames)",
+      "createdAt": "2026-12-24 15:13",
+      "createdDate": "2026-12-24",
+      "summary": "中心发光物理天平随左右方案筹码落盘真实摇摆倾斜，先左倾再反压右倾，最终稳态锁定胜出方案并弹出决策结论徽章",
+      "usage": "选型权衡、双方案利弊对比、自研 vs 采购、性价比与质量博弈等「判断/对照」口播段落（对应工作流 M06/M18）",
+      "codePath": "template/cards/balance-scale-verdict.tsx",
+      "demoPath": "demos/balance-scale-verdict/index.html",
+      "recipePath": "references/cards/balance-scale-verdict.md",
+      "aiPrompt": "请用「物理杠杆动态天平秤（`balance-scale-verdict`）」对比 `\"第三方采购\"` 和 `\"核心链路自研\"`，最后天平倾向右侧并打出结论。",
+      "configSnippet": "```ts\n{\n  eyebrow: \"STRATEGIC TRADE-OFF · DECISION SCALE\",\n  headline: \"核心增长引擎：自研底座 vs 第三方采购\",\n  leftTitle: \"第三方 SaaS 采购\",\n  leftTag: \"OPTION A\",\n  leftPoints: [\"7 天快速上线\", \"按席位持续付费\"],\n  rightTitle: \"核心链路自研\",\n  rightTag: \"OPTION B · 胜出\",\n  rightPoints: [\"数据资产完全闭环\", \"边际成本趋近于零\", \"高壁垒差异化体验\"],\n  verdict: \"结论：长期复用核心链路，优先自研沉淀资产\",\n}\n```",
+      "isLatest": true
+    },
+    {
+      "slug": "layered-stack-explode",
+      "title": "3D 斜切多层透视拆解栈",
+      "project": "通用商业",
+      "category": "素材呈现",
+      "input": "文",
+      "semantics": [
+        "结构",
+        "分层架构",
+        "系统拆解"
+      ],
+      "energy": "中高",
+      "duration": "4.8s (144 frames)",
+      "createdAt": "2026-12-24 15:12",
+      "createdDate": "2026-12-24",
+      "summary": "单一聚合系统在 3D 透视空间中沿斜向轴平滑展开为 5 层半透明玻璃切片，顶部彩色胶囊标签与侧边指标依次点亮呼吸，一眼讲透复杂分层架构",
+      "usage": "技术架构拆解、产品层级剖析、视频轨道分层、商业模式五层模型等「结构与分层」语义段落（对应工作流 M12 结构拆解）",
+      "codePath": "template/cards/layered-stack-explode.tsx",
+      "demoPath": "demos/layered-stack-explode/index.html",
+      "recipePath": "references/cards/layered-stack-explode.md",
+      "aiPrompt": "请用「3D 斜切多层透视拆解栈（`layered-stack-explode`）」讲 `\"智能座舱全栈五层解耦架构\"`，把 5 层分别改成我的业务层级与右侧指标。",
+      "configSnippet": "```ts\n{\n  eyebrow: \"SYSTEM ARCHITECTURE · LAYERED EXPLOSION\",\n  headline: \"智能座舱全栈五层解耦架构\",\n  layers: [\n    { tag: \"L5\", title: \"多模态交互层\", desc: \"语音 · 手势 · AR-HUD 零延迟响应\", metric: \"12ms\" },\n    { tag: \"L4\", title: \"场景引擎层\", desc: \"跨端应用流转与意图预测调度\", metric: \"120 FPS\" },\n    { tag: \"L3\", title: \"端侧大模型层\", desc: \"本地 7B 量化推理 · 断网可用\", metric: \"48 tok/s\" },\n    { tag: \"L2\", title: \"异构算力底座\", desc: \"NPU + GPU 统一内存池零拷贝\", metric: \"254 TOPS\" },\n    { tag: \"L1\", title: \"车控安全内核\", desc: \"ASIL-D 功能安全与域控隔离总线\", metric: \"99.99%\" },\n  ],\n}\n```",
+      "isLatest": true
+    },
     {
       "slug": "long-page-scroll-tour",
       "title": "网页/App 长页视差巡航特写",

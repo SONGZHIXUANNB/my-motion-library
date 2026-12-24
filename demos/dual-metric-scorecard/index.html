@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <title>双栏 3D 多维评测进度卡 · dual-metric-scorecard</title>
+  <link rel="stylesheet" href="../_lib/demo-shell.css" />
+  <style>
+    .wrap { position: absolute; inset: 30px 52px 30px; display: flex; flex-direction: column; }
+    .eb { font-size: 9.5px; font-weight: 800; letter-spacing: 0.16em; color: var(--accent-bright); margin-bottom: 4px; }
+    .ttl { font-size: 27px; font-weight: 900; color: var(--text); margin-bottom: 16px; }
+    .grid { flex: 1; display: flex; gap: 28px; position: relative; perspective: 700px; }
+    .card {
+      flex: 1; padding: 18px 20px; border-radius: 14px;
+      background: var(--surface-glass); border: 1.5px solid var(--border);
+      display: flex; flex-direction: column; justify-content: space-between;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.28);
+    }
+    .card.lit { background: var(--surface-2); border-color: var(--accent-bright); box-shadow: 0 16px 36px rgba(0,0,0,0.38), 0 0 22px var(--accent-glow); }
+    .toprow { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+    .badge { font-size: 8.5px; font-weight: 900; padding: 3px 8px; border-radius: 999px; background: var(--surface-2); color: var(--muted); }
+    .badge.win { background: var(--accent-soft); color: var(--accent-bright); }
+    .crown { font-size: 8.5px; font-weight: 900; padding: 3px 8px; border-radius: 999px; background: var(--accent); color: var(--accent-ink); opacity: 0; }
+    .cname { font-size: 20px; font-weight: 900; color: var(--text); }
+    .csub { font-size: 10.5px; font-weight: 600; color: var(--text-2); margin-bottom: 14px; }
+    .mrow { margin-bottom: 12px; }
+    .mhead { display: flex; justify-content: space-between; font-size: 11px; font-weight: 800; margin-bottom: 5px; }
+    .mval { color: var(--accent-bright); }
+    .mval.sec { color: var(--secondary); }
+    .barbg { height: 7px; border-radius: 999px; background: var(--grid); overflow: hidden; border: 1px solid var(--border); }
+    .barfg { height: 100%; border-radius: 999px; width: 0%; background: var(--accent-bright); }
+    .barfg.sec { background: var(--secondary); }
+    .tbox { padding-top: 10px; border-top: 1px solid var(--border); }
+    .thead { display: flex; justify-content: space-between; font-size: 10px; font-weight: 700; color: var(--text-2); margin-bottom: 5px; }
+    .tbar { height: 5px; border-radius: 999px; background: var(--grid); overflow: hidden; }
+    .tfill { height: 100%; border-radius: 999px; width: 0%; }
+    .vs {
+      position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+      width: 38px; height: 38px; border-radius: 999px;
+      background: var(--surface-2); border: 1.5px solid var(--border-strong);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 12px; font-weight: 900; color: var(--accent-bright); z-index: 4;
+    }
+  </style>
+</head>
+<body>
+  <div id="viewport">
+    <div id="stage">
+      <div class="wrap">
+        <div id="hdr">
+          <div class="eb mono">BENCHMARK LAB · HEAD-TO-HEAD REVIEW</div>
+          <div class="ttl">旗舰端侧芯片实测：三维度盲测复盘</div>
+        </div>
+        <div class="grid">
+          <div class="card" id="cardL">
+            <div>
+              <div class="toprow">
+                <span class="badge win mono">MODEL A · WINNER</span>
+                <span class="crown mono" id="crown">★ 综合胜出</span>
+              </div>
+              <div class="cname">A19 Pro 旗舰架构</div>
+              <div class="csub">高能效 · 强表现力</div>
+              <div class="mrow"><div class="mhead"><span>能效表现</span><span class="mval mono" id="lv0">0 / 100</span></div><div class="barbg"><div class="barfg" id="lb0"></div></div></div>
+              <div class="mrow"><div class="mhead"><span>图形渲染</span><span class="mval mono" id="lv1">0 / 100</span></div><div class="barbg"><div class="barfg" id="lb1"></div></div></div>
+              <div class="mrow"><div class="mhead"><span>端侧推理</span><span class="mval mono" id="lv2">0 / 100</span></div><div class="barbg"><div class="barfg" id="lb2"></div></div></div>
+            </div>
+            <div class="tbox">
+              <div class="thead"><span>单轮实测耗时</span><span class="mono" style="color:var(--text);">25 分钟</span></div>
+              <div class="tbar"><div class="tfill" id="lt" style="background:var(--success);"></div></div>
+            </div>
+          </div>
+
+          <div class="vs mono" id="vs">VS</div>
+
+          <div class="card" id="cardR">
+            <div>
+              <div class="toprow"><span class="badge mono">MODEL B</span></div>
+              <div class="cname">X-Gen Ultra 平台</div>
+              <div class="csub">稳健 · 工程向</div>
+              <div class="mrow"><div class="mhead"><span>能效表现</span><span class="mval sec mono" id="rv0">0 / 100</span></div><div class="barbg"><div class="barfg sec" id="rb0"></div></div></div>
+              <div class="mrow"><div class="mhead"><span>图形渲染</span><span class="mval sec mono" id="rv1">0 / 100</span></div><div class="barbg"><div class="barfg sec" id="rb1"></div></div></div>
+              <div class="mrow"><div class="mhead"><span>端侧推理</span><span class="mval sec mono" id="rv2">0 / 100</span></div><div class="barbg"><div class="barfg sec" id="rb2"></div></div></div>
+            </div>
+            <div class="tbox">
+              <div class="thead"><span>单轮实测耗时</span><span class="mono" style="color:var(--text);">35 分钟</span></div>
+              <div class="tbar"><div class="tfill" id="rt" style="background:var(--muted);"></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="../_lib/skins.js"></script>
+  <script src="../_lib/demo-shell.js"></script>
+  <script>
+    const LVALS = [94, 89, 92], RVALS = [81, 86, 78];
+    const hdr = document.getElementById("hdr"), cardL = document.getElementById("cardL"), cardR = document.getElementById("cardR"), vs = document.getElementById("vs"), crown = document.getElementById("crown");
+    const lt = document.getElementById("lt"), rt = document.getElementById("rt");
+
+    DemoShell.register({
+      durationSec: 4.8,
+      render(t) {
+        const f = t * 30;
+        hdr.style.opacity = DemoShell.easeOut(DemoShell.clamp(f / 14, 0, 1)).toFixed(2);
+        const cIn = DemoShell.spring(t, 6 / 30, 0.55);
+        cardL.style.opacity = cardR.style.opacity = DemoShell.clamp(cIn, 0, 1).toFixed(2);
+        cardL.style.transform = `rotateY(5deg) translateY(${((1 - cIn) * 16).toFixed(1)}px)`;
+        cardR.style.transform = `rotateY(-5deg) translateY(${((1 - cIn) * 16).toFixed(1)}px)`;
+        vs.style.transform = `translate(-50%, -50%) scale(${DemoShell.clamp(cIn, 0, 1).toFixed(3)})`;
+
+        for (let i = 0; i < 3; i++) {
+          const p = DemoShell.easeOut(DemoShell.clamp((f - (20 + i * 12)) / 34, 0, 1));
+          document.getElementById("lb" + i).style.width = `${(LVALS[i] * p).toFixed(1)}%`;
+          document.getElementById("lv" + i).textContent = `${Math.round(LVALS[i] * p)} / 100`;
+          document.getElementById("rb" + i).style.width = `${(RVALS[i] * p).toFixed(1)}%`;
+          document.getElementById("rv" + i).textContent = `${Math.round(RVALS[i] * p)} / 100`;
+        }
+
+        const tp = DemoShell.easeOut(DemoShell.clamp((f - 74) / 32, 0, 1));
+        lt.style.width = `${(68 * tp).toFixed(1)}%`;
+        rt.style.width = `${(95 * tp).toFixed(1)}%`;
+
+        const wp = DemoShell.spring(t, 104 / 30, 0.45);
+        cardL.classList.toggle("lit", f >= 104);
+        crown.style.opacity = DemoShell.clamp(wp, 0, 1).toFixed(2);
+        crown.style.transform = `scale(${DemoShell.clamp(wp, 0.5, 1.05).toFixed(3)})`;
+      },
+    });
+  </script>
+</body>
+</html>

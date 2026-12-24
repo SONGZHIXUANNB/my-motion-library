@@ -1,11 +1,17 @@
 # 个人动效库分类体系与总索引（Taxonomy）
 
-> 自动生成自 `references/cards/*.md`，当前共收录 **31 张** 动效卡，覆盖 **2 个项目**，最近更新批次 **2026-12-24**（全部配套配方卡 `.md` + 自包含 Remotion `.tsx` + 离线 `HTML Demo`，支持 4 套皮肤）。
+> 自动生成自 `references/cards/*.md`，当前共收录 **37 张** 动效卡，覆盖 **2 个项目**，最近更新批次 **2026-12-24**（全部配套配方卡 `.md` + 自包含 Remotion `.tsx` + 离线 `HTML Demo`，支持 4 套皮肤）。
 
 ## 0. 按最新入库时间线（最新优先）
 
 | 入库时间 | 卡片 | 项目 | 类别 | 输入 |
 | --- | --- | --- | --- | --- |
+| `2026-12-24 15:17` 🆕 | **星链知识网络脉冲图谱** (`network-constellation-graph`) | 通用商业 | 数据信息图 | 文 |
+| `2026-12-24 15:16` 🆕 | **病灶标红→一键修正卡** (`problem-fix-callout`) | 通用商业 | 强调标注 | 文 |
+| `2026-12-24 15:15` 🆕 | **交互参数映射联动台** (`interactive-param-mapping`) | 通用商业 | 素材呈现 | 文 |
+| `2026-12-24 15:14` 🆕 | **双栏 3D 多维评测进度卡** (`dual-metric-scorecard`) | 通用商业 | 数据信息图 | 文 |
+| `2026-12-24 15:13` 🆕 | **物理杠杆动态天平秤** (`balance-scale-verdict`) | 通用商业 | 强调标注 | 文 |
+| `2026-12-24 15:12` 🆕 | **3D 斜切多层透视拆解栈** (`layered-stack-explode`) | 通用商业 | 素材呈现 | 文 |
 | `2026-12-24 11:54` 🆕 | **网页/App 长页视差巡航特写** (`long-page-scroll-tour`) | 通用商业 | 素材呈现 | 截图 + 图 |
 | `2026-12-24 11:53` 🆕 | **叙事折线生长与拐点揭秘** (`story-line-chart-draw`) | 通用商业 | 数据信息图 | 文 |
 | `2026-12-24 11:52` 🆕 | **杂志折页立体翻页转场** (`editorial-page-turn`) | 通用商业 | 转场结构 | 场 + 图 |
@@ -42,27 +48,27 @@
 
 | 项目 | 数量 | 卡片列表（中文名 · slug） |
 | --- | --- | --- |
-| **通用商业** | 5 | 网页/App 长页视差巡航特写 (`long-page-scroll-tour`) · 叙事折线生长与拐点揭秘 (`story-line-chart-draw`) · 杂志折页立体翻页转场 (`editorial-page-turn`) · 垂直动态模糊滚轮金句 (`vertical-word-roll-hero`) · 3D 弧面产品轮转展台 (`carousel-3d-showcase`) |
+| **通用商业** | 11 | 星链知识网络脉冲图谱 (`network-constellation-graph`) · 病灶标红→一键修正卡 (`problem-fix-callout`) · 交互参数映射联动台 (`interactive-param-mapping`) · 双栏 3D 多维评测进度卡 (`dual-metric-scorecard`) · 物理杠杆动态天平秤 (`balance-scale-verdict`) · 3D 斜切多层透视拆解栈 (`layered-stack-explode`) · 网页/App 长页视差巡航特写 (`long-page-scroll-tour`) · 叙事折线生长与拐点揭秘 (`story-line-chart-draw`) · 杂志折页立体翻页转场 (`editorial-page-turn`) · 垂直动态模糊滚轮金句 (`vertical-word-roll-hero`) · 3D 弧面产品轮转展台 (`carousel-3d-showcase`) |
 | **视频工作流** | 26 | 双视频同向动量横甩转场 (`whip-pan-video-cut`) · 3D 展墙三机位巡航推轨 (`gallery-wall-dolly`) · 四分屏多机位同步切全屏 (`quad-video-focus`) · 多图斜飞发牌扇形聚光抽卡 (`photo-deck-fan`) · 3D 纵深画廊走廊穿梭 (`z-corridor-gallery`) · 光学玻璃放大镜局部特写 (`optical-magnifier-detail`) · 人物平滑缩小停泊角落让位 (`host-shrink-pip`) · 大标题缩小退居眉标让位 (`title-demote-label`) · 多源贝塞尔光丝汇流合一 (`bezier-source-converge`) · 前后对比拉杆清扫 (`before-after-slider`) · 刚性底边顶推换幕 (`bottom-push-stack-wipe`) · 光学圆孔光圈平滑展开 (`optical-iris-reveal`) · AI 抠像人后大字 3D 视差 (`behind-text-parallax`) · 3D 180° 深转白语义翻牌 (`semantic-card-flip-3d`) · 巨型字形镂空窗透视穿屏 (`text-as-mask-portal`) · 5 叶片工业光闸错峰揭幕 (`multi-blade-shutter-wipe`) · 3D 纵深材质叠片抽换终镜 (`z-axis-metal-deck`) · 3D 弧形光轨纵列微图节点 (`orbital-telemetry-rail`) · AI 抠像 3D 破框黑场挤压 (`popout-letterbox-crush`) · 持续累格发牌计时阵 (`beat-burst-counter`) · 柔焦底景四卡放大让位 (`rack-focus-sector-fan`) · 三档扫描择优领跑卡 (`tier-scan-winner`) · 实景微倾 AR 规格铭牌 (`ar-spec-hud`) · 激光切痕金句冲击 (`laser-slash-headline`) · 激光竖向扫屏转场 (`laser-wipe-reveal`) · 40/60 满高分屏同步量比 (`split-speed-surge`) |
 
 ## 2. 按类别总览
 
 | 类别 | 卡片列表（中文名 · slug） |
 | --- | --- |
-| **素材呈现** | 网页/App 长页视差巡航特写 (`long-page-scroll-tour`) · 3D 弧面产品轮转展台 (`carousel-3d-showcase`) · 3D 展墙三机位巡航推轨 (`gallery-wall-dolly`) · 四分屏多机位同步切全屏 (`quad-video-focus`) · 多图斜飞发牌扇形聚光抽卡 (`photo-deck-fan`) · 3D 纵深画廊走廊穿梭 (`z-corridor-gallery`) · 3D 180° 深转白语义翻牌 (`semantic-card-flip-3d`) · 3D 纵深材质叠片抽换终镜 (`z-axis-metal-deck`) · 柔焦底景四卡放大让位 (`rack-focus-sector-fan`) |
-| **数据信息图** | 叙事折线生长与拐点揭秘 (`story-line-chart-draw`) · 多源贝塞尔光丝汇流合一 (`bezier-source-converge`) · 3D 弧形光轨纵列微图节点 (`orbital-telemetry-rail`) · 持续累格发牌计时阵 (`beat-burst-counter`) · 40/60 满高分屏同步量比 (`split-speed-surge`) |
+| **数据信息图** | 星链知识网络脉冲图谱 (`network-constellation-graph`) · 双栏 3D 多维评测进度卡 (`dual-metric-scorecard`) · 叙事折线生长与拐点揭秘 (`story-line-chart-draw`) · 多源贝塞尔光丝汇流合一 (`bezier-source-converge`) · 3D 弧形光轨纵列微图节点 (`orbital-telemetry-rail`) · 持续累格发牌计时阵 (`beat-burst-counter`) · 40/60 满高分屏同步量比 (`split-speed-surge`) |
+| **强调标注** | 病灶标红→一键修正卡 (`problem-fix-callout`) · 物理杠杆动态天平秤 (`balance-scale-verdict`) · 前后对比拉杆清扫 (`before-after-slider`) · 三档扫描择优领跑卡 (`tier-scan-winner`) |
+| **素材呈现** | 交互参数映射联动台 (`interactive-param-mapping`) · 3D 斜切多层透视拆解栈 (`layered-stack-explode`) · 网页/App 长页视差巡航特写 (`long-page-scroll-tour`) · 3D 弧面产品轮转展台 (`carousel-3d-showcase`) · 3D 展墙三机位巡航推轨 (`gallery-wall-dolly`) · 四分屏多机位同步切全屏 (`quad-video-focus`) · 多图斜飞发牌扇形聚光抽卡 (`photo-deck-fan`) · 3D 纵深画廊走廊穿梭 (`z-corridor-gallery`) · 3D 180° 深转白语义翻牌 (`semantic-card-flip-3d`) · 3D 纵深材质叠片抽换终镜 (`z-axis-metal-deck`) · 柔焦底景四卡放大让位 (`rack-focus-sector-fan`) |
 | **转场结构** | 杂志折页立体翻页转场 (`editorial-page-turn`) · 双视频同向动量横甩转场 (`whip-pan-video-cut`) · 刚性底边顶推换幕 (`bottom-push-stack-wipe`) · 光学圆孔光圈平滑展开 (`optical-iris-reveal`) · 巨型字形镂空窗透视穿屏 (`text-as-mask-portal`) · 5 叶片工业光闸错峰揭幕 (`multi-blade-shutter-wipe`) · 激光竖向扫屏转场 (`laser-wipe-reveal`) |
 | **字幕花字** | 垂直动态模糊滚轮金句 (`vertical-word-roll-hero`) · 大标题缩小退居眉标让位 (`title-demote-label`) · 激光切痕金句冲击 (`laser-slash-headline`) |
 | **实景贴片** | 光学玻璃放大镜局部特写 (`optical-magnifier-detail`) · AI 抠像 3D 破框黑场挤压 (`popout-letterbox-crush`) · 实景微倾 AR 规格铭牌 (`ar-spec-hud`) |
 | **人物互动** | 人物平滑缩小停泊角落让位 (`host-shrink-pip`) · AI 抠像人后大字 3D 视差 (`behind-text-parallax`) |
-| **强调标注** | 前后对比拉杆清扫 (`before-after-slider`) · 三档扫描择优领跑卡 (`tier-scan-winner`) |
 
 ## 3. 按输入类型索引（先查素材条件）
 
 | 输入组合 | 可用卡片 |
 | --- | --- |
+| **文** | 星链知识网络脉冲图谱 (`network-constellation-graph`) · 病灶标红→一键修正卡 (`problem-fix-callout`) · 交互参数映射联动台 (`interactive-param-mapping`) · 双栏 3D 多维评测进度卡 (`dual-metric-scorecard`) · 物理杠杆动态天平秤 (`balance-scale-verdict`) · 3D 斜切多层透视拆解栈 (`layered-stack-explode`) · 叙事折线生长与拐点揭秘 (`story-line-chart-draw`) · 垂直动态模糊滚轮金句 (`vertical-word-roll-hero`) · 大标题缩小退居眉标让位 (`title-demote-label`) · 3D 180° 深转白语义翻牌 (`semantic-card-flip-3d`) · 3D 纵深材质叠片抽换终镜 (`z-axis-metal-deck`) · 持续累格发牌计时阵 (`beat-burst-counter`) |
 | **截图 + 图** | 网页/App 长页视差巡航特写 (`long-page-scroll-tour`) |
-| **文** | 叙事折线生长与拐点揭秘 (`story-line-chart-draw`) · 垂直动态模糊滚轮金句 (`vertical-word-roll-hero`) · 大标题缩小退居眉标让位 (`title-demote-label`) · 3D 180° 深转白语义翻牌 (`semantic-card-flip-3d`) · 3D 纵深材质叠片抽换终镜 (`z-axis-metal-deck`) · 持续累格发牌计时阵 (`beat-burst-counter`) |
 | **场 + 图** | 杂志折页立体翻页转场 (`editorial-page-turn`) · 四分屏多机位同步切全屏 (`quad-video-focus`) |
 | **图 + 文** | 3D 弧面产品轮转展台 (`carousel-3d-showcase`) · 前后对比拉杆清扫 (`before-after-slider`) |
 | **场** | 双视频同向动量横甩转场 (`whip-pan-video-cut`) · 激光竖向扫屏转场 (`laser-wipe-reveal`) |
@@ -80,6 +86,23 @@
 
 | 语义标签 | 推荐卡片（能量） |
 | --- | --- |
+| **网络连接** | 星链知识网络脉冲图谱(`network-constellation-graph`·中高) |
+| **生态关联** | 星链知识网络脉冲图谱(`network-constellation-graph`·中高) |
+| **知识图谱** | 星链知识网络脉冲图谱(`network-constellation-graph`·中高) |
+| **问题与修正** | 病灶标红→一键修正卡(`problem-fix-callout`·中高) |
+| **痛点解决** | 病灶标红→一键修正卡(`problem-fix-callout`·中高) |
+| **前后对比** | 病灶标红→一键修正卡(`problem-fix-callout`·中高) |
+| **映射控制** | 交互参数映射联动台(`interactive-param-mapping`·中高) |
+| **交互演示** | 交互参数映射联动台(`interactive-param-mapping`·中高) |
+| **原理联动** | 交互参数映射联动台(`interactive-param-mapping`·中高) |
+| **对比** | 双栏 3D 多维评测进度卡(`dual-metric-scorecard`·中高) · 物理杠杆动态天平秤(`balance-scale-verdict`·中) · 前后对比拉杆清扫(`before-after-slider`·中) · 3D 180° 深转白语义翻牌(`semantic-card-flip-3d`·中高) · 3D 弧形光轨纵列微图节点(`orbital-telemetry-rail`·中) · 40/60 满高分屏同步量比(`split-speed-surge`·中) |
+| **A/B 评测** | 双栏 3D 多维评测进度卡(`dual-metric-scorecard`·中高) |
+| **跑分复盘** | 双栏 3D 多维评测进度卡(`dual-metric-scorecard`·中高) |
+| **权衡决策** | 物理杠杆动态天平秤(`balance-scale-verdict`·中) |
+| **选型判断** | 物理杠杆动态天平秤(`balance-scale-verdict`·中) |
+| **结构** | 3D 斜切多层透视拆解栈(`layered-stack-explode`·中高) · 3D 弧形光轨纵列微图节点(`orbital-telemetry-rail`·中) · 柔焦底景四卡放大让位(`rack-focus-sector-fan`·中) |
+| **分层架构** | 3D 斜切多层透视拆解栈(`layered-stack-explode`·中高) |
+| **系统拆解** | 3D 斜切多层透视拆解栈(`layered-stack-explode`·中高) |
 | **产品演示** | 网页/App 长页视差巡航特写(`long-page-scroll-tour`·中) |
 | **长页滚动** | 网页/App 长页视差巡航特写(`long-page-scroll-tour`·中) |
 | **交互聚焦** | 网页/App 长页视差巡航特写(`long-page-scroll-tour`·中) |
@@ -120,7 +143,6 @@
 | **整合** | 多源贝塞尔光丝汇流合一(`bezier-source-converge`·中) |
 | **系统闭环** | 多源贝塞尔光丝汇流合一(`bezier-source-converge`·中) |
 | **多合一** | 多源贝塞尔光丝汇流合一(`bezier-source-converge`·中) |
-| **对比** | 前后对比拉杆清扫(`before-after-slider`·中) · 3D 180° 深转白语义翻牌(`semantic-card-flip-3d`·中高) · 3D 弧形光轨纵列微图节点(`orbital-telemetry-rail`·中) · 40/60 满高分屏同步量比(`split-speed-surge`·中) |
 | **升级前后** | 前后对比拉杆清扫(`before-after-slider`·中) |
 | **工艺实证** | 前后对比拉杆清扫(`before-after-slider`·中) |
 | **章节** | 刚性底边顶推换幕(`bottom-push-stack-wipe`·中高) |
@@ -137,7 +159,6 @@
 | **收尾** | 3D 纵深材质叠片抽换终镜(`z-axis-metal-deck`·高) |
 | **品牌** | 3D 纵深材质叠片抽换终镜(`z-axis-metal-deck`·高) |
 | **数据** | 3D 弧形光轨纵列微图节点(`orbital-telemetry-rail`·中) · 40/60 满高分屏同步量比(`split-speed-surge`·中) |
-| **结构** | 3D 弧形光轨纵列微图节点(`orbital-telemetry-rail`·中) · 柔焦底景四卡放大让位(`rack-focus-sector-fan`·中) |
 | **高潮** | AI 抠像 3D 破框黑场挤压(`popout-letterbox-crush`·高) |
 | **金句** | AI 抠像 3D 破框黑场挤压(`popout-letterbox-crush`·高) · 激光切痕金句冲击(`laser-slash-headline`·高) |
 | **破框** | AI 抠像 3D 破框黑场挤压(`popout-letterbox-crush`·高) |

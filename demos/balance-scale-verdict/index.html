@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <title>物理杠杆动态天平秤 · balance-scale-verdict</title>
+  <link rel="stylesheet" href="../_lib/demo-shell.css" />
+  <style>
+    .hdr { position: absolute; top: 28px; left: 52px; right: 52px; text-align: center; }
+    .eb { font-size: 9.5px; font-weight: 800; letter-spacing: 0.16em; color: var(--accent-bright); margin-bottom: 5px; }
+    .ttl { font-size: 27px; font-weight: 900; color: var(--text); letter-spacing: -0.02em; }
+    .pan {
+      position: absolute; width: 230px; padding: 12px 14px; border-radius: 11px;
+      background: var(--surface-glass); border: 1px solid var(--border);
+      box-shadow: 0 10px 26px rgba(0,0,0,0.28);
+    }
+    .pan.lit { background: var(--surface-2); border: 1.5px solid var(--accent-bright); box-shadow: 0 14px 32px rgba(0,0,0,0.36), 0 0 20px var(--accent-glow); }
+    .ptag { font-size: 8.5px; font-weight: 900; color: var(--muted); margin-bottom: 3px; }
+    .pan.lit .ptag { color: var(--accent-bright); }
+    .ptitle { font-size: 15px; font-weight: 900; color: var(--text); margin-bottom: 7px; }
+    .pt { font-size: 10.5px; font-weight: 600; color: var(--text-2); line-height: 1.55; }
+    .pan.lit .pt { color: var(--text); font-weight: 700; }
+    .verdict {
+      position: absolute; bottom: 24px; left: 50%;
+      padding: 8px 20px; border-radius: 999px;
+      background: var(--accent); color: var(--accent-ink);
+      font-size: 13px; font-weight: 900; white-space: nowrap;
+      box-shadow: 0 10px 24px var(--accent-glow);
+    }
+  </style>
+</head>
+<body>
+  <div id="viewport">
+    <div id="stage">
+      <div class="hdr" id="hdr">
+        <div class="eb mono">STRATEGIC TRADE-OFF · DECISION SCALE</div>
+        <div class="ttl">核心增长引擎：第三方采购 vs 核心链路自研</div>
+      </div>
+
+      <svg viewBox="0 0 960 540" style="position:absolute;inset:0;width:100%;height:100%;">
+        <g id="rig">
+          <rect x="476.5" y="235" width="7" height="180" rx="3.5" fill="var(--surface-2)" stroke="var(--border-strong)" stroke-width="1"/>
+          <path d="M 405 417 L 555 417 L 541 403 L 419 403 Z" fill="var(--surface-2)" stroke="var(--border-strong)" stroke-width="1"/>
+          <line id="beam" x1="265" y1="235" x2="695" y2="235" stroke="var(--text-2)" stroke-width="5" stroke-linecap="round"/>
+          <line id="lh1" stroke="var(--border-strong)" stroke-width="1.3"/>
+          <line id="lh2" stroke="var(--border-strong)" stroke-width="1.3"/>
+          <line id="lp" stroke="var(--text-2)" stroke-width="3" stroke-linecap="round"/>
+          <line id="rh1" stroke="var(--border-strong)" stroke-width="1.3"/>
+          <line id="rh2" stroke="var(--border-strong)" stroke-width="1.3"/>
+          <line id="rp" stroke="var(--text-2)" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="480" cy="235" r="14" fill="var(--surface)" stroke="var(--accent-bright)" stroke-width="2.5"/>
+          <circle cx="480" cy="235" r="5" fill="var(--accent-bright)"/>
+        </g>
+      </svg>
+
+      <div class="pan" id="panL">
+        <div class="ptag mono">OPTION A</div>
+        <div class="ptitle">第三方 SaaS 采购</div>
+        <div class="pt">• 7 天快速上线<br/>• 按席位持续付费</div>
+      </div>
+      <div class="pan" id="panR">
+        <div class="ptag mono">OPTION B · 胜出</div>
+        <div class="ptitle">核心链路自研</div>
+        <div class="pt">✓ 数据资产完全闭环<br/>✓ 边际成本趋近于零<br/>✓ 高壁垒差异化体验</div>
+      </div>
+      <div class="verdict" id="verdict">结论：长期复用核心链路，优先自研沉淀数字资产</div>
+    </div>
+  </div>
+  <script src="../_lib/skins.js"></script>
+  <script src="../_lib/demo-shell.js"></script>
+  <script>
+    const hdr = document.getElementById("hdr");
+    const beam = document.getElementById("beam");
+    const lh1 = document.getElementById("lh1"), lh2 = document.getElementById("lh2"), lp = document.getElementById("lp");
+    const rh1 = document.getElementById("rh1"), rh2 = document.getElementById("rh2"), rp = document.getElementById("rp");
+    const panL = document.getElementById("panL"), panR = document.getElementById("panR"), verdict = document.getElementById("verdict");
+
+    DemoShell.register({
+      durationSec: 4.5,
+      render(t) {
+        const f = t * 30;
+        const hIn = DemoShell.easeOut(DemoShell.clamp(f / 14, 0, 1));
+        hdr.style.opacity = hIn.toFixed(2);
+        hdr.style.transform = `translateY(${((1 - hIn) * 8).toFixed(1)}px)`;
+
+        const lPush = DemoShell.spring(t, 18 / 30, 0.72);
+        const rPush = DemoShell.spring(t, 48 / 30, 0.78);
+        const deg = -10.5 * lPush + 22 * rPush;
+        const rad = (deg * Math.PI) / 180;
+        const px = 480, py = 235, hb = 215;
+        const lx = px - Math.cos(rad) * hb, ly = py - Math.sin(rad) * hb;
+        const rx = px + Math.cos(rad) * hb, ry = py + Math.sin(rad) * hb;
+        const lit = f >= 68;
+
+        beam.setAttribute("x1", lx.toFixed(1)); beam.setAttribute("y1", ly.toFixed(1));
+        beam.setAttribute("x2", rx.toFixed(1)); beam.setAttribute("y2", ry.toFixed(1));
+        beam.setAttribute("stroke", lit ? "var(--accent-bright)" : "var(--text-2)");
+
+        lh1.setAttribute("x1", lx); lh1.setAttribute("y1", ly); lh1.setAttribute("x2", lx - 55); lh1.setAttribute("y2", ly + 56);
+        lh2.setAttribute("x1", lx); lh2.setAttribute("y1", ly); lh2.setAttribute("x2", lx + 55); lh2.setAttribute("y2", ly + 56);
+        lp.setAttribute("x1", lx - 82); lp.setAttribute("y1", ly + 56); lp.setAttribute("x2", lx + 82); lp.setAttribute("y2", ly + 56);
+
+        rh1.setAttribute("x1", rx); rh1.setAttribute("y1", ry); rh1.setAttribute("x2", rx - 55); rh1.setAttribute("y2", ry + 56);
+        rh2.setAttribute("x1", rx); rh2.setAttribute("y1", ry); rh2.setAttribute("x2", rx + 55); rh2.setAttribute("y2", ry + 56);
+        rp.setAttribute("x1", rx - 82); rp.setAttribute("y1", ry + 56); rp.setAttribute("x2", rx + 82); rp.setAttribute("y2", ry + 56);
+        rp.setAttribute("stroke", lit ? "var(--accent-bright)" : "var(--text-2)");
+
+        panL.style.left = `${(lx - 115).toFixed(1)}px`;
+        panL.style.top = `${(ly + 64).toFixed(1)}px`;
+        panL.style.opacity = DemoShell.clamp((f - 16) / 10, 0, lit ? 0.68 : 1).toFixed(2);
+
+        panR.style.left = `${(rx - 115).toFixed(1)}px`;
+        panR.style.top = `${(ry + 64).toFixed(1)}px`;
+        panR.style.opacity = DemoShell.clamp((f - 44) / 10, 0, 1).toFixed(2);
+        panR.classList.toggle("lit", lit);
+
+        const vp = DemoShell.spring(t, 82 / 30, 0.5);
+        verdict.style.opacity = DemoShell.clamp(vp, 0, 1).toFixed(2);
+        verdict.style.transform = `translate(-50%, ${((1 - vp) * 14).toFixed(1)}px) scale(${(0.92 + 0.08 * vp).toFixed(3)})`;
+      },
+    });
+  </script>
+</body>
+</html>
