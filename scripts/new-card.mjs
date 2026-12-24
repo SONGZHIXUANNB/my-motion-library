@@ -26,6 +26,12 @@ const pascal = slug
   .map((s) => s[0].toUpperCase() + s.slice(1))
   .join('');
 
+function formatLocalTimestamp(d = new Date()) {
+  const pad = (n) => String(n).padStart(2, '0');
+  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
+}
+const createdAt = formatLocalTimestamp();
+
 writeFileSync(
   mdPath,
   `---
@@ -37,6 +43,7 @@ name: ${slug}
 语义: 论点
 能量: 中
 时长: 3.0s (90 frames)
+创建时间: ${createdAt}
 一句话: TODO 补充一句话视觉动作说明
 适用: TODO 说明口播或产品展示适用时机
 代码: template/cards/${slug}.tsx

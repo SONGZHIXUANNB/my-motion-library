@@ -7,6 +7,7 @@ name: bottom-push-stack-wipe
 语义: 转场, 章节, 并行
 能量: 中高
 时长: 2.6s (78 frames)
+创建时间: 2026-12-24 10:51
 一句话: 新场景连同底色以重 ease-out 曲线从底边刚性上推 1080px，物理顶出旧画面，上缘配 56px 接触阴影与 2px 受光接缝边，质感扎实利落
 适用: 段落大换幕、从实拍/3D 切入工艺流程或并行产能展示，取代平淡淡入淡出
 代码: template/cards/bottom-push-stack-wipe.tsx

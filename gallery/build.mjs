@@ -180,6 +180,23 @@ function renderGalleryHtml({ assetPrefix, buildDate, buildVer }) {
       pointer-events: none;
     }
     .g-thumb iframe { width: 100%; height: 100%; border: none; display: block; }
+    .new-badge {
+      position: absolute; top: 10px; left: 10px; z-index: 4;
+      padding: 3px 9px; border-radius: 999px;
+      background: var(--accent); color: var(--accent-ink);
+      font-size: 10px; font-weight: 900; letter-spacing: 0.08em;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
+    }
+    .date-badge {
+      position: absolute; bottom: 8px; right: 8px; z-index: 4;
+      padding: 2px 8px; border-radius: 6px;
+      background: rgba(11, 14, 20, 0.78); border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #E2E8F0; font-size: 10px; font-weight: 700;
+      backdrop-filter: blur(6px);
+    }
+    .pill.new-pill {
+      background: var(--accent); color: var(--accent-ink); border-color: var(--accent); font-weight: 900;
+    }
     .g-body { padding: 14px 16px; display: flex; flex-direction: column; gap: 8px; }
     .g-title-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
     .g-title { font-size: 16px; font-weight: 800; }
@@ -274,6 +291,12 @@ function renderGalleryHtml({ assetPrefix, buildDate, buildVer }) {
     <section class="filters">
       <div class="cat-pills" id="catPills"></div>
       <div class="search-box">
+        <select id="sortSelect" title="排序方式">
+          <option value="newest">最新入库 ↓</option>
+          <option value="oldest">最早入库 ↑</option>
+          <option value="name">名称 A→Z</option>
+          <option value="category">按类别分组</option>
+        </select>
         <select id="semFilter"><option value="">全部语义</option></select>
         <input id="searchInput" type="search" placeholder="搜索卡名 / slug / 用途..." />
       </div>
@@ -290,17 +313,19 @@ function renderGalleryHtml({ assetPrefix, buildDate, buildVer }) {
     const ASSET_PREFIX = ${JSON.stringify(assetPrefix)};
     const BUILD_VER = ${JSON.stringify(buildVer)};
     const VALID_SKINS = ["deep-orange", "neon", "tactical-lime", "royal-blue"];
+    const VALID_SORTS = ["newest", "oldest", "name", "category"];
     const urlParams = new URLSearchParams(window.location.search);
     const paramSkin = urlParams.get("skin");
     const paramCard = urlParams.get("card");
     const paramProject = urlParams.get("project");
+    const paramSort = urlParams.get("sort");
     const initialSkin = VALID_SKINS.includes(paramSkin) ? paramSkin : "deep-orange";
+    const initialSort = VALID_SORTS.includes(paramSort) ? paramSort : "newest";
     const allProjects = [...new Set(CARDS.map((c) => c.project || "未分组"))];
     const initialProject = paramProject && allProjects.includes(paramProject) ? paramProject : "全部";
-    const initialSlug = CARDS.some((c) => c.slug === paramCard) ? paramCard : (CARDS[0]?.slug || "");
 
     let currentSkin = initialSkin;
-    let selectedSlug = initialSlug;
+    let activeSort = initialSort;
     let activeProject = initialProject;
     let activeCat = "全部";
     let activeSem = "";
@@ -308,12 +333,30 @@ function renderGalleryHtml({ assetPrefix, buildDate, buildVer }) {
     let paused = false;
     let speed = 1;
 
+    function sortCards(list) {
+      return [...list].sort((a, b) => {
+        const ta = a.createdAt || "";
+        const tb = b.createdAt || "";
+        if (activeSort === "oldest") return ta.localeCompare(tb) || a.slug.localeCompare(b.slug);
+        if (activeSort === "name") return a.slug.localeCompare(b.slug);
+        if (activeSort === "category") {
+          return (a.category || "").localeCompare(b.category || "", "zh-CN") || tb.localeCompare(ta) || a.slug.localeCompare(b.slug);
+        }
+        return tb.localeCompare(ta) || a.slug.localeCompare(b.slug);
+      });
+    }
+
+    const initialSlug = CARDS.some((c) => c.slug === paramCard) ? paramCard : (sortCards(CARDS)[0]?.slug || "");
+    let selectedSlug = initialSlug;
+
     const masterFrame = document.getElementById("masterFrame");
     const gridEl = document.getElementById("cardGrid");
     const projTabs = document.getElementById("projTabs");
     const catPills = document.getElementById("catPills");
+    const sortSelect = document.getElementById("sortSelect");
     const semFilter = document.getElementById("semFilter");
     const codeDrawer = document.getElementById("codeDrawer");
+    sortSelect.value = activeSort;
 
     function buildShareUrl() {
       const url = new URL(window.location.href);
@@ -322,6 +365,11 @@ function renderGalleryHtml({ assetPrefix, buildDate, buildVer }) {
         url.searchParams.set("project", activeProject);
       } else {
         url.searchParams.delete("project");
+      }
+      if (activeSort && activeSort !== "newest") {
+        url.searchParams.set("sort", activeSort);
+      } else {
+        url.searchParams.delete("sort");
       }
       url.searchParams.set("skin", currentSkin);
       return url.toString();
@@ -379,9 +427,18 @@ function renderGalleryHtml({ assetPrefix, buildDate, buildVer }) {
       document.getElementById("insUsage").textContent = "适用：" + c.usage;
       document.getElementById("insPrompt").textContent = c.aiPrompt;
 
-      const tags = ["项目: " + (c.project || "未分组"), c.category, "输入: " + c.input, "能量: " + c.energy, c.duration, ...c.semantics];
+      const tags = [
+        ...(c.isLatest ? [{ label: "NEW 最新", cls: "new-pill mono" }] : []),
+        { label: "项目: " + (c.project || "未分组"), cls: "ac" },
+        { label: c.category, cls: "ac" },
+        ...(c.createdAt ? [{ label: "入库: " + c.createdAt, cls: "mono" }] : []),
+        { label: "输入: " + c.input, cls: "" },
+        { label: "能量: " + c.energy, cls: "" },
+        { label: c.duration, cls: "" },
+        ...c.semantics.map((s) => ({ label: s, cls: "" })),
+      ];
       document.getElementById("insTags").innerHTML = tags
-        .map((t, i) => \`<span class="pill \${i <= 1 ? 'ac' : ''}">\${t}</span>\`)
+        .map((t) => \`<span class="pill \${t.cls}">\${t.label}</span>\`)
         .join("");
 
       codeDrawer.textContent = c.tsxSource;
@@ -415,7 +472,7 @@ function renderGalleryHtml({ assetPrefix, buildDate, buildVer }) {
           activeSem = "";
           renderFilters();
           renderGrid();
-          const scoped = getProjectCards();
+          const scoped = sortCards(getProjectCards());
           if (scoped.length && !scoped.some((c) => c.slug === selectedSlug)) {
             selectCard(scoped[0].slug);
           } else {
@@ -445,20 +502,24 @@ function renderGalleryHtml({ assetPrefix, buildDate, buildVer }) {
     }
 
     function renderGrid() {
-      const list = getProjectCards().filter((c) => {
-        if (activeCat !== "全部" && c.category !== activeCat) return false;
-        if (activeSem && !c.semantics.includes(activeSem)) return false;
-        if (searchQ) {
-          const hay = ((c.project || "") + " " + c.title + " " + c.slug + " " + c.summary + " " + c.usage).toLowerCase();
-          if (!hay.includes(searchQ.toLowerCase())) return false;
-        }
-        return true;
-      });
+      const list = sortCards(
+        getProjectCards().filter((c) => {
+          if (activeCat !== "全部" && c.category !== activeCat) return false;
+          if (activeSem && !c.semantics.includes(activeSem)) return false;
+          if (searchQ) {
+            const hay = ((c.project || "") + " " + c.title + " " + c.slug + " " + c.summary + " " + c.usage + " " + (c.createdDate || "")).toLowerCase();
+            if (!hay.includes(searchQ.toLowerCase())) return false;
+          }
+          return true;
+        })
+      );
 
       gridEl.innerHTML = list
         .map((c) => \`
           <article class="g-card \${c.slug === selectedSlug ? 'selected' : ''}" data-slug="\${c.slug}">
             <div class="g-thumb">
+              \${c.isLatest ? '<span class="new-badge mono">NEW</span>' : ''}
+              \${c.createdDate ? \`<span class="date-badge mono">\${c.createdDate}</span>\` : ''}
               <iframe loading="lazy" src="\${ASSET_PREFIX}\${c.demoPath}?embed=1&mini=1&skin=\${currentSkin}&v=\${BUILD_VER}" title="\${c.title}"></iframe>
             </div>
             <div class="g-body">
@@ -469,7 +530,7 @@ function renderGalleryHtml({ assetPrefix, buildDate, buildVer }) {
                   <span class="pill ac">\${c.category}</span>
                 </div>
               </div>
-              <div class="g-slug mono">\${c.slug} · \${c.input} · \${c.duration}</div>
+              <div class="g-slug mono">\${c.slug} · \${c.input} · \${c.duration}\${c.createdDate ? ' · ' + c.createdDate : ''}</div>
               <div class="g-sum">\${c.summary}</div>
             </div>
           </article>\`)
@@ -519,6 +580,7 @@ function renderGalleryHtml({ assetPrefix, buildDate, buildVer }) {
         if (c) copyText(c.tsxSource, "Remotion TSX 源码");
       }
     };
+    sortSelect.onchange = (e) => { activeSort = e.target.value; renderGrid(); syncUrl(); };
     semFilter.onchange = (e) => { activeSem = e.target.value; renderGrid(); };
     document.getElementById("searchInput").oninput = (e) => { searchQ = e.target.value; renderGrid(); };
 

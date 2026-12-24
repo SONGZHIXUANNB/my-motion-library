@@ -7,6 +7,7 @@ name: optical-iris-reveal
 语义: 转场, 聚焦, 高潮切入
 能量: 中高
 时长: 2.6s (78 frames)
+创建时间: 2026-12-24 10:51
 一句话: 以画面中心为圆心平滑展开圆形光学光圈（`clip-path: circle()`），外缘伴随一圈极细暖白光学描边，优雅切换进微距或内部细节世界
 适用: 进入产品微观特写、高反光工艺展示或需要克制高级光学感的转场切入，零科幻 HUD 廉价感
 代码: template/cards/optical-iris-reveal.tsx

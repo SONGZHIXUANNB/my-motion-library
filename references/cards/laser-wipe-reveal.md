@@ -7,6 +7,7 @@ name: laser-wipe-reveal
 语义: 转场, 高潮切入
 能量: 高
 时长: 1.6s (48 frames)
+创建时间: 2026-12-22 14:08
 一句话: 一道高能竖直白热光束从左向右切开旧画面，通过 clipPath 实时揭露下一高燃 3D 场景，硬核干脆零硬切
 适用: 实拍或分屏切入全屏高能工作台、硬件微观演示、章节硬核切换
 代码: template/cards/laser-wipe-reveal.tsx
