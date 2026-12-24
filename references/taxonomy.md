@@ -1,11 +1,16 @@
 # 个人动效库分类体系与总索引（Taxonomy）
 
-> 自动生成自 `references/cards/*.md`，当前共收录 **21 张** 动效卡，覆盖 **1 个项目**，最近更新批次 **2026-12-24**（全部配套配方卡 `.md` + 自包含 Remotion `.tsx` + 离线 `HTML Demo`，支持 4 套皮肤）。
+> 自动生成自 `references/cards/*.md`，当前共收录 **26 张** 动效卡，覆盖 **1 个项目**，最近更新批次 **2026-12-24**（全部配套配方卡 `.md` + 自包含 Remotion `.tsx` + 离线 `HTML Demo`，支持 4 套皮肤）。
 
 ## 0. 按最新入库时间线（最新优先）
 
 | 入库时间 | 卡片 | 项目 | 类别 | 输入 |
 | --- | --- | --- | --- | --- |
+| `2026-12-24 11:46` 🆕 | **双视频同向动量横甩转场** (`whip-pan-video-cut`) | 视频工作流 | 转场结构 | 场 |
+| `2026-12-24 11:45` 🆕 | **3D 展墙三机位巡航推轨** (`gallery-wall-dolly`) | 视频工作流 | 素材呈现 | 图 + 场 |
+| `2026-12-24 11:44` 🆕 | **四分屏多机位同步切全屏** (`quad-video-focus`) | 视频工作流 | 素材呈现 | 场 + 图 |
+| `2026-12-24 11:43` 🆕 | **多图斜飞发牌扇形聚光抽卡** (`photo-deck-fan`) | 视频工作流 | 素材呈现 | 图 |
+| `2026-12-24 11:42` 🆕 | **3D 纵深画廊走廊穿梭** (`z-corridor-gallery`) | 视频工作流 | 素材呈现 | 图 + 场 |
 | `2026-12-24 11:34` 🆕 | **光学玻璃放大镜局部特写** (`optical-magnifier-detail`) | 视频工作流 | 实景贴片 | 图 + 截图 |
 | `2026-12-24 11:33` 🆕 | **人物平滑缩小停泊角落让位** (`host-shrink-pip`) | 视频工作流 | 人物互动 | 人 + 图 + 文 |
 | `2026-12-24 11:32` 🆕 | **大标题缩小退居眉标让位** (`title-demote-label`) | 视频工作流 | 字幕花字 | 文 |
@@ -32,24 +37,28 @@
 
 | 项目 | 数量 | 卡片列表（中文名 · slug） |
 | --- | --- | --- |
-| **视频工作流** | 21 | 光学玻璃放大镜局部特写 (`optical-magnifier-detail`) · 人物平滑缩小停泊角落让位 (`host-shrink-pip`) · 大标题缩小退居眉标让位 (`title-demote-label`) · 多源贝塞尔光丝汇流合一 (`bezier-source-converge`) · 前后对比拉杆清扫 (`before-after-slider`) · 刚性底边顶推换幕 (`bottom-push-stack-wipe`) · 光学圆孔光圈平滑展开 (`optical-iris-reveal`) · AI 抠像人后大字 3D 视差 (`behind-text-parallax`) · 3D 180° 深转白语义翻牌 (`semantic-card-flip-3d`) · 巨型字形镂空窗透视穿屏 (`text-as-mask-portal`) · 5 叶片工业光闸错峰揭幕 (`multi-blade-shutter-wipe`) · 3D 纵深材质叠片抽换终镜 (`z-axis-metal-deck`) · 3D 弧形光轨纵列微图节点 (`orbital-telemetry-rail`) · AI 抠像 3D 破框黑场挤压 (`popout-letterbox-crush`) · 持续累格发牌计时阵 (`beat-burst-counter`) · 柔焦底景四卡放大让位 (`rack-focus-sector-fan`) · 三档扫描择优领跑卡 (`tier-scan-winner`) · 实景微倾 AR 规格铭牌 (`ar-spec-hud`) · 激光切痕金句冲击 (`laser-slash-headline`) · 激光竖向扫屏转场 (`laser-wipe-reveal`) · 40/60 满高分屏同步量比 (`split-speed-surge`) |
+| **视频工作流** | 26 | 双视频同向动量横甩转场 (`whip-pan-video-cut`) · 3D 展墙三机位巡航推轨 (`gallery-wall-dolly`) · 四分屏多机位同步切全屏 (`quad-video-focus`) · 多图斜飞发牌扇形聚光抽卡 (`photo-deck-fan`) · 3D 纵深画廊走廊穿梭 (`z-corridor-gallery`) · 光学玻璃放大镜局部特写 (`optical-magnifier-detail`) · 人物平滑缩小停泊角落让位 (`host-shrink-pip`) · 大标题缩小退居眉标让位 (`title-demote-label`) · 多源贝塞尔光丝汇流合一 (`bezier-source-converge`) · 前后对比拉杆清扫 (`before-after-slider`) · 刚性底边顶推换幕 (`bottom-push-stack-wipe`) · 光学圆孔光圈平滑展开 (`optical-iris-reveal`) · AI 抠像人后大字 3D 视差 (`behind-text-parallax`) · 3D 180° 深转白语义翻牌 (`semantic-card-flip-3d`) · 巨型字形镂空窗透视穿屏 (`text-as-mask-portal`) · 5 叶片工业光闸错峰揭幕 (`multi-blade-shutter-wipe`) · 3D 纵深材质叠片抽换终镜 (`z-axis-metal-deck`) · 3D 弧形光轨纵列微图节点 (`orbital-telemetry-rail`) · AI 抠像 3D 破框黑场挤压 (`popout-letterbox-crush`) · 持续累格发牌计时阵 (`beat-burst-counter`) · 柔焦底景四卡放大让位 (`rack-focus-sector-fan`) · 三档扫描择优领跑卡 (`tier-scan-winner`) · 实景微倾 AR 规格铭牌 (`ar-spec-hud`) · 激光切痕金句冲击 (`laser-slash-headline`) · 激光竖向扫屏转场 (`laser-wipe-reveal`) · 40/60 满高分屏同步量比 (`split-speed-surge`) |
 
 ## 2. 按类别总览
 
 | 类别 | 卡片列表（中文名 · slug） |
 | --- | --- |
+| **转场结构** | 双视频同向动量横甩转场 (`whip-pan-video-cut`) · 刚性底边顶推换幕 (`bottom-push-stack-wipe`) · 光学圆孔光圈平滑展开 (`optical-iris-reveal`) · 巨型字形镂空窗透视穿屏 (`text-as-mask-portal`) · 5 叶片工业光闸错峰揭幕 (`multi-blade-shutter-wipe`) · 激光竖向扫屏转场 (`laser-wipe-reveal`) |
+| **素材呈现** | 3D 展墙三机位巡航推轨 (`gallery-wall-dolly`) · 四分屏多机位同步切全屏 (`quad-video-focus`) · 多图斜飞发牌扇形聚光抽卡 (`photo-deck-fan`) · 3D 纵深画廊走廊穿梭 (`z-corridor-gallery`) · 3D 180° 深转白语义翻牌 (`semantic-card-flip-3d`) · 3D 纵深材质叠片抽换终镜 (`z-axis-metal-deck`) · 柔焦底景四卡放大让位 (`rack-focus-sector-fan`) |
 | **实景贴片** | 光学玻璃放大镜局部特写 (`optical-magnifier-detail`) · AI 抠像 3D 破框黑场挤压 (`popout-letterbox-crush`) · 实景微倾 AR 规格铭牌 (`ar-spec-hud`) |
 | **人物互动** | 人物平滑缩小停泊角落让位 (`host-shrink-pip`) · AI 抠像人后大字 3D 视差 (`behind-text-parallax`) |
 | **字幕花字** | 大标题缩小退居眉标让位 (`title-demote-label`) · 激光切痕金句冲击 (`laser-slash-headline`) |
 | **数据信息图** | 多源贝塞尔光丝汇流合一 (`bezier-source-converge`) · 3D 弧形光轨纵列微图节点 (`orbital-telemetry-rail`) · 持续累格发牌计时阵 (`beat-burst-counter`) · 40/60 满高分屏同步量比 (`split-speed-surge`) |
 | **强调标注** | 前后对比拉杆清扫 (`before-after-slider`) · 三档扫描择优领跑卡 (`tier-scan-winner`) |
-| **转场结构** | 刚性底边顶推换幕 (`bottom-push-stack-wipe`) · 光学圆孔光圈平滑展开 (`optical-iris-reveal`) · 巨型字形镂空窗透视穿屏 (`text-as-mask-portal`) · 5 叶片工业光闸错峰揭幕 (`multi-blade-shutter-wipe`) · 激光竖向扫屏转场 (`laser-wipe-reveal`) |
-| **素材呈现** | 3D 180° 深转白语义翻牌 (`semantic-card-flip-3d`) · 3D 纵深材质叠片抽换终镜 (`z-axis-metal-deck`) · 柔焦底景四卡放大让位 (`rack-focus-sector-fan`) |
 
 ## 3. 按输入类型索引（先查素材条件）
 
 | 输入组合 | 可用卡片 |
 | --- | --- |
+| **场** | 双视频同向动量横甩转场 (`whip-pan-video-cut`) · 激光竖向扫屏转场 (`laser-wipe-reveal`) |
+| **图 + 场** | 3D 展墙三机位巡航推轨 (`gallery-wall-dolly`) · 3D 纵深画廊走廊穿梭 (`z-corridor-gallery`) |
+| **场 + 图** | 四分屏多机位同步切全屏 (`quad-video-focus`) |
+| **图** | 多图斜飞发牌扇形聚光抽卡 (`photo-deck-fan`) |
 | **图 + 截图** | 光学玻璃放大镜局部特写 (`optical-magnifier-detail`) |
 | **人 + 图 + 文** | 人物平滑缩小停泊角落让位 (`host-shrink-pip`) |
 | **文** | 大标题缩小退居眉标让位 (`title-demote-label`) · 3D 180° 深转白语义翻牌 (`semantic-card-flip-3d`) · 3D 纵深材质叠片抽换终镜 (`z-axis-metal-deck`) · 持续累格发牌计时阵 (`beat-burst-counter`) |
@@ -59,12 +68,25 @@
 | **人(必需) + 文** | AI 抠像人后大字 3D 视差 (`behind-text-parallax`) |
 | **人(可选) + 文** | 3D 弧形光轨纵列微图节点 (`orbital-telemetry-rail`) · 三档扫描择优领跑卡 (`tier-scan-winner`) · 实景微倾 AR 规格铭牌 (`ar-spec-hud`) · 40/60 满高分屏同步量比 (`split-speed-surge`) |
 | **人 + 场 + 文** | AI 抠像 3D 破框黑场挤压 (`popout-letterbox-crush`) |
-| **场** | 激光竖向扫屏转场 (`laser-wipe-reveal`) |
 
 ## 4. 按语义索引（再查这句在讲什么）
 
 | 语义标签 | 推荐卡片（能量） |
 | --- | --- |
+| **转场** | 双视频同向动量横甩转场(`whip-pan-video-cut`·高) · 刚性底边顶推换幕(`bottom-push-stack-wipe`·中高) · 光学圆孔光圈平滑展开(`optical-iris-reveal`·中高) · 巨型字形镂空窗透视穿屏(`text-as-mask-portal`·高) · 5 叶片工业光闸错峰揭幕(`multi-blade-shutter-wipe`·高) · 激光竖向扫屏转场(`laser-wipe-reveal`·高) |
+| **镜头横甩** | 双视频同向动量横甩转场(`whip-pan-video-cut`·高) |
+| **并列切换** | 双视频同向动量横甩转场(`whip-pan-video-cut`·高) |
+| **多图巡览** | 3D 展墙三机位巡航推轨(`gallery-wall-dolly`·中) · 3D 纵深画廊走廊穿梭(`z-corridor-gallery`·重) |
+| **平级对比** | 3D 展墙三机位巡航推轨(`gallery-wall-dolly`·中) |
+| **案例墙** | 3D 展墙三机位巡航推轨(`gallery-wall-dolly`·中) |
+| **多机位并行** | 四分屏多机位同步切全屏(`quad-video-focus`·高) |
+| **信息高密** | 四分屏多机位同步切全屏(`quad-video-focus`·高) |
+| **聚焦全屏** | 四分屏多机位同步切全屏(`quad-video-focus`·高) |
+| **多图发牌** | 多图斜飞发牌扇形聚光抽卡(`photo-deck-fan`·高) |
+| **扇形精选** | 多图斜飞发牌扇形聚光抽卡(`photo-deck-fan`·高) |
+| **焦点放大让位** | 多图斜飞发牌扇形聚光抽卡(`photo-deck-fan`·高) |
+| **纵深穿梭** | 3D 纵深画廊走廊穿梭(`z-corridor-gallery`·重) |
+| **案例展示** | 3D 纵深画廊走廊穿梭(`z-corridor-gallery`·重) |
 | **强调** | 光学玻璃放大镜局部特写(`optical-magnifier-detail`·中) · AI 抠像 3D 破框黑场挤压(`popout-letterbox-crush`·高) · 激光切痕金句冲击(`laser-slash-headline`·高) |
 | **细节特写** | 光学玻璃放大镜局部特写(`optical-magnifier-detail`·中) |
 | **证据指出** | 光学玻璃放大镜局部特写(`optical-magnifier-detail`·中) |
@@ -80,7 +102,6 @@
 | **对比** | 前后对比拉杆清扫(`before-after-slider`·中) · 3D 180° 深转白语义翻牌(`semantic-card-flip-3d`·中高) · 3D 弧形光轨纵列微图节点(`orbital-telemetry-rail`·中) · 40/60 满高分屏同步量比(`split-speed-surge`·中) |
 | **升级前后** | 前后对比拉杆清扫(`before-after-slider`·中) |
 | **工艺实证** | 前后对比拉杆清扫(`before-after-slider`·中) |
-| **转场** | 刚性底边顶推换幕(`bottom-push-stack-wipe`·中高) · 光学圆孔光圈平滑展开(`optical-iris-reveal`·中高) · 巨型字形镂空窗透视穿屏(`text-as-mask-portal`·高) · 5 叶片工业光闸错峰揭幕(`multi-blade-shutter-wipe`·高) · 激光竖向扫屏转场(`laser-wipe-reveal`·高) |
 | **章节** | 刚性底边顶推换幕(`bottom-push-stack-wipe`·中高) |
 | **并行** | 刚性底边顶推换幕(`bottom-push-stack-wipe`·中高) · 5 叶片工业光闸错峰揭幕(`multi-blade-shutter-wipe`·高) |
 | **聚焦** | 光学圆孔光圈平滑展开(`optical-iris-reveal`·中高) |

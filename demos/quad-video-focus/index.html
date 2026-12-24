@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <title>四分屏多机位同步切全屏 · quad-video-focus</title>
+  <link rel="stylesheet" href="../_lib/demo-shell.css" />
+  <style>
+    #stage { background: #07090F; }
+    .quad {
+      position: absolute; overflow: hidden;
+      border: 1px solid var(--border);
+    }
+    .quad-inner { position: absolute; inset: 0; }
+    .cam-pill {
+      position: absolute; display: inline-flex; align-items: center; gap: 6px;
+      padding: 4px 10px; border-radius: 999px;
+      background: rgba(8,11,18,0.74); border: 1px solid rgba(255,255,255,0.16);
+      font-size: 9px; font-weight: 800; color: #F8FAFC; letter-spacing: 0.08em;
+    }
+    .cam-dot { width: 5.5px; height: 5.5px; border-radius: 50%; background: var(--success); }
+    .hero-scrim {
+      position: absolute; left: 0; right: 0; bottom: 0; padding: 34px 36px 26px;
+      background: linear-gradient(to top, rgba(7,10,16,0.90) 0%, transparent 100%);
+      opacity: 0;
+    }
+    .hero-kicker { font-size: 9.5px; font-weight: 800; color: var(--accent-bright); letter-spacing: 0.14em; margin-bottom: 5px; }
+    .hero-h { font-size: 28px; font-weight: 900; color: #F8FAFC; }
+  </style>
+</head>
+<body>
+  <div id="viewport">
+    <div id="stage"></div>
+  </div>
+  <script src="../_lib/skins.js"></script>
+  <script src="../_lib/demo-shell.js"></script>
+  <script>
+    const stage = document.getElementById("stage");
+    const QUADS = [
+      { cam: "CAM 01", label: "上料机械臂", c1: "#1B2434", c2: "#0A0F18", beat: 8 },
+      { cam: "CAM 02", label: "主刀头高速穿孔", c1: "#2E1E14", c2: "#0F0A07", beat: 18 },
+      { cam: "CAM 03", label: "双卡盘同步旋转", c1: "#13262B", c2: "#081014", beat: 28 },
+      { cam: "CAM 04", label: "成品无损下料", c1: "#211B2E", c2: "#0B0912", beat: 38 },
+    ];
+    const FOCUS = 1;
+    const PAD = 14, GAP = 9, CW = (960 - PAD*2 - GAP)/2, CH = (540 - PAD*2 - GAP)/2;
+    const RECTS = [
+      { l: PAD, t: PAD }, { l: PAD + CW + GAP, t: PAD },
+      { l: PAD, t: PAD + CH + GAP }, { l: PAD + CW + GAP, t: PAD + CH + GAP },
+    ];
+
+    const objs = QUADS.map((q, i) => {
+      const box = document.createElement("div");
+      box.className = "quad";
+      const isF = i === FOCUS;
+      box.innerHTML = `
+        <div class="quad-inner" id="qi${i}" style="background:radial-gradient(circle at ${35+i*12}% 38%, ${q.c1}, ${q.c2} 80%);">
+          <svg viewBox="0 0 640 360" style="width:100%;height:100%;">
+            <line x1="0" y1="268" x2="640" y2="268" stroke="rgba(255,255,255,0.12)" stroke-width="1.5"/>
+            <rect x="76" y="106" width="488" height="162" rx="14" fill="rgba(15,23,42,0.58)" stroke="rgba(255,255,255,0.16)" stroke-width="1.5"/>
+            <line id="sc${i}" x1="0" y1="90" x2="0" y2="280" stroke="var(--accent-bright)" stroke-width="2.5" opacity="0.65"/>
+            <circle id="rg${i}" cx="${210+i*72}" cy="186" r="${i===1?48:34}" fill="none" stroke="var(--accent-bright)" stroke-width="3.5"/>
+            <circle id="dt${i}" cx="${210+i*72}" cy="186" r="10" fill="var(--accent)"/>
+          </svg>
+        </div>
+        <div class="cam-pill mono" id="cp${i}" style="border-color:${isF?'var(--border-strong)':'rgba(255,255,255,0.16)'};">
+          <span class="cam-dot" id="cd${i}" style="background:${isF?'var(--accent)':'var(--success)'};"></span>
+          ${q.cam} · ${q.label}
+        </div>
+        ${isF ? `<div class="hero-scrim" id="heroScrim"><div class="hero-kicker mono">FULL-FRAME FOCUS TAKEOVER</div><div class="hero-h">CAM 02 · 镜面高速切割特写</div></div>` : ""}`;
+      stage.appendChild(box);
+      return {
+        box,
+        inner: box.querySelector(`#qi${i}`),
+        scan: box.querySelector(`#sc${i}`),
+        ring: box.querySelector(`#rg${i}`),
+        dot: box.querySelector(`#dt${i}`),
+        pill: box.querySelector(`#cp${i}`),
+        cdot: box.querySelector(`#cd${i}`),
+        scrim: box.querySelector("#heroScrim"),
+        q, i, isF,
+      };
+    });
+
+    const expEase = DemoShell.cubicBezier(0.22, 1, 0.36, 1);
+
+    DemoShell.register({
+      durationSec: 4.5,
+      render(t) {
+        const f = t * 30;
+        const exp = expEase(DemoShell.clamp((f - 65) / 21, 0, 1));
+        const creep = 1 + 0.032 * DemoShell.clamp((f - 86) / 49, 0, 1);
+        const hOp = DemoShell.clamp((f - 82) / 14, 0, 1);
+
+        objs.forEach((o) => {
+          const r = RECTS[o.i];
+          const l = o.isF ? r.l * (1 - exp) : r.l;
+          const tp = o.isF ? r.t * (1 - exp) : r.t;
+          const w = o.isF ? CW + (960 - CW) * exp : CW;
+          const h = o.isF ? CH + (540 - CH) * exp : CH;
+          const rad = o.isF ? 10 * (1 - exp) : 10;
+
+          o.box.style.left = `${l.toFixed(1)}px`;
+          o.box.style.top = `${tp.toFixed(1)}px`;
+          o.box.style.width = `${w.toFixed(1)}px`;
+          o.box.style.height = `${h.toFixed(1)}px`;
+          o.box.style.borderRadius = `${rad.toFixed(1)}px`;
+          o.box.style.zIndex = o.isF ? "20" : "5";
+          o.box.style.opacity = o.isF ? "1" : (1 - 0.85 * exp).toFixed(2);
+          o.box.style.transform = o.isF ? "none" : `scale(${(1 - 0.06 * exp).toFixed(3)})`;
+          o.box.style.borderColor = o.isF ? "var(--accent-bright)" : "var(--border)";
+          o.box.style.borderWidth = o.isF ? `${(1.5 * (1 - exp)).toFixed(2)}px` : "1px";
+
+          const b = o.q.beat;
+          let pulse = 1;
+          if (f >= b && f <= b + 10) pulse = 1 + 0.09 * DemoShell.easeOut((f - b) / 10);
+          else if (f > b + 10) pulse = 1.09 - 0.06 * DemoShell.easeOut(DemoShell.clamp((f - b - 10) / 12, 0, 1));
+          o.inner.style.transform = `scale(${(pulse * (o.isF ? creep : 1)).toFixed(4)})`;
+
+          const sx = ((f * (7 + o.i * 1.5)) % 680) - 40;
+          o.scan.setAttribute("x1", sx.toFixed(1));
+          o.scan.setAttribute("x2", sx.toFixed(1));
+          const cx = 210 + o.i * 72 + Math.sin(f * 0.1 + o.i) * 26;
+          o.ring.setAttribute("cx", cx.toFixed(1));
+          o.dot.setAttribute("cx", cx.toFixed(1));
+
+          o.pill.style.top = `${(o.isF ? 10 + 12 * exp : 10).toFixed(1)}px`;
+          o.pill.style.left = `${(o.isF ? 11 + 16 * exp : 11).toFixed(1)}px`;
+          o.cdot.style.opacity = Math.floor((f + o.i * 5) / 14) % 2 === 0 ? "1" : "0.35";
+
+          if (o.scrim) {
+            o.scrim.style.opacity = hOp.toFixed(2);
+            o.scrim.style.transform = `translateY(${(10 * (1 - hOp)).toFixed(1)}px)`;
+          }
+        });
+      },
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <title>多图斜飞发牌扇形聚光抽卡 · photo-deck-fan</title>
+  <link rel="stylesheet" href="../_lib/demo-shell.css" />
+  <style>
+    .hdr {
+      position: absolute; top: 26px; left: 48px; right: 48px;
+      display: flex; justify-content: space-between; align-items: flex-end;
+    }
+    .eyebrow { font-size: 9px; font-weight: 800; letter-spacing: 0.14em; color: var(--accent-bright); margin-bottom: 4px; }
+    .headline { font-size: 24px; font-weight: 900; color: var(--text); }
+    .pill {
+      padding: 4px 10px; border-radius: 999px; font-size: 9.5px; font-weight: 800;
+      background: var(--accent-soft); border: 1px solid var(--border-strong); color: var(--accent-bright);
+    }
+    .f-card {
+      position: absolute; left: 50%; top: 55%;
+      width: 172px; height: 227px; margin-left: -86px; margin-top: -113.5px;
+      border-radius: 12px; overflow: hidden; background: var(--surface);
+      border: 1.5px solid var(--border); box-shadow: 0 14px 30px rgba(0,0,0,0.42);
+    }
+    .f-card.lit {
+      border-color: var(--accent-bright);
+      box-shadow: 0 20px 48px rgba(0,0,0,0.58), 0 0 20px var(--accent-glow);
+    }
+    .f-scrim {
+      position: absolute; left: 0; right: 0; bottom: 0; padding: 24px 13px 12px;
+      background: linear-gradient(to top, rgba(8,11,18,0.94) 0%, rgba(8,11,18,0.52) 60%, transparent 100%);
+    }
+    .f-tag { font-size: 7.5px; font-weight: 800; letter-spacing: 0.11em; color: var(--accent-bright); margin-bottom: 3px; }
+    .f-title { font-size: 14px; font-weight: 900; color: #F8FAFC; }
+    .cap-bar {
+      position: absolute; left: 50%; bottom: 22px;
+      padding: 7px 18px; border-radius: 999px;
+      background: var(--surface); border: 1px solid var(--border-strong);
+      box-shadow: 0 10px 24px rgba(0,0,0,0.34);
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: 11.5px; font-weight: 800; color: var(--text); white-space: nowrap;
+      opacity: 0;
+    }
+    .cap-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+  </style>
+</head>
+<body>
+  <div id="viewport">
+    <div id="stage">
+      <div class="hdr">
+        <div>
+          <div class="eyebrow mono">PHOTO DECK · DEAL &amp; SPOTLIGHT</div>
+          <div class="headline">五大实拍应用场景精选</div>
+        </div>
+        <div class="pill mono">FOCUS 03 / 05</div>
+      </div>
+      <div id="deck"></div>
+      <div class="cap-bar" id="capBar"><span class="cap-dot"></span>高反紫铜精密件 — ±0.02mm 镜面直出 · 主推方案</div>
+    </div>
+  </div>
+  <script src="../_lib/skins.js"></script>
+  <script src="../_lib/demo-shell.js"></script>
+  <script>
+    const CARDS = [
+      { tag: "AUTO", title: "汽车结构件", a: "#273449", b: "#0E141F" },
+      { tag: "STEEL", title: "重工钢构", a: "#362419", b: "#140E0A" },
+      { tag: "PRECISION", title: "高反紫铜精密件", a: "#1A2E38", b: "#0A1318" },
+      { tag: "TUBE", title: "型材管件", a: "#2E1E36", b: "#110B15" },
+      { tag: "ENERGY", title: "新能源托盘", a: "#1B3127", b: "#0B1510" },
+    ];
+    const deck = document.getElementById("deck");
+    const capBar = document.getElementById("capBar");
+    const FOCUS = 2;
+    const TARGETS = [
+      { x: -280, y: 29, rot: -13 },
+      { x: -142.5, y: 7, rot: -6.5 },
+      { x: 0, y: -2, rot: 0 },
+      { x: 142.5, y: 7, rot: 6.5 },
+      { x: 280, y: 29, rot: 13 },
+    ];
+    const CUES = [16, 22, 27, 31, 34];
+    const dealEase = DemoShell.cubicBezier(0.22, 1.08, 0.36, 1);
+
+    const els = CARDS.map((c, i) => {
+      const el = document.createElement("div");
+      el.className = "f-card";
+      el.innerHTML = `
+        <div style="width:100%;height:100%;background:radial-gradient(circle at 30% 28%, ${c.a}, ${c.b} 80%);">
+          <svg viewBox="0 0 360 440" style="width:100%;height:100%;">
+            <circle cx="180" cy="170" r="105" fill="none" stroke="var(--accent)" stroke-width="1.5" opacity="0.28"/>
+            <rect x="44" y="112" width="272" height="148" rx="14" fill="rgba(255,255,255,0.06)" stroke="rgba(255,255,255,0.16)" stroke-width="1.5"/>
+            <path d="${i%2===0 ? 'M 72 222 L 154 148 L 216 196 L 288 134' : 'M 72 185 Q 180 112 288 192'}" fill="none" stroke="var(--accent-bright)" stroke-width="4" stroke-linecap="round"/>
+            <circle cx="288" cy="${i%2===0?134:192}" r="9" fill="var(--accent-bright)"/>
+          </svg>
+        </div>
+        <div class="f-scrim">
+          <div class="f-tag mono">0${i+1} · ${c.tag}</div>
+          <div class="f-title">${c.title}</div>
+        </div>`;
+      deck.appendChild(el);
+      return el;
+    });
+
+    DemoShell.register({
+      durationSec: 4.8,
+      render(t) {
+        const f = t * 30;
+        let press = 0;
+        if (f >= 6 && f <= 13) press = 17 * DemoShell.easeOut((f - 6) / 7);
+        else if (f > 13 && f <= 18) press = 17 * (1 - DemoShell.easeOut((f - 13) / 5));
+
+        const fSp = DemoShell.spring(t, 68 / 30, 0.72);
+        const capOp = DemoShell.clamp((f - 78) / 14, 0, 1);
+        capBar.style.opacity = capOp.toFixed(2);
+        capBar.style.transform = `translate(-50%, ${(7 * (1 - capOp)).toFixed(1)}px)`;
+
+        els.forEach((el, i) => {
+          const dp = dealEase(DemoShell.clamp((f - CUES[i]) / 14, 0, 1));
+          const sx = (i - 2) * 2.5, sy = 115 - i * 4 + press, sr = (i - 2) * 1.4;
+          const arc = Math.sin(DemoShell.clamp(dp, 0, 1) * Math.PI) * -48;
+          const isF = i === FOCUS;
+          const side = i < FOCUS ? -1 : i > FOCUS ? 1 : 0;
+          const px = side * 39 * fSp;
+          const py = isF ? -19 * fSp : 14 * fSp;
+          const x = sx + (TARGETS[i].x - sx) * dp + px;
+          const y = sy + (TARGETS[i].y - sy) * dp + arc + py;
+          const rot = (sr + (TARGETS[i].rot - sr) * dp) * (isF ? 1 - fSp : 1);
+          const sc = isF ? 1 + 0.26 * fSp : 1 - 0.08 * fSp;
+          const br = isF ? 1 : 1 - 0.44 * fSp;
+          const bl = isF ? 0 : 1.4 * fSp;
+
+          el.style.zIndex = isF ? "30" : String(10 + i);
+          el.classList.toggle("lit", isF && fSp > 0.35);
+          el.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px) rotate(${rot.toFixed(2)}deg) scale(${sc.toFixed(3)})`;
+          el.style.filter = `brightness(${br.toFixed(2)})${bl > 0.1 ? ` blur(${bl.toFixed(1)}px)` : ""}`;
+        });
+      },
+    });
+  </script>
+</body>
+</html>

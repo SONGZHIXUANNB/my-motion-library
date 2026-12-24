@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <title>3D 展墙三机位巡航推轨 · gallery-wall-dolly</title>
+  <link rel="stylesheet" href="../_lib/demo-shell.css" />
+  <style>
+    #stage { background: radial-gradient(ellipse at 50% 40%, #1F2430 0%, #0B0E14 78%); }
+    .eyebrow {
+      position: absolute; top: 20px; left: 32px; z-index: 30;
+      font-size: 9px; font-weight: 800; letter-spacing: 0.14em; color: var(--accent-bright);
+    }
+    .world { position: absolute; inset: 0; perspective: 1200px; perspective-origin: 50% 50%; }
+    .cam { position: absolute; inset: 0; transform-origin: 0 0; transform-style: preserve-3d; }
+    .wall {
+      position: absolute; left: 0; top: 0; width: 1700px; height: 540px;
+      transform-origin: 850px 270px; transform: rotateY(-12deg); transform-style: preserve-3d;
+    }
+    .floor {
+      position: absolute; left: 60px; top: 432px; width: 1580px; height: 110px;
+      background: linear-gradient(to bottom, rgba(255,255,255,0.06) 0%, transparent 90%);
+      transform: rotateX(76deg); transform-origin: top center;
+      border-top: 1px solid rgba(255,255,255,0.10);
+    }
+    .g-frame {
+      position: absolute; top: 125px; width: 430px; height: 290px; padding: 8px;
+      border-radius: 12px; background: #161B26; border: 1.5px solid rgba(255,255,255,0.16);
+      box-shadow: 0 14px 36px rgba(0,0,0,0.45); transition: border-color 0.25s, filter 0.35s;
+    }
+    .g-frame.focus {
+      border-color: var(--accent-bright);
+      box-shadow: 0 18px 46px rgba(0,0,0,0.56), 0 0 22px var(--accent-glow);
+    }
+    .g-frame.dim { filter: brightness(0.48) blur(2.2px); }
+    .g-inner { position: relative; width: 100%; height: 100%; border-radius: 7px; overflow: hidden; }
+    .g-art { width: 100%; height: 100%; }
+    .g-cap {
+      position: absolute; left: 0; right: 0; bottom: 0; padding: 20px 15px 12px;
+      background: linear-gradient(to top, rgba(8,11,18,0.92) 0%, transparent 100%);
+    }
+    .g-tag { font-size: 8.5px; font-weight: 800; color: var(--accent-bright); letter-spacing: 0.12em; margin-bottom: 3px; }
+    .g-title { font-size: 19px; font-weight: 900; color: #F8FAFC; }
+  </style>
+</head>
+<body>
+  <div id="viewport">
+    <div id="stage">
+      <div class="eyebrow mono">3D GALLERY WALL · DOLLY TOUR</div>
+      <div class="world">
+        <div class="cam" id="cam">
+          <div class="wall">
+            <div class="floor"></div>
+            <div class="g-frame" id="gf0" style="left:140px;">
+              <div class="g-inner">
+                <div class="g-art" id="ga0" style="background:radial-gradient(circle at 36% 32%, #213047, #0C121D 80%);">
+                  <svg viewBox="0 0 860 580" style="width:100%;height:100%;">
+                    <line x1="0" y1="430" x2="860" y2="430" stroke="rgba(255,255,255,0.14)" stroke-width="2"/>
+                    <rect x="110" y="160" width="640" height="270" rx="18" fill="rgba(15,23,42,0.62)" stroke="rgba(255,255,255,0.16)" stroke-width="2"/>
+                    <circle cx="290" cy="295" r="88" fill="none" stroke="var(--accent-bright)" stroke-width="5"/>
+                    <circle cx="290" cy="295" r="24" fill="var(--accent)"/>
+                    <line x1="150" y1="295" x2="710" y2="295" stroke="var(--accent-bright)" stroke-width="3" stroke-dasharray="14 10" opacity="0.55"/>
+                  </svg>
+                </div>
+                <div class="g-cap"><div class="g-tag mono">CASE 01 · S SERIES</div><div class="g-title">高速双卡盘切管</div></div>
+              </div>
+            </div>
+            <div class="g-frame" id="gf1" style="left:640px;">
+              <div class="g-inner">
+                <div class="g-art" id="ga1" style="background:radial-gradient(circle at 36% 32%, #362116, #130C08 80%);">
+                  <svg viewBox="0 0 860 580" style="width:100%;height:100%;">
+                    <line x1="0" y1="430" x2="860" y2="430" stroke="rgba(255,255,255,0.14)" stroke-width="2"/>
+                    <rect x="110" y="160" width="640" height="270" rx="18" fill="rgba(15,23,42,0.62)" stroke="rgba(255,255,255,0.16)" stroke-width="2"/>
+                    <circle cx="430" cy="295" r="88" fill="none" stroke="var(--accent-bright)" stroke-width="5"/>
+                    <circle cx="430" cy="295" r="24" fill="var(--accent)"/>
+                    <line x1="150" y1="295" x2="710" y2="295" stroke="var(--accent-bright)" stroke-width="3" stroke-dasharray="14 10" opacity="0.55"/>
+                  </svg>
+                </div>
+                <div class="g-cap"><div class="g-tag mono">CASE 02 · A6P</div><div class="g-title">高反紫铜零毛刺</div></div>
+              </div>
+            </div>
+            <div class="g-frame" id="gf2" style="left:1140px;">
+              <div class="g-inner">
+                <div class="g-art" id="ga2" style="background:radial-gradient(circle at 36% 32%, #152D2B, #091413 80%);">
+                  <svg viewBox="0 0 860 580" style="width:100%;height:100%;">
+                    <line x1="0" y1="430" x2="860" y2="430" stroke="rgba(255,255,255,0.14)" stroke-width="2"/>
+                    <rect x="110" y="160" width="640" height="270" rx="18" fill="rgba(15,23,42,0.62)" stroke="rgba(255,255,255,0.16)" stroke-width="2"/>
+                    <circle cx="570" cy="295" r="88" fill="none" stroke="var(--accent-bright)" stroke-width="5"/>
+                    <circle cx="570" cy="295" r="24" fill="var(--accent)"/>
+                    <line x1="150" y1="295" x2="710" y2="295" stroke="var(--accent-bright)" stroke-width="3" stroke-dasharray="14 10" opacity="0.55"/>
+                  </svg>
+                </div>
+                <div class="g-cap"><div class="g-tag mono">CASE 03 · L SERIES</div><div class="g-title">超大台面双工位</div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="../_lib/skins.js"></script>
+  <script src="../_lib/demo-shell.js"></script>
+  <script>
+    const cam = document.getElementById("cam");
+    const frames = [0,1,2].map((i) => document.getElementById("gf"+i));
+    const arts = [0,1,2].map((i) => document.getElementById("ga"+i));
+    const COS12 = Math.cos(12 * Math.PI / 180);
+    const wallX = (cx) => 850 + (cx - 850) * COS12;
+    const easeIO = (u) => (u < 0.5 ? 2*u*u : 1 - Math.pow(-2*u + 2, 2)/2);
+
+    const wide = { z: 0.56, px: 925, py: 270 };
+    const stops = [355, 855, 1355].map((cx) => ({ z: 1.15, px: wallX(cx), py: 270 }));
+    const ranges = [[36, 66], [82, 112], [126, 152]];
+
+    function solve(f) {
+      const lerp = (a, b, f0, f1) => {
+        const u = easeIO(DemoShell.clamp((f - f0) / (f1 - f0), 0, 1));
+        return { z: a.z + (b.z - a.z)*u, px: a.px + (b.px - a.px)*u, py: a.py + (b.py - a.py)*u };
+      };
+      if (f < 20) return { ...wide, act: -1 };
+      if (f < 44) return { ...lerp(wide, stops[0], 20, 44), act: f > 32 ? 0 : -1 };
+      if (f < 66) return { ...stops[0], act: 0 };
+      if (f < 90) return { ...lerp(stops[0], stops[1], 66, 90), act: f > 78 ? 1 : 0 };
+      if (f < 112) return { ...stops[1], act: 1 };
+      if (f < 134) return { ...lerp(stops[1], stops[2], 112, 134), act: f > 123 ? 2 : 1 };
+      if (f < 152) return { ...stops[2], act: 2 };
+      return { ...lerp(stops[2], wide, 152, 180), act: f > 164 ? -1 : 2 };
+    }
+
+    DemoShell.register({
+      durationSec: 6.0,
+      render(t) {
+        const f = t * 30;
+        const { z, px, py, act } = solve(f);
+        const tx = 480 - z * px;
+        const ty = 270 - z * py;
+        cam.style.transform = `translate(${tx.toFixed(1)}px, ${ty.toFixed(1)}px) scale(${z.toFixed(4)})`;
+
+        frames.forEach((el, i) => {
+          el.classList.toggle("focus", act === i);
+          el.classList.toggle("dim", act !== -1 && act !== i);
+          const [a, b] = ranges[i];
+          const sc = 1 + 0.036 * DemoShell.clamp((f - a) / (b - a), 0, 1);
+          arts[i].style.transform = `scale(${sc.toFixed(4)})`;
+        });
+      },
+    });
+  </script>
+</body>
+</html>

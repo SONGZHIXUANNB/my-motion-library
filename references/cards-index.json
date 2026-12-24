@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-24T03:37:39.806Z",
+  "generatedAt": "2026-12-24T03:46:09.295Z",
   "latestDate": "2026-12-24",
-  "count": 21,
+  "count": 26,
   "projects": [
     "视频工作流"
   ],
@@ -12,6 +12,126 @@
     "royal-blue"
   ],
   "cards": [
+    {
+      "slug": "whip-pan-video-cut",
+      "title": "双视频同向动量横甩转场",
+      "project": "视频工作流",
+      "category": "转场结构",
+      "input": "场",
+      "semantics": [
+        "转场",
+        "镜头横甩",
+        "并列切换"
+      ],
+      "energy": "高",
+      "duration": "3.6s (108 frames)",
+      "createdAt": "2026-12-24 11:46",
+      "createdDate": "2026-12-24",
+      "summary": "出场视频沿横轴三次方加速甩出画外（带动态模糊与 ±1.4° 手持微旋），入场视频在最糊交叠帧从严格同向对侧滑入刹停并经二段回稳无缝交棒给慢推运镜",
+      "usage": "两段平级实拍视频/产品镜头的电影级高速衔接，彻底告别生硬淡入淡出与老套激光扫屏（对应工作流 C11 动量承接转场）",
+      "codePath": "template/cards/whip-pan-video-cut.tsx",
+      "demoPath": "demos/whip-pan-video-cut/index.html",
+      "recipePath": "references/cards/whip-pan-video-cut.md",
+      "aiPrompt": "请用「双视频同向动量横甩转场（`whip-pan-video-cut`）」把实拍 A 镜与实拍 B 镜做一次电影级向左横甩无缝衔接。",
+      "configSnippet": "```ts\n{\n  direction: \"left\",\n  shotATag: \"SHOT A · FACTORY FLOOR\",\n  shotATitle: \"高速上料与双卡盘装夹\",\n  shotASrc: \"\",\n  shotBTag: \"SHOT B · PRECISION MACRO\",\n  shotBTitle: \"零毛刺镜面精切直出\",\n  shotBSrc: \"\",\n}\n```",
+      "isLatest": true
+    },
+    {
+      "slug": "gallery-wall-dolly",
+      "title": "3D 展墙三机位巡航推轨",
+      "project": "视频工作流",
+      "category": "素材呈现",
+      "input": "图 + 场",
+      "semantics": [
+        "多图巡览",
+        "平级对比",
+        "案例墙"
+      ],
+      "energy": "中",
+      "duration": "6.0s (180 frames)",
+      "createdAt": "2026-12-24 11:45",
+      "createdDate": "2026-12-24",
+      "summary": "三张平级实拍产品图或视频挂在微倾 −12° 的 3D 深色展墙与反光地面上，相机由全景逐站推近停靠（缩放严格绕当前图中心发生、其余自动压暗虚化），巡完拉回全景收束",
+      "usage": "“接下来三个案例/三种机型一个一个看、看完放回一起对比”的平级图片/视频展示段（对应工作流 A05 / C09）",
+      "codePath": "template/cards/gallery-wall-dolly.tsx",
+      "demoPath": "demos/gallery-wall-dolly/index.html",
+      "recipePath": "references/cards/gallery-wall-dolly.md",
+      "aiPrompt": "请用「3D 展墙三机位巡航推轨（`gallery-wall-dolly`）」把 3 张产品实拍图/视频挂到 3D 展墙上依次推近特写再拉回全景对比。",
+      "configSnippet": "```ts\n{\n  eyebrow: \"3D GALLERY WALL · DOLLY TOUR\",\n  items: [\n    { tag: \"CASE 01 · S SERIES\", title: \"高速双卡盘切管\", mediaSrc: \"\" },\n    { tag: \"CASE 02 · A6P\", title: \"高反紫铜零毛刺\", mediaSrc: \"\" },\n    { tag: \"CASE 03 · L SERIES\", title: \"超大台面双工位\", mediaSrc: \"\" },\n  ],\n}\n```",
+      "isLatest": true
+    },
+    {
+      "slug": "quad-video-focus",
+      "title": "四分屏多机位同步切全屏",
+      "project": "视频工作流",
+      "category": "素材呈现",
+      "input": "场 + 图",
+      "semantics": [
+        "多机位并行",
+        "信息高密",
+        "聚焦全屏"
+      ],
+      "energy": "高",
+      "duration": "4.5s (135 frames)",
+      "createdAt": "2026-12-24 11:44",
+      "createdDate": "2026-12-24",
+      "summary": "2×2 四宫格同步运行 4 路产品实拍视频/画面且关键微动作错拍 4–6f 触发，踩重音时指定机位从原象限丝滑放大撑满 1920×1080 全屏，零黑场硬切",
+      "usage": "展现多工序并行、多机位同步实拍、4 路产品画面快速铺开后直切其中 1 路特写展开的宣传片副歌段",
+      "codePath": "template/cards/quad-video-focus.tsx",
+      "demoPath": "demos/quad-video-focus/index.html",
+      "recipePath": "references/cards/quad-video-focus.md",
+      "aiPrompt": "请用「四分屏多机位同步切全屏（`quad-video-focus`）」并行放 4 路产品实拍视频，然后在 2.15 秒把右上角 `CAM 02` 丝滑放大接管全屏。",
+      "configSnippet": "```ts\n{\n  focusIndex: 1,\n  heroHeadline: \"CAM 02 · 镜面高速切割特写\",\n  quads: [\n    { cam: \"CAM 01\", label: \"上料机械臂\", mediaSrc: \"\" },\n    { cam: \"CAM 02\", label: \"主刀头高速穿孔\", mediaSrc: \"\" },\n    { cam: \"CAM 03\", label: \"双卡盘同步旋转\", mediaSrc: \"\" },\n    { cam: \"CAM 04\", label: \"成品无损下料\", mediaSrc: \"\" },\n  ],\n}\n```",
+      "isLatest": true
+    },
+    {
+      "slug": "photo-deck-fan",
+      "title": "多图斜飞发牌扇形聚光抽卡",
+      "project": "视频工作流",
+      "category": "素材呈现",
+      "input": "图",
+      "semantics": [
+        "多图发牌",
+        "扇形精选",
+        "焦点放大让位"
+      ],
+      "energy": "高",
+      "duration": "4.8s (144 frames)",
+      "createdAt": "2026-12-24 11:43",
+      "createdDate": "2026-12-24",
+      "summary": "5 张实拍产品图先在桌面叠成实体牌堆蓄力下压，随后以硬加速发牌弧线甩开成对称扇形，最后主角卡平滑抬升 1.28× 回正聚焦、邻卡自动平让压暗",
+      "usage": "一组多图产品卖点、行业应用案例、实拍样件集锦的连贯出场与重点挑讲（融合工作流 A02 发牌 + A03 扇形 + A07 放大让位）",
+      "codePath": "template/cards/photo-deck-fan.tsx",
+      "demoPath": "demos/photo-deck-fan/index.html",
+      "recipePath": "references/cards/photo-deck-fan.md",
+      "aiPrompt": "请用「多图斜飞发牌扇形聚光抽卡（`photo-deck-fan`）」把 5 张产品实拍图发牌展开成扇形，并聚焦放大第 3 张 `\"高反紫铜精密件\"`。",
+      "configSnippet": "```ts\n{\n  eyebrow: \"PHOTO DECK · DEAL & SPOTLIGHT\",\n  headline: \"五大实拍应用场景精选\",\n  focusIndex: 2,\n  cards: [\n    { tag: \"AUTO\", title: \"汽车结构件\", caption: \"高频批量无毛刺切割\", imageSrc: \"\" },\n    { tag: \"STEEL\", title: \"重工钢构\", caption: \"厚板坡口一次成型\", imageSrc: \"\" },\n    { tag: \"PRECISION\", title: \"高反紫铜精密件\", caption: \"±0.02mm 镜面直出 · 主推方案\", imageSrc: \"\" },\n    { tag: \"TUBE\", title: \"型材管件\", caption: \"双卡盘全自动零尾料\", imageSrc: \"\" },\n    { tag: \"ENERGY\", title: \"新能源托盘\", caption: \"大台面连续满产交付\", imageSrc: \"\" },\n  ],\n}\n```",
+      "isLatest": true
+    },
+    {
+      "slug": "z-corridor-gallery",
+      "title": "3D 纵深画廊走廊穿梭",
+      "project": "视频工作流",
+      "category": "素材呈现",
+      "input": "图 + 场",
+      "semantics": [
+        "多图巡览",
+        "纵深穿梭",
+        "案例展示"
+      ],
+      "energy": "重",
+      "duration": "5.0s (150 frames)",
+      "createdAt": "2026-12-24 11:42",
+      "createdDate": "2026-12-24",
+      "summary": "6 张实拍产品图或视频沿 Z 轴左右交替立于深色 3D 走廊，相机随轻微 S 型呼吸前推穿行，每张图经过焦点平面时自动锐化高光、身后自然景深虚化卸载，终镜正中定格主角",
+      "usage": "展示多款机型、多组实拍案例、工厂场景集锦或连续多图证据（对应工作流 A04 纵深穿梭）",
+      "codePath": "template/cards/z-corridor-gallery.tsx",
+      "demoPath": "demos/z-corridor-gallery/index.html",
+      "recipePath": "references/cards/z-corridor-gallery.md",
+      "aiPrompt": "请用「3D 纵深画廊走廊穿梭（`z-corridor-gallery`）」串起 6 张实拍产品图/视频沿 Z 轴穿梭展示，最后定格在 `\"旗舰一体化整机\"`。",
+      "configSnippet": "```ts\n{\n  eyebrow: \"3D CORRIDOR · MULTI-SHOT FLYTHROUGH\",\n  items: [\n    { code: \"01\", title: \"双卡盘高速进给\", tag: \"WORKSHOP · 01\", mediaSrc: \"\" },\n    { code: \"02\", title: \"零毛刺镜面断面\", tag: \"MACRO · 02\", mediaSrc: \"\" },\n    { code: \"03\", title: \"重载管材自动夹持\", tag: \"TUBE · 03\", mediaSrc: \"\" },\n    { code: \"04\", title: \"高反材料稳定加工\", tag: \"COPPER · 04\", mediaSrc: \"\" },\n    { code: \"05\", title: \"双工位同步流水线\", tag: \"FACTORY · 05\", mediaSrc: \"\" },\n    { code: \"06\", title: \"旗舰一体化整机\", tag: \"FLAGSHIP · HERO\", mediaSrc: \"\" },\n  ],\n}\n```",
+      "isLatest": true
+    },
     {
       "slug": "optical-magnifier-detail",
       "title": "光学玻璃放大镜局部特写",

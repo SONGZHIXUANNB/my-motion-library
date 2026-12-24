@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <title>3D 纵深画廊走廊穿梭 · z-corridor-gallery</title>
+  <link rel="stylesheet" href="../_lib/demo-shell.css" />
+  <style>
+    .floor {
+      position: absolute; left: -30%; right: -30%; bottom: -75px; height: 260px;
+      transform: perspective(460px) rotateX(74deg);
+      background-image:
+        linear-gradient(to right, var(--grid) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid) 1px, transparent 1px);
+      background-size: 44px 44px;
+      -webkit-mask-image: linear-gradient(to top, rgba(0,0,0,0.85) 0%, transparent 92%);
+      mask-image: linear-gradient(to top, rgba(0,0,0,0.85) 0%, transparent 92%);
+      pointer-events: none;
+    }
+    .hud-top {
+      position: absolute; top: 22px; left: 36px; right: 36px; z-index: 40;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .hud-l { font-size: 9.5px; font-weight: 800; letter-spacing: 0.14em; color: var(--accent-bright); }
+    .hud-r { font-size: 9px; font-weight: 700; color: var(--muted); }
+    .world {
+      position: absolute; inset: 0;
+      perspective: 580px; perspective-origin: 50% 48%;
+      transform-style: preserve-3d;
+    }
+    .shot-card {
+      position: absolute; left: 50%; top: 50%;
+      border-radius: 13px; overflow: hidden;
+      border: 1.5px solid var(--border); background: var(--surface);
+      box-shadow: 0 14px 36px rgba(0,0,0,0.48);
+      will-change: transform, opacity, filter;
+    }
+    .shot-card.sharp {
+      border-color: var(--accent-bright);
+      box-shadow: 0 18px 46px rgba(0,0,0,0.56), 0 0 22px var(--accent-glow);
+    }
+    .scrim {
+      position: absolute; left: 0; right: 0; bottom: 0; padding: 18px 16px 12px;
+      background: linear-gradient(to top, rgba(7,10,16,0.92) 0%, rgba(7,10,16,0.42) 60%, transparent 100%);
+      display: flex; justify-content: space-between; align-items: flex-end;
+    }
+    .s-tag { font-size: 8px; font-weight: 800; letter-spacing: 0.12em; color: var(--accent-bright); margin-bottom: 3px; }
+    .s-title { font-size: 16px; font-weight: 900; color: #F8FAFC; }
+    .shot-card.hero .s-title { font-size: 20px; }
+    .s-num { font-size: 12px; font-weight: 900; color: rgba(248,250,252,0.45); }
+  </style>
+</head>
+<body>
+  <div id="viewport">
+    <div id="stage">
+      <div class="floor" id="floor"></div>
+      <div class="hud-top mono">
+        <span class="hud-l">3D CORRIDOR · MULTI-SHOT FLYTHROUGH</span>
+        <span class="hud-r" id="camInfo">CAM Z 170 · 6 SHOTS</span>
+      </div>
+      <div class="world" id="world"></div>
+    </div>
+  </div>
+  <script src="../_lib/skins.js"></script>
+  <script src="../_lib/demo-shell.js"></script>
+  <script>
+    const ITEMS = [
+      { code: "01", title: "双卡盘高速进给", tag: "WORKSHOP · 01", c1: "#1E293B", c2: "#0B101A" },
+      { code: "02", title: "零毛刺镜面断面", tag: "MACRO · 02", c1: "#332218", c2: "#120D0A" },
+      { code: "03", title: "重载管材自动夹持", tag: "TUBE · 03", c1: "#142930", c2: "#091317" },
+      { code: "04", title: "高反材料稳定加工", tag: "COPPER · 04", c1: "#2F1D2C", c2: "#110B13" },
+      { code: "05", title: "双工位同步流水线", tag: "FACTORY · 05", c1: "#182D24", c2: "#0B1410" },
+      { code: "06", title: "旗舰一体化整机", tag: "FLAGSHIP · HERO", c1: "#22293C", c2: "#0B0E16" },
+    ];
+    const world = document.getElementById("world");
+    const floor = document.getElementById("floor");
+    const camInfo = document.getElementById("camInfo");
+    const spacing = 260;
+
+    const nodes = ITEMS.map((it, i) => {
+      const isHero = i === ITEMS.length - 1;
+      const w = isHero ? 520 : 410, h = isHero ? 292 : 231;
+      const el = document.createElement("div");
+      el.className = "shot-card" + (isHero ? " hero" : "");
+      el.style.width = w + "px";
+      el.style.height = h + "px";
+      el.style.marginLeft = (-w / 2) + "px";
+      el.style.marginTop = (-h / 2) + "px";
+      el.innerHTML = `
+        <div style="position:absolute;inset:0;background:radial-gradient(circle at ${32 + (i%3)*18}% 32%, ${it.c1}, ${it.c2} 78%);">
+          <svg viewBox="0 0 640 360" style="width:100%;height:100%;">
+            <line x1="0" y1="278" x2="640" y2="278" stroke="rgba(255,255,255,0.14)" stroke-width="1.5"/>
+            <rect x="74" y="132" width="492" height="146" rx="14" fill="rgba(15,23,42,0.72)" stroke="rgba(255,255,255,0.16)" stroke-width="2"/>
+            <rect x="108" y="160" width="260" height="84" rx="8" fill="rgba(255,255,255,0.06)"/>
+            <circle cx="462" cy="202" r="46" fill="none" stroke="var(--accent-bright)" stroke-width="4" opacity="0.88"/>
+            <circle cx="462" cy="202" r="14" fill="var(--accent)"/>
+            <line x1="128" y1="202" x2="348" y2="202" stroke="var(--accent-bright)" stroke-width="3" stroke-dasharray="10 8" opacity="0.72"/>
+            <path d="M 28 52 L 28 28 L 52 28 M 588 28 L 612 28 L 612 52 M 28 308 L 28 332 L 52 332 M 588 332 L 612 332 L 612 308" fill="none" stroke="rgba(255,255,255,0.34)" stroke-width="2"/>
+          </svg>
+        </div>
+        <div class="scrim">
+          <div><div class="s-tag mono">${it.tag}</div><div class="s-title">${it.title}</div></div>
+          <div class="s-num mono">${it.code}</div>
+        </div>`;
+      world.appendChild(el);
+      return {
+        el, isHero,
+        x: isHero ? 0 : (i % 2 === 0 ? -195 : 195),
+        y: isHero ? -5 : (i % 2 === 0 ? -12 : 13),
+        z: -i * spacing,
+        rotY: isHero ? 0 : (i % 2 === 0 ? 15 : -15),
+      };
+    });
+
+    const curve = DemoShell.cubicBezier(0.32, 0.04, 0.22, 1);
+
+    DemoShell.register({
+      durationSec: 5.0,
+      render(t) {
+        const f = t * 30;
+        const travel = curve(DemoShell.clamp(f / 122, 0, 1));
+        const creep = DemoShell.clamp((f - 122) / 28, 0, 1) * 24;
+        const camZ = 170 + (-1260 - 170) * travel - creep;
+        const swayAmp = 1 - DemoShell.clamp((travel - 0.78) / 0.22, 0, 1);
+        const camX = Math.sin(travel * Math.PI * 3.2) * 55 * swayAmp;
+
+        floor.style.backgroundPosition = `${(-camX * 0.4).toFixed(1)}px ${((-camZ) * 0.5).toFixed(1)}px`;
+        camInfo.textContent = `CAM Z ${Math.round(camZ * 2)} · 6 SHOTS`;
+
+        nodes.forEach((n) => {
+          const relZ = n.z - camZ;
+          if (relZ > 110 || relZ < -1450) {
+            n.el.style.opacity = "0";
+            return;
+          }
+          const ideal = n.isHero ? -120 : -180;
+          const dist = Math.abs(relZ - ideal);
+          const blur = DemoShell.clamp((dist - 55) / 420, 0, 1) * 4.5;
+          const passFade = DemoShell.clamp((85 - relZ) / 105, 0, 1);
+          const farFade = 0.15 + 0.85 * DemoShell.clamp((relZ + 1400) / 500, 0, 1);
+          const sharp = dist < 120;
+          n.el.classList.toggle("sharp", sharp);
+          n.el.style.transform = `translate3d(${(n.x - camX).toFixed(1)}px, ${n.y}px, ${relZ.toFixed(1)}px) rotateY(${n.rotY}deg)`;
+          n.el.style.opacity = (passFade * farFade).toFixed(2);
+          n.el.style.filter = blur > 0.15 ? `blur(${blur.toFixed(1)}px)` : "none";
+        });
+      },
+    });
+  </script>
+</body>
+</html>
