@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="zh-CN" translate="no" class="notranslate">
+<head>
+  <meta charset="UTF-8" />
+  <title>3D 纵深材质叠片抽换终镜 · z-axis-metal-deck</title>
+  <link rel="stylesheet" href="../_lib/demo-shell.css" />
+  <style>
+    .bg-stage {
+      position: absolute; inset: 0;
+      background-color: var(--bg);
+      background-image: var(--radial), linear-gradient(to right, var(--grid) 1px, transparent 1px), linear-gradient(to bottom, var(--grid) 1px, transparent 1px);
+      background-size: 100% 100%, 36px 36px, 36px 36px;
+    }
+    .deck-wrap {
+      position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+      perspective: 900px;
+    }
+    .deck-eye { font-family: var(--mono); font-size: 9px; font-weight: 700; letter-spacing: 0.26em; color: var(--secondary); margin-bottom: 14px; }
+    .deck { position: relative; width: 520px; height: 220px; transform-style: preserve-3d; }
+    .slab {
+      position: absolute; left: 100px; top: 34px; width: 320px; height: 142px;
+      border-radius: 12px; padding: 16px 20px; overflow: hidden;
+      background: var(--surface-2); border: 1.5px solid var(--border);
+      display: flex; flex-direction: column; justify-content: space-between;
+      box-shadow: 0 16px 36px rgba(0,0,0,0.52);
+    }
+    .sheen {
+      position: absolute; top: -20px; bottom: -20px; width: 50px;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.32), transparent);
+      transform: skewX(-20deg);
+    }
+    .s-top { display: flex; justify-content: space-between; font-family: var(--mono); font-size: 8px; font-weight: 700; letter-spacing: 0.14em; }
+    .s-title { font-size: 26px; font-weight: 900; color: var(--text); line-height: 1; }
+    .s-bar { height: 3px; width: 58px; border-radius: 2px; margin-top: 8px; }
+    .burst { position: absolute; inset: 0; pointer-events: none; z-index: 25; }
+    .finale {
+      position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    }
+    .f-eye { font-family: var(--mono); font-size: 11px; font-weight: 700; letter-spacing: 0.34em; color: var(--secondary); margin-bottom: 6px; }
+    .f-hero { font-size: 56px; font-weight: 900; line-height: 0.96; letter-spacing: 0.04em; color: var(--text); }
+    .f-beam { height: 3px; border-radius: 2px; margin: 14px 0 22px; background: linear-gradient(90deg, transparent, var(--accent), var(--secondary), transparent); box-shadow: 0 0 14px var(--accent-glow); }
+    .lineup { display: flex; gap: 14px; }
+    .lcard {
+      width: 170px; border-radius: 10px; padding: 12px 14px;
+      background: var(--surface); border: 1.2px solid var(--border-strong);
+      box-shadow: 0 12px 26px rgba(0,0,0,0.42);
+    }
+    .lcard .lc-k { font-family: var(--mono); font-size: 7.5px; font-weight: 700; letter-spacing: 0.14em; color: var(--accent); }
+    .lcard .lc-n { font-size: 15px; font-weight: 900; color: var(--text); margin-top: 4px; }
+    .lcard .lc-r { font-family: var(--mono); font-size: 7.5px; color: var(--muted); margin-top: 3px; letter-spacing: 0.1em; }
+  </style>
+</head>
+<body>
+  <div id="viewport">
+    <div id="stage">
+      <div class="bg-stage"></div>
+
+      <div class="deck-wrap" id="deckWrap">
+        <div class="deck-eye">MODULAR STATIONS // MULTI-SHEET DECK</div>
+        <div class="deck" id="deck">
+          <div class="slab" id="sl0"><div class="sheen" id="sh0"></div><div class="s-top"><span style="color:var(--accent)">STATION 01</span><span style="color:var(--muted)">HEAVY PLATE</span></div><div><div class="s-title">CARBON STEEL</div><div class="s-bar" style="background:var(--accent)"></div></div></div>
+          <div class="slab" id="sl1"><div class="sheen" id="sh1"></div><div class="s-top"><span style="color:var(--secondary)">STATION 02</span><span style="color:var(--muted)">MIRROR EDGE</span></div><div><div class="s-title">STAINLESS STEEL</div><div class="s-bar" style="background:var(--secondary)"></div></div></div>
+          <div class="slab" id="sl2"><div class="sheen" id="sh2"></div><div class="s-top"><span style="color:var(--accent-bright)">STATION 03</span><span style="color:var(--muted)">HIGH-SPEED</span></div><div><div class="s-title">ALUMINUM ALLOY</div><div class="s-bar" style="background:var(--accent-bright)"></div></div></div>
+        </div>
+      </div>
+
+      <div class="burst" id="burst"></div>
+
+      <div class="finale" id="finale">
+        <div class="f-eye">ALL WITH</div>
+        <div class="f-hero">ONE <span style="color:var(--accent)">MACHINE</span></div>
+        <div class="f-beam" id="fBeam"></div>
+        <div class="lineup">
+          <div class="lcard" id="lc0"><div class="lc-k">01 // FLAGSHIP</div><div class="lc-n">S SERIES</div><div class="lc-r">DUAL-CHUCK TUBE</div></div>
+          <div class="lcard" id="lc1" style="border-color:var(--secondary)"><div class="lc-k" style="color:var(--secondary)">02 // FLAGSHIP</div><div class="lc-n">A6P</div><div class="lc-r">SCANNING CUTTING</div></div>
+          <div class="lcard" id="lc2" style="border-color:var(--secondary)"><div class="lc-k" style="color:var(--secondary)">03 // FLAGSHIP</div><div class="lc-n">L SERIES</div><div class="lc-r">ULTRA-LARGE SHEET</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="../_lib/skins.js"></script>
+  <script src="../_lib/demo-shell.js"></script>
+  <script>
+    const deckWrap = document.getElementById("deckWrap");
+    const deck = document.getElementById("deck");
+    const burst = document.getElementById("burst");
+    const finale = document.getElementById("finale");
+    const fBeam = document.getElementById("fBeam");
+    const times = [[0.08, 0.92], [0.88, 1.74], [1.68, 2.95]];
+    const impCurve = DemoShell.cubicBezier(0.55, 0, 1, 0.45);
+
+    DemoShell.register({
+      durationSec: 4.8,
+      render(t, _p, skin) {
+        const imp = impCurve(DemoShell.clamp((t - 2.56) / 0.34, 0, 1));
+        deckWrap.style.opacity = (1 - imp).toFixed(3);
+        deck.style.transform = `scale(${(1 - 0.74 * imp).toFixed(3)})`;
+
+        for (let i = 0; i < 3; i++) {
+          const [st, en] = times[i];
+          const deal = DemoShell.spring(t, st, 0.42);
+          const cur = t >= st && t < en;
+          const bx = (i - 1) * 98 * (1 - imp);
+          const by = (i - 1) * 32 * (1 - imp) + (1 - deal) * 60;
+          const bz = (i - 1) * 48 + (cur ? 36 : 0);
+          const col = i === 0 ? skin.accent : i === 1 ? skin.secondary : skin.accentBright;
+
+          const sl = document.getElementById("sl" + i);
+          sl.style.opacity = (deal * (cur ? 1 : 0.72)).toFixed(3);
+          sl.style.borderColor = cur ? col : skin.border;
+          sl.style.boxShadow = cur ? `0 18px 40px rgba(0,0,0,0.65), 0 0 24px ${skin.accentGlow}` : "0 12px 28px rgba(0,0,0,0.45)";
+          sl.style.transform = `translate3d(${bx.toFixed(1)}px, ${by.toFixed(1)}px, ${bz}px) rotateY(-14deg) rotateX(8deg)`;
+
+          const shP = DemoShell.clamp((t - st) / 0.85, 0, 1);
+          document.getElementById("sh" + i).style.left = (-40 + shP * 180).toFixed(1) + "%";
+        }
+
+        const bIn = DemoShell.clamp((t - 2.72) / 0.18, 0, 1);
+        const bOut = 1 - DemoShell.clamp((t - 2.90) / 0.32, 0, 1);
+        const bVal = bIn * bOut;
+        burst.style.opacity = bVal.toFixed(3);
+        burst.style.background = `radial-gradient(circle at 50% 48%, rgba(255,255,255,0.92) 0%, ${skin.accentGlow} 34%, transparent 74%)`;
+
+        const fp = DemoShell.spring(t, 2.84, 0.48);
+        finale.style.opacity = fp.toFixed(3);
+        finale.style.transform = `scale(${(0.92 + 0.08 * fp).toFixed(3)})`;
+        fBeam.style.width = (DemoShell.easeOut(DemoShell.clamp((t - 2.84) / 0.48, 0, 1)) * 290).toFixed(1) + "px";
+
+        for (let j = 0; j < 3; j++) {
+          const cp = DemoShell.spring(t, 3.05 + j * 0.14, 0.42);
+          const lc = document.getElementById("lc" + j);
+          lc.style.opacity = cp.toFixed(3);
+          lc.style.transform = `translateY(${((1 - cp) * 16).toFixed(1)}px)`;
+        }
+      },
+    });
+  </script>
+</body>
+</html>

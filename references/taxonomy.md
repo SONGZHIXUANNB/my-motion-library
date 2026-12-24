@@ -1,32 +1,35 @@
 # 个人动效库分类体系与总索引（Taxonomy）
 
-> 自动生成自 `references/cards/*.md`，当前共收录 **7 张** 动效卡，覆盖 **1 个项目**（全部配套配方卡 `.md` + 自包含 Remotion `.tsx` + 离线 `HTML Demo`，支持 4 套皮肤）。
+> 自动生成自 `references/cards/*.md`，当前共收录 **16 张** 动效卡，覆盖 **1 个项目**（全部配套配方卡 `.md` + 自包含 Remotion `.tsx` + 离线 `HTML Demo`，支持 4 套皮肤）。
 
 ## 0. 按项目总览
 
 | 项目 | 数量 | 卡片列表（中文名 · slug） |
 | --- | --- | --- |
-| **视频工作流** | 7 | 实景微倾 AR 规格铭牌 (`ar-spec-hud`) · 持续累格发牌计时阵 (`beat-burst-counter`) · 激光切痕金句冲击 (`laser-slash-headline`) · 激光竖向扫屏转场 (`laser-wipe-reveal`) · 柔焦底景四卡放大让位 (`rack-focus-sector-fan`) · 40/60 满高分屏同步量比 (`split-speed-surge`) · 三档扫描择优领跑卡 (`tier-scan-winner`) |
+| **视频工作流** | 16 | 实景微倾 AR 规格铭牌 (`ar-spec-hud`) · 持续累格发牌计时阵 (`beat-burst-counter`) · AI 抠像人后大字 3D 视差 (`behind-text-parallax`) · 刚性底边顶推换幕 (`bottom-push-stack-wipe`) · 激光切痕金句冲击 (`laser-slash-headline`) · 激光竖向扫屏转场 (`laser-wipe-reveal`) · 5 叶片工业光闸错峰揭幕 (`multi-blade-shutter-wipe`) · 光学圆孔光圈平滑展开 (`optical-iris-reveal`) · 3D 弧形光轨纵列微图节点 (`orbital-telemetry-rail`) · AI 抠像 3D 破框黑场挤压 (`popout-letterbox-crush`) · 柔焦底景四卡放大让位 (`rack-focus-sector-fan`) · 3D 180° 深转白语义翻牌 (`semantic-card-flip-3d`) · 40/60 满高分屏同步量比 (`split-speed-surge`) · 巨型字形镂空窗透视穿屏 (`text-as-mask-portal`) · 三档扫描择优领跑卡 (`tier-scan-winner`) · 3D 纵深材质叠片抽换终镜 (`z-axis-metal-deck`) |
 
 ## 1. 按类别总览
 
 | 类别 | 卡片列表（中文名 · slug） |
 | --- | --- |
-| **实景贴片** | 实景微倾 AR 规格铭牌 (`ar-spec-hud`) |
-| **数据信息图** | 持续累格发牌计时阵 (`beat-burst-counter`) · 40/60 满高分屏同步量比 (`split-speed-surge`) |
+| **实景贴片** | 实景微倾 AR 规格铭牌 (`ar-spec-hud`) · AI 抠像 3D 破框黑场挤压 (`popout-letterbox-crush`) |
+| **数据信息图** | 持续累格发牌计时阵 (`beat-burst-counter`) · 3D 弧形光轨纵列微图节点 (`orbital-telemetry-rail`) · 40/60 满高分屏同步量比 (`split-speed-surge`) |
+| **人物互动** | AI 抠像人后大字 3D 视差 (`behind-text-parallax`) |
+| **转场结构** | 刚性底边顶推换幕 (`bottom-push-stack-wipe`) · 激光竖向扫屏转场 (`laser-wipe-reveal`) · 5 叶片工业光闸错峰揭幕 (`multi-blade-shutter-wipe`) · 光学圆孔光圈平滑展开 (`optical-iris-reveal`) · 巨型字形镂空窗透视穿屏 (`text-as-mask-portal`) |
 | **字幕花字** | 激光切痕金句冲击 (`laser-slash-headline`) |
-| **转场结构** | 激光竖向扫屏转场 (`laser-wipe-reveal`) |
-| **素材呈现** | 柔焦底景四卡放大让位 (`rack-focus-sector-fan`) |
+| **素材呈现** | 柔焦底景四卡放大让位 (`rack-focus-sector-fan`) · 3D 180° 深转白语义翻牌 (`semantic-card-flip-3d`) · 3D 纵深材质叠片抽换终镜 (`z-axis-metal-deck`) |
 | **强调标注** | 三档扫描择优领跑卡 (`tier-scan-winner`) |
 
 ## 2. 按输入类型索引（先查素材条件）
 
 | 输入组合 | 可用卡片 |
 | --- | --- |
-| **人(可选) + 文** | 实景微倾 AR 规格铭牌 (`ar-spec-hud`) · 40/60 满高分屏同步量比 (`split-speed-surge`) · 三档扫描择优领跑卡 (`tier-scan-winner`) |
-| **文** | 持续累格发牌计时阵 (`beat-burst-counter`) |
-| **场 + 文** | 激光切痕金句冲击 (`laser-slash-headline`) · 柔焦底景四卡放大让位 (`rack-focus-sector-fan`) |
+| **人(可选) + 文** | 实景微倾 AR 规格铭牌 (`ar-spec-hud`) · 3D 弧形光轨纵列微图节点 (`orbital-telemetry-rail`) · 40/60 满高分屏同步量比 (`split-speed-surge`) · 三档扫描择优领跑卡 (`tier-scan-winner`) |
+| **文** | 持续累格发牌计时阵 (`beat-burst-counter`) · 3D 180° 深转白语义翻牌 (`semantic-card-flip-3d`) · 3D 纵深材质叠片抽换终镜 (`z-axis-metal-deck`) |
+| **人(必需) + 文** | AI 抠像人后大字 3D 视差 (`behind-text-parallax`) |
+| **场 + 文** | 刚性底边顶推换幕 (`bottom-push-stack-wipe`) · 激光切痕金句冲击 (`laser-slash-headline`) · 5 叶片工业光闸错峰揭幕 (`multi-blade-shutter-wipe`) · 光学圆孔光圈平滑展开 (`optical-iris-reveal`) · 柔焦底景四卡放大让位 (`rack-focus-sector-fan`) · 巨型字形镂空窗透视穿屏 (`text-as-mask-portal`) |
 | **场** | 激光竖向扫屏转场 (`laser-wipe-reveal`) |
+| **人 + 场 + 文** | AI 抠像 3D 破框黑场挤压 (`popout-letterbox-crush`) |
 
 ## 3. 按语义索引（再查这句在讲什么）
 
@@ -38,17 +41,28 @@
 | **时序** | 持续累格发牌计时阵(`beat-burst-counter`·高) |
 | **产能** | 持续累格发牌计时阵(`beat-burst-counter`·高) |
 | **速度证明** | 持续累格发牌计时阵(`beat-burst-counter`·高) |
-| **钩子** | 激光切痕金句冲击(`laser-slash-headline`·高) |
-| **金句** | 激光切痕金句冲击(`laser-slash-headline`·高) |
-| **强调** | 激光切痕金句冲击(`laser-slash-headline`·高) |
-| **转场** | 激光竖向扫屏转场(`laser-wipe-reveal`·高) |
-| **高潮切入** | 激光竖向扫屏转场(`laser-wipe-reveal`·高) |
-| **结构** | 柔焦底景四卡放大让位(`rack-focus-sector-fan`·中) |
-| **列举** | 柔焦底景四卡放大让位(`rack-focus-sector-fan`·中) |
+| **钩子** | AI 抠像人后大字 3D 视差(`behind-text-parallax`·中高) · 激光切痕金句冲击(`laser-slash-headline`·高) |
+| **标题** | AI 抠像人后大字 3D 视差(`behind-text-parallax`·中高) |
+| **产品亮相** | AI 抠像人后大字 3D 视差(`behind-text-parallax`·中高) |
+| **转场** | 刚性底边顶推换幕(`bottom-push-stack-wipe`·中高) · 激光竖向扫屏转场(`laser-wipe-reveal`·高) · 5 叶片工业光闸错峰揭幕(`multi-blade-shutter-wipe`·高) · 光学圆孔光圈平滑展开(`optical-iris-reveal`·中高) · 巨型字形镂空窗透视穿屏(`text-as-mask-portal`·高) |
+| **章节** | 刚性底边顶推换幕(`bottom-push-stack-wipe`·中高) |
+| **并行** | 刚性底边顶推换幕(`bottom-push-stack-wipe`·中高) · 5 叶片工业光闸错峰揭幕(`multi-blade-shutter-wipe`·高) |
+| **金句** | 激光切痕金句冲击(`laser-slash-headline`·高) · AI 抠像 3D 破框黑场挤压(`popout-letterbox-crush`·高) |
+| **强调** | 激光切痕金句冲击(`laser-slash-headline`·高) · AI 抠像 3D 破框黑场挤压(`popout-letterbox-crush`·高) |
+| **高潮切入** | 激光竖向扫屏转场(`laser-wipe-reveal`·高) · 5 叶片工业光闸错峰揭幕(`multi-blade-shutter-wipe`·高) · 光学圆孔光圈平滑展开(`optical-iris-reveal`·中高) · 巨型字形镂空窗透视穿屏(`text-as-mask-portal`·高) |
+| **聚焦** | 光学圆孔光圈平滑展开(`optical-iris-reveal`·中高) |
+| **列举** | 3D 弧形光轨纵列微图节点(`orbital-telemetry-rail`·中) · 柔焦底景四卡放大让位(`rack-focus-sector-fan`·中) · 3D 180° 深转白语义翻牌(`semantic-card-flip-3d`·中高) · 3D 纵深材质叠片抽换终镜(`z-axis-metal-deck`·高) |
+| **数据** | 3D 弧形光轨纵列微图节点(`orbital-telemetry-rail`·中) · 40/60 满高分屏同步量比(`split-speed-surge`·中) |
+| **结构** | 3D 弧形光轨纵列微图节点(`orbital-telemetry-rail`·中) · 柔焦底景四卡放大让位(`rack-focus-sector-fan`·中) |
+| **对比** | 3D 弧形光轨纵列微图节点(`orbital-telemetry-rail`·中) · 3D 180° 深转白语义翻牌(`semantic-card-flip-3d`·中高) · 40/60 满高分屏同步量比(`split-speed-surge`·中) |
+| **高潮** | AI 抠像 3D 破框黑场挤压(`popout-letterbox-crush`·高) |
+| **破框** | AI 抠像 3D 破框黑场挤压(`popout-letterbox-crush`·高) |
 | **先总后分** | 柔焦底景四卡放大让位(`rack-focus-sector-fan`·中) |
-| **对比** | 40/60 满高分屏同步量比(`split-speed-surge`·中) |
-| **数据** | 40/60 满高分屏同步量比(`split-speed-surge`·中) |
+| **结论** | 3D 180° 深转白语义翻牌(`semantic-card-flip-3d`·中高) · 三档扫描择优领跑卡(`tier-scan-winner`·中) |
 | **升级** | 40/60 满高分屏同步量比(`split-speed-surge`·中) |
+| **品牌亮相** | 巨型字形镂空窗透视穿屏(`text-as-mask-portal`·高) |
 | **判断** | 三档扫描择优领跑卡(`tier-scan-winner`·中) |
 | **择优** | 三档扫描择优领跑卡(`tier-scan-winner`·中) |
-| **结论** | 三档扫描择优领跑卡(`tier-scan-winner`·中) |
+| **归纳** | 3D 纵深材质叠片抽换终镜(`z-axis-metal-deck`·高) |
+| **收尾** | 3D 纵深材质叠片抽换终镜(`z-axis-metal-deck`·高) |
+| **品牌** | 3D 纵深材质叠片抽换终镜(`z-axis-metal-deck`·高) |

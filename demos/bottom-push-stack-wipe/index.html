@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh-CN" translate="no" class="notranslate">
+<head>
+  <meta charset="UTF-8" />
+  <title>刚性底边顶推换幕 · bottom-push-stack-wipe</title>
+  <link rel="stylesheet" href="../_lib/demo-shell.css" />
+  <style>
+    .old { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 45%, var(--surface-2), var(--bg)); display: flex; align-items: center; justify-content: center; font-family: var(--mono); font-size: 12px; letter-spacing: 0.28em; color: var(--text-muted); }
+    .next { position: absolute; inset: 0; background: linear-gradient(160deg, var(--surface-2) 0%, var(--bg) 100%); }
+    .seam-sh { position: absolute; top: -32px; left: 0; right: 0; height: 32px; background: linear-gradient(180deg, transparent, rgba(5,7,11,0.72)); }
+    .seam-ln { position: absolute; top: 0; left: 0; right: 0; height: 1.5px; background: rgba(255,255,255,0.48); }
+    .inner { position: absolute; left: 56px; right: 56px; top: 96px; bottom: 96px; display: flex; flex-direction: column; justify-content: center; gap: 18px; }
+    .eye { text-align: center; font-family: var(--mono); font-size: 8.5px; font-weight: 700; letter-spacing: 0.28em; color: var(--text-2); margin-bottom: 6px; }
+    .hl { text-align: center; font-size: 29px; font-weight: 900; color: var(--text); }
+    .hl span { color: var(--accent); }
+    .track { position: relative; height: 46px; border-radius: 10px; overflow: hidden; background: var(--surface); border: 1px solid var(--border); display: flex; align-items: center; padding: 0 18px; }
+    .stripes { position: absolute; inset: 0; }
+    .trow { position: relative; width: 100%; display: flex; justify-content: space-between; font-family: var(--mono); font-size: 9.5px; font-weight: 800; letter-spacing: 0.14em; color: var(--text); }
+  </style>
+</head>
+<body>
+  <div id="viewport">
+    <div id="stage">
+      <div class="old" id="old">OUTGOING SCENE · 3D VIEW</div>
+      <div class="next" id="next">
+        <div class="seam-sh" id="sh"></div>
+        <div class="seam-ln" id="ln"></div>
+        <div class="inner" id="inner">
+          <div>
+            <div class="eye">ZERO-WAIT SYNCHRONIZED WORKFLOW</div>
+            <div class="hl">CONTINUOUS, <span>TIME-SAVING</span> THROUGHPUT</div>
+          </div>
+          <div class="track"><div class="stripes" id="stA"></div><div class="trow"><span>TRACK A · ACTIVE CUTTING</span><span id="tagA">RUNNING IN PARALLEL ▸▸▸</span></div></div>
+          <div class="track"><div class="stripes" id="stB"></div><div class="trow"><span>TRACK B · PARALLEL LOADING / UNLOADING</span><span id="tagB">RUNNING IN PARALLEL ▸▸▸</span></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="../_lib/skins.js"></script>
+  <script src="../_lib/demo-shell.js"></script>
+  <script>
+    const oldEl = document.getElementById("old"), nextEl = document.getElementById("next");
+    const sh = document.getElementById("sh"), ln = document.getElementById("ln"), inner = document.getElementById("inner");
+    const stA = document.getElementById("stA"), stB = document.getElementById("stB");
+    const tagA = document.getElementById("tagA"), tagB = document.getElementById("tagB");
+    const pushEase = DemoShell.cubicBezier(0.12, 0.9, 0.2, 1);
+
+    DemoShell.register({
+      durationSec: 2.6,
+      render(t, _p, skin) {
+        const push = pushEase(DemoShell.clamp((t - 0.32) / 0.53, 0, 1));
+        oldEl.style.transform = `translateY(${(-push * 540).toFixed(1)}px)`;
+        nextEl.style.transform = `translateY(${((1 - push) * 540).toFixed(1)}px)`;
+        sh.style.opacity = ln.style.opacity = push > 0.01 && push < 0.99 ? 1 : 0;
+
+        const ci = DemoShell.spring(t, 0.56, 0.38);
+        inner.style.opacity = ci;
+        inner.style.transform = `translateY(${((1 - ci) * 20).toFixed(1)}px)`;
+
+        tagA.style.color = skin.accent;
+        tagB.style.color = skin.secondary;
+        stA.style.backgroundImage = `repeating-linear-gradient(90deg, ${skin.accent}28 0px, ${skin.accent}28 20px, transparent 20px, transparent 44px)`;
+        stB.style.backgroundImage = `repeating-linear-gradient(90deg, ${skin.secondary}28 0px, ${skin.secondary}28 20px, transparent 20px, transparent 44px)`;
+        stA.style.backgroundPosition = `${((t * 120) % 88).toFixed(1)}px 0`;
+        stB.style.backgroundPosition = `${((-t * 120) % 88).toFixed(1)}px 0`;
+      },
+    });
+  </script>
+</body>
+</html>

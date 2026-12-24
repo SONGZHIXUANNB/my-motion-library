@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="zh-CN" translate="no" class="notranslate">
+<head>
+  <meta charset="UTF-8" />
+  <title>AI 抠像 3D 破框黑场挤压 · popout-letterbox-crush</title>
+  <link rel="stylesheet" href="../_lib/demo-shell.css" />
+  <style>
+    .bg-live {
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse at 42% 52%, #2b384e 0%, #161d2b 58%, #07090f 100%);
+    }
+    .bg-grid {
+      position: absolute; inset: 0;
+      background-image: linear-gradient(to right, rgba(255,255,255,0.07) 1px, transparent 1px),
+                        linear-gradient(to bottom, rgba(255,255,255,0.07) 1px, transparent 1px);
+      background-size: 40px 40px;
+      opacity: 0.6;
+    }
+    .bar-top, .bar-bot {
+      position: absolute; left: 0; right: 0; background: #05070b; overflow: hidden; z-index: 10;
+    }
+    .bar-top { top: 0; border-bottom: 2px solid var(--accent); box-shadow: 0 5px 22px var(--accent-glow); }
+    .bar-bot { bottom: 0; border-top: 2px solid var(--secondary); box-shadow: 0 -5px 20px rgba(56,189,248,0.28); }
+    .head-glow {
+      position: absolute; left: 190px; top: 82px; width: 320px; height: 210px; border-radius: 50%;
+      background: radial-gradient(ellipse at center, rgba(148,163,184,0.24) 0%, var(--accent-soft) 45%, transparent 75%);
+      filter: blur(22px);
+    }
+    .left-tag { position: absolute; left: 48px; bottom: 14px; font-family: var(--mono); font-size: 9px; font-weight: 700; letter-spacing: 0.2em; color: #94a3b8; }
+    .left-line { width: 170px; height: 1.5px; margin-top: 6px; background: linear-gradient(90deg, var(--accent), transparent); }
+    .top-txt { position: absolute; left: 485px; bottom: 12px; }
+    .eyebrow { font-family: var(--mono); font-size: 9.5px; font-weight: 700; letter-spacing: 0.24em; color: var(--secondary); margin-bottom: 4px; }
+    .h-top { font-size: 72px; font-weight: 900; line-height: 0.88; letter-spacing: 0.03em; color: #fff; }
+    .h-mid { font-size: 40px; font-weight: 900; line-height: 0.96; letter-spacing: 0.04em; color: #cbd5e1; margin-top: 3px; }
+    .bot-txt { position: absolute; left: 482px; top: 12px; font-size: 76px; font-weight: 900; line-height: 0.88; letter-spacing: 0.05em; color: var(--accent); text-shadow: 0 0 24px var(--accent-glow); transform-origin: left top; }
+    .popout-layer {
+      position: absolute; inset: 0; z-index: 20; pointer-events: none;
+      filter: drop-shadow(0 10px 18px rgba(0,0,0,0.85));
+    }
+    .pop-tag {
+      position: absolute; left: 266px; top: 112px; padding: 3px 9px; border-radius: 99px;
+      background: rgba(11,14,20,0.82); border: 1px solid var(--border-strong);
+      font-family: var(--mono); font-size: 8.5px; font-weight: 700; letter-spacing: 0.14em; color: var(--accent);
+    }
+  </style>
+</head>
+<body>
+  <div id="viewport">
+    <div id="stage">
+      <div class="bg-live" id="bgLive"><div class="bg-grid"></div></div>
+
+      <div class="bar-top" id="barTop">
+        <div class="head-glow"></div>
+        <div class="left-tag" id="leftTag">02 // A6P SCANNING<div class="left-line"></div></div>
+        <div class="top-txt" id="topTxt">
+          <div class="eyebrow">A6P // PROCESS BREAKTHROUGH</div>
+          <div class="h-top">REAL</div>
+          <div class="h-mid">COMPETITIVE</div>
+        </div>
+      </div>
+
+      <div class="bar-bot" id="barBot">
+        <div class="bot-txt" id="botTxt">EDGE</div>
+      </div>
+
+      <div class="popout-layer" id="popout">
+        <div class="pop-tag" id="popTag">AI MATTE · 3D POP-OUT</div>
+        <svg width="960" height="540" viewBox="0 0 960 540" fill="none">
+          <defs>
+            <linearGradient id="sGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#3a4a63" />
+              <stop offset="58%" stop-color="#1e293b" />
+              <stop offset="100%" stop-color="#05070b" stop-opacity="0" />
+            </linearGradient>
+          </defs>
+          <!-- Stylized presenter bursting ABOVE top crushed bar & BELOW bottom crushed bar -->
+          <circle cx="362" cy="196" r="34" fill="#e2c4a8" />
+          <path d="M328 190 C333 162, 391 162, 396 190 C384 178, 340 178, 328 190 Z" fill="#1b2230" />
+          <rect x="348" y="224" width="28" height="24" rx="7" fill="#d3b090" />
+          <path d="M278 465 L289 276 C292 252, 318 242, 362 242 C406 242, 432 252, 435 276 L446 465 Z" fill="url(#sGrad)" stroke="rgba(255,255,255,0.18)" stroke-width="1.2" />
+          <rect id="chestBadge" x="336" y="284" width="52" height="11" rx="2.5" fill="var(--accent)" />
+        </svg>
+      </div>
+    </div>
+  </div>
+  <script src="../_lib/skins.js"></script>
+  <script src="../_lib/demo-shell.js"></script>
+  <script>
+    const bgLive = document.getElementById("bgLive");
+    const barTop = document.getElementById("barTop");
+    const barBot = document.getElementById("barBot");
+    const leftTag = document.getElementById("leftTag");
+    const topTxt = document.getElementById("topTxt");
+    const botTxt = document.getElementById("botTxt");
+    const popout = document.getElementById("popout");
+    const popTag = document.getElementById("popTag");
+    const crushCurve = DemoShell.cubicBezier(0.76, 0, 0.24, 1);
+
+    DemoShell.register({
+      durationSec: 3.0,
+      render(t) {
+        const cin = crushCurve(DemoShell.clamp((t - 0.14) / 0.54, 0, 1));
+        const cout = 1 - DemoShell.easeInOut(DemoShell.clamp((t - 2.66) / 0.34, 0, 1));
+        const mix = cin * cout;
+        const sc = 1 + mix * 0.035;
+
+        bgLive.style.transform = `scale(${sc.toFixed(4)})`;
+        popout.style.transform = `scale(${sc.toFixed(4)})`;
+        barTop.style.height = (mix * 46.8).toFixed(2) + "%";
+        barBot.style.height = (mix * 37.5).toFixed(2) + "%";
+
+        const tp = DemoShell.spring(t, 0.60, 0.42) * cout;
+        const ep = DemoShell.spring(t, 0.76, 0.42) * cout;
+        leftTag.style.opacity = tp;
+        topTxt.style.opacity = tp;
+        topTxt.style.transform = `translateY(${(1 - tp) * 18}px)`;
+        botTxt.style.opacity = ep;
+        botTxt.style.transform = `translateY(${(1 - ep) * -14}px) scale(${0.92 + 0.08 * ep})`;
+        popTag.style.opacity = mix;
+      },
+    });
+  </script>
+</body>
+</html>

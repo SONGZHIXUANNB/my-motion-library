@@ -20,8 +20,17 @@ description: 个人专属口播与产品展示动效技能库（配方卡 + 自�
    - 如果用户已经**点名卡片中文标题或 slug**（例如“用 `A/B 耗时评测板`”），直接定位该卡并用原代码骨架生成。
 3. **双引号锁字**：
    - 用户指令中用双引号括起来的文字（例如 `"只改内容"`），必须原样保留进 `CONFIG`，禁止改写或润色。
-4. **如果库里没有想要的效果**：
-   - 不要硬凑不匹配的卡；运行 `npm run new-card <slug> "<中文标题>" "<类别>"` 脚手架建新卡，按 `references/demo-spec.md` 补全三件套并执行 `npm run build && npm run typecheck` 入库。
+4. **如果库里没有想要的效果（原语自主创招 → 择优入库）**：
+   - 不要硬凑不匹配的卡，也不要退化成生硬的匀速淡入 PPT 动画；
+   - 先读 `references/motion-primitives.md`（五大运动公理 + 24 个正交原语 + 4 步合成公式），仅用 `react` + `remotion` + `skins.ts` 现场组合创作高质感原创动效；
+   - 若该原创动效跨项目复用价值高，运行 `npm run new-card <slug> "<中文标题>" "<类别>"` 脚手架，按 `references/demo-spec.md` 补全三件套并执行 `npm run build && npm run typecheck` 收编入库。
+
+## 与「视频工作流」协同
+
+- 当作为 `视频工作流`（`M` 逻辑 + `A` 素材 + `C` 运镜 + `D` 数据/强调）的动效执行底座时：
+  1. 先按语义与输入查 `references/taxonomy.md`，有现成匹配卡片直接复用骨架（只换 `CONFIG` 与 `skin`）；
+  2. 无现成卡时按 `references/motion-primitives.md` 现场自主创招，配色与景深严格继承当前视频的 `tokens.ts` 或对应 `SkinId`；
+  3. 成片交付验收后，按 `视频工作流` 第七阶段将高复用新招回流至本画廊。
 
 ## 常用工作流
 

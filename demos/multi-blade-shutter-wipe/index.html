@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="zh-CN" translate="no" class="notranslate">
+<head>
+  <meta charset="UTF-8" />
+  <title>5 叶片工业光闸错峰揭幕 · multi-blade-shutter-wipe</title>
+  <link rel="stylesheet" href="../_lib/demo-shell.css" />
+  <style>
+    .bg-stage {
+      position: absolute; inset: 0;
+      background-color: var(--bg);
+      background-image: var(--radial), linear-gradient(to right, var(--grid) 1px, transparent 1px), linear-gradient(to bottom, var(--grid) 1px, transparent 1px);
+      background-size: 100% 100%, 36px 36px, 36px 36px;
+    }
+    .center-cap {
+      position: absolute; left: 50%; top: 66%; transform: translate(-50%, -50%);
+      padding: 8px 18px; border-radius: 8px; background: var(--surface); border: 1px solid var(--border);
+      font-family: var(--mono); font-size: 10.5px; font-weight: 700; letter-spacing: 0.2em; color: var(--text-2);
+    }
+    .hud-row { position: absolute; top: 58px; left: 32px; right: 32px; display: flex; justify-content: space-between; }
+    .pill {
+      background: var(--surface); border-radius: 10px; padding: 9px 14px;
+      display: flex; align-items: center; gap: 10px;
+    }
+    .pill-a { border: 1.5px solid var(--border-strong); }
+    .pill-b { border: 1.5px solid var(--secondary); }
+    .pdot { width: 7px; height: 7px; border-radius: 50%; }
+    .plab { font-family: var(--mono); font-size: 7.5px; font-weight: 700; letter-spacing: 0.16em; }
+    .ptit { font-size: 14px; font-weight: 900; color: var(--text); }
+    .blades { position: absolute; inset: 0; display: flex; z-index: 25; }
+    .blade { flex: 1; height: 100%; background: var(--surface); border-right: 1px solid var(--border); }
+  </style>
+</head>
+<body>
+  <div id="viewport">
+    <div id="stage">
+      <div class="bg-stage"></div>
+      <div class="center-cap">ULTRA-LARGE MODULAR WORKSTATION</div>
+
+      <svg width="960" height="540" viewBox="0 0 960 540" fill="none" style="position:absolute;inset:0;">
+        <path id="lA" d="M 140 107 L 140 165 L 290 280" stroke="var(--accent)" stroke-width="1.6" stroke-dasharray="260" stroke-dashoffset="260"/>
+        <circle id="cA" cx="290" cy="280" r="4" fill="var(--accent)" opacity="0"/>
+        <circle id="rA" cx="290" cy="280" r="9" stroke="var(--accent)" stroke-width="1.2" opacity="0"/>
+
+        <path id="lB" d="M 820 107 L 820 160 L 680 245" stroke="var(--secondary)" stroke-width="1.6" stroke-dasharray="250" stroke-dashoffset="250"/>
+        <circle id="cB" cx="680" cy="245" r="4" fill="var(--secondary)" opacity="0"/>
+        <circle id="rB" cx="680" cy="245" r="9" stroke="var(--secondary)" stroke-width="1.2" opacity="0"/>
+      </svg>
+
+      <div class="hud-row" id="hud">
+        <div class="pill pill-a">
+          <div class="pdot" style="background:var(--accent);box-shadow:0 0 8px var(--accent);"></div>
+          <div>
+            <div class="plab" style="color:var(--accent);">ZONE A · SIMULTANEOUS</div>
+            <div class="ptit">ACTIVE LASER CUTTING</div>
+          </div>
+        </div>
+        <div class="pill pill-b">
+          <div class="pdot" style="background:var(--secondary);box-shadow:0 0 8px var(--secondary);"></div>
+          <div>
+            <div class="plab" style="color:var(--secondary);">ZONE B · SIMULTANEOUS</div>
+            <div class="ptit">LOADING &amp; UNLOADING</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="blades" id="blades">
+        <div class="blade" id="bl0"></div>
+        <div class="blade" id="bl1"></div>
+        <div class="blade" id="bl2"></div>
+        <div class="blade" id="bl3"></div>
+        <div class="blade" id="bl4"></div>
+      </div>
+    </div>
+  </div>
+  <script src="../_lib/skins.js"></script>
+  <script src="../_lib/demo-shell.js"></script>
+  <script>
+    const hud = document.getElementById("hud");
+    const lA = document.getElementById("lA"), cA = document.getElementById("cA"), rA = document.getElementById("rA");
+    const lB = document.getElementById("lB"), cB = document.getElementById("cB"), rB = document.getElementById("rB");
+    const bez = DemoShell.cubicBezier(0.22, 1, 0.36, 1);
+
+    DemoShell.register({
+      durationSec: 2.4,
+      render(t, _p, skin) {
+        for (let b = 0; b < 5; b++) {
+          const el = document.getElementById("bl" + b);
+          const p = bez(DemoShell.clamp((t - (0.14 + b * 0.05)) / 0.36, 0, 1));
+          const col = b % 2 === 0 ? skin.secondary : skin.accent;
+          el.style.borderBottom = `3px solid ${col}`;
+          el.style.boxShadow = `0 8px 18px ${skin.accentGlow}`;
+          el.style.transform = `translateY(${(-p * 114).toFixed(1)}%)`;
+        }
+
+        const hp = DemoShell.spring(t, 0.60, 0.42);
+        hud.style.opacity = hp;
+        hud.style.transform = `translateY(${((1 - hp) * -12).toFixed(1)}px)`;
+
+        const pulse = 1 + 0.3 * Math.sin(t * 9);
+        lA.style.strokeDashoffset = ((1 - hp) * 260).toFixed(1);
+        lB.style.strokeDashoffset = ((1 - hp) * 250).toFixed(1);
+        cA.style.opacity = cB.style.opacity = hp;
+        rA.style.opacity = rB.style.opacity = hp * 0.65;
+        rA.setAttribute("r", (8 * pulse).toFixed(1));
+        rB.setAttribute("r", (8 * pulse).toFixed(1));
+      },
+    });
+  </script>
+</body>
+</html>

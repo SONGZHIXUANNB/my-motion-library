@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-22T06:35:05.241Z",
-  "count": 7,
+  "generatedAt": "2026-12-24T02:52:11.596Z",
+  "count": 16,
   "projects": [
     "视频工作流"
   ],
@@ -54,6 +54,48 @@
       "configSnippet": "```ts\n{\n  kicker: \"ONE-SECOND BURST · 一秒极速出件\",\n  headline: \"MULTI-PART OUTPUT\",\n  durationTargetSec: 1.0,\n  count: 6,\n  itemLabel: \"PART\",\n  summaryBadge: \"1.00s · 6+ PARTS FINISHED\",\n}\n```"
     },
     {
+      "slug": "behind-text-parallax",
+      "title": "AI 抠像人后大字 3D 视差",
+      "project": "视频工作流",
+      "category": "人物互动",
+      "input": "人(必需) + 文",
+      "semantics": [
+        "钩子",
+        "标题",
+        "产品亮相"
+      ],
+      "energy": "中高",
+      "duration": "3.2s (96 frames)",
+      "summary": "超大建筑感型号标题从 ROI 高精抠像人物头肩身后缓缓升起并伴随轻微横向视差漂移，人像层与底片 1:1 锁缩零重影，营造 Apple 发布会与时尚大片纵深",
+      "usage": "新章节开启、核心产品型号亮相或高质感人物开场，彻底替代廉价扫描线与文字压脸",
+      "codePath": "template/cards/behind-text-parallax.tsx",
+      "demoPath": "demos/behind-text-parallax/index.html",
+      "recipePath": "references/cards/behind-text-parallax.md",
+      "aiPrompt": "请用「AI 抠像人后大字 3D 视差（`behind-text-parallax`）」做第二幕开场，人后大字写 `\"A6P\"`，眉题写 `\"02 · NEXT-GEN ARCHITECTURE\"`。",
+      "configSnippet": "```ts\n{\n  giantTitle: \"A6P\",\n  eyebrow: \"02 · NEXT-GEN ARCHITECTURE\",\n  subtitle: \"SCANNING CUTTING SYSTEM\",\n}\n```"
+    },
+    {
+      "slug": "bottom-push-stack-wipe",
+      "title": "刚性底边顶推换幕",
+      "project": "视频工作流",
+      "category": "转场结构",
+      "input": "场 + 文",
+      "semantics": [
+        "转场",
+        "章节",
+        "并行"
+      ],
+      "energy": "中高",
+      "duration": "2.6s (78 frames)",
+      "summary": "新场景连同底色以重 ease-out 曲线从底边刚性上推 1080px，物理顶出旧画面，上缘配 56px 接触阴影与 2px 受光接缝边，质感扎实利落",
+      "usage": "段落大换幕、从实拍/3D 切入工艺流程或并行产能展示，取代平淡淡入淡出",
+      "codePath": "template/cards/bottom-push-stack-wipe.tsx",
+      "demoPath": "demos/bottom-push-stack-wipe/index.html",
+      "recipePath": "references/cards/bottom-push-stack-wipe.md",
+      "aiPrompt": "请用「刚性底边顶推换幕（`bottom-push-stack-wipe`）」把上一镜顶出画外，新幕主标题写 `\"CONTINUOUS, TIME-SAVING THROUGHPUT\"`。",
+      "configSnippet": "```ts\n{\n  oldLabel: \"OUTGOING SCENE · 3D VIEW\",\n  eyebrow: \"ZERO-WAIT SYNCHRONIZED WORKFLOW\",\n  headlineLead: \"CONTINUOUS,\",\n  headlineAccent: \"TIME-SAVING\",\n  headlineTail: \"THROUGHPUT\",\n  trackALabel: \"TRACK A · ACTIVE CUTTING\",\n  trackBLabel: \"TRACK B · PARALLEL LOADING / UNLOADING\",\n}\n```"
+    },
+    {
       "slug": "laser-slash-headline",
       "title": "激光切痕金句冲击",
       "project": "视频工作流",
@@ -95,6 +137,92 @@
       "configSnippet": "```ts\n{\n  fromLabel: \"PREVIOUS SCENE · 40/60 分屏对比\",\n  toBadge: \"INSIDE THE CHAMBER\",\n  toHeadline: \"全屏高燃 3D 工作台已揭露\",\n}\n```"
     },
     {
+      "slug": "multi-blade-shutter-wipe",
+      "title": "5 叶片工业光闸错峰揭幕",
+      "project": "视频工作流",
+      "category": "转场结构",
+      "input": "场 + 文",
+      "semantics": [
+        "转场",
+        "高潮切入",
+        "并行"
+      ],
+      "energy": "高",
+      "duration": "2.4s (72 frames)",
+      "summary": "5 条带交替主题色激光锋刃的垂直工业光闸以 0.05s 密错峰向上急速切开，瞬间揭露高燃全屏 3D 场景与双区同步状态标牌",
+      "usage": "替代重复使用的单线扫屏，用于大型机台全景、双工位并行作业或建筑感工业大场景的强节奏硬核切入",
+      "codePath": "template/cards/multi-blade-shutter-wipe.tsx",
+      "demoPath": "demos/multi-blade-shutter-wipe/index.html",
+      "recipePath": "references/cards/multi-blade-shutter-wipe.md",
+      "aiPrompt": "请用「5 叶片工业光闸错峰揭幕（`multi-blade-shutter-wipe`）」切入全屏双工位场景，左区写 `\"ACTIVE LASER CUTTING\"`，右区写 `\"LOADING & UNLOADING\"`。",
+      "configSnippet": "```ts\n{\n  zoneALabel: \"ZONE A · SIMULTANEOUS\",\n  zoneATitle: \"ACTIVE LASER CUTTING\",\n  zoneBLabel: \"ZONE B · SIMULTANEOUS\",\n  zoneBTitle: \"LOADING & UNLOADING\",\n  centerCaption: \"ULTRA-LARGE MODULAR WORKSTATION\",\n}\n```"
+    },
+    {
+      "slug": "optical-iris-reveal",
+      "title": "光学圆孔光圈平滑展开",
+      "project": "视频工作流",
+      "category": "转场结构",
+      "input": "场 + 文",
+      "semantics": [
+        "转场",
+        "聚焦",
+        "高潮切入"
+      ],
+      "energy": "中高",
+      "duration": "2.6s (78 frames)",
+      "summary": "以画面中心为圆心平滑展开圆形光学光圈（`clip-path: circle()`），外缘伴随一圈极细暖白光学描边，优雅切换进微距或内部细节世界",
+      "usage": "进入产品微观特写、高反光工艺展示或需要克制高级光学感的转场切入，零科幻 HUD 廉价感",
+      "codePath": "template/cards/optical-iris-reveal.tsx",
+      "demoPath": "demos/optical-iris-reveal/index.html",
+      "recipePath": "references/cards/optical-iris-reveal.md",
+      "aiPrompt": "请用「光学圆孔光圈平滑展开（`optical-iris-reveal`）」切入微距画面，角标副题写 `\"ANTI-REFLECTION SCANNING\"`，主标写 `\"HIGH-REFLECTIVE BREAKTHROUGH\"`。",
+      "configSnippet": "```ts\n{\n  badgeTag: \"ANTI-REFLECTION SCANNING\",\n  badgeTitle: \"HIGH-REFLECTIVE BREAKTHROUGH\",\n  centerCaption: \"OPTICAL MACRO DETAIL VIEW\",\n}\n```"
+    },
+    {
+      "slug": "orbital-telemetry-rail",
+      "title": "3D 弧形光轨纵列微图节点",
+      "project": "视频工作流",
+      "category": "数据信息图",
+      "input": "人(可选) + 文",
+      "semantics": [
+        "列举",
+        "数据",
+        "结构",
+        "对比"
+      ],
+      "energy": "中",
+      "duration": "4.5s (135 frames)",
+      "summary": "左侧保留清晰实拍人物呼吸区，右侧绘出 3D 发光弧形光轨并沿弧线纵列 3 组无框动态微图节点，以连续 spring 弹性依次聚焦",
+      "usage": "替代千篇一律的“柔焦黑底横排三卡片”，用于三大技术优势、三项性能指标或三阶段能力拆解且需保留清晰真人互动时",
+      "codePath": "template/cards/orbital-telemetry-rail.tsx",
+      "demoPath": "demos/orbital-telemetry-rail/index.html",
+      "recipePath": "references/cards/orbital-telemetry-rail.md",
+      "aiPrompt": "请用「3D 弧形光轨纵列微图节点（`orbital-telemetry-rail`）」展示三大突破点 `\"EFFICIENT\"`、`\"STABLE\"`、`\"ECONOMICAL\"`，左侧留出清晰主持人空间。",
+      "configSnippet": "```ts\n{\n  headerTag: \"COPPER CUTTING // THREE BREAKTHROUGHS\",\n  nodes: [\n    { num: \"01\", title: \"EFFICIENT\", sub: \"Faster copper throughput\", kind: \"efficient\" },\n    { num: \"02\", title: \"STABLE\", sub: \"Zero back-reflection halt\", kind: \"stable\" },\n    { num: \"03\", title: \"ECONOMICAL\", sub: \"Lower cost per part\", kind: \"economical\" },\n  ],\n}\n```"
+    },
+    {
+      "slug": "popout-letterbox-crush",
+      "title": "AI 抠像 3D 破框黑场挤压",
+      "project": "视频工作流",
+      "category": "实景贴片",
+      "input": "人 + 场 + 文",
+      "semantics": [
+        "高潮",
+        "金句",
+        "强调",
+        "破框"
+      ],
+      "energy": "高",
+      "duration": "3.0s (90 frames)",
+      "summary": "上下深黑电影遮幅从顶底猛烈压缩至人物胸口形成激光窄缝，AI 抠像人物头肩 3D 破框而出，黑场区炸出高张力金句",
+      "usage": "关键金句收束、品牌核心优势宣告、高张力节奏反转，需要用真人与黑场强对比制造电影预告片级冲击感时",
+      "codePath": "template/cards/popout-letterbox-crush.tsx",
+      "demoPath": "demos/popout-letterbox-crush/index.html",
+      "recipePath": "references/cards/popout-letterbox-crush.md",
+      "aiPrompt": "请用「AI 抠像 3D 破框黑场挤压（`popout-letterbox-crush`）」做高潮金句镜，主标写 `\"REAL COMPETITIVE\"`，高亮末词写 `\"EDGE\"`，黑场压到人物胸口并让人物破框浮出。",
+      "configSnippet": "```ts\n{\n  eyebrow: \"A6P // PROCESS BREAKTHROUGH\",\n  leftTag: \"02 // A6P SCANNING\",\n  headlineTop: \"REAL\",\n  headlineMid: \"COMPETITIVE\",\n  accentWord: \"EDGE\",\n  slitTopPct: 46.8,\n  slitBottomPct: 37.5,\n  cutoutSrc: \"\", // 实际项目传入 AI 抠像透明 PNG / 序列帧路径，留空显示内置矢量人像示意\n}\n```"
+    },
+    {
       "slug": "rack-focus-sector-fan",
       "title": "柔焦底景四卡放大让位",
       "project": "视频工作流",
@@ -114,6 +242,27 @@
       "recipePath": "references/cards/rack-focus-sector-fan.md",
       "aiPrompt": "请用「柔焦底景四卡放大让位（`rack-focus-sector-fan`）」依次聚焦 `\"家具制造\"`、`\"钣金加工坊\"`、`\"橱柜机柜\"`、`\"电梯制造\"` 四个行业，末尾四卡齐亮收尾。",
       "configSnippet": "```ts\n{\n  headerTag: \"INDUSTRY APPLICATIONS · 行业精切应用\",\n  brandBadge: \"BODOR · P-SERIES\",\n  items: [\n    { index: \"01\", en: \"FURNITURE\", zh: \"家具制造\", spec: \"金属椅架 · 镂空装饰板精切\" },\n    { index: \"02\", en: \"JOB SHOPS\", zh: \"钣金加工坊\", spec: \"多品种小批量 · 极速换产排料\" },\n    { index: \"03\", en: \"CABINETS\", zh: \"橱柜机柜\", spec: \"不锈钢门板 · 精密散热开孔\" },\n    { index: \"04\", en: \"ELEVATORS\", zh: \"电梯制造\", spec: \"镜面轿厢板 · 零毛刺高光切面\" },\n  ],\n  finaleTitle: \"全场景核心应用 · 一站式覆盖\",\n}\n```"
+    },
+    {
+      "slug": "semantic-card-flip-3d",
+      "title": "3D 180° 深转白语义翻牌",
+      "project": "视频工作流",
+      "category": "素材呈现",
+      "input": "文",
+      "semantics": [
+        "列举",
+        "对比",
+        "结论"
+      ],
+      "energy": "中高",
+      "duration": "4.0s (120 frames)",
+      "summary": "3 张深炭黑功能/行业卡片立于暗色舞台，随口播逐张执行 4f 反向蓄力 → 180° Y 轴加速翻转 → 弹簧回稳，正面翻成高反差瓷白结论卡并掠过物理受光",
+      "usage": "“行业/功能 → 核心成果”成对连报叙事，替代平铺卡片扇形，极高视觉对比与发布会质感",
+      "codePath": "template/cards/semantic-card-flip-3d.tsx",
+      "demoPath": "demos/semantic-card-flip-3d/index.html",
+      "recipePath": "references/cards/semantic-card-flip-3d.md",
+      "aiPrompt": "请用「3D 180° 深转白语义翻牌（`semantic-card-flip-3d`）」展示 3 个应用场景与对应收益。",
+      "configSnippet": "```ts\n{\n  eyebrow: \"IDEAL INDUSTRIES · PERFORMANCE REVEAL\",\n  cards: [\n    { index: \"01\", frontTitle: \"FURNITURE\", frontSub: \"Tubular frames\", backHeadline: \"ZERO BURR\", backSub: \"Ready-to-weld joints\" },\n    { index: \"02\", frontTitle: \"LEISURE GOODS\", frontSub: \"Fitness & outdoor\", backHeadline: \"HIGH SPEED\", backSub: \"230 r/min agile batch\" },\n    { index: \"03\", frontTitle: \"JOB SHOPS\", frontSub: \"Custom orders\", backHeadline: \"FAST SWITCH\", backSub: \"1.0s centering · zero scrap\" },\n  ],\n}\n```"
     },
     {
       "slug": "split-speed-surge",
@@ -137,6 +286,27 @@
       "configSnippet": "```ts\n{\n  headerTag: \"MAX CUTTING SPEED · 切割速度量比\",\n  brandBadge: \"BODOR · P-SERIES\",\n  leftLabel: \"STANDARD\",\n  rightLabel: \"NEW P-SERIES\",\n  gainPercent: 15,\n}\n```"
     },
     {
+      "slug": "text-as-mask-portal",
+      "title": "巨型字形镂空窗透视穿屏",
+      "project": "视频工作流",
+      "category": "转场结构",
+      "input": "场 + 文",
+      "semantics": [
+        "转场",
+        "高潮切入",
+        "品牌亮相"
+      ],
+      "energy": "高",
+      "duration": "2.8s (84 frames)",
+      "summary": "巨型粗体字母作为 SVG 遮罩窗口透出流动的 3D/产品实景，短暂吸气后沿实心笔画中心对数加速 44× 穿屏接管全屏，全程无激光扫屏套路",
+      "usage": "替代老套的激光扫屏或闪白转场，把品牌型号字母与高潮产品画面合二为一，从字形直接“走进”产品世界",
+      "codePath": "template/cards/text-as-mask-portal.tsx",
+      "demoPath": "demos/text-as-mask-portal/index.html",
+      "recipePath": "references/cards/text-as-mask-portal.md",
+      "aiPrompt": "请用「巨型字形镂空窗透视穿屏（`text-as-mask-portal`）」切入产品高潮画面，镂空字母改成 `\"S\"`，眉题写 `\"INSIDE THE ARCHITECTURE\"`。",
+      "configSnippet": "```ts\n{\n  letter: \"S\",\n  eyebrow: \"INSIDE THE ARCHITECTURE\",\n  subline: \"DUAL-CHUCK PASS · PRECISION CUTTING\",\n  revealTitle: \"FULL-SCREEN 3D WORLD\",\n  revealTag: \"SEAMLESS PORTAL ENTRY\",\n}\n```"
+    },
+    {
       "slug": "tier-scan-winner",
       "title": "三档扫描择优领跑卡",
       "project": "视频工作流",
@@ -156,6 +326,28 @@
       "recipePath": "references/cards/tier-scan-winner.md",
       "aiPrompt": "请用「三档扫描择优领跑卡（`tier-scan-winner`）」展示 `\"INDUSTRY-LEADING\"` 领跑结论，优胜项写 `\"BODOR P-SERIES\"`，卖点标签写 `\"+15% MAX SPEED\"` 和 `\"1s MULTI-PART\"`。",
       "configSnippet": "```ts\n{\n  kicker: \"PERFORMANCE TIER\",\n  headline: \"INDUSTRY-LEADING\",\n  topBadge: \"✓ TOP TIER\",\n  tiers: [\n    { label: \"CONVENTIONAL\", tag: \"STANDARD\", barPct: 58, winner: false },\n    { label: \"INDUSTRY AVG\", tag: \"BASELINE\", barPct: 74, winner: false },\n    { label: \"BODOR P-SERIES\", tag: \"LEADING\", barPct: 98, winner: true },\n  ],\n  winnerClaims: [\"+15% MAX SPEED\", \"1s MULTI-PART\"],\n}\n```"
+    },
+    {
+      "slug": "z-axis-metal-deck",
+      "title": "3D 纵深材质叠片抽换终镜",
+      "project": "视频工作流",
+      "category": "素材呈现",
+      "input": "文",
+      "semantics": [
+        "列举",
+        "归纳",
+        "收尾",
+        "品牌"
+      ],
+      "energy": "高",
+      "duration": "4.8s (144 frames)",
+      "summary": "3 块带金属扫光的 3D Z 轴斜向叠片依次前推切换，随后高速坍缩爆开一道光峰，轰然展开品牌总结大字与三联家族卡片收尾",
+      "usage": "多材质/多工位/多模块快速演绎后的终镜大收束，将零散特性瞬间汇聚为“一台搞定 / 一体化品牌家族”高燃落幕",
+      "codePath": "template/cards/z-axis-metal-deck.tsx",
+      "demoPath": "demos/z-axis-metal-deck/index.html",
+      "recipePath": "references/cards/z-axis-metal-deck.md",
+      "aiPrompt": "请用「3D 纵深材质叠片抽换终镜（`z-axis-metal-deck`）」依次展示 `\"CARBON STEEL\"`、`\"STAINLESS STEEL\"`、`\"ALUMINUM ALLOY\"`，最后坍缩炸出 `\"ALL WITH ONE MACHINE\"` 终镜。",
+      "configSnippet": "```ts\n{\n  deckEyebrow: \"MODULAR STATIONS // MULTI-SHEET DECK\",\n  slabs: [\n    { code: \"STATION 01\", title: \"CARBON STEEL\", spec: \"HEAVY PLATE CUTTING\" },\n    { code: \"STATION 02\", title: \"STAINLESS STEEL\", spec: \"MIRROR EDGE FINISH\" },\n    { code: \"STATION 03\", title: \"ALUMINUM ALLOY\", spec: \"HIGH-SPEED BATCH\" },\n  ],\n  finaleEyebrow: \"ALL WITH\",\n  finalePrefix: \"ONE\",\n  finaleAccent: \"MACHINE\",\n  lineup: [\n    { name: \"S SERIES\", role: \"DUAL-CHUCK TUBE\" },\n    { name: \"A6P\", role: \"SCANNING CUTTING\" },\n    { name: \"L SERIES\", role: \"ULTRA-LARGE SHEET\" },\n  ],\n}\n```"
     }
   ]
 }

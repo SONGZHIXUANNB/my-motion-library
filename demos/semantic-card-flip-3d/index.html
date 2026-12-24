@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="zh-CN" translate="no" class="notranslate">
+<head>
+  <meta charset="UTF-8" />
+  <title>3D 180° 深转白语义翻牌 · semantic-card-flip-3d</title>
+  <link rel="stylesheet" href="../_lib/demo-shell.css" />
+  <style>
+    .bg { position: absolute; inset: 0; background-color: var(--bg); background-image: var(--radial); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 24px; }
+    .eye { font-family: var(--mono); font-size: 9px; font-weight: 700; letter-spacing: 0.28em; color: var(--text-2); padding: 5px 14px; border-radius: 99px; background: var(--surface); border: 1px solid var(--border); }
+    .row { display: flex; gap: 22px; }
+    .slot { position: relative; width: 210px; height: 185px; perspective: 900px; }
+    .card3d { position: relative; width: 100%; height: 100%; transform-style: preserve-3d; }
+    .face {
+      position: absolute; inset: 0; border-radius: 14px; padding: 18px;
+      backface-visibility: hidden; -webkit-backface-visibility: hidden;
+      display: flex; flex-direction: column; justify-content: space-between; overflow: hidden;
+    }
+    .front { background: linear-gradient(155deg, var(--surface-2), var(--surface)); border: 1px solid var(--border); box-shadow: 0 16px 36px rgba(0,0,0,0.6); }
+    .back { transform: rotateY(180deg); background: linear-gradient(160deg, #FFFFFF, #F1F5F9); border: 1.5px solid #fff; box-shadow: 0 18px 40px rgba(0,0,0,0.68); }
+    .top { display: flex; justify-content: space-between; align-items: center; }
+    .ico { width: 24px; height: 24px; border-radius: 7px; background: var(--accent-soft); border: 1px solid var(--border-strong); }
+    .idx { font-family: var(--mono); font-size: 10px; font-weight: 700; color: var(--text-muted); }
+    .ftit { font-size: 18px; font-weight: 900; color: var(--text); }
+    .fsub { font-size: 10px; color: var(--text-2); margin-top: 4px; }
+    .pill { padding: 3px 8px; border-radius: 99px; background: #0F172A; font-family: var(--mono); font-size: 7.5px; font-weight: 700; letter-spacing: 0.12em; color: #fff; }
+    .bhead { font-size: 25px; font-weight: 900; color: #0F172A; line-height: 1; }
+    .bbar { width: 32px; height: 2.5px; border-radius: 3px; background: var(--accent); margin: 8px 0 6px; }
+    .bsub { font-size: 10px; font-weight: 600; color: #475569; }
+    .sheen { position: absolute; inset: 0; pointer-events: none; }
+    .shadow { position: absolute; left: 10%; right: 10%; bottom: -14px; height: 10px; border-radius: 50%; background: radial-gradient(ellipse at center, rgba(0,0,0,0.72), transparent 72%); }
+  </style>
+</head>
+<body>
+  <div id="viewport">
+    <div id="stage">
+      <div class="bg">
+        <div class="eye">IDEAL INDUSTRIES · PERFORMANCE REVEAL</div>
+        <div class="row" id="row"></div>
+      </div>
+    </div>
+  </div>
+  <script src="../_lib/skins.js"></script>
+  <script src="../_lib/demo-shell.js"></script>
+  <script>
+    const DATA = [
+      { idx: "01", ft: "FURNITURE", fs: "Tubular metal frames", bh: "ZERO BURR", bs: "Ready-to-weld joints", at: 0.65 },
+      { idx: "02", ft: "LEISURE GOODS", fs: "Fitness & outdoor", bh: "HIGH SPEED", bs: "230 r/min agile batch", at: 1.55 },
+      { idx: "03", ft: "JOB SHOPS", fs: "High-mix orders", bh: "FAST SWITCH", bs: "1.0s centering · zero scrap", at: 2.45 },
+    ];
+    const row = document.getElementById("row");
+    const els = DATA.map((d, i) => {
+      const slot = document.createElement("div");
+      slot.className = "slot";
+      slot.innerHTML = `
+        <div class="card3d">
+          <div class="face front">
+            <div class="top"><div class="ico"></div><span class="idx">${d.idx}</span></div>
+            <div><div class="ftit">${d.ft}</div><div class="fsub">${d.fs}</div></div>
+            <div class="sheen fsh"></div>
+          </div>
+          <div class="face back">
+            <div class="top"><span class="pill">${d.ft}</span><span class="idx" style="color:var(--accent)">${d.idx}</span></div>
+            <div><div class="bhead">${d.bh}</div><div class="bbar"></div><div class="bsub">${d.bs}</div></div>
+            <div class="sheen bsh"></div>
+          </div>
+        </div>
+        <div class="shadow"></div>`;
+      row.appendChild(slot);
+      return {
+        slot, card: slot.querySelector(".card3d"),
+        front: slot.querySelector(".front"), back: slot.querySelector(".back"),
+        fsh: slot.querySelector(".fsh"), bsh: slot.querySelector(".bsh"),
+        sh: slot.querySelector(".shadow"), d, i
+      };
+    });
+    const flipEase = DemoShell.cubicBezier(0.55, 0, 0.3, 1);
+
+    DemoShell.register({
+      durationSec: 4.0,
+      render(t) {
+        els.forEach(({ slot, card, front, back, fsh, bsh, sh, d, i }) => {
+          const en = DemoShell.spring(t, i * 0.1, 0.4);
+          slot.style.opacity = en;
+          slot.style.transform = `translateY(${((1 - en) * 24).toFixed(1)}px)`;
+
+          const dt = t - d.at;
+          let ang = 0;
+          if (dt > 0) {
+            if (dt < 0.13) ang = -10 * (1 - Math.pow(1 - dt / 0.13, 3));
+            else if (dt < 0.60) ang = -10 + 202 * flipEase((dt - 0.13) / 0.47);
+            else ang = 192 - 12 * DemoShell.spring(dt, 0.60, 0.38);
+          }
+          const rad = ang * Math.PI / 180;
+          const z = Math.sin(Math.min(Math.PI, Math.max(0, rad))) * 34;
+          const isBack = ang > 90;
+          const edge = Math.max(0, 1 - Math.abs(ang - 90) / 36);
+
+          card.style.transform = `translateZ(${z.toFixed(1)}px) rotateY(${ang.toFixed(2)}deg)`;
+          front.style.opacity = isBack ? 0 : 1;
+          back.style.opacity = isBack ? 1 : 0;
+          const g = `linear-gradient(105deg, transparent 20%, rgba(255,255,255,${(edge * 0.5).toFixed(2)}) 50%, transparent 80%)`;
+          fsh.style.background = bsh.style.background = edge > 0.02 ? g : "none";
+          sh.style.transform = `scaleX(${Math.max(0.25, Math.abs(Math.cos(rad))).toFixed(3)})`;
+        });
+      },
+    });
+  </script>
+</body>
+</html>
