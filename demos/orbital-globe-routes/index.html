@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <title>3D 裸眼地球星轨与全球脉冲航线 · orbital-globe-routes</title>
+  <link rel="stylesheet" href="../_lib/demo-shell.css" />
+  <style>
+    .hud-top {
+      position: absolute; top: 20px; left: 28px; z-index: 20;
+      display: flex; align-items: center; gap: 7px; padding: 5px 12px; border-radius: 999px;
+      background: var(--surface-glass); border: 1px solid var(--border-strong);
+      font-size: 9.5px; font-weight: 900; color: var(--accent-bright);
+    }
+    .dot { width: 6px; height: 6px; border-radius: 999px; background: var(--accent-bright); box-shadow: 0 0 10px var(--accent-glow); }
+    #globeCanvas { position: absolute; inset: 0; width: 960px; height: 540px; display: block; }
+    .panel {
+      position: absolute; right: 38px; top: 76px; width: 318px; z-index: 15;
+      display: flex; flex-direction: column; gap: 12px;
+    }
+    .title { font-size: 31px; font-weight: 900; line-height: 1.12; color: var(--text); }
+    .sub { font-size: 12px; font-weight: 600; color: var(--text-2); margin-top: 6px; }
+    .kpis { display: flex; flex-direction: column; gap: 10px; margin-top: 8px; }
+    .kpi {
+      padding: 13px 16px; border-radius: 13px; background: var(--surface-glass); backdrop-filter: blur(10px);
+      border: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center;
+    }
+    .k-lbl { font-size: 9px; font-weight: 900; color: var(--accent-bright); letter-spacing: .07em; }
+    .k-desc { font-size: 10.5px; color: var(--text-2); margin-top: 4px; }
+    .k-val { font-size: 27px; font-weight: 900; color: var(--text); }
+  </style>
+</head>
+<body>
+  <div id="viewport">
+    <div id="stage">
+      <div class="hud-top mono" id="hudTop"><span class="dot"></span>GLOBAL INFRASTRUCTURE · ORBITAL TELEMETRY</div>
+      <canvas id="globeCanvas" width="1920" height="1080"></canvas>
+      <div class="panel" id="panel">
+        <div>
+          <div class="title">全球实时算力网络</div>
+          <div class="sub">5 大核心洲际枢纽 · 跨洋骨干毫秒级互联</div>
+        </div>
+        <div class="kpis">
+          <div class="kpi" id="k0"><div><div class="k-lbl mono">GLOBAL NODES</div><div class="k-desc">覆盖 42 个国家与地区</div></div><div class="k-val mono">148+</div></div>
+          <div class="kpi" id="k1"><div><div class="k-lbl mono">AVG LATENCY</div><div class="k-desc">跨洲骨干智能路由</div></div><div class="k-val mono">18 ms</div></div>
+          <div class="kpi" id="k2"><div><div class="k-lbl mono">AVAILABILITY</div><div class="k-desc">全天候多活容灾</div></div><div class="k-val mono">99.99%</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="../_lib/skins.js"></script>
+  <script src="../_lib/demo-shell.js"></script>
+  <script>
+    const cvs = document.getElementById("globeCanvas");
+    const ctx = cvs.getContext("2d");
+    const hudTop = document.getElementById("hudTop"), panel = document.getElementById("panel");
+    const kpis = [0,1,2].map(i => document.getElementById("k"+i));
+
+    const HUBS = [
+      { id: "SH", name: "SHANGHAI", lat: 31.2, lon: 121.5, ox: -138, oy: 26 },
+      { id: "TYO", name: "TOKYO", lat: 35.7, lon: 139.7, ox: 16, oy: -28 },
+      { id: "ZRH", name: "ZURICH", lat: 47.4, lon: 8.5, ox: 16, oy: 18 },
+      { id: "LON", name: "LONDON", lat: 51.5, lon: -0.1, ox: -124, oy: -32 },
+      { id: "NYC", name: "NEW YORK", lat: 40.7, lon: -74.0, ox: 16, oy: -16 },
+    ];
+    const ROUTES = [[0,1,0.14,0.34],[0,2,0.24,0.50],[2,3,0.44,0.64],[3,4,0.54,0.80]];
+    const BOXES = [[24,56,-126,-70,7],[54,68,-140,-90,10],[-48,8,-76,-38,8],[38,62,-8,36,7],[-32,32,-14,44,8],[12,62,46,138,7],[-36,-14,114,152,8]];
+    const DOTS = [];
+    for (const [a0,a1,o0,o1,st] of BOXES) {
+      for (let lat = a0; lat <= a1; lat += st) {
+        for (let lon = o0; lon <= o1; lon += st) {
+          if (Math.sin(lat*0.17+lon*0.09) + Math.cos(lat*0.11-lon*0.13) > -0.35) DOTS.push({ lat, lon });
+        }
+      }
+    }
+
+    const toV3 = (latD, lonD) => {
+      const la = latD * Math.PI / 180, lo = lonD * Math.PI / 180;
+      return { x: Math.cos(la)*Math.sin(lo), y: -Math.sin(la), z: Math.cos(la)*Math.cos(lo) };
+    };
+    const rot = (p, yaw, pitch) => {
+      const cy = Math.cos(yaw), sy = Math.sin(yaw);
+      const x1 = p.x*cy + p.z*sy, z1 = -p.x*sy + p.z*cy;
+      const cp = Math.cos(pitch), sp = Math.sin(pitch);
+      return { x: x1, y: p.y*cp - z1*sp, z: p.y*sp + z1*cp };
+    };
+    const slerpArc = (a, b, f, lift) => {
+      const x = a.x*(1-f)+b.x*f, y = a.y*(1-f)+b.y*f, z = a.z*(1-f)+b.z*f;
+      const l = Math.hypot(x, y, z) || 1, r = 1 + Math.sin(f*Math.PI)*lift;
+      return { x: x/l*r, y: y/l*r, z: z/l*r };
+    };
+
+    DemoShell.register({
+      durationSec: 8.4,
+      render(t, _p, skin) {
+        const u = DemoShell.clamp(t / 8.4, 0, 1);
+        const intro = DemoShell.easeInOut(DemoShell.clamp(u / 0.13, 0, 1));
+        hudTop.style.opacity = intro.toFixed(2);
+        panel.style.opacity = intro.toFixed(2);
+        panel.style.transform = `translateY(${((1 - intro) * 16).toFixed(1)}px)`;
+
+        ctx.clearRect(0, 0, 1920, 1080);
+        ctx.save();
+        ctx.globalAlpha = intro;
+
+        const cx = 670, cy = 568;
+        const R = 355 * (0.86 + 0.14 * intro + u * 0.05);
+        const yaw = (-118 + u * 182) * Math.PI / 180;
+        const pitch = (22 + Math.sin(t * 0.65) * 4.5) * Math.PI / 180;
+
+        const proj = (v) => {
+          const r = rot(v, yaw, pitch);
+          const p = 1 / (1 - r.z * 0.16);
+          return { sx: cx + r.x*R*p, sy: cy + r.y*R*p, z: r.z };
+        };
+
+        // Atmospheric Fresnel Glow
+        const atmo = ctx.createRadialGradient(cx, cy, R * 0.65, cx, cy, R * 1.28);
+        atmo.addColorStop(0, "transparent");
+        atmo.addColorStop(0.74, skin.accentGlow);
+        atmo.addColorStop(1, "transparent");
+        ctx.fillStyle = atmo;
+        ctx.beginPath(); ctx.arc(cx, cy, R * 1.28, 0, Math.PI * 2); ctx.fill();
+
+        // Draw Satellite Orbits (Back half first, then front)
+        const drawOrbit = (tiltX, tiltZ, sc, ph, col) => {
+          ctx.save();
+          ctx.strokeStyle = col; ctx.lineWidth = 2; ctx.setLineDash([8, 11]); ctx.globalAlpha = 0.55 * intro;
+          ctx.beginPath();
+          for (let i = 0; i <= 80; i++) {
+            const a = (i/80)*Math.PI*2;
+            const vx = Math.cos(a)*sc, vy = Math.sin(a)*sc*Math.sin(tiltX), vz = Math.sin(a)*sc*Math.cos(tiltX);
+            const rx = vx*Math.cos(tiltZ) - vy*Math.sin(tiltZ), ry = vx*Math.sin(tiltZ) + vy*Math.cos(tiltZ);
+            const p = 1 / (1 - vz*0.14);
+            const px = cx + rx*R*p, py = cy + ry*R*p;
+            if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+          }
+          ctx.stroke();
+          ctx.restore();
+          const sa = t * 0.95 + ph;
+          const svx = Math.cos(sa)*sc, svy = Math.sin(sa)*sc*Math.sin(tiltX), svz = Math.sin(sa)*sc*Math.cos(tiltX);
+          const srx = svx*Math.cos(tiltZ) - svy*Math.sin(tiltZ), sry = svx*Math.sin(tiltZ) + svy*Math.cos(tiltZ);
+          const sp = 1 / (1 - svz*0.14);
+          return { x: cx + srx*R*sp, y: cy + sry*R*sp, z: svz, col };
+        };
+        const sat1 = drawOrbit(0.42, -0.34, 1.28, 0.4, skin.borderStrong);
+        const sat2 = drawOrbit(-0.36, 0.48, 1.40, 2.7, skin.secondary);
+
+        // Globe Body
+        const bodyGrad = ctx.createRadialGradient(cx - R*0.32, cy - R*0.34, R*0.1, cx, cy, R);
+        bodyGrad.addColorStop(0, skin.surface2);
+        bodyGrad.addColorStop(0.68, skin.surface);
+        bodyGrad.addColorStop(1, skin.bg);
+        ctx.fillStyle = bodyGrad;
+        ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = skin.borderStrong; ctx.lineWidth = 2.5; ctx.stroke();
+
+        // Graticules
+        ctx.strokeStyle = skin.border; ctx.lineWidth = 1.4;
+        for (let lat = -60; lat <= 60; lat += 30) {
+          ctx.beginPath(); let on = false;
+          for (let lon = -180; lon <= 180; lon += 8) {
+            const p = proj(toV3(lat, lon));
+            if (p.z > -0.08) { if (!on) ctx.moveTo(p.sx, p.sy); else ctx.lineTo(p.sx, p.sy); on = true; } else on = false;
+          }
+          ctx.stroke();
+        }
+        for (let lon = -180; lon < 180; lon += 30) {
+          ctx.beginPath(); let on = false;
+          for (let lat = -80; lat <= 80; lat += 8) {
+            const p = proj(toV3(lat, lon));
+            if (p.z > -0.08) { if (!on) ctx.moveTo(p.sx, p.sy); else ctx.lineTo(p.sx, p.sy); on = true; } else on = false;
+          }
+          ctx.stroke();
+        }
+
+        // Landmass 3D Dots
+        for (const d of DOTS) {
+          const p = proj(toV3(d.lat, d.lon));
+          if (p.z < -0.18) continue;
+          const fr = DemoShell.clamp((p.z + 0.18) / 1.18, 0, 1);
+          ctx.fillStyle = fr > 0.45 ? skin.accentBright : skin.muted;
+          ctx.globalAlpha = (0.14 + fr * 0.76) * intro;
+          ctx.beginPath(); ctx.arc(p.sx, p.sy, 2.0 + fr * 2.8, 0, Math.PI * 2); ctx.fill();
+        }
+        ctx.globalAlpha = intro;
+
+        // Great-Circle Elevated Arcs
+        for (const [aI, bI, s, e] of ROUTES) {
+          const pr = DemoShell.easeInOut(DemoShell.clamp((u - s) / (e - s), 0, 1));
+          if (pr <= 0.005) continue;
+          const vA = toV3(HUBS[aI].lat, HUBS[aI].lon), vB = toV3(HUBS[bI].lat, HUBS[bI].lon);
+          const N = 36; const maxK = Math.max(1, Math.round(N * pr));
+          let head = null;
+          ctx.beginPath();
+          for (let k = 0; k <= maxK; k++) {
+            const f = DemoShell.clamp((k / N) * (pr / (maxK / N)), 0, 1);
+            const p = proj(slerpArc(vA, vB, f, 0.42));
+            if (k === 0) ctx.moveTo(p.sx, p.sy); else ctx.lineTo(p.sx, p.sy);
+            head = p;
+          }
+          ctx.save();
+          ctx.strokeStyle = skin.accentGlow; ctx.lineWidth = 16; ctx.lineCap = "round"; ctx.globalAlpha = 0.55 * intro; ctx.stroke();
+          ctx.strokeStyle = skin.accentBright; ctx.lineWidth = 5.5; ctx.globalAlpha = intro; ctx.stroke();
+          ctx.strokeStyle = "#FFFFFF"; ctx.lineWidth = 1.8; ctx.globalAlpha = 0.78 * intro; ctx.stroke();
+          ctx.restore();
+
+          if (pr < 0.99 && head) {
+            ctx.fillStyle = "#fff"; ctx.beginPath(); ctx.arc(head.sx, head.sy, 8.5, 0, Math.PI*2); ctx.fill();
+            ctx.strokeStyle = skin.accentBright; ctx.lineWidth = 3.5; ctx.stroke();
+          }
+          const pulse = DemoShell.clamp((u - e) / 0.14, 0, 1);
+          const dp = proj(vB);
+          if (pulse > 0 && dp.z > -0.1) {
+            ctx.save();
+            ctx.strokeStyle = skin.accentBright; ctx.lineWidth = 3.5; ctx.globalAlpha = (1 - pulse) * 0.92 * intro;
+            ctx.beginPath(); ctx.arc(dp.sx, dp.sy, 10 + pulse * 44, 0, Math.PI*2); ctx.stroke();
+            ctx.restore();
+          }
+        }
+
+        // Hub Markers & Non-Overlapping Floating Labels
+        HUBS.forEach((h, i) => {
+          const p = proj(toV3(h.lat, h.lon));
+          if (p.z < -0.06) return;
+          const vis = DemoShell.clamp((p.z + 0.06) / 0.55, 0, 1);
+          const pl = 1 + Math.sin(t * 3.2 + i * 1.4) * 0.22;
+          ctx.save(); ctx.globalAlpha = vis * intro;
+          ctx.fillStyle = skin.accentSoft; ctx.strokeStyle = skin.accentBright; ctx.lineWidth = 1.8;
+          ctx.beginPath(); ctx.arc(p.sx, p.sy, 14 * pl, 0, Math.PI*2); ctx.fill(); ctx.stroke();
+          ctx.fillStyle = "#fff"; ctx.strokeStyle = skin.accent; ctx.lineWidth = 2.6;
+          ctx.beginPath(); ctx.arc(p.sx, p.sy, 6, 0, Math.PI*2); ctx.fill(); ctx.stroke();
+
+          const lx = p.sx + h.ox, ly = p.sy + h.oy;
+          const glassBg = skin.isLight ? "rgba(255,255,255,0.92)" : "rgba(15,19,30,0.88)";
+          ctx.fillStyle = glassBg; ctx.strokeStyle = skin.borderStrong; ctx.lineWidth = 1.5;
+          ctx.beginPath(); ctx.roundRect(lx, ly, 124, 30, 8); ctx.fill(); ctx.stroke();
+          ctx.fillStyle = skin.text; ctx.font = "800 15px Consolas, monospace";
+          ctx.fillText(h.name, lx + 12, ly + 20);
+          ctx.restore();
+        });
+
+        // Satellites
+        for (const s of [sat1, sat2]) {
+          ctx.fillStyle = s.col; ctx.globalAlpha = 0.35 * intro;
+          ctx.beginPath(); ctx.arc(s.x, s.y, 13, 0, Math.PI*2); ctx.fill();
+          ctx.fillStyle = "#fff"; ctx.globalAlpha = intro;
+          ctx.beginPath(); ctx.arc(s.x, s.y, 5, 0, Math.PI*2); ctx.fill();
+        }
+        ctx.restore();
+
+        // Right KPI Tower Animation (high-contrast crisp reveal)
+        kpis.forEach((el, idx) => {
+          const kIn = DemoShell.easeInOut(DemoShell.clamp((u - (0.08 + idx * 0.11)) / 0.14, 0, 1));
+          const glow = 0.5 + 0.5 * Math.sin(t * 2.0 + idx * 1.1);
+          el.style.opacity = (0.35 + 0.65 * kIn).toFixed(2);
+          el.style.transform = `translateX(${((1 - kIn) * 16).toFixed(1)}px)`;
+          el.style.borderColor = kIn > 0.6 ? "var(--border-strong)" : "var(--border)";
+          el.style.boxShadow = `0 10px 26px rgba(0,0,0,${skin.isLight ? 0.08 : 0.34}), 0 0 ${(16 * kIn * glow).toFixed(1)}px var(--accent-soft)`;
+        });
+      },
+    });
+  </script>
+</body>
+</html>

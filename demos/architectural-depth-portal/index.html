@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <title>无限 3D 建筑光廊变速穿梭揭幕 · architectural-depth-portal</title>
+  <link rel="stylesheet" href="../_lib/demo-shell.css" />
+  <style>
+    .hud {
+      position: absolute; top: 18px; left: 28px; z-index: 40;
+      display: flex; align-items: center; gap: 7px; padding: 5px 12px; border-radius: 999px;
+      background: var(--surface-glass); border: 1px solid var(--border-strong);
+      font-size: 9.5px; font-weight: 900; color: var(--accent-bright);
+    }
+    .dot { width: 6px; height: 6px; border-radius: 999px; background: var(--accent-bright); box-shadow: 0 0 10px var(--accent-glow); }
+
+    .vp { position: absolute; inset: 0; perspective: 560px; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+    .tunnel { position: relative; width: 960px; height: 540px; display: flex; align-items: center; justify-content: center; transform-style: preserve-3d; }
+
+    .portal {
+      position: absolute; width: 690px; height: 390px; border-radius: 18px;
+      border: 1.5px solid var(--border-strong);
+      box-shadow: 0 0 30px var(--accent-soft), inset 0 0 22px var(--accent-soft);
+      pointer-events: none; will-change: transform, opacity;
+    }
+    .portal.alt { border-color: var(--accent-bright); }
+    .br { position: absolute; width: 17px; height: 17px; }
+    .br.tl { top: 10px; left: 10px; border-top: 2px solid var(--accent-bright); border-left: 2px solid var(--accent-bright); }
+    .br.tr { top: 10px; right: 10px; border-top: 2px solid var(--accent-bright); border-right: 2px solid var(--accent-bright); }
+    .br.bl { bottom: 10px; left: 10px; border-bottom: 2px solid var(--accent-bright); border-left: 2px solid var(--accent-bright); }
+    .br.br2 { bottom: 10px; right: 10px; border-bottom: 2px solid var(--accent-bright); border-right: 2px solid var(--accent-bright); }
+
+    .dust {
+      position: absolute; border-radius: 50%; background: var(--accent-bright);
+      box-shadow: 0 0 10px var(--accent-glow); pointer-events: none; will-change: transform, opacity;
+    }
+
+    .hero {
+      position: absolute; width: 760px; height: 410px; border-radius: 18px; overflow: hidden;
+      border: 2px solid var(--accent-bright); will-change: transform, opacity, filter;
+    }
+    .hero img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .hero-shade { position: absolute; inset: 0; background: linear-gradient(to top, rgba(7,10,16,.88) 0%, rgba(7,10,16,.24) 48%, transparent 100%); }
+    .hero-copy { position: absolute; left: 0; right: 0; bottom: 32px; text-align: center; }
+    .kicker { font-size: 10px; font-weight: 900; letter-spacing: .24em; color: var(--accent-bright); }
+    .headline { font-size: 44px; font-weight: 900; letter-spacing: .06em; color: #F8FAFC; margin-top: 5px; text-shadow: 0 8px 24px rgba(0,0,0,.65); }
+    .subline { font-size: 13px; font-weight: 600; color: #CBD5E1; margin-top: 6px; }
+  </style>
+</head>
+<body>
+  <div id="viewport">
+    <div id="stage">
+      <div class="hud mono"><span class="dot"></span>ARCHITECTURAL DEPTH PORTAL · SPEED RAMP</div>
+      <div class="vp">
+        <div class="tunnel" id="tunnel">
+          <div class="hero" id="hero">
+            <img id="heroImg" src="./assets/05_supercar.jpg" />
+            <div class="hero-shade"></div>
+            <div class="hero-copy" id="heroCopy">
+              <div class="kicker mono">INTRODUCING THE NEXT GENERATION</div>
+              <div class="headline">重塑空间秩序</div>
+              <div class="subline">电影级光影雕塑 · 为极致体验而生</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="../_lib/skins.js"></script>
+  <script src="../_lib/demo-shell.js"></script>
+  <script>
+    const tunnel = document.getElementById("tunnel");
+    const hero = document.getElementById("hero"), heroImg = document.getElementById("heroImg"), heroCopy = document.getElementById("heroCopy");
+
+    const PORTALS = 8, SPACING = 215;
+    const portalEls = [];
+    for (let i = 0; i < PORTALS; i++) {
+      const p = document.createElement("div");
+      p.className = "portal" + (i % 2 === 0 ? " alt" : "");
+      p.innerHTML = `<div class="br tl"></div><div class="br tr"></div><div class="br bl"></div><div class="br br2"></div>`;
+      tunnel.appendChild(p);
+      portalEls.push(p);
+    }
+
+    const particles = [];
+    for (let i = 0; i < 24; i++) {
+      const ang = (i * 137.5 * Math.PI) / 180;
+      const rad = 210 + ((i * 45) % 180);
+      const sz = 2.8 + (i % 4) * 1.4;
+      const el = document.createElement("div");
+      el.className = "dust";
+      el.style.width = sz + "px"; el.style.height = sz + "px";
+      if (i % 3 === 0) el.style.background = "#ffffff";
+      tunnel.appendChild(el);
+      particles.push({ el, x: Math.cos(ang)*rad, y: Math.sin(ang)*rad*0.62, z: -120 - i * 82 });
+    }
+
+    const smoothstep = (x) => { const u = DemoShell.clamp(x, 0, 1); return u*u*(3-2*u); };
+    const easeOutExpo = (x) => { const u = DemoShell.clamp(x, 0, 1); return u === 1 ? 1 : 1 - Math.pow(2, -8 * u); };
+
+    DemoShell.register({
+      durationSec: 8.2,
+      render(t, _p, skin) {
+        const u = DemoShell.clamp(t / 8.2, 0, 1);
+        const travel = easeOutExpo(DemoShell.clamp(u / 0.78, 0, 1)) * 1575 + u * 110;
+        const roll = Math.sin(DemoShell.clamp(u / 0.62, 0, 1) * Math.PI) * 14 + Math.sin(t * 0.7) * 1.4;
+        const reveal = smoothstep((u - 0.40) / 0.28);
+        const textIn = smoothstep((u - 0.56) / 0.20);
+
+        tunnel.style.transform = `rotateZ(${roll.toFixed(2)}deg)`;
+
+        portalEls.forEach((el, i) => {
+          const z = -(i + 1) * SPACING + travel;
+          if (z > 490 || z < -2100) { el.style.opacity = "0"; return; }
+          const distFade = DemoShell.clamp(1 - Math.abs(z + 300) / 1700, 0, 1);
+          const passFade = z > 160 ? DemoShell.clamp(1 - (z - 160) / 280, 0, 1) : 1;
+          const twist = (i - 3.5) * 4.5 * (1 - reveal * 0.65);
+          el.style.opacity = (distFade * passFade).toFixed(3);
+          el.style.transform = `translateZ(${z.toFixed(1)}px) rotateZ(${twist.toFixed(2)}deg)`;
+        });
+
+        particles.forEach((p, i) => {
+          const z = p.z + travel * 1.15;
+          if (z > 450 || z < -1900) { p.el.style.opacity = "0"; return; }
+          const op = DemoShell.clamp(1 - Math.abs(z + 200) / 1400, 0, 1) * (z > 200 ? DemoShell.clamp(1 - (z - 200) / 240, 0, 1) : 1);
+          p.el.style.opacity = (op * 0.85).toFixed(3);
+          p.el.style.transform = `translate3d(${p.x.toFixed(1)}px, ${(p.y + Math.sin(t * 1.6 + i) * 7).toFixed(1)}px, ${z.toFixed(1)}px)`;
+        });
+
+        const heroZ = -1780 + travel;
+        const blur = (1 - reveal) * 8;
+        hero.style.opacity = DemoShell.clamp(0.15 + reveal * 0.85, 0, 1).toFixed(3);
+        hero.style.filter = `blur(${blur.toFixed(2)}px) brightness(${(0.55 + 0.45 * reveal).toFixed(3)})`;
+        hero.style.boxShadow = `0 22px 64px rgba(0,0,0,${skin.isLight ? 0.24 : 0.72}), 0 0 ${(38 * reveal).toFixed(1)}px var(--accent-glow)`;
+        hero.style.transform = `translateZ(${heroZ.toFixed(1)}px) scale(${(0.92 + 0.08 * reveal + u * 0.04).toFixed(4)})`;
+        heroImg.style.transform = `scale(${(1.02 + u * 0.06).toFixed(4)})`;
+
+        heroCopy.style.opacity = textIn.toFixed(3);
+        heroCopy.style.transform = `translateY(${((1 - textIn) * 16).toFixed(1)}px)`;
+      },
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <title>3D 巨型棱柱四面翻转空间雕塑 · kinetic-prism-monolith</title>
+  <link rel="stylesheet" href="../_lib/demo-shell.css" />
+  <style>
+    .hud {
+      position: absolute; top: 20px; left: 28px; right: 28px; z-index: 30;
+      display: flex; justify-content: space-between; align-items: center; pointer-events: none;
+    }
+    .pill {
+      display: flex; align-items: center; gap: 7px; padding: 5px 12px; border-radius: 999px;
+      background: var(--surface-glass); border: 1px solid var(--border-strong);
+      font-size: 9.5px; font-weight: 900; color: var(--accent-bright);
+    }
+    .dot { width: 6px; height: 6px; border-radius: 999px; background: var(--accent-bright); box-shadow: 0 0 10px var(--accent-glow); }
+    .steps {
+      display: flex; gap: 5px; padding: 4px 8px; border-radius: 999px;
+      background: var(--surface-glass); border: 1px solid var(--border);
+    }
+    .step { font-size: 9px; font-weight: 900; padding: 2px 8px; border-radius: 999px; color: var(--muted); transition: background .25s, color .25s; }
+    .step.on { background: var(--accent); color: var(--accent-ink); }
+
+    .vp { position: absolute; inset: 0; perspective: 1120px; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+    .rig { position: relative; width: 400px; height: 268px; transform-style: preserve-3d; will-change: transform, opacity; }
+
+    .ring-outer {
+      position: absolute; left: 50%; top: 50%; width: 680px; height: 680px; margin: -340px 0 0 -340px;
+      border-radius: 50%; border: 1.5px dashed var(--border-strong); opacity: .45; pointer-events: none; will-change: transform;
+    }
+    .ring-inner {
+      position: absolute; left: 50%; top: 50%; width: 560px; height: 560px; margin: -280px 0 0 -280px;
+      border-radius: 50%; border: 1.5px solid var(--border); box-shadow: 0 0 36px var(--accent-soft); opacity: .7; pointer-events: none; will-change: transform;
+    }
+    .floor-glow {
+      position: absolute; left: 50%; top: 50%; width: 480px; height: 480px; margin: -240px 0 0 -240px;
+      border-radius: 50%; background: radial-gradient(circle, var(--accent-glow) 0%, var(--accent-soft) 38%, transparent 70%);
+      pointer-events: none; will-change: transform, opacity;
+    }
+
+    .prism { position: relative; width: 400px; height: 268px; transform-style: preserve-3d; will-change: transform; }
+    .top-cap {
+      position: absolute; left: 0; top: -66px; width: 400px; height: 400px;
+      background: radial-gradient(circle at 50% 50%, var(--surface-2), var(--surface) 72%);
+      border: 1.5px solid var(--border-strong); box-shadow: inset 0 0 32px var(--accent-soft);
+      transform: translateY(-134px) rotateX(90deg);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .top-cap::after {
+      content: ""; width: 200px; height: 200px; border-radius: 50%;
+      border: 1.5px solid var(--border-strong); opacity: .55;
+    }
+
+    /* GPU-friendly 3D face: static shadow + compositor-only dim/glow/sheen layers (no per-frame blur or filter repaints) */
+    .face {
+      position: absolute; inset: 0; border-radius: 16px; overflow: hidden;
+      background: var(--surface-2); border: 1.8px solid var(--border);
+      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.48);
+      backface-visibility: hidden; will-change: transform;
+    }
+    .face img { width: 100%; height: 100%; object-fit: cover; display: block; will-change: transform; }
+    .dim { position: absolute; inset: 0; background: #05070C; pointer-events: none; will-change: opacity; }
+    .rim {
+      position: absolute; inset: 0; border-radius: 16px; pointer-events: none;
+      border: 2px solid var(--accent-bright);
+      box-shadow: inset 0 0 24px var(--accent-soft);
+      will-change: opacity;
+    }
+    .sheen {
+      position: absolute; top: -20%; bottom: -20%; left: -40%; width: 52%;
+      background: linear-gradient(105deg, transparent 0%, rgba(255,255,255,0.28) 50%, transparent 100%);
+      pointer-events: none; will-change: transform, opacity;
+    }
+    .chip {
+      position: absolute; top: 14px; right: 14px; padding: 4px 10px; border-radius: 999px;
+      background: rgba(9, 12, 18, 0.84);
+      border: 1px solid var(--border-strong); font-size: 10px; font-weight: 900; color: var(--accent-bright);
+      will-change: opacity;
+    }
+    .cap {
+      position: absolute; left: 14px; right: 14px; bottom: 14px; padding: 10px 14px; border-radius: 12px;
+      background: linear-gradient(180deg, rgba(11, 15, 24, 0.82), rgba(7, 10, 16, 0.90));
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      display: flex; justify-content: space-between; align-items: center;
+      will-change: transform, opacity;
+    }
+    .idx { font-size: 10.5px; font-weight: 900; padding: 2px 9px; border-radius: 999px; background: var(--accent); color: var(--accent-ink); margin-right: 9px; }
+    .nm { font-size: 16.5px; font-weight: 900; color: #F8FAFC; }
+    .sub { font-size: 9.5px; font-weight: 800; color: #CBD5E1; }
+  </style>
+</head>
+<body>
+  <div id="viewport">
+    <div id="stage">
+      <div class="hud" id="hud">
+        <div class="pill mono"><span class="dot"></span>MONOLITH SERIES · 3D SPATIAL SHOWCASE</div>
+        <div class="steps mono">
+          <span class="step on" id="sp0">01</span>
+          <span class="step" id="sp1">02</span>
+          <span class="step" id="sp2">03</span>
+          <span class="step" id="sp3">04</span>
+        </div>
+      </div>
+
+      <div class="vp">
+        <div class="rig" id="rig">
+          <div class="ring-outer" id="ringOuter"></div>
+          <div class="ring-inner" id="ringInner"></div>
+          <div class="floor-glow" id="floorGlow"></div>
+          <div class="prism" id="prism">
+            <div class="top-cap"></div>
+            <div class="face" id="f0" style="transform:rotateY(0deg) translateZ(200px);">
+              <img src="./assets/05_supercar.jpg" decoding="async" /><div class="dim" id="dm0"></div><div class="sheen" id="sh0"></div><div class="rim" id="rm0"></div>
+              <div class="chip mono" id="ch0">0.19 Cd</div>
+              <div class="cap" id="cp0"><div><span class="idx mono">01</span><span class="nm">空气动力学曲面</span></div><span class="sub mono">AERO SCULPTURE</span></div>
+            </div>
+            <div class="face" id="f1" style="transform:rotateY(90deg) translateZ(200px);">
+              <img src="./assets/06_hardware.jpg" decoding="async" /><div class="dim" id="dm1"></div><div class="sheen" id="sh1"></div><div class="rim" id="rm1"></div>
+              <div class="chip mono" id="ch1">5-AXIS CNC</div>
+              <div class="cap" id="cp1"><div><span class="idx mono">02</span><span class="nm">航空钛金精雕</span></div><span class="sub mono">TITANIUM · SAPPHIRE</span></div>
+            </div>
+            <div class="face" id="f2" style="transform:rotateY(180deg) translateZ(200px);">
+              <img src="./assets/01_arch.jpg" decoding="async" /><div class="dim" id="dm2"></div><div class="sheen" id="sh2"></div><div class="rim" id="rm2"></div>
+              <div class="chip mono" id="ch2">16:9 RATIO</div>
+              <div class="cap" id="cp2"><div><span class="idx mono">03</span><span class="nm">包豪斯空间秩序</span></div><span class="sub mono">ARCHITECTURAL · LIGHT</span></div>
+            </div>
+            <div class="face" id="f3" style="transform:rotateY(270deg) translateZ(200px);">
+              <img src="./assets/04_prism.jpg" decoding="async" /><div class="dim" id="dm3"></div><div class="sheen" id="sh3"></div><div class="rim" id="rm3"></div>
+              <div class="chip mono" id="ch3">99.4% T%</div>
+              <div class="cap" id="cp3"><div><span class="idx mono">04</span><span class="nm">光学棱镜焦散场</span></div><span class="sub mono">OPTICAL · CAUSTICS</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="../_lib/skins.js"></script>
+  <script src="../_lib/demo-shell.js"></script>
+  <script>
+    const hud = document.getElementById("hud"), rig = document.getElementById("rig"), prism = document.getElementById("prism");
+    const ringOuter = document.getElementById("ringOuter"), ringInner = document.getElementById("ringInner"), floorGlow = document.getElementById("floorGlow");
+    const faces = [0,1,2,3].map(i => ({
+      img: document.getElementById("f"+i).querySelector("img"),
+      dm: document.getElementById("dm"+i),
+      sh: document.getElementById("sh"+i),
+      rm: document.getElementById("rm"+i),
+      ch: document.getElementById("ch"+i),
+      cp: document.getElementById("cp"+i),
+      sp: document.getElementById("sp"+i),
+    }));
+
+    const smoothstep = (x) => { const u = DemoShell.clamp(x, 0, 1); return u * u * (3 - 2 * u); };
+    const easeOutCubic = (x) => 1 - Math.pow(1 - DemoShell.clamp(x, 0, 1), 3);
+    const easeInOutCubic = (x) => { const u = DemoShell.clamp(x, 0, 1); return u < 0.5 ? 4*u*u*u : 1 - Math.pow(-2*u+2, 3)/2; };
+
+    function getTurn(u) {
+      const segs = [[0.18, 0.34], [0.44, 0.60], [0.70, 0.86]];
+      let pos = 0;
+      for (const [s, e] of segs) {
+        if (u >= e) pos += 1;
+        else if (u > s) pos += easeInOutCubic((u - s) / (e - s));
+      }
+      return pos;
+    }
+
+    DemoShell.register({
+      durationSec: 8.8,
+      render(t, _p, skin) {
+        const u = DemoShell.clamp(t / 8.8, 0, 1);
+        // Immediate fluid easeOut entrance (zero black dead-zone at start)
+        const intro = easeOutCubic(DemoShell.clamp(u / 0.085, 0, 1));
+        const introVis = 0.25 + 0.75 * intro;
+        hud.style.opacity = intro.toFixed(3);
+        rig.style.opacity = introVis.toFixed(3);
+
+        const turn = getTurn(u);
+        // Gentle opening glide from +18deg into 0deg so frame 0 is already alive
+        const introSpin = (1 - intro) * 18;
+        const rotY = introSpin - turn * 90 + Math.sin(t * 0.9) * 2.4;
+        const frac = turn - Math.floor(turn);
+        const turnPulse = Math.sin(frac * Math.PI);
+
+        const camZ = -75 * (1 - intro) - turnPulse * 88 + u * 28 + Math.sin(t * 1.15) * 8;
+        const camRotX = -9.5 - (1 - intro) * 4 - turnPulse * 4.2 + Math.sin(t * 0.75) * 1.5;
+        const floatY = -2 + Math.sin(t * 1.35) * 5.5;
+
+        rig.style.transform = `translate3d(0, ${floatY.toFixed(1)}px, ${camZ.toFixed(1)}px) rotateX(${camRotX.toFixed(2)}deg)`;
+        prism.style.transform = `rotateY(${rotY.toFixed(2)}deg)`;
+
+        ringOuter.style.transform = `translateY(55px) rotateX(82deg) rotateZ(${(turn * 42 + t * 8).toFixed(2)}deg)`;
+        ringInner.style.transform = `translateY(145px) rotateX(86deg) rotateZ(${(-turn * 68 - t * 12).toFixed(2)}deg)`;
+        floorGlow.style.opacity = (skin.isLight ? 0.30 : 0.46).toFixed(2);
+        floorGlow.style.transform = `translateY(170px) rotateX(90deg) scale(${(1 + turnPulse * 0.14).toFixed(3)})`;
+
+        const nearest = DemoShell.clamp(Math.round(turn), 0, 3);
+        faces.forEach((f, i) => {
+          const deg = i * 90 + rotY;
+          const rad = (deg * Math.PI) / 180;
+          const w = smoothstep(DemoShell.clamp((Math.cos(rad) - 0.12) / 0.88, 0, 1));
+          const sheenShift = DemoShell.clamp((Math.sin(rad) + 0.75) / 1.5, 0, 1) * 520;
+
+          f.sp.classList.toggle("on", i === nearest);
+          f.img.style.transform = `scale(${(1.03 + 0.045 * w + u * 0.045).toFixed(4)})`;
+          f.dm.style.opacity = ((1 - w) * 0.46).toFixed(3);
+          f.rm.style.opacity = w.toFixed(3);
+          f.sh.style.transform = `translate3d(${sheenShift.toFixed(1)}px, 0, 0)`;
+          f.sh.style.opacity = ((1 - w * 0.65) * 0.85).toFixed(3);
+          f.ch.style.opacity = (0.35 + 0.65 * w).toFixed(2);
+          f.cp.style.opacity = (0.35 + 0.65 * w).toFixed(2);
+          f.cp.style.transform = `translate3d(0, ${((1 - w) * 9).toFixed(1)}px, 0)`;
+        });
+      },
+    });
+  </script>
+</body>
+</html>

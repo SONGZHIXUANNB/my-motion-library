@@ -7,6 +7,7 @@ window.MOTION_SKINS = {
     radial: "radial-gradient(circle at 22% 18%, rgba(245, 158, 11, 0.15), transparent 52%), radial-gradient(circle at 82% 85%, rgba(56, 189, 248, 0.08), transparent 45%)",
     surface: "#121722",
     surface2: "#181F2D",
+    surfaceGlass: "rgba(18, 23, 34, 0.84)",
     border: "rgba(255, 255, 255, 0.11)",
     borderStrong: "rgba(245, 158, 11, 0.56)",
     grid: "rgba(255, 255, 255, 0.045)",
@@ -30,6 +31,7 @@ window.MOTION_SKINS = {
     radial: "radial-gradient(circle at 20% 20%, rgba(34, 211, 238, 0.16), transparent 50%), radial-gradient(circle at 80% 80%, rgba(168, 85, 247, 0.15), transparent 50%)",
     surface: "#0F1324",
     surface2: "#151B32",
+    surfaceGlass: "rgba(15, 19, 36, 0.84)",
     border: "rgba(148, 163, 184, 0.16)",
     borderStrong: "rgba(34, 211, 238, 0.62)",
     grid: "rgba(56, 189, 248, 0.055)",
@@ -53,6 +55,7 @@ window.MOTION_SKINS = {
     radial: "radial-gradient(circle at 18% 22%, rgba(184, 233, 45, 0.14), transparent 48%), radial-gradient(circle at 82% 82%, rgba(232, 146, 40, 0.10), transparent 46%)",
     surface: "#121820",
     surface2: "#18202B",
+    surfaceGlass: "rgba(18, 24, 32, 0.85)",
     border: "rgba(255, 255, 255, 0.10)",
     borderStrong: "rgba(184, 233, 45, 0.58)",
     grid: "rgba(184, 233, 45, 0.045)",
@@ -76,6 +79,7 @@ window.MOTION_SKINS = {
     radial: "radial-gradient(circle at 18% 18%, rgba(37, 99, 235, 0.08), transparent 52%), radial-gradient(circle at 82% 84%, rgba(14, 165, 233, 0.08), transparent 48%)",
     surface: "#FFFFFF",
     surface2: "#EFF4FB",
+    surfaceGlass: "rgba(255, 255, 255, 0.88)",
     border: "rgba(15, 23, 42, 0.10)",
     borderStrong: "rgba(37, 99, 235, 0.45)",
     grid: "rgba(15, 23, 42, 0.045)",
@@ -100,6 +104,7 @@ window.applyMotionSkin = function (skinId) {
   r.setProperty("--radial", s.radial);
   r.setProperty("--surface", s.surface);
   r.setProperty("--surface-2", s.surface2);
+  r.setProperty("--surface-glass", s.surfaceGlass);
   r.setProperty("--border", s.border);
   r.setProperty("--border-strong", s.borderStrong);
   r.setProperty("--grid", s.grid);

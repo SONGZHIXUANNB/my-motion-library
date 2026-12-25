@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <title>3D 电影百叶切片空间重构转场 · cinema-shutter-slice-morph</title>
+  <link rel="stylesheet" href="../_lib/demo-shell.css" />
+  <style>
+    .hud {
+      position: absolute; top: 20px; left: 28px; right: 28px; z-index: 30;
+      display: flex; justify-content: space-between; align-items: center; pointer-events: none;
+    }
+    .pill {
+      display: flex; align-items: center; gap: 7px; padding: 5px 12px; border-radius: 999px;
+      background: var(--surface-glass); border: 1px solid var(--border-strong);
+      font-size: 9.5px; font-weight: 900; color: var(--accent-bright);
+    }
+    .dot { width: 6px; height: 6px; border-radius: 999px; background: var(--accent-bright); box-shadow: 0 0 10px var(--accent-glow); }
+    .acts { display: flex; gap: 6px; }
+    .act {
+      padding: 4px 10px; border-radius: 999px; font-size: 9px; font-weight: 900;
+      background: var(--surface-glass); border: 1px solid var(--border); color: var(--muted);
+      transition: background .25s, color .25s;
+    }
+    .act.on { background: var(--accent); color: var(--accent-ink); border-color: var(--accent-bright); }
+
+    .vp { position: absolute; inset: 0; perspective: 1180px; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+    .screen { position: relative; width: 816px; height: 414px; transform-style: preserve-3d; }
+    .slice { position: absolute; top: 0; height: 414px; transform-style: preserve-3d; will-change: transform; }
+    .side {
+      position: absolute; inset: 0; overflow: hidden; backface-visibility: hidden;
+      background-repeat: no-repeat; background-size: 816px 414px;
+    }
+    .side.back { transform: rotateY(180deg); }
+    .gloss { position: absolute; inset: 0; pointer-events: none; }
+
+    .caption {
+      position: absolute; left: 54px; bottom: 38px; z-index: 35;
+      padding: 12px 18px; border-radius: 14px;
+      background: rgba(9, 12, 18, 0.78); backdrop-filter: blur(10px);
+      border: 1px solid var(--border-strong);
+      display: flex; align-items: center; gap: 13px; pointer-events: none;
+    }
+    .c-badge { padding: 4px 11px; border-radius: 999px; background: var(--accent); color: var(--accent-ink); font-size: 10.5px; font-weight: 900; }
+    .c-title { font-size: 20px; font-weight: 900; color: #F8FAFC; }
+    .c-tag { font-size: 10px; font-weight: 800; color: #CBD5E1; margin-top: 2px; }
+  </style>
+</head>
+<body>
+  <div id="viewport">
+    <div id="stage">
+      <div class="hud" id="hud">
+        <div class="pill mono"><span class="dot"></span>ANAMORPHIC SHUTTER · 3D SLICE MORPH</div>
+        <div class="acts mono">
+          <span class="act on" id="a0">ACT 01</span>
+          <span class="act" id="a1">ACT 02</span>
+          <span class="act" id="a2">ACT 03</span>
+        </div>
+      </div>
+
+      <div class="vp"><div class="screen" id="screen"></div></div>
+
+      <div class="caption" id="cap0"><span class="c-badge mono">ACT 01</span><div><div class="c-title">空气动力学雕塑</div><div class="c-tag mono">CONCEPT GT · GALLERY</div></div></div>
+      <div class="caption" id="cap1"><span class="c-badge mono">ACT 02</span><div><div class="c-title">几何光影建筑</div><div class="c-tag mono">BAUHAUS · CONCRETE</div></div></div>
+      <div class="caption" id="cap2"><span class="c-badge mono">ACT 03</span><div><div class="c-title">精密钛金美学</div><div class="c-tag mono">TITANIUM · OPTICS</div></div></div>
+    </div>
+  </div>
+  <script src="../_lib/skins.js"></script>
+  <script src="../_lib/demo-shell.js"></script>
+  <script>
+    const N = 12, W = 816, H = 414, SW = W / N;
+    const IMGS = ["./assets/05_supercar.jpg", "./assets/01_arch.jpg", "./assets/06_hardware.jpg"];
+    const hud = document.getElementById("hud"), screen = document.getElementById("screen");
+    const acts = [0,1,2].map(i => document.getElementById("a"+i));
+    const caps = [0,1,2].map(i => document.getElementById("cap"+i));
+
+    const slices = [];
+    for (let i = 0; i < N; i++) {
+      const el = document.createElement("div");
+      el.className = "slice";
+      el.style.left = (i * SW) + "px";
+      el.style.width = (SW + 0.8) + "px";
+
+      const front = document.createElement("div");
+      front.className = "side front";
+      front.style.backgroundImage = `url('${IMGS[0]}')`;
+      front.style.backgroundPosition = `${-i * SW}px 0px`;
+      if (i === 0) front.style.borderRadius = "14px 0 0 14px";
+      if (i === N - 1) front.style.borderRadius = "0 14px 14px 0";
+      const fg = document.createElement("div"); fg.className = "gloss"; front.appendChild(fg);
+
+      const back = document.createElement("div");
+      back.className = "side back";
+      back.style.backgroundImage = `url('${IMGS[1]}')`;
+      back.style.backgroundPosition = `${-i * SW}px 0px`;
+      if (i === 0) back.style.borderRadius = "0 14px 14px 0";
+      if (i === N - 1) back.style.borderRadius = "14px 0 0 14px";
+      const bg = document.createElement("div"); bg.className = "gloss"; back.appendChild(bg);
+
+      el.appendChild(front); el.appendChild(back);
+      screen.appendChild(el);
+      slices.push({ el, front, back, fg, bg, frontImgIdx: 0 });
+    }
+
+    const smoothstep = (x) => { const u = DemoShell.clamp(x, 0, 1); return u*u*(3-2*u); };
+    const easeInOutQuart = (x) => { const u = DemoShell.clamp(x, 0, 1); return u < 0.5 ? 8*u*u*u*u : 1 - Math.pow(-2*u+2, 4)/2; };
+
+    DemoShell.register({
+      durationSec: 8.4,
+      render(t) {
+        const u = DemoShell.clamp(t / 8.4, 0, 1);
+        const intro = easeInOutQuart(DemoShell.clamp(u / 0.10, 0, 1));
+        hud.style.opacity = intro.toFixed(2);
+        screen.style.opacity = intro.toFixed(2);
+
+        const t1C = easeInOutQuart(DemoShell.clamp((u - 0.22) / 0.24, 0, 1));
+        const t2C = easeInOutQuart(DemoShell.clamp((u - 0.58) / 0.24, 0, 1));
+        const waveAct = Math.sin(t1C * Math.PI) + Math.sin(t2C * Math.PI);
+
+        const camZ = -90 * (1 - intro) - waveAct * 76 + u * 34 + Math.sin(t * 1.1) * 7;
+        const camRotY = Math.sin(t * 0.72) * 2.6 + (Math.sin(t1C * Math.PI) - Math.sin(t2C * Math.PI)) * 6.5;
+        const camRotX = Math.sin(t * 0.55) * 1.6 - waveAct * 2.5;
+        screen.style.transform = `translate3d(0, 8px, ${camZ.toFixed(1)}px) rotateY(${camRotY.toFixed(2)}deg) rotateX(${camRotX.toFixed(2)}deg)`;
+
+        slices.forEach((s, i) => {
+          const d1 = (i / (N - 1)) * 0.11;
+          const d2 = ((N - 1 - i) / (N - 1)) * 0.11;
+          const p1 = easeInOutQuart(DemoShell.clamp((u - (0.20 + d1)) / 0.16, 0, 1));
+          const p2 = easeInOutQuart(DemoShell.clamp((u - (0.56 + d2)) / 0.16, 0, 1));
+          const angle = p1 * 180 + p2 * 180;
+          const zSurge = (Math.sin(p1 * Math.PI) + Math.sin(p2 * Math.PI)) * 64;
+          const flash = Math.abs(Math.sin(angle * Math.PI / 180));
+
+          const targetIdx = angle > 175 ? 2 : 0;
+          if (s.frontImgIdx !== targetIdx) {
+            s.front.style.backgroundImage = `url('${IMGS[targetIdx]}')`;
+            s.frontImgIdx = targetIdx;
+          }
+
+          s.el.style.transform = `translateZ(${zSurge.toFixed(1)}px) rotateY(${angle.toFixed(2)}deg)`;
+          s.fg.style.background = `linear-gradient(90deg, rgba(255,255,255,${(flash*0.36).toFixed(3)}), transparent 42%, rgba(0,0,0,${(flash*0.26).toFixed(3)}))`;
+          s.bg.style.background = `linear-gradient(90deg, rgba(0,0,0,${(flash*0.26).toFixed(3)}), transparent 58%, rgba(255,255,255,${(flash*0.36).toFixed(3)}))`;
+        });
+
+        const w0 = 1 - smoothstep((u - 0.22) / 0.08);
+        const w1 = smoothstep((u - 0.31) / 0.08) * (1 - smoothstep((u - 0.58) / 0.08));
+        const w2 = smoothstep((u - 0.67) / 0.08);
+        [w0, w1, w2].forEach((w, idx) => {
+          acts[idx].classList.toggle("on", w > 0.5);
+          caps[idx].style.opacity = (w * intro).toFixed(2);
+          caps[idx].style.transform = `translateY(${((1 - w) * 11).toFixed(1)}px)`;
+        });
+      },
+    });
+  </script>
+</body>
+</html>
