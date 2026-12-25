@@ -12,7 +12,7 @@ import { getSkin, SkinId } from '../skins';
 export const CONFIG = {
   letter: 'S',
   eyebrow: 'INSIDE THE ARCHITECTURE',
-  subline: 'DUAL-CHUCK PASS · PRECISION CUTTING',
+  subline: 'CINEMA PORTAL · SPATIAL REVEAL',
   revealTitle: 'FULL-SCREEN 3D WORLD',
   revealTag: 'SEAMLESS PORTAL ENTRY',
 };

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-25T05:57:56.521Z",
+  "generatedAt": "2026-12-25T06:35:56.333Z",
   "latestDate": "2026-12-25",
   "count": 51,
   "projects": [
@@ -690,7 +690,7 @@
       "createdAt": "2026-12-24 11:46",
       "createdDate": "2026-12-24",
       "summary": "出场视频沿横轴三次方加速甩出画外（带动态模糊与 ±1.4° 手持微旋），入场视频在最糊交叠帧从严格同向对侧滑入刹停并经二段回稳无缝交棒给慢推运镜",
-      "usage": "两段平级实拍视频/产品镜头的电影级高速衔接，彻底告别生硬淡入淡出与老套激光扫屏（对应工作流 C11 动量承接转场）",
+      "usage": "两段平级实拍视频/产品镜头的电影级高速衔接，彻底告别生硬淡入淡出与平庸硬切（对应工作流 C11 动量承接转场）",
       "codePath": "template/cards/whip-pan-video-cut.tsx",
       "demoPath": "demos/whip-pan-video-cut/index.html",
       "recipePath": "references/cards/whip-pan-video-cut.md",
@@ -719,7 +719,7 @@
       "demoPath": "demos/gallery-wall-dolly/index.html",
       "recipePath": "references/cards/gallery-wall-dolly.md",
       "aiPrompt": "请用「3D 展墙三机位巡航推轨（`gallery-wall-dolly`）」把 3 张产品实拍图/视频挂到 3D 展墙上依次推近特写再拉回全景对比。",
-      "configSnippet": "```ts\n{\n  eyebrow: \"3D GALLERY WALL · DOLLY TOUR\",\n  items: [\n    { tag: \"CASE 01 · S SERIES\", title: \"高速双卡盘切管\", mediaSrc: \"\" },\n    { tag: \"CASE 02 · A6P\", title: \"高反紫铜零毛刺\", mediaSrc: \"\" },\n    { tag: \"CASE 03 · L SERIES\", title: \"超大台面双工位\", mediaSrc: \"\" },\n  ],\n}\n```",
+      "configSnippet": "```ts\n{\n  eyebrow: \"3D GALLERY WALL · DOLLY TOUR\",\n  items: [\n    { tag: \"CASE 01 · S SERIES\", title: \"高速双卡盘切管\", mediaSrc: \"\" },\n    { tag: \"CASE 02 · A6P\", title: \"高反紫铜零毛刺\", mediaSrc: \"\" },\n    { tag: \"CASE 03 · L SERIES\", title: \"全景空间工作台\", mediaSrc: \"\" },\n  ],\n}\n```",
       "isLatest": false
     },
     {
@@ -743,7 +743,7 @@
       "demoPath": "demos/quad-video-focus/index.html",
       "recipePath": "references/cards/quad-video-focus.md",
       "aiPrompt": "请用「四分屏多机位同步切全屏（`quad-video-focus`）」并行放 4 路产品实拍视频，然后在 2.15 秒把右上角 `CAM 02` 丝滑放大接管全屏。",
-      "configSnippet": "```ts\n{\n  focusIndex: 1,\n  heroHeadline: \"CAM 02 · 镜面高速切割特写\",\n  quads: [\n    { cam: \"CAM 01\", label: \"上料机械臂\", mediaSrc: \"\" },\n    { cam: \"CAM 02\", label: \"主刀头高速穿孔\", mediaSrc: \"\" },\n    { cam: \"CAM 03\", label: \"双卡盘同步旋转\", mediaSrc: \"\" },\n    { cam: \"CAM 04\", label: \"成品无损下料\", mediaSrc: \"\" },\n  ],\n}\n```",
+      "configSnippet": "```ts\n{\n  focusIndex: 1,\n  heroHeadline: \"CAM 02 · 光学微距特写镜头\",\n  quads: [\n    { cam: \"CAM 01\", label: \"上料机械臂\", mediaSrc: \"\" },\n    { cam: \"CAM 02\", label: \"主刀头高速穿孔\", mediaSrc: \"\" },\n    { cam: \"CAM 03\", label: \"双卡盘同步旋转\", mediaSrc: \"\" },\n    { cam: \"CAM 04\", label: \"成品无损下料\", mediaSrc: \"\" },\n  ],\n}\n```",
       "isLatest": false
     },
     {
@@ -762,12 +762,12 @@
       "createdAt": "2026-12-24 11:34",
       "createdDate": "2026-12-24",
       "summary": "目标原位弹出一枚 1.85× 光学圆形放大镜滑向旁边留白区，底图同步压暗留出强调细框，随后引线由出处描回镜心并在停留期柔和扫视",
-      "usage": "评测截图、产品参数表、实拍机台切口/刀头特写等高密度画面中精准指出“看这里是什么细节”",
+      "usage": "评测截图、产品参数表、旗舰硬件微距细节等高密度画面中精准指出“看这里是什么细节”",
       "codePath": "template/cards/optical-magnifier-detail.tsx",
       "demoPath": "demos/optical-magnifier-detail/index.html",
       "recipePath": "references/cards/optical-magnifier-detail.md",
       "aiPrompt": "请用「光学玻璃放大镜局部特写（`optical-magnifier-detail`）」把参数表中的 `\"±0.02 mm\"` 局部放大 1.85 倍并连线指向原位。",
-      "configSnippet": "```ts\n{\n  sheetTitle: \"BODOR QC REPORT · SPEC VERIFICATION\",\n  sheetId: \"BATCH #2026-S9\",\n  rows: [\n    { code: \"01\", item: \"主轴最高转速\", spec: \"230 r/min\", status: \"OK\" },\n    { code: \"02\", item: \"定位重复精度\", spec: \"±0.02 mm\", status: \"TARGET\" },\n    { code: \"03\", item: \"卡盘夹持范围\", spec: \"Ø10 – Ø350 mm\", status: \"OK\" },\n    { code: \"04\", item: \"切面粗糙度 Ra\", spec: \"≤ 1.6 μm\", status: \"OK\" },\n  ],\n  calloutLabel: \"1.85× OPTICAL ZOOM · ZERO BURR\",\n}\n```",
+      "configSnippet": "```ts\n{\n  sheetTitle: \"STUDIO QA REPORT · SPEC VERIFICATION\",\n  sheetId: \"BATCH #2026-S9\",\n  rows: [\n    { code: \"01\", item: \"主轴最高转速\", spec: \"230 r/min\", status: \"OK\" },\n    { code: \"02\", item: \"定位重复精度\", spec: \"±0.02 mm\", status: \"TARGET\" },\n    { code: \"03\", item: \"卡盘夹持范围\", spec: \"Ø10 – Ø350 mm\", status: \"OK\" },\n    { code: \"04\", item: \"切面粗糙度 Ra\", spec: \"≤ 1.6 μm\", status: \"OK\" },\n  ],\n  calloutLabel: \"1.85× OPTICAL ZOOM · ZERO BURR\",\n}\n```",
       "isLatest": false
     },
     {
@@ -791,7 +791,7 @@
       "demoPath": "demos/host-shrink-pip/index.html",
       "recipePath": "references/cards/host-shrink-pip.md",
       "aiPrompt": "请用「人物平滑缩小停泊角落让位（`host-shrink-pip`）」把过长口播人物缩到左下角圆窗，右侧主舞台展示 `\"全流程产能与精度实测\"`。",
-      "configSnippet": "```ts\n{\n  hostName: \"KEYNOTE HOST · LIVE\",\n  panelEyebrow: \"SYSTEM TELEMETRY · REAL-TIME OUTPUT\",\n  panelTitle: \"全流程产能与精度实测\",\n  panelSubtitle: \"人物停泊角落继续讲解，核心数据与产品视图占据 72% 主视觉舞台\",\n  metrics: [\n    { label: \"整机加速响应\", value: \"+165%\", pct: 92 },\n    { label: \"有效切割良率\", value: \"99.8%\", pct: 98 },\n    { label: \"单班综合效率\", value: \"2.4×\", pct: 84 },\n  ],\n  chipSide: \"left\",\n}\n```",
+      "configSnippet": "```ts\n{\n  hostName: \"KEYNOTE HOST · LIVE\",\n  panelEyebrow: \"SYSTEM TELEMETRY · REAL-TIME OUTPUT\",\n  panelTitle: \"全流程产能与精度实测\",\n  panelSubtitle: \"人物停泊角落继续讲解，核心数据与产品视图占据 72% 主视觉舞台\",\n  metrics: [\n    { label: \"整机加速响应\", value: \"+165%\", pct: 92 },\n    { label: \"全链路交付良率\", value: \"99.8%\", pct: 98 },\n    { label: \"单班综合效率\", value: \"2.4×\", pct: 84 },\n  ],\n  chipSide: \"left\",\n}\n```",
       "isLatest": false
     },
     {
@@ -838,8 +838,8 @@
       "codePath": "template/cards/bezier-source-converge.tsx",
       "demoPath": "demos/bezier-source-converge/index.html",
       "recipePath": "references/cards/bezier-source-converge.md",
-      "aiPrompt": "请用「多源贝塞尔光丝汇流合一（`bezier-source-converge`）」表现 `\"平面高速切割 / 重型管材加工 / 自动上下料 / AI 视觉质检\"` 汇聚进 `\"ONE · INTEGRATED CORE\"`。",
-      "configSnippet": "```ts\n{\n  eyebrow: \"UNIFIED ARCHITECTURE · 4-IN-1 CONVERGENCE\",\n  sources: [\"平面高速切割\", \"重型管材加工\", \"自动上下料\", \"AI 视觉质检\"],\n  hubTitle: \"ONE\",\n  hubSubtitle: \"INTEGRATED CORE\",\n  endCaption: \"四路工序归于一套智能架构\",\n}\n```",
+      "aiPrompt": "请用「多源贝塞尔光丝汇流合一（`bezier-source-converge`）」表现 `\"智能感知输入 / 实时渲染引擎 / 云端协同调度 / 电影级画质输出\"` 汇聚进 `\"ONE · INTEGRATED CORE\"`。",
+      "configSnippet": "```ts\n{\n  eyebrow: \"UNIFIED ARCHITECTURE · 4-IN-1 CONVERGENCE\",\n  sources: [\"智能感知输入\", \"实时渲染引擎\", \"云端协同调度\", \"电影级画质输出\"],\n  hubTitle: \"ONE\",\n  hubSubtitle: \"INTEGRATED CORE\",\n  endCaption: \"四路工序归于一套智能架构\",\n}\n```",
       "isLatest": false
     },
     {
@@ -858,7 +858,7 @@
       "createdAt": "2026-12-24 11:30",
       "createdDate": "2026-12-24",
       "summary": "同机位「旧态 / 升级态」双层精准叠放，金属拉杆先反向轻拉蓄力再 5:1 快甩过冲回弹，停顿一拍后慢扫回拉定格，快慢反差一眼证明升级幅度",
-      "usage": "工业切割断面对比、AI 优化前后、老工艺 vs 新方案、软件改版前后的高说服力一镜对比",
+      "usage": "AI 优化前后、老工艺 vs 新方案、软件改版前后的高说服力一镜对比",
       "codePath": "template/cards/before-after-slider.tsx",
       "demoPath": "demos/before-after-slider/index.html",
       "recipePath": "references/cards/before-after-slider.md",
@@ -887,7 +887,7 @@
       "demoPath": "demos/bottom-push-stack-wipe/index.html",
       "recipePath": "references/cards/bottom-push-stack-wipe.md",
       "aiPrompt": "请用「刚性底边顶推换幕（`bottom-push-stack-wipe`）」把上一镜顶出画外，新幕主标题写 `\"CONTINUOUS, TIME-SAVING THROUGHPUT\"`。",
-      "configSnippet": "```ts\n{\n  oldLabel: \"OUTGOING SCENE · 3D VIEW\",\n  eyebrow: \"ZERO-WAIT SYNCHRONIZED WORKFLOW\",\n  headlineLead: \"CONTINUOUS,\",\n  headlineAccent: \"TIME-SAVING\",\n  headlineTail: \"THROUGHPUT\",\n  trackALabel: \"TRACK A · ACTIVE CUTTING\",\n  trackBLabel: \"TRACK B · PARALLEL LOADING / UNLOADING\",\n}\n```",
+      "configSnippet": "```ts\n{\n  oldLabel: \"OUTGOING SCENE · 3D VIEW\",\n  eyebrow: \"ZERO-WAIT SYNCHRONIZED WORKFLOW\",\n  headlineLead: \"CONTINUOUS,\",\n  headlineAccent: \"TIME-SAVING\",\n  headlineTail: \"THROUGHPUT\",\n  trackALabel: \"TRACK A · LIVE PREVIEW\",\n  trackBLabel: \"TRACK B · PARALLEL LOADING / UNLOADING\",\n}\n```",
       "isLatest": false
     },
     {
@@ -935,7 +935,7 @@
       "demoPath": "demos/behind-text-parallax/index.html",
       "recipePath": "references/cards/behind-text-parallax.md",
       "aiPrompt": "请用「AI 抠像人后大字 3D 视差（`behind-text-parallax`）」做第二幕开场，人后大字写 `\"A6P\"`，眉题写 `\"02 · NEXT-GEN ARCHITECTURE\"`。",
-      "configSnippet": "```ts\n{\n  giantTitle: \"A6P\",\n  eyebrow: \"02 · NEXT-GEN ARCHITECTURE\",\n  subtitle: \"SCANNING CUTTING SYSTEM\",\n}\n```",
+      "configSnippet": "```ts\n{\n  giantTitle: \"A6P\",\n  eyebrow: \"02 · NEXT-GEN ARCHITECTURE\",\n  subtitle: \"SPATIAL VISION ARCHITECTURE\",\n}\n```",
       "isLatest": false
     },
     {
@@ -977,13 +977,13 @@
       "duration": "2.8s (84 frames)",
       "createdAt": "2026-12-24 10:50",
       "createdDate": "2026-12-24",
-      "summary": "巨型粗体字母作为 SVG 遮罩窗口透出流动的 3D/产品实景，短暂吸气后沿实心笔画中心对数加速 44× 穿屏接管全屏，全程无激光扫屏套路",
-      "usage": "替代老套的激光扫屏或闪白转场，把品牌型号字母与高潮产品画面合二为一，从字形直接“走进”产品世界",
+      "summary": "巨型粗体字母作为 SVG 遮罩窗口透出流动的 3D/产品实景，短暂吸气后沿实心笔画中心对数加速 44× 穿屏接管全屏，极具沉浸感与空间穿行张力",
+      "usage": "替代生硬的闪白或平面淡入转场，把品牌型号字母与高潮产品画面合二为一，从字形直接“走进”产品世界",
       "codePath": "template/cards/text-as-mask-portal.tsx",
       "demoPath": "demos/text-as-mask-portal/index.html",
       "recipePath": "references/cards/text-as-mask-portal.md",
       "aiPrompt": "请用「巨型字形镂空窗透视穿屏（`text-as-mask-portal`）」切入产品高潮画面，镂空字母改成 `\"S\"`，眉题写 `\"INSIDE THE ARCHITECTURE\"`。",
-      "configSnippet": "```ts\n{\n  letter: \"S\",\n  eyebrow: \"INSIDE THE ARCHITECTURE\",\n  subline: \"DUAL-CHUCK PASS · PRECISION CUTTING\",\n  revealTitle: \"FULL-SCREEN 3D WORLD\",\n  revealTag: \"SEAMLESS PORTAL ENTRY\",\n}\n```",
+      "configSnippet": "```ts\n{\n  letter: \"S\",\n  eyebrow: \"INSIDE THE ARCHITECTURE\",\n  subline: \"CINEMA PORTAL · SPATIAL REVEAL\",\n  revealTitle: \"FULL-SCREEN 3D WORLD\",\n  revealTag: \"SEAMLESS PORTAL ENTRY\",\n}\n```",
       "isLatest": false
     },
     {
@@ -1031,8 +1031,8 @@
       "codePath": "template/cards/z-axis-metal-deck.tsx",
       "demoPath": "demos/z-axis-metal-deck/index.html",
       "recipePath": "references/cards/z-axis-metal-deck.md",
-      "aiPrompt": "请用「3D 纵深材质叠片抽换终镜（`z-axis-metal-deck`）」依次展示 `\"CARBON STEEL\"`、`\"STAINLESS STEEL\"`、`\"ALUMINUM ALLOY\"`，最后坍缩炸出 `\"ALL WITH ONE MACHINE\"` 终镜。",
-      "configSnippet": "```ts\n{\n  deckEyebrow: \"MODULAR STATIONS // MULTI-SHEET DECK\",\n  slabs: [\n    { code: \"STATION 01\", title: \"CARBON STEEL\", spec: \"HEAVY PLATE CUTTING\" },\n    { code: \"STATION 02\", title: \"STAINLESS STEEL\", spec: \"MIRROR EDGE FINISH\" },\n    { code: \"STATION 03\", title: \"ALUMINUM ALLOY\", spec: \"HIGH-SPEED BATCH\" },\n  ],\n  finaleEyebrow: \"ALL WITH\",\n  finalePrefix: \"ONE\",\n  finaleAccent: \"MACHINE\",\n  lineup: [\n    { name: \"S SERIES\", role: \"DUAL-CHUCK TUBE\" },\n    { name: \"A6P\", role: \"SCANNING CUTTING\" },\n    { name: \"L SERIES\", role: \"ULTRA-LARGE SHEET\" },\n  ],\n}\n```",
+      "aiPrompt": "请用「3D 纵深材质叠片抽换终镜（`z-axis-metal-deck`）」依次展示 `\"TITANIUM CORE\"`、`\"STAINLESS STEEL\"`、`\"ALUMINUM ALLOY\"`，最后坍缩炸出 `\"ALL WITH ONE MACHINE\"` 终镜。",
+      "configSnippet": "```ts\n{\n  deckEyebrow: \"MODULAR SERIES // FLAGSHIP EDITION\",\n  slabs: [\n    { code: \"STATION 01\", title: \"TITANIUM CORE\", spec: \"PRECISION UNIBODY CRAFT\" },\n    { code: \"STATION 02\", title: \"STAINLESS STEEL\", spec: \"MIRROR EDGE FINISH\" },\n    { code: \"STATION 03\", title: \"ALUMINUM ALLOY\", spec: \"HIGH-SPEED BATCH\" },\n  ],\n  finaleEyebrow: \"ALL WITH\",\n  finalePrefix: \"ONE\",\n  finaleAccent: \"MACHINE\",\n  lineup: [\n    { name: \"S SERIES\", role: \"DUAL-CHUCK TUBE\" },\n    { name: \"A6P\", role: \"SPATIAL ENGINE\" },\n    { name: \"L SERIES\", role: \"PRO STUDIO EDITION\" },\n  ],\n}\n```",
       "isLatest": false
     },
     {
@@ -1057,7 +1057,7 @@
       "demoPath": "demos/orbital-telemetry-rail/index.html",
       "recipePath": "references/cards/orbital-telemetry-rail.md",
       "aiPrompt": "请用「3D 弧形光轨纵列微图节点（`orbital-telemetry-rail`）」展示三大突破点 `\"EFFICIENT\"`、`\"STABLE\"`、`\"ECONOMICAL\"`，左侧留出清晰主持人空间。",
-      "configSnippet": "```ts\n{\n  headerTag: \"COPPER CUTTING // THREE BREAKTHROUGHS\",\n  nodes: [\n    { num: \"01\", title: \"EFFICIENT\", sub: \"Faster copper throughput\", kind: \"efficient\" },\n    { num: \"02\", title: \"STABLE\", sub: \"Zero back-reflection halt\", kind: \"stable\" },\n    { num: \"03\", title: \"ECONOMICAL\", sub: \"Lower cost per part\", kind: \"economical\" },\n  ],\n}\n```",
+      "configSnippet": "```ts\n{\n  headerTag: \"CORE ENGINE // THREE BREAKTHROUGHS\",\n  nodes: [\n    { num: \"01\", title: \"EFFICIENT\", sub: \"Faster copper throughput\", kind: \"efficient\" },\n    { num: \"02\", title: \"STABLE\", sub: \"Zero back-reflection halt\", kind: \"stable\" },\n    { num: \"03\", title: \"ECONOMICAL\", sub: \"Lower cost per part\", kind: \"economical\" },\n  ],\n}\n```",
       "isLatest": false
     },
     {
@@ -1076,7 +1076,7 @@
       "duration": "3.0s (90 frames)",
       "createdAt": "2026-12-23 17:29",
       "createdDate": "2026-12-23",
-      "summary": "上下深黑电影遮幅从顶底猛烈压缩至人物胸口形成激光窄缝，AI 抠像人物头肩 3D 破框而出，黑场区炸出高张力金句",
+      "summary": "上下深黑电影遮幅从顶底猛烈压缩至人物胸口形成高对比光学窄缝，AI 抠像人物头肩 3D 破框而出，黑场区炸出高张力金句",
       "usage": "关键金句收束、品牌核心优势宣告、高张力节奏反转，需要用真人与黑场强对比制造电影预告片级冲击感时",
       "codePath": "template/cards/popout-letterbox-crush.tsx",
       "demoPath": "demos/popout-letterbox-crush/index.html",
@@ -1129,8 +1129,8 @@
       "codePath": "template/cards/rack-focus-sector-fan.tsx",
       "demoPath": "demos/rack-focus-sector-fan/index.html",
       "recipePath": "references/cards/rack-focus-sector-fan.md",
-      "aiPrompt": "请用「柔焦底景四卡放大让位（`rack-focus-sector-fan`）」依次聚焦 `\"家具制造\"`、`\"钣金加工坊\"`、`\"橱柜机柜\"`、`\"电梯制造\"` 四个行业，末尾四卡齐亮收尾。",
-      "configSnippet": "```ts\n{\n  headerTag: \"INDUSTRY APPLICATIONS · 行业精切应用\",\n  brandBadge: \"BODOR · P-SERIES\",\n  items: [\n    { index: \"01\", en: \"FURNITURE\", zh: \"家具制造\", spec: \"金属椅架 · 镂空装饰板精切\" },\n    { index: \"02\", en: \"JOB SHOPS\", zh: \"钣金加工坊\", spec: \"多品种小批量 · 极速换产排料\" },\n    { index: \"03\", en: \"CABINETS\", zh: \"橱柜机柜\", spec: \"不锈钢门板 · 精密散热开孔\" },\n    { index: \"04\", en: \"ELEVATORS\", zh: \"电梯制造\", spec: \"镜面轿厢板 · 零毛刺高光切面\" },\n  ],\n  finaleTitle: \"全场景核心应用 · 一站式覆盖\",\n}\n```",
+      "aiPrompt": "请用「柔焦底景四卡放大让位（`rack-focus-sector-fan`）」依次聚焦 `\"家具制造\"`、`\"钣金加工坊\"`、`\"现代空间\"`、`\"电梯制造\"` 四个行业，末尾四卡齐亮收尾。",
+      "configSnippet": "```ts\n{\n  headerTag: \"INDUSTRY APPLICATIONS · 行业精切应用\",\n  brandBadge: \"NOVA · PRO SERIES\",\n  items: [\n    { index: \"01\", en: \"FURNITURE\", zh: \"家具制造\", spec: \"金属椅架 · 镂空装饰板精切\" },\n    { index: \"02\", en: \"JOB SHOPS\", zh: \"钣金加工坊\", spec: \"多品种小批量 · 极速换产排料\" },\n    { index: \"03\", en: \"INTERIOR\", zh: \"现代空间\", spec: \"轻奢空间美学 · 精密结构设计\" },\n    { index: \"04\", en: \"ELEVATORS\", zh: \"电梯制造\", spec: \"镜面轿厢板 · 零毛刺高光切面\" },\n  ],\n  finaleTitle: \"全场景核心应用 · 一站式覆盖\",\n}\n```",
       "isLatest": false
     },
     {
@@ -1153,8 +1153,8 @@
       "codePath": "template/cards/tier-scan-winner.tsx",
       "demoPath": "demos/tier-scan-winner/index.html",
       "recipePath": "references/cards/tier-scan-winner.md",
-      "aiPrompt": "请用「三档扫描择优领跑卡（`tier-scan-winner`）」展示 `\"INDUSTRY-LEADING\"` 领跑结论，优胜项写 `\"BODOR P-SERIES\"`，卖点标签写 `\"+15% MAX SPEED\"` 和 `\"1s MULTI-PART\"`。",
-      "configSnippet": "```ts\n{\n  kicker: \"PERFORMANCE TIER\",\n  headline: \"INDUSTRY-LEADING\",\n  topBadge: \"✓ TOP TIER\",\n  tiers: [\n    { label: \"CONVENTIONAL\", tag: \"STANDARD\", barPct: 58, winner: false },\n    { label: \"INDUSTRY AVG\", tag: \"BASELINE\", barPct: 74, winner: false },\n    { label: \"BODOR P-SERIES\", tag: \"LEADING\", barPct: 98, winner: true },\n  ],\n  winnerClaims: [\"+15% MAX SPEED\", \"1s MULTI-PART\"],\n}\n```",
+      "aiPrompt": "请用「三档扫描择优领跑卡（`tier-scan-winner`）」展示 `\"INDUSTRY-LEADING\"` 领跑结论，优胜项写 `\"NOVA PRO SERIES\"`，卖点标签写 `\"+15% MAX SPEED\"` 和 `\"1s MULTI-PART\"`。",
+      "configSnippet": "```ts\n{\n  kicker: \"PERFORMANCE TIER\",\n  headline: \"INDUSTRY-LEADING\",\n  topBadge: \"✓ TOP TIER\",\n  tiers: [\n    { label: \"CONVENTIONAL\", tag: \"STANDARD\", barPct: 58, winner: false },\n    { label: \"INDUSTRY AVG\", tag: \"BASELINE\", barPct: 74, winner: false },\n    { label: \"NOVA PRO SERIES\", tag: \"LEADING\", barPct: 98, winner: true },\n  ],\n  winnerClaims: [\"+15% MAX SPEED\", \"1s MULTI-PART\"],\n}\n```",
       "isLatest": false
     },
     {
@@ -1177,8 +1177,8 @@
       "codePath": "template/cards/ar-spec-hud.tsx",
       "demoPath": "demos/ar-spec-hud/index.html",
       "recipePath": "references/cards/ar-spec-hud.md",
-      "aiPrompt": "请用「实景微倾 AR 规格铭牌（`ar-spec-hud`）」在右侧实景暗区亮相，主标题写 `\"P-SERIES\"`，特性标签写 `\"HIGH-SPEED\"`、`\"THIN SHEET\"`、`\"PRECISION\"`。",
-      "configSnippet": "```ts\n{\n  liveBadge: \"BODOR · P-SERIES\",\n  topTag: \"NEWLY UPGRADED\",\n  metaRight: \"SHEET LASER\",\n  heroTitle: \"P-SERIES\",\n  specs: [\"HIGH-SPEED\", \"THIN SHEET\", \"PRECISION\"],\n}\n```",
+      "aiPrompt": "请用「实景微倾 AR 规格铭牌（`ar-spec-hud`）」在右侧实景暗区亮相，主标题写 `\"P-SERIES\"`，特性标签写 `\"HIGH-SPEED\"`、`\"NEXT ERA\"`、`\"PRECISION\"`。",
+      "configSnippet": "```ts\n{\n  liveBadge: \"NOVA · PRO SERIES\",\n  topTag: \"NEWLY UPGRADED\",\n  metaRight: \"FLAGSHIP SERIES\",\n  heroTitle: \"P-SERIES\",\n  specs: [\"HIGH-SPEED\", \"NEXT ERA\", \"PRECISION\"],\n}\n```",
       "isLatest": false
     },
     {
@@ -1249,7 +1249,7 @@
       "demoPath": "demos/split-speed-surge/index.html",
       "recipePath": "references/cards/split-speed-surge.md",
       "aiPrompt": "请用「40/60 满高分屏同步量比（`split-speed-surge`）」左留真人、右比 `\"STANDARD\"` 与 `\"NEW P-SERIES\"`，提升幅度填 `15`（即 `100% → 115% +15%`）。",
-      "configSnippet": "```ts\n{\n  headerTag: \"MAX CUTTING SPEED · 切割速度量比\",\n  brandBadge: \"BODOR · P-SERIES\",\n  leftLabel: \"STANDARD\",\n  rightLabel: \"NEW P-SERIES\",\n  gainPercent: 15,\n}\n```",
+      "configSnippet": "```ts\n{\n  headerTag: \"THROUGHPUT SURGE · 核心效能倍增\",\n  brandBadge: \"NOVA · PRO SERIES\",\n  leftLabel: \"STANDARD\",\n  rightLabel: \"NEW P-SERIES\",\n  gainPercent: 15,\n}\n```",
       "isLatest": false
     }
   ]

@@ -4,11 +4,11 @@ import { getSkin, SkinId } from '../skins';
 
 export const CONFIG = {
   headerTag: 'INDUSTRY APPLICATIONS · 行业精切应用',
-  brandBadge: 'BODOR · P-SERIES',
+  brandBadge: 'NOVA · PRO SERIES',
   items: [
     { index: '01', en: 'FURNITURE', zh: '家具制造', spec: '金属椅架 · 镂空装饰板精切' },
     { index: '02', en: 'JOB SHOPS', zh: '钣金加工坊', spec: '多品种小批量 · 极速换产排料' },
-    { index: '03', en: 'CABINETS', zh: '橱柜机柜', spec: '不锈钢门板 · 精密散热开孔' },
+    { index: '03', en: 'INTERIOR', zh: '现代空间', spec: '轻奢空间美学 · 精密结构设计' },
     { index: '04', en: 'ELEVATORS', zh: '电梯制造', spec: '镜面轿厢板 · 零毛刺高光切面' },
   ],
   finaleTitle: '全场景核心应用 · 一站式覆盖',

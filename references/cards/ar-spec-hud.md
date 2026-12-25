@@ -27,16 +27,16 @@ name: ar-spec-hud
 ## 可替换 CONFIG
 ```ts
 {
-  liveBadge: "BODOR · P-SERIES",
+  liveBadge: "NOVA · PRO SERIES",
   topTag: "NEWLY UPGRADED",
-  metaRight: "SHEET LASER",
+  metaRight: "FLAGSHIP SERIES",
   heroTitle: "P-SERIES",
-  specs: ["HIGH-SPEED", "THIN SHEET", "PRECISION"],
+  specs: ["HIGH-SPEED", "NEXT ERA", "PRECISION"],
 }
 ```
 
 ## AI 点名调用词
-> 请用「实景微倾 AR 规格铭牌（`ar-spec-hud`）」在右侧实景暗区亮相，主标题写 `"P-SERIES"`，特性标签写 `"HIGH-SPEED"`、`"THIN SHEET"`、`"PRECISION"`。
+> 请用「实景微倾 AR 规格铭牌（`ar-spec-hud`）」在右侧实景暗区亮相，主标题写 `"P-SERIES"`，特性标签写 `"HIGH-SPEED"`、`"NEXT ERA"`、`"PRECISION"`。
 
 ## 复用指引
 - 复制 `template/cards/ar-spec-hud.tsx` 与 `template/skins.ts`，直接叠在实拍视频上方即可，默认严格避开左侧/中央人物安全区。

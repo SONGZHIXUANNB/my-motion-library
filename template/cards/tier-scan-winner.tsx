@@ -9,7 +9,7 @@ export const CONFIG = {
   tiers: [
     { label: 'CONVENTIONAL', tag: 'STANDARD', barPct: 58, winner: false },
     { label: 'INDUSTRY AVG', tag: 'BASELINE', barPct: 74, winner: false },
-    { label: 'BODOR P-SERIES', tag: 'LEADING', barPct: 98, winner: true },
+    { label: 'NOVA PRO SERIES', tag: 'LEADING', barPct: 98, winner: true },
   ],
   winnerClaims: ['+15% MAX SPEED', '1s MULTI-PART'],
 };

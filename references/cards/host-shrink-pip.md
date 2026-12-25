@@ -33,7 +33,7 @@ name: host-shrink-pip
   panelSubtitle: "人物停泊角落继续讲解，核心数据与产品视图占据 72% 主视觉舞台",
   metrics: [
     { label: "整机加速响应", value: "+165%", pct: 92 },
-    { label: "有效切割良率", value: "99.8%", pct: 98 },
+    { label: "全链路交付良率", value: "99.8%", pct: 98 },
     { label: "单班综合效率", value: "2.4×", pct: 84 },
   ],
   chipSide: "left",

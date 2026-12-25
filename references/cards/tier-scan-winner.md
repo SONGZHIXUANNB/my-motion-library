@@ -33,14 +33,14 @@ name: tier-scan-winner
   tiers: [
     { label: "CONVENTIONAL", tag: "STANDARD", barPct: 58, winner: false },
     { label: "INDUSTRY AVG", tag: "BASELINE", barPct: 74, winner: false },
-    { label: "BODOR P-SERIES", tag: "LEADING", barPct: 98, winner: true },
+    { label: "NOVA PRO SERIES", tag: "LEADING", barPct: 98, winner: true },
   ],
   winnerClaims: ["+15% MAX SPEED", "1s MULTI-PART"],
 }
 ```
 
 ## AI 点名调用词
-> 请用「三档扫描择优领跑卡（`tier-scan-winner`）」展示 `"INDUSTRY-LEADING"` 领跑结论，优胜项写 `"BODOR P-SERIES"`，卖点标签写 `"+15% MAX SPEED"` 和 `"1s MULTI-PART"`。
+> 请用「三档扫描择优领跑卡（`tier-scan-winner`）」展示 `"INDUSTRY-LEADING"` 领跑结论，优胜项写 `"NOVA PRO SERIES"`，卖点标签写 `"+15% MAX SPEED"` 和 `"1s MULTI-PART"`。
 
 ## 复用指引
 - 复制 `template/cards/tier-scan-winner.tsx` 与 `template/skins.ts`，默认右侧排布可直接叠在实拍口播人物右侧。

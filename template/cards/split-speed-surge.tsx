@@ -3,8 +3,8 @@ import { AbsoluteFill, Easing, interpolate, spring, useCurrentFrame, useVideoCon
 import { getSkin, SkinId } from '../skins';
 
 export const CONFIG = {
-  headerTag: 'MAX CUTTING SPEED · 切割速度量比',
-  brandBadge: 'BODOR · P-SERIES',
+  headerTag: 'THROUGHPUT SURGE · 核心效能倍增',
+  brandBadge: 'NOVA · PRO SERIES',
   leftLabel: 'STANDARD',
   rightLabel: 'NEW P-SERIES',
   gainPercent: 15,

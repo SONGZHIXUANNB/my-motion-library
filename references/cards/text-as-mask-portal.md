@@ -8,8 +8,8 @@ name: text-as-mask-portal
 能量: 高
 时长: 2.8s (84 frames)
 创建时间: 2026-12-24 10:50
-一句话: 巨型粗体字母作为 SVG 遮罩窗口透出流动的 3D/产品实景，短暂吸气后沿实心笔画中心对数加速 44× 穿屏接管全屏，全程无激光扫屏套路
-适用: 替代老套的激光扫屏或闪白转场，把品牌型号字母与高潮产品画面合二为一，从字形直接“走进”产品世界
+一句话: 巨型粗体字母作为 SVG 遮罩窗口透出流动的 3D/产品实景，短暂吸气后沿实心笔画中心对数加速 44× 穿屏接管全屏，极具沉浸感与空间穿行张力
+适用: 替代生硬的闪白或平面淡入转场，把品牌型号字母与高潮产品画面合二为一，从字形直接“走进”产品世界
 代码: template/cards/text-as-mask-portal.tsx
 ---
 
@@ -30,7 +30,7 @@ name: text-as-mask-portal
 {
   letter: "S",
   eyebrow: "INSIDE THE ARCHITECTURE",
-  subline: "DUAL-CHUCK PASS · PRECISION CUTTING",
+  subline: "CINEMA PORTAL · SPATIAL REVEAL",
   revealTitle: "FULL-SCREEN 3D WORLD",
   revealTag: "SEAMLESS PORTAL ENTRY",
 }

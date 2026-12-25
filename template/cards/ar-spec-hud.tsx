@@ -3,11 +3,11 @@ import { AbsoluteFill, interpolate, spring, useCurrentFrame, useVideoConfig } fr
 import { getSkin, SkinId } from '../skins';
 
 export const CONFIG = {
-  liveBadge: 'BODOR · P-SERIES',
+  liveBadge: 'NOVA · PRO SERIES',
   topTag: 'NEWLY UPGRADED',
-  metaRight: 'SHEET LASER',
+  metaRight: 'FLAGSHIP SERIES',
   heroTitle: 'P-SERIES',
-  specs: ['HIGH-SPEED', 'THIN SHEET', 'PRECISION'],
+  specs: ['HIGH-SPEED', 'NEXT ERA', 'PRECISION'],
 };
 
 export const meta = {

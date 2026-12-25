@@ -23,7 +23,7 @@ export const CONFIG: {
   items: [
     { tag: 'CASE 01 · S SERIES', title: '高速双卡盘切管', mediaSrc: '' },
     { tag: 'CASE 02 · A6P', title: '高反紫铜零毛刺', mediaSrc: '' },
-    { tag: 'CASE 03 · L SERIES', title: '超大台面双工位', mediaSrc: '' },
+    { tag: 'CASE 03 · L SERIES', title: '全景空间工作台', mediaSrc: '' },
   ],
 };
 

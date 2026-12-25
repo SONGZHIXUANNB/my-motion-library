@@ -3,9 +3,9 @@ import { AbsoluteFill, interpolate, spring, useCurrentFrame, useVideoConfig } fr
 import { getSkin, SkinId } from '../skins';
 
 export const CONFIG = {
-  kicker: 'THIN SHEET',
-  headline: 'SPEEDSTER',
-  subline: '薄板切割 · 速度之王',
+  kicker: 'NEXT ERA',
+  headline: 'BREAKTHROUGH',
+  subline: '电影级商业质感 · 重塑表达边界',
 };
 
 export const meta = {

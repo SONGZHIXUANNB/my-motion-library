@@ -41,7 +41,7 @@ export default function LaserWipeReveal({
         </div>
       </AbsoluteFill>
 
-      {/* Incoming Scene revealed by Laser Wipe */}
+      {/* Incoming Scene revealed by Optical Wipe */}
       <AbsoluteFill
         style={{
           backgroundColor: skin.bg,
@@ -59,7 +59,7 @@ export default function LaserWipeReveal({
         <div style={{ fontSize: 64, fontWeight: 900, color: skin.textPrimary }}>{config.toHeadline}</div>
       </AbsoluteFill>
 
-      {/* Glowing vertical laser wipe beam */}
+      {/* Glowing vertical optical wipe beam */}
       <div
         style={{
           position: 'absolute',

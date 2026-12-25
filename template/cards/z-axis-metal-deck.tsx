@@ -10,9 +10,9 @@ import {
 import { getSkin, SkinId } from '../skins';
 
 export const CONFIG = {
-  deckEyebrow: 'MODULAR STATIONS // MULTI-SHEET DECK',
+  deckEyebrow: 'MODULAR SERIES // FLAGSHIP EDITION',
   slabs: [
-    { code: 'STATION 01', title: 'CARBON STEEL', spec: 'HEAVY PLATE CUTTING' },
+    { code: 'STATION 01', title: 'TITANIUM CORE', spec: 'PRECISION UNIBODY CRAFT' },
     { code: 'STATION 02', title: 'STAINLESS STEEL', spec: 'MIRROR EDGE FINISH' },
     { code: 'STATION 03', title: 'ALUMINUM ALLOY', spec: 'HIGH-SPEED BATCH' },
   ],
@@ -21,8 +21,8 @@ export const CONFIG = {
   finaleAccent: 'MACHINE',
   lineup: [
     { name: 'S SERIES', role: 'DUAL-CHUCK TUBE' },
-    { name: 'A6P', role: 'SCANNING CUTTING' },
-    { name: 'L SERIES', role: 'ULTRA-LARGE SHEET' },
+    { name: 'A6P', role: 'SPATIAL ENGINE' },
+    { name: 'L SERIES', role: 'PRO STUDIO EDITION' },
   ],
 };
 

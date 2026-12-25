@@ -32,7 +32,7 @@ name: bottom-push-stack-wipe
   headlineLead: "CONTINUOUS,",
   headlineAccent: "TIME-SAVING",
   headlineTail: "THROUGHPUT",
-  trackALabel: "TRACK A · ACTIVE CUTTING",
+  trackALabel: "TRACK A · LIVE PREVIEW",
   trackBLabel: "TRACK B · PARALLEL LOADING / UNLOADING",
 }
 ```

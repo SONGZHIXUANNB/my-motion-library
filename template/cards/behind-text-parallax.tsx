@@ -11,7 +11,7 @@ import { getSkin, SkinId } from '../skins';
 export const CONFIG = {
   giantTitle: 'A6P',
   eyebrow: '02 · NEXT-GEN ARCHITECTURE',
-  subtitle: 'SCANNING CUTTING SYSTEM',
+  subtitle: 'SPATIAL VISION ARCHITECTURE',
 };
 
 export const meta = {

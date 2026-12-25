@@ -29,7 +29,7 @@ name: bezier-source-converge
 ```ts
 {
   eyebrow: "UNIFIED ARCHITECTURE · 4-IN-1 CONVERGENCE",
-  sources: ["平面高速切割", "重型管材加工", "自动上下料", "AI 视觉质检"],
+  sources: ["智能感知输入", "实时渲染引擎", "云端协同调度", "电影级画质输出"],
   hubTitle: "ONE",
   hubSubtitle: "INTEGRATED CORE",
   endCaption: "四路工序归于一套智能架构",
@@ -37,4 +37,4 @@ name: bezier-source-converge
 ```
 
 ## AI 点名调用词
-> 请用「多源贝塞尔光丝汇流合一（`bezier-source-converge`）」表现 `"平面高速切割 / 重型管材加工 / 自动上下料 / AI 视觉质检"` 汇聚进 `"ONE · INTEGRATED CORE"`。
+> 请用「多源贝塞尔光丝汇流合一（`bezier-source-converge`）」表现 `"智能感知输入 / 实时渲染引擎 / 云端协同调度 / 电影级画质输出"` 汇聚进 `"ONE · INTEGRATED CORE"`。

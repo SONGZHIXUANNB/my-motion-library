@@ -4,7 +4,7 @@ import { getSkin, SkinId } from '../skins';
 
 export const CONFIG = {
   eyebrow: 'UNIFIED ARCHITECTURE · 4-IN-1 CONVERGENCE',
-  sources: ['平面高速切割', '重型管材加工', '自动上下料', 'AI 视觉质检'],
+  sources: ['智能感知输入', '实时渲染引擎', '云端协同调度', '电影级画质输出'],
   hubTitle: 'ONE',
   hubSubtitle: 'INTEGRATED CORE',
   endCaption: '四路工序归于一套智能架构',

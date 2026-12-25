@@ -9,7 +9,7 @@ name: optical-magnifier-detail
 时长: 4.2s (126 frames)
 创建时间: 2026-12-24 11:34
 一句话: 目标原位弹出一枚 1.85× 光学圆形放大镜滑向旁边留白区，底图同步压暗留出强调细框，随后引线由出处描回镜心并在停留期柔和扫视
-适用: 评测截图、产品参数表、实拍机台切口/刀头特写等高密度画面中精准指出“看这里是什么细节”
+适用: 评测截图、产品参数表、旗舰硬件微距细节等高密度画面中精准指出“看这里是什么细节”
 代码: template/cards/optical-magnifier-detail.tsx
 ---
 
@@ -27,7 +27,7 @@ name: optical-magnifier-detail
 ## 可替换 CONFIG
 ```ts
 {
-  sheetTitle: "BODOR QC REPORT · SPEC VERIFICATION",
+  sheetTitle: "STUDIO QA REPORT · SPEC VERIFICATION",
   sheetId: "BATCH #2026-S9",
   rows: [
     { code: "01", item: "主轴最高转速", spec: "230 r/min", status: "OK" },

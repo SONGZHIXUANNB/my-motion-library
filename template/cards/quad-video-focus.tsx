@@ -21,7 +21,7 @@ export const CONFIG: {
   quads: [QuadSlot, QuadSlot, QuadSlot, QuadSlot];
 } = {
   focusIndex: 1,
-  heroHeadline: 'CAM 02 · 镜面高速切割特写',
+  heroHeadline: 'CAM 02 · 光学微距特写镜头',
   quads: [
     { cam: 'CAM 01', label: '上料机械臂', mediaSrc: '' },
     { cam: 'CAM 02', label: '主刀头高速穿孔', mediaSrc: '' },

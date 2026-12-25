@@ -3,7 +3,7 @@ import { AbsoluteFill, Easing, interpolate, useCurrentFrame } from 'remotion';
 import { getSkin, SkinId } from '../skins';
 
 export const CONFIG = {
-  sheetTitle: 'BODOR QC REPORT · SPEC VERIFICATION',
+  sheetTitle: 'STUDIO QA REPORT · SPEC VERIFICATION',
   sheetId: 'BATCH #2026-S9',
   rows: [
     { code: '01', item: '主轴最高转速', spec: '230 r/min', status: 'OK' },

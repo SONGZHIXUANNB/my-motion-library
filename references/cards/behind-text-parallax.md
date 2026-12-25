@@ -28,7 +28,7 @@ name: behind-text-parallax
 {
   giantTitle: "A6P",
   eyebrow: "02 · NEXT-GEN ARCHITECTURE",
-  subtitle: "SCANNING CUTTING SYSTEM",
+  subtitle: "SPATIAL VISION ARCHITECTURE",
 }
 ```
 

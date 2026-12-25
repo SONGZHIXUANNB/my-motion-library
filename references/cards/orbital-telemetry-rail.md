@@ -27,7 +27,7 @@ name: orbital-telemetry-rail
 ## 可替换 CONFIG
 ```ts
 {
-  headerTag: "COPPER CUTTING // THREE BREAKTHROUGHS",
+  headerTag: "CORE ENGINE // THREE BREAKTHROUGHS",
   nodes: [
     { num: "01", title: "EFFICIENT", sub: "Faster copper throughput", kind: "efficient" },
     { num: "02", title: "STABLE", sub: "Zero back-reflection halt", kind: "stable" },

@@ -10,7 +10,7 @@ import {
 import { getSkin, SkinId } from '../skins';
 
 export const CONFIG = {
-  headerTag: 'COPPER CUTTING // THREE BREAKTHROUGHS',
+  headerTag: 'CORE ENGINE // THREE BREAKTHROUGHS',
   nodes: [
     { num: '01', title: 'EFFICIENT', sub: 'Faster copper throughput', kind: 'efficient' as const },
     { num: '02', title: 'STABLE', sub: 'Zero back-reflection halt', kind: 'stable' as const },

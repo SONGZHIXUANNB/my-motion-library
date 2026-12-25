@@ -11,9 +11,9 @@ import { getSkin, SkinId } from '../skins';
 
 export const CONFIG = {
   zoneALabel: 'ZONE A · SIMULTANEOUS',
-  zoneATitle: 'ACTIVE LASER CUTTING',
+  zoneATitle: 'SPATIAL DESIGN ENGINE',
   zoneBLabel: 'ZONE B · SIMULTANEOUS',
-  zoneBTitle: 'LOADING & UNLOADING',
+  zoneBTitle: 'CINEMA RENDER CORE',
   centerCaption: 'ULTRA-LARGE MODULAR WORKSTATION',
 };
 
