@@ -114,6 +114,40 @@ function renderGalleryHtml({ assetPrefix, buildDate, buildVer }) {
       padding: 12px 14px; border-radius: 12px; background: var(--bg); border: 1px solid var(--border);
       font-size: 13px; color: var(--text-2); line-height: 1.55;
     }
+    .sfx-panel {
+      margin-top: 12px; padding: 11px 13px; border-radius: 12px;
+      background: var(--bg); border: 1px solid var(--border);
+    }
+    .sfx-sum { font-size: 12px; color: var(--text-2); margin-bottom: 8px; line-height: 1.45; }
+    .sfx-chips { display: flex; gap: 6px; flex-wrap: wrap; }
+    .sfx-chip {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 4px 10px; border-radius: 999px;
+      background: var(--surface-2); border: 1px solid var(--border);
+      color: var(--text-2); font-size: 11px; font-weight: 700; cursor: pointer;
+      transition: border-color 0.16s, color 0.16s, background 0.16s, transform 0.12s;
+    }
+    .sfx-chip:hover { border-color: var(--accent); color: var(--accent-bright); }
+    .sfx-chip.firing {
+      background: var(--accent); color: var(--accent-ink); border-color: var(--accent);
+      transform: scale(1.05);
+    }
+    .btn.sfx-on {
+      background: var(--accent-soft); border-color: var(--accent); color: var(--accent-bright);
+    }
+    .sfx-vol {
+      width: 68px; accent-color: var(--accent); cursor: pointer; vertical-align: middle;
+    }
+    .sfx-live {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 5px 11px; border-radius: 999px;
+      background: var(--surface-2); border: 1px solid var(--border);
+      font-size: 11.5px; font-weight: 700; color: var(--muted);
+      transition: all 0.18s;
+    }
+    .sfx-live.active {
+      background: var(--accent-soft); border-color: var(--accent); color: var(--accent-bright);
+    }
     .code-drawer {
       margin-top: 10px; padding: 14px; border-radius: 12px; background: var(--bg); border: 1px solid var(--border);
       font-size: 12px; color: var(--text-2); max-height: 220px; overflow: auto; white-space: pre-wrap; display: none;
@@ -250,10 +284,13 @@ function renderGalleryHtml({ assetPrefix, buildDate, buildVer }) {
           <iframe id="masterFrame" title="Master Stage"></iframe>
         </div>
         <div class="player-controls">
-          <div style="display:flex;gap:8px;">
+          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
             <button class="btn" id="btnReplay">↻ 重播</button>
             <button class="btn" id="btnPause">暂停</button>
             <button class="btn" id="btnSpeed">1× 速度</button>
+            <button class="btn" id="btnSfxToggle" title="点击开启或关闭画廊实时电影音效试听">🔇 开启电影音效</button>
+            <input type="range" id="sfxVol" class="sfx-vol" min="0" max="100" value="45" title="调节试听音量（正式成片可在 Studio/母带脚本自由精调）" />
+            <span class="sfx-live mono" id="sfxLiveBadge">音效静音中</span>
           </div>
           <a id="btnOpenStandalone" class="btn mono" target="_blank" rel="noreferrer" style="text-decoration:none;">独立窗口打开 ↗</a>
         </div>
@@ -271,6 +308,16 @@ function renderGalleryHtml({ assetPrefix, buildDate, buildVer }) {
 
           <div style="font-size:11px;color:var(--accent-bright);font-weight:800;margin-bottom:6px;" class="mono">AI 点名调用词</div>
           <div class="prompt-box" id="insPrompt"></div>
+
+          <div class="sfx-panel" id="sfxPanel">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px;">
+              <span style="font-size:11px;color:var(--accent-bright);font-weight:800;" class="mono">🎬 配套通用电影音效配方（点击单个可试听）</span>
+              <span style="font-size:10.5px;color:var(--muted);" class="mono" id="sfxCount"></span>
+            </div>
+            <div class="sfx-sum" id="sfxSummary"></div>
+            <div class="sfx-chips" id="sfxChips"></div>
+          </div>
+
           <pre class="code-drawer mono" id="codeDrawer"></pre>
         </div>
 
@@ -308,6 +355,7 @@ function renderGalleryHtml({ assetPrefix, buildDate, buildVer }) {
   <div id="toast">已复制到剪贴板</div>
 
   <script src="${assetPrefix}demos/_lib/skins.js?v=${buildVer}"></script>
+  <script src="${assetPrefix}demos/_lib/sound-recipes.js?v=${buildVer}"></script>
   <script>
     const CARDS = ${payloadJson};
     const ASSET_PREFIX = ${JSON.stringify(assetPrefix)};
@@ -332,6 +380,112 @@ function renderGalleryHtml({ assetPrefix, buildDate, buildVer }) {
     let searchQ = "";
     let paused = false;
     let speed = 1;
+    let sfxEnabled = false;
+    let sfxMasterVol = 0.45;
+    let audioCtx = null;
+    const sfxBufferCache = new Map();
+    let sfxFlashTimer = null;
+
+    function ensureGalleryAudio() {
+      if (!audioCtx) {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (Ctx) audioCtx = new Ctx();
+      }
+      if (audioCtx && audioCtx.state === "suspended") {
+        audioCtx.resume().catch(() => {});
+      }
+    }
+
+    async function playGallerySfx(cue, playSpeed = 1, forceAudition = false) {
+      if (!forceAudition && !sfxEnabled) return;
+      ensureGalleryAudio();
+      if (!audioCtx) return;
+      const url = ASSET_PREFIX + "demos/_lib/sfx/" + cue.file + "?v=" + BUILD_VER;
+      try {
+        let buf = sfxBufferCache.get(url);
+        if (!buf) {
+          const res = await fetch(url);
+          if (!res.ok) return;
+          const ab = await res.arrayBuffer();
+          buf = await audioCtx.decodeAudioData(ab);
+          sfxBufferCache.set(url, buf);
+        }
+        const src = audioCtx.createBufferSource();
+        src.buffer = buf;
+        src.playbackRate.value = (cue.rate || 1.0) * Math.max(0.75, Math.min(1.25, playSpeed));
+
+        const g = audioCtx.createGain();
+        g.gain.value = (cue.gain != null ? cue.gain : 0.72) * 0.65 * sfxMasterVol;
+
+        if (typeof audioCtx.createStereoPanner === "function") {
+          const p = audioCtx.createStereoPanner();
+          p.pan.value = Math.max(-1, Math.min(1, cue.pan || 0));
+          src.connect(g);
+          g.connect(p);
+          p.connect(audioCtx.destination);
+        } else {
+          src.connect(g);
+          g.connect(audioCtx.destination);
+        }
+        src.start(0);
+
+        // Live firing indicator on player bar & recipe chip
+        const cat = (window.MOTION_SFX_CATALOG || {})[cue.file];
+        const label = cat ? cat.name : cue.file;
+        const badge = document.getElementById("sfxLiveBadge");
+        if (badge) {
+          badge.textContent = "🔊 " + label;
+          badge.classList.add("active");
+          clearTimeout(sfxFlashTimer);
+          sfxFlashTimer = setTimeout(() => {
+            badge.classList.remove("active");
+            badge.textContent = sfxEnabled ? "🔊 电影音效待命" : "音效静音中";
+          }, 850);
+        }
+        document.querySelectorAll(".sfx-chip").forEach((ch) => {
+          if (ch.dataset.file === cue.file && Number(ch.dataset.at) === cue.at) {
+            ch.classList.add("firing");
+            setTimeout(() => ch.classList.remove("firing"), 420);
+          }
+        });
+      } catch {}
+    }
+
+    function renderSfxRecipe(slug) {
+      const rec = (window.MOTION_SFX_RECIPES || {})[slug];
+      const catalog = window.MOTION_SFX_CATALOG || {};
+      const sumEl = document.getElementById("sfxSummary");
+      const chipsEl = document.getElementById("sfxChips");
+      const cntEl = document.getElementById("sfxCount");
+      if (!rec || !rec.cues || !rec.cues.length) {
+        sumEl.textContent = "通用电影级空气转场与微触感配声";
+        chipsEl.innerHTML = "";
+        cntEl.textContent = "";
+        return;
+      }
+      sumEl.textContent = rec.summary || "";
+      cntEl.textContent = rec.cues.length + " CUES";
+      chipsEl.innerHTML = rec.cues
+        .map((cue, idx) => {
+          const meta = catalog[cue.file] || { name: cue.file, layer: "SFX" };
+          const pct = Math.round(cue.at * 100) + "%";
+          return \`<button class="sfx-chip" data-idx="\${idx}" data-file="\${cue.file}" data-at="\${cue.at}" title="\${meta.layer} · 点击单独试听此音色"><span class="mono" style="opacity:.7;">\${pct}</span>\${meta.name}</button>\`;
+        })
+        .join("");
+      chipsEl.querySelectorAll(".sfx-chip").forEach((btn) => {
+        btn.onclick = () => {
+          const cue = rec.cues[Number(btn.dataset.idx)];
+          if (cue) playGallerySfx(cue, 1, true);
+        };
+      });
+    }
+
+    window.addEventListener("message", (ev) => {
+      const d = ev.data || {};
+      if (d.type === "motion-sfx-cue" && d.slug === selectedSlug && d.cue) {
+        playGallerySfx(d.cue, d.speed || speed, false);
+      }
+    });
 
     function sortCards(list) {
       return [...list].sort((a, b) => {
@@ -426,6 +580,7 @@ function renderGalleryHtml({ assetPrefix, buildDate, buildVer }) {
       document.getElementById("insSummary").textContent = c.summary;
       document.getElementById("insUsage").textContent = "适用：" + c.usage;
       document.getElementById("insPrompt").textContent = c.aiPrompt;
+      renderSfxRecipe(slug);
 
       const tags = [
         ...(c.isLatest ? [{ label: "NEW 最新", cls: "new-pill mono" }] : []),
@@ -561,6 +716,24 @@ function renderGalleryHtml({ assetPrefix, buildDate, buildVer }) {
       speed = speed === 1 ? 0.5 : speed === 0.5 ? 1.5 : 1;
       document.getElementById("btnSpeed").textContent = speed + "× 速度";
       masterFrame.contentWindow.postMessage({ type: "set-speed", speed }, "*");
+    };
+    document.getElementById("sfxVol").oninput = (e) => {
+      sfxMasterVol = Math.max(0, Math.min(1, Number(e.target.value) / 100));
+    };
+    document.getElementById("btnSfxToggle").onclick = () => {
+      sfxEnabled = !sfxEnabled;
+      const btn = document.getElementById("btnSfxToggle");
+      const badge = document.getElementById("sfxLiveBadge");
+      btn.classList.toggle("sfx-on", sfxEnabled);
+      btn.textContent = sfxEnabled ? "🔊 电影音效已开" : "🔇 开启电影音效";
+      badge.textContent = sfxEnabled ? "🔊 电影音效待命" : "音效静音中";
+      if (sfxEnabled) {
+        ensureGalleryAudio();
+        paused = false;
+        document.getElementById("btnPause").textContent = "暂停";
+        masterFrame.contentWindow.postMessage({ type: "replay" }, "*");
+        showToast("已开启电影级实时音效，点击右侧胶囊可单点试听音色");
+      }
     };
     document.getElementById("copyPrompt").onclick = () => {
       const c = CARDS.find((x) => x.slug === selectedSlug);

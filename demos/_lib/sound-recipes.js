@@ -1,0 +1,510 @@
+// Universal Cinema-Grade Sound Design Recipes for All 51 Motion Cards
+// Uses 100% royalty-free stereo SFX in demos/_lib/sfx/ (Whoosh / Riser / Doppler / Tactile Foley / Impacts / Chords)
+(function (global) {
+  const CATALOG = {
+    "craft_whoosh_velvet_lr.mp3":     { name: "丝绒柔风 Whoosh (L→R)", layer: "L1 空间转场" },
+    "craft_whoosh_velvet_rl.mp3":     { name: "丝绒柔风 Whoosh (R→L)", layer: "L1 空间转场" },
+    "craft_whoosh_whip_fast.mp3":     { name: "高速甩镜气刃 Whip-Pan", layer: "L1 空间转场" },
+    "craft_whoosh_monolith_deep.mp3": { name: "巨型雕塑低频推气 Whoosh", layer: "L1 空间转场" },
+    "craft_doppler_portal_pass.mp3":  { name: "多普勒光门飞掠 Doppler", layer: "L1 空间转场" },
+    "craft_speed_ramp_brake.mp3":     { name: "Speed-Ramp 慢放降调刹车", layer: "L1 空间转场" },
+    "craft_riser_reverse_cymbal.mp3": { name: "立体声反放铜钹 Riser", layer: "L1 情绪推升" },
+    "craft_riser_tension_swell.mp3":  { name: "电影和声张力爬升 Riser", layer: "L1 情绪推升" },
+    "craft_riser_gravity_implode.mp3":{ name: "引力坍缩倒吸汇聚 Riser", layer: "L1 情绪推升" },
+    "craft_velvet_iris.mp3":          { name: "光学光圈柔光绽放 Swell", layer: "L1 情绪推升" },
+    "craft_warm_subdrop.mp3":         { name: "丝绒电影 Sub-Drop", layer: "L3 情绪落点" },
+    "craft_cinema_hit_tight.mp3":     { name: "紧致电影重音 Tight Hit", layer: "L3 情绪落点" },
+    "craft_singularity_boom.mp3":     { name: "奇点低频震荡波 Boom", layer: "L3 情绪落点" },
+    "craft_finale_chord.mp3":         { name: "旗舰发布会 Cmaj9 和弦", layer: "L3 情绪落点" },
+    "craft_satin_glint.mp3":          { name: "丝绸镜面斜掠高光 Glint", layer: "L4 氛围光泽" },
+    "craft_glass_pop_1.mp3":          { name: "Keynote 玻璃轻弹 C5", layer: "L2 精密触感" },
+    "craft_glass_pop_2.mp3":          { name: "Keynote 玻璃轻弹 E5", layer: "L2 精密触感" },
+    "craft_glass_pop_3.mp3":          { name: "Keynote 玻璃轻弹 G5", layer: "L2 精密触感" },
+    "craft_liquid_glass_tap.mp3":     { name: "VisionOS 液态玻璃折射轻触", layer: "L2 精密触感" },
+    "craft_origami_fold.mp3":         { name: "厚卡纸建筑折艺展开 Fold", layer: "L2 精密触感" },
+    "craft_split_flap_cascade.mp3":   { name: "瑞士机械翻页瀑布连音", layer: "L2 精密触感" },
+    "craft_shutter_wave_lr.mp3":      { name: "12切片光学百叶波浪 (L→R)", layer: "L2 精密触感" },
+    "craft_orbital_ping.mp3":         { name: "全息星轨雷达清音 Ping", layer: "L4 氛围光泽" },
+    "craft_precision_tick.mp3":       { name: "瑞士陶瓷精密刻度 Tick", layer: "L2 精密触感" },
+    "craft_line_glide.mp3":           { name: "建筑标尺丝滑走线 Glide", layer: "L2 精密触感" },
+    "fs-701104.mp3":                  { name: "真实录音 · 立体声空气 Whoosh", layer: "L1 空间转场" },
+    "fs-742833.mp3":                  { name: "真实录音 · 慢速丝绒风声", layer: "L1 空间转场" },
+    "fs-82379.mp3":                   { name: "真实录音 · 纸页清脆翻动", layer: "L2 精密触感" },
+    "fs-615337.mp3":                  { name: "真实录音 · 卡牌干脆翻面", layer: "L2 精密触感" },
+    "fs-878249.mp3":                  { name: "真实录音 · 玻璃马林巴余韵", layer: "L2 精密触感" },
+    "fs-858810.mp3":                  { name: "真实录音 · 晶莹空气铺垫", layer: "L4 氛围光泽" },
+    "tc_cam_click.mp3":               { name: "真实录音 · 电影镜头快门合焦", layer: "L2 精密触感" },
+    "tc_air_whoosh.mp3":              { name: "真实录音 · 自然宽幅气流", layer: "L1 空间转场" },
+    "tc_deep_whoosh_hit.mp3":         { name: "电影低频过门撞击", layer: "L3 情绪落点" },
+    "fs-511867.mp3":                  { name: "电影大师 · 史诗 Riser→重击", layer: "L3 情绪落点" },
+    "fs-812685.mp3":                  { name: "电影大师 · 深沉影院 Whoosh", layer: "L1 空间转场" },
+    "fs-812663.mp3":                  { name: "电影大师 · 锐利光学 Whoosh", layer: "L1 空间转场" },
+    "fs-859482.mp3":                  { name: "电影大师 · 细腻张力 Riser", layer: "L1 情绪推升" },
+    "fs-817574.mp3":                  { name: "真实录音 · 机械硬卡连翻瀑布", layer: "L2 精密触感" },
+  };
+
+  // at: normalized timeline progress (0.0 .. 1.0)
+  const RECIPES = {
+    "origami-folding-stage-reveal": {
+      summary: "建筑折纸仪式感配声：折匣入画 → 十字主翼卡纸脆展 → 四角盛放空气舒展 → 三折屏风和弦落定",
+      cues: [
+        { at: 0.02, file: "craft_whoosh_velvet_lr.mp3", gain: 0.55, pan: -0.25 },
+        { at: 0.16, file: "craft_origami_fold.mp3",     gain: 0.85, pan: -0.35, rate: 0.96 },
+        { at: 0.27, file: "craft_origami_fold.mp3",     gain: 0.85, pan:  0.35, rate: 1.04 },
+        { at: 0.44, file: "craft_velvet_iris.mp3",      gain: 0.72, pan:  0.00 },
+        { at: 0.67, file: "craft_finale_chord.mp3",     gain: 0.68, pan:  0.00 },
+      ],
+    },
+    "gravity-vortex-particle-morph": {
+      summary: "粒子动力学声场：星云微风 → 引力坍缩倒吸 Riser → 奇点低频震荡波 → 100× 标牌三阶轻弹",
+      cues: [
+        { at: 0.02, file: "fs-858810.mp3",                    gain: 0.45, pan:  0.00 },
+        { at: 0.16, file: "craft_riser_gravity_implode.mp3",  gain: 0.85, pan:  0.00 },
+        { at: 0.39, file: "craft_singularity_boom.mp3",       gain: 0.88, pan:  0.00 },
+        { at: 0.55, file: "craft_warm_subdrop.mp3",           gain: 0.72, pan:  0.00 },
+        { at: 0.67, file: "craft_glass_pop_1.mp3",            gain: 0.62, pan: -0.38 },
+        { at: 0.73, file: "craft_glass_pop_2.mp3",            gain: 0.60, pan:  0.00 },
+        { at: 0.79, file: "craft_glass_pop_3.mp3",            gain: 0.58, pan:  0.38 },
+      ],
+    },
+    "kinetic-typography-ribbon-3d": {
+      summary: "高燃立体排版配声：干脆重音开场 → 两次 3D 翻滚配甩镜气刃 + 丝绸扫光 → 终句定音",
+      cues: [
+        { at: 0.02, file: "craft_cinema_hit_tight.mp3",  gain: 0.78, pan:  0.00 },
+        { at: 0.28, file: "craft_whoosh_whip_fast.mp3",  gain: 0.78, pan: -0.35 },
+        { at: 0.36, file: "craft_cinema_hit_tight.mp3",  gain: 0.72, pan:  0.00, rate: 1.06 },
+        { at: 0.46, file: "craft_satin_glint.mp3",       gain: 0.52, pan:  0.00 },
+        { at: 0.62, file: "craft_whoosh_whip_fast.mp3",  gain: 0.78, pan:  0.35, rate: 1.05 },
+        { at: 0.71, file: "craft_warm_subdrop.mp3",      gain: 0.80, pan:  0.00 },
+      ],
+    },
+    "cinema-filmstrip-parallax-wall": {
+      summary: "影展多轨流光墙配声：宽幅空气入场 → 两次俯冲锁焦重推 Whoosh + 镜头快门合焦 → 拉远呼吸",
+      cues: [
+        { at: 0.02, file: "fs-701104.mp3",                 gain: 0.60, pan:  0.00 },
+        { at: 0.14, file: "craft_whoosh_monolith_deep.mp3",gain: 0.78, pan: -0.20 },
+        { at: 0.22, file: "tc_cam_click.mp3",              gain: 0.65, pan:  0.00 },
+        { at: 0.46, file: "craft_whoosh_velvet_lr.mp3",    gain: 0.78, pan:  0.15 },
+        { at: 0.58, file: "craft_liquid_glass_tap.mp3",    gain: 0.72, pan:  0.00 },
+        { at: 0.82, file: "craft_whoosh_velvet_rl.mp3",    gain: 0.58, pan:  0.00 },
+      ],
+    },
+    "topo-terrain-peak-scan": {
+      summary: "数字孪生沙盘配声：空间氛围起手 → 扫描光波掠过 → 三座主峰依次响起上行全息雷达清音",
+      cues: [
+        { at: 0.02, file: "craft_velvet_iris.mp3",   gain: 0.58, pan:  0.00 },
+        { at: 0.17, file: "craft_orbital_ping.mp3",  gain: 0.76, pan: -0.52, rate: 0.92 },
+        { at: 0.39, file: "craft_orbital_ping.mp3",  gain: 0.80, pan:  0.00, rate: 1.00 },
+        { at: 0.61, file: "craft_orbital_ping.mp3",  gain: 0.82, pan:  0.52, rate: 1.12 },
+        { at: 0.72, file: "craft_satin_glint.mp3",   gain: 0.54, pan:  0.00 },
+      ],
+    },
+    "liquid-glass-refraction-cards": {
+      summary: "VisionOS 空间玻璃配声：三块玻璃板左→中→右柔和视差切换，配液态玻璃轻触与丝绸折射光",
+      cues: [
+        { at: 0.02, file: "craft_velvet_iris.mp3",       gain: 0.56, pan:  0.00 },
+        { at: 0.14, file: "craft_liquid_glass_tap.mp3",  gain: 0.74, pan: -0.55, rate: 0.95 },
+        { at: 0.38, file: "craft_whoosh_velvet_lr.mp3",  gain: 0.62, pan:  0.00 },
+        { at: 0.42, file: "craft_liquid_glass_tap.mp3",  gain: 0.78, pan:  0.00, rate: 1.04 },
+        { at: 0.62, file: "craft_satin_glint.mp3",       gain: 0.60, pan:  0.45 },
+        { at: 0.66, file: "craft_glass_pop_3.mp3",       gain: 0.64, pan:  0.55 },
+      ],
+    },
+    "architectural-depth-portal": {
+      summary: "好莱坞级光廊穿越配声：连续 3 道多普勒破门 → Speed-Ramp 慢放降调刹车 → Sub-Drop 与旗舰和弦揭幕",
+      cues: [
+        { at: 0.04, file: "craft_doppler_portal_pass.mp3", gain: 0.72, pan: -0.28, rate: 1.08 },
+        { at: 0.16, file: "craft_doppler_portal_pass.mp3", gain: 0.78, pan:  0.28, rate: 1.00 },
+        { at: 0.28, file: "craft_doppler_portal_pass.mp3", gain: 0.82, pan: -0.15, rate: 0.92 },
+        { at: 0.40, file: "craft_speed_ramp_brake.mp3",    gain: 0.86, pan:  0.00 },
+        { at: 0.56, file: "craft_warm_subdrop.mp3",        gain: 0.85, pan:  0.00 },
+        { at: 0.60, file: "craft_finale_chord.mp3",        gain: 0.68, pan:  0.00 },
+      ],
+    },
+    "split-flap-kinetic-board": {
+      summary: "瑞士机械翻页屏配声：两轮真实错峰机械翻页瀑布连音 + 金属光泽扫过 + 状态定音",
+      cues: [
+        { at: 0.04, file: "craft_split_flap_cascade.mp3", gain: 0.86, pan:  0.00, rate: 1.00 },
+        { at: 0.34, file: "craft_satin_glint.mp3",        gain: 0.56, pan:  0.00 },
+        { at: 0.50, file: "craft_split_flap_cascade.mp3", gain: 0.88, pan:  0.00, rate: 1.06 },
+        { at: 0.80, file: "craft_cinema_hit_tight.mp3",   gain: 0.66, pan:  0.00 },
+      ],
+    },
+    "bentogrid-spotlight-cinema": {
+      summary: "Apple 发布会便当盒巡航配声：全景柔风入场 → 三次俯冲特写配重物推气 + 阶梯玻璃轻弹 → 拉远收束",
+      cues: [
+        { at: 0.02, file: "craft_whoosh_velvet_lr.mp3",    gain: 0.58, pan:  0.00 },
+        { at: 0.18, file: "craft_whoosh_monolith_deep.mp3",gain: 0.74, pan: -0.38 },
+        { at: 0.24, file: "craft_glass_pop_1.mp3",         gain: 0.68, pan: -0.35 },
+        { at: 0.42, file: "craft_whoosh_velvet_lr.mp3",    gain: 0.68, pan:  0.10 },
+        { at: 0.48, file: "craft_glass_pop_2.mp3",         gain: 0.68, pan:  0.05 },
+        { at: 0.64, file: "craft_whoosh_monolith_deep.mp3",gain: 0.72, pan:  0.00 },
+        { at: 0.70, file: "craft_glass_pop_3.mp3",         gain: 0.68, pan:  0.00 },
+        { at: 0.86, file: "craft_whoosh_velvet_rl.mp3",    gain: 0.58, pan:  0.00 },
+      ],
+    },
+    "cinema-shutter-slice-morph": {
+      summary: "3D 百叶切片重构配声：两轮 12 切片左↔右立体声波浪翻转 + 低频空气落位",
+      cues: [
+        { at: 0.02, file: "fs-701104.mp3",              gain: 0.55, pan:  0.00 },
+        { at: 0.21, file: "craft_shutter_wave_lr.mp3",  gain: 0.88, pan:  0.00, rate: 1.00 },
+        { at: 0.36, file: "craft_cinema_hit_tight.mp3", gain: 0.64, pan:  0.00 },
+        { at: 0.57, file: "craft_shutter_wave_lr.mp3",  gain: 0.88, pan:  0.00, rate: 0.94 },
+        { at: 0.73, file: "craft_warm_subdrop.mp3",     gain: 0.72, pan:  0.00 },
+      ],
+    },
+    "orbital-globe-routes": {
+      summary: "全球航线 3D 地球配声：星轨空间光圈入场 → 4 条跨洋航线飞射与全息节点水滴清音连发",
+      cues: [
+        { at: 0.02, file: "craft_velvet_iris.mp3",     gain: 0.60, pan:  0.00 },
+        { at: 0.16, file: "craft_orbital_ping.mp3",    gain: 0.72, pan: -0.40, rate: 0.94 },
+        { at: 0.30, file: "craft_line_glide.mp3",      gain: 0.56, pan: -0.15 },
+        { at: 0.44, file: "craft_orbital_ping.mp3",    gain: 0.74, pan:  0.05, rate: 1.04 },
+        { at: 0.58, file: "craft_orbital_ping.mp3",    gain: 0.76, pan:  0.35, rate: 1.14 },
+        { at: 0.76, file: "craft_finale_chord.mp3",    gain: 0.58, pan:  0.00 },
+      ],
+    },
+    "kinetic-prism-monolith": {
+      summary: "3D 巨型棱柱雕塑配声：三次沉稳空间翻面配重物低频推气 Whoosh + 镜面高光扫掠",
+      cues: [
+        { at: 0.02, file: "craft_velvet_iris.mp3",          gain: 0.56, pan:  0.00 },
+        { at: 0.19, file: "craft_whoosh_monolith_deep.mp3", gain: 0.82, pan: -0.20, rate: 0.98 },
+        { at: 0.31, file: "craft_satin_glint.mp3",          gain: 0.54, pan:  0.20 },
+        { at: 0.45, file: "craft_whoosh_monolith_deep.mp3", gain: 0.82, pan:  0.20, rate: 1.03 },
+        { at: 0.57, file: "craft_satin_glint.mp3",          gain: 0.54, pan: -0.20 },
+        { at: 0.71, file: "craft_whoosh_monolith_deep.mp3", gain: 0.84, pan:  0.00, rate: 0.95 },
+        { at: 0.84, file: "craft_finale_chord.mp3",         gain: 0.58, pan:  0.00 },
+      ],
+    },
+    "cinematic-z-corridor": {
+      summary: "3D 纵深画廊穿梭配声：多普勒穿梭掠过 + 终镜柔稳落定",
+      cues: [
+        { at: 0.05, file: "craft_doppler_portal_pass.mp3", gain: 0.74, pan: -0.35, rate: 1.06 },
+        { at: 0.28, file: "craft_doppler_portal_pass.mp3", gain: 0.78, pan:  0.35, rate: 0.98 },
+        { at: 0.52, file: "craft_doppler_portal_pass.mp3", gain: 0.78, pan: -0.25, rate: 0.92 },
+        { at: 0.74, file: "craft_speed_ramp_brake.mp3",    gain: 0.76, pan:  0.00 },
+      ],
+    },
+    "photo-loupe-inspection": {
+      summary: "光学镜片巡航特写配声：镜头对焦合焦声 + 丝绒平移风声 + 玻璃质感轻触",
+      cues: [
+        { at: 0.05, file: "tc_cam_click.mp3",           gain: 0.68, pan: -0.30 },
+        { at: 0.30, file: "craft_whoosh_velvet_lr.mp3", gain: 0.60, pan:  0.00 },
+        { at: 0.42, file: "tc_cam_click.mp3",           gain: 0.68, pan:  0.25, rate: 1.06 },
+        { at: 0.68, file: "craft_whoosh_velvet_rl.mp3", gain: 0.58, pan:  0.00 },
+        { at: 0.78, file: "craft_liquid_glass_tap.mp3", gain: 0.65, pan:  0.00 },
+      ],
+    },
+    "editorial-fan-spotlight": {
+      summary: "扇形发牌聚光轮播配声：真实卡牌发牌声 + 三次聚光抽卡轻弹",
+      cues: [
+        { at: 0.04, file: "fs-615337.mp3",              gain: 0.78, pan: -0.30 },
+        { at: 0.24, file: "craft_whoosh_velvet_lr.mp3", gain: 0.58, pan: -0.15 },
+        { at: 0.30, file: "craft_glass_pop_1.mp3",      gain: 0.64, pan: -0.20 },
+        { at: 0.52, file: "craft_whoosh_velvet_lr.mp3", gain: 0.58, pan:  0.15 },
+        { at: 0.58, file: "craft_glass_pop_2.mp3",      gain: 0.64, pan:  0.15 },
+        { at: 0.78, file: "craft_glass_pop_3.mp3",      gain: 0.64, pan:  0.30 },
+      ],
+    },
+    "world-canvas-rail": {
+      summary: "3D 世界画布分站滑移配声：光丝走线引领 + 三次平滑横移丝绒 Whoosh",
+      cues: [
+        { at: 0.04, file: "craft_line_glide.mp3",       gain: 0.62, pan: -0.35 },
+        { at: 0.16, file: "craft_whoosh_velvet_lr.mp3", gain: 0.72, pan: -0.20 },
+        { at: 0.42, file: "craft_whoosh_velvet_lr.mp3", gain: 0.72, pan:  0.00, rate: 1.04 },
+        { at: 0.69, file: "craft_whoosh_velvet_lr.mp3", gain: 0.74, pan:  0.25, rate: 0.96 },
+        { at: 0.84, file: "craft_liquid_glass_tap.mp3", gain: 0.62, pan:  0.00 },
+      ],
+    },
+    "network-constellation-graph": {
+      summary: "星链拓扑图谱配声：三阶全息雷达节点点亮 + 光丝脉冲汇流",
+      cues: [
+        { at: 0.08, file: "craft_orbital_ping.mp3",  gain: 0.68, pan: -0.45, rate: 0.92 },
+        { at: 0.28, file: "craft_line_glide.mp3",    gain: 0.56, pan:  0.00 },
+        { at: 0.44, file: "craft_orbital_ping.mp3",  gain: 0.72, pan:  0.00, rate: 1.04 },
+        { at: 0.68, file: "craft_orbital_ping.mp3",  gain: 0.74, pan:  0.45, rate: 1.15 },
+      ],
+    },
+    "problem-fix-callout": {
+      summary: "病灶标红→一键修正配声：痛点锁定紧致重音 → 丝绸扫光修复 → 清脆玻璃绿勾确认",
+      cues: [
+        { at: 0.08, file: "craft_cinema_hit_tight.mp3", gain: 0.72, pan: -0.20, rate: 0.90 },
+        { at: 0.44, file: "craft_satin_glint.mp3",      gain: 0.74, pan:  0.00 },
+        { at: 0.60, file: "craft_glass_pop_3.mp3",      gain: 0.76, pan:  0.15 },
+      ],
+    },
+    "interactive-param-mapping": {
+      summary: "交互参数映射联动配声：精密陶瓷旋钮刻度连跳 + 液态玻璃同步响应",
+      cues: [
+        { at: 0.10, file: "craft_precision_tick.mp3",   gain: 0.68, pan: -0.40, rate: 0.94 },
+        { at: 0.24, file: "craft_precision_tick.mp3",   gain: 0.68, pan: -0.35, rate: 1.00 },
+        { at: 0.38, file: "craft_precision_tick.mp3",   gain: 0.70, pan: -0.30, rate: 1.08 },
+        { at: 0.54, file: "craft_liquid_glass_tap.mp3", gain: 0.72, pan:  0.30 },
+        { at: 0.72, file: "craft_satin_glint.mp3",      gain: 0.58, pan:  0.30 },
+      ],
+    },
+    "dual-metric-scorecard": {
+      summary: "双栏 3D 评测进度卡配声：双卡滑入 + 三阶玻璃轻弹拉满 + 胜出光晕",
+      cues: [
+        { at: 0.05, file: "craft_whoosh_velvet_lr.mp3", gain: 0.62, pan:  0.00 },
+        { at: 0.24, file: "craft_glass_pop_1.mp3",      gain: 0.64, pan: -0.30 },
+        { at: 0.42, file: "craft_glass_pop_2.mp3",      gain: 0.64, pan:  0.30 },
+        { at: 0.62, file: "craft_glass_pop_3.mp3",      gain: 0.72, pan:  0.30 },
+        { at: 0.74, file: "craft_satin_glint.mp3",      gain: 0.54, pan:  0.25 },
+      ],
+    },
+    "balance-scale-verdict": {
+      summary: "物理杠杆天平秤配声：两端落砝码 + 沉稳重心倾斜低频回落 + 结论定音",
+      cues: [
+        { at: 0.12, file: "craft_glass_pop_1.mp3",          gain: 0.66, pan: -0.45 },
+        { at: 0.32, file: "craft_glass_pop_2.mp3",          gain: 0.66, pan:  0.45 },
+        { at: 0.52, file: "craft_whoosh_monolith_deep.mp3", gain: 0.72, pan:  0.00 },
+        { at: 0.72, file: "craft_cinema_hit_tight.mp3",     gain: 0.68, pan:  0.25 },
+      ],
+    },
+    "layered-stack-explode": {
+      summary: "3D 多层拆解栈配声：聚合弹性拆开 Whoosh + 三阶玻璃分层点亮",
+      cues: [
+        { at: 0.08, file: "craft_velvet_iris.mp3",      gain: 0.72, pan:  0.00 },
+        { at: 0.30, file: "craft_glass_pop_1.mp3",      gain: 0.62, pan: -0.20 },
+        { at: 0.50, file: "craft_glass_pop_2.mp3",      gain: 0.64, pan:  0.00 },
+        { at: 0.70, file: "craft_glass_pop_3.mp3",      gain: 0.66, pan:  0.20 },
+      ],
+    },
+    "long-page-scroll-tour": {
+      summary: "长页视差巡航配声：3D 画框入画 + 顺滑滚动风声 + 光标轻触特写",
+      cues: [
+        { at: 0.04, file: "craft_whoosh_velvet_lr.mp3", gain: 0.60, pan:  0.00 },
+        { at: 0.32, file: "fs-742833.mp3",              gain: 0.52, pan:  0.00 },
+        { at: 0.58, file: "craft_liquid_glass_tap.mp3", gain: 0.70, pan:  0.15 },
+      ],
+    },
+    "story-line-chart-draw": {
+      summary: "叙事折线生长配声：线条丝滑绘制 Glide + 关键拐点雷达清音 + 峰值揭秘",
+      cues: [
+        { at: 0.08, file: "craft_line_glide.mp3",   gain: 0.68, pan: -0.35 },
+        { at: 0.42, file: "craft_orbital_ping.mp3", gain: 0.72, pan:  0.00, rate: 0.96 },
+        { at: 0.70, file: "craft_orbital_ping.mp3", gain: 0.76, pan:  0.38, rate: 1.14 },
+      ],
+    },
+    "editorial-page-turn": {
+      summary: "杂志折页立体翻页配声：真实书页脆响 + 建筑厚卡纸折合空气感",
+      cues: [
+        { at: 0.08, file: "fs-82379.mp3",           gain: 0.82, pan: -0.25 },
+        { at: 0.32, file: "craft_origami_fold.mp3", gain: 0.84, pan:  0.15 },
+        { at: 0.68, file: "craft_satin_glint.mp3",  gain: 0.52, pan:  0.00 },
+      ],
+    },
+    "vertical-word-roll-hero": {
+      summary: "垂直滚轮金句配声：高速滚动刻度连响 + 最终金句紧致重音落定",
+      cues: [
+        { at: 0.08, file: "craft_whoosh_whip_fast.mp3",  gain: 0.70, pan:  0.00 },
+        { at: 0.28, file: "craft_precision_tick.mp3",    gain: 0.68, pan:  0.00, rate: 0.95 },
+        { at: 0.46, file: "craft_precision_tick.mp3",    gain: 0.70, pan:  0.00, rate: 1.08 },
+        { at: 0.64, file: "craft_cinema_hit_tight.mp3",  gain: 0.82, pan:  0.00 },
+      ],
+    },
+    "carousel-3d-showcase": {
+      summary: "3D 弧面产品轮转配声：两次弧面轮转丝绒 Whoosh + 焦点卡玻璃轻弹",
+      cues: [
+        { at: 0.04, file: "craft_whoosh_velvet_lr.mp3", gain: 0.64, pan: -0.25 },
+        { at: 0.32, file: "craft_glass_pop_1.mp3",      gain: 0.66, pan:  0.00 },
+        { at: 0.54, file: "craft_whoosh_velvet_lr.mp3", gain: 0.66, pan:  0.25, rate: 1.05 },
+        { at: 0.72, file: "craft_glass_pop_2.mp3",      gain: 0.68, pan:  0.00 },
+      ],
+    },
+    "whip-pan-video-cut": {
+      summary: "双视频动量横甩转场配声：高速甩镜气刃 Whip-Pan 精准压在最糊交接帧",
+      cues: [
+        { at: 0.36, file: "craft_whoosh_whip_fast.mp3", gain: 0.90, pan:  0.00 },
+        { at: 0.52, file: "craft_cinema_hit_tight.mp3", gain: 0.56, pan:  0.20 },
+      ],
+    },
+    "gallery-wall-dolly": {
+      summary: "3D 展墙三机位推轨配声：全景入画 → 三机位丝绒巡航横移与镜头合焦",
+      cues: [
+        { at: 0.04, file: "fs-701104.mp3",              gain: 0.58, pan:  0.00 },
+        { at: 0.22, file: "craft_whoosh_velvet_lr.mp3", gain: 0.68, pan: -0.35 },
+        { at: 0.48, file: "craft_whoosh_velvet_lr.mp3", gain: 0.68, pan:  0.00, rate: 1.04 },
+        { at: 0.72, file: "craft_whoosh_velvet_rl.mp3", gain: 0.64, pan:  0.30 },
+      ],
+    },
+    "quad-video-focus": {
+      summary: "四分屏切全屏配声：四路错拍亮起 + 爆发推全屏重音",
+      cues: [
+        { at: 0.06, file: "craft_glass_pop_1.mp3",          gain: 0.58, pan: -0.40 },
+        { at: 0.16, file: "craft_glass_pop_2.mp3",          gain: 0.58, pan:  0.40 },
+        { at: 0.46, file: "craft_whoosh_monolith_deep.mp3", gain: 0.80, pan:  0.00 },
+        { at: 0.58, file: "craft_cinema_hit_tight.mp3",     gain: 0.72, pan:  0.00 },
+      ],
+    },
+    "optical-magnifier-detail": {
+      summary: "光学放大镜特写配声：镜片对焦咔哒 + 柔和空气移动",
+      cues: [
+        { at: 0.12, file: "tc_cam_click.mp3",           gain: 0.72, pan: -0.20 },
+        { at: 0.40, file: "craft_whoosh_velvet_lr.mp3", gain: 0.58, pan:  0.00 },
+        { at: 0.66, file: "craft_liquid_glass_tap.mp3", gain: 0.68, pan:  0.20 },
+      ],
+    },
+    "host-shrink-pip": {
+      summary: "人物缩角让位配声：柔风收束停泊 + 右侧主舞台清脆展开",
+      cues: [
+        { at: 0.14, file: "craft_whoosh_velvet_rl.mp3", gain: 0.66, pan: -0.35 },
+        { at: 0.34, file: "craft_glass_pop_2.mp3",      gain: 0.64, pan:  0.35 },
+      ],
+    },
+    "title-demote-label": {
+      summary: "大标题退居眉标配声：大字亮相定音 + 轻柔上推退位 Whoosh + 主内容弹入",
+      cues: [
+        { at: 0.04, file: "craft_cinema_hit_tight.mp3", gain: 0.70, pan:  0.00 },
+        { at: 0.38, file: "craft_whoosh_velvet_lr.mp3", gain: 0.64, pan:  0.00 },
+        { at: 0.54, file: "craft_glass_pop_2.mp3",      gain: 0.66, pan:  0.00 },
+      ],
+    },
+    "bezier-source-converge": {
+      summary: "多源光丝汇流合一配声：标尺走线汇聚 → 引力倒吸 Riser → 中心核心爆发落定",
+      cues: [
+        { at: 0.08, file: "craft_line_glide.mp3",            gain: 0.62, pan: -0.35 },
+        { at: 0.30, file: "craft_riser_gravity_implode.mp3", gain: 0.78, pan:  0.00 },
+        { at: 0.66, file: "craft_singularity_boom.mp3",      gain: 0.76, pan:  0.00 },
+      ],
+    },
+    "before-after-slider": {
+      summary: "前后对比拉杆清扫配声：快甩气刃清扫 + 慢拉精密微风定格",
+      cues: [
+        { at: 0.18, file: "craft_whoosh_whip_fast.mp3", gain: 0.80, pan:  0.00 },
+        { at: 0.56, file: "craft_whoosh_velvet_rl.mp3", gain: 0.60, pan:  0.00 },
+        { at: 0.78, file: "craft_precision_tick.mp3",   gain: 0.65, pan: -0.15 },
+      ],
+    },
+    "bottom-push-stack-wipe": {
+      summary: "刚性底边顶推换幕配声：沉稳推气 Whoosh + 顶推到位紧致重音",
+      cues: [
+        { at: 0.14, file: "craft_whoosh_monolith_deep.mp3", gain: 0.80, pan: 0.00 },
+        { at: 0.48, file: "craft_cinema_hit_tight.mp3",     gain: 0.74, pan: 0.00 },
+      ],
+    },
+    "optical-iris-reveal": {
+      summary: "光学圆孔光圈展开配声：丝绒光学光圈 Swell + 镜头合焦",
+      cues: [
+        { at: 0.08, file: "craft_velvet_iris.mp3", gain: 0.84, pan: 0.00 },
+        { at: 0.56, file: "tc_cam_click.mp3",      gain: 0.62, pan: 0.00 },
+      ],
+    },
+    "behind-text-parallax": {
+      summary: "人后大字 3D 视差配声：反放铜钹推升 + 温暖电影 Sub-Drop",
+      cues: [
+        { at: 0.05, file: "craft_riser_reverse_cymbal.mp3", gain: 0.72, pan: 0.00 },
+        { at: 0.42, file: "craft_warm_subdrop.mp3",         gain: 0.82, pan: 0.00 },
+      ],
+    },
+    "semantic-card-flip-3d": {
+      summary: "3D 深转白语义翻牌配声：真实翻牌脆响 + 90° 受光丝绸扫掠 + 结论落定",
+      cues: [
+        { at: 0.24, file: "fs-615337.mp3",          gain: 0.84, pan: 0.00 },
+        { at: 0.40, file: "craft_satin_glint.mp3",  gain: 0.66, pan: 0.00 },
+        { at: 0.58, file: "craft_glass_pop_3.mp3",  gain: 0.68, pan: 0.00 },
+      ],
+    },
+    "text-as-mask-portal": {
+      summary: "巨型字形穿屏配声：电影大师史诗 Riser→重击穿屏 + 温暖 Sub-Drop 接管全屏",
+      cues: [
+        { at: 0.04, file: "fs-511867.mp3",           gain: 0.80, pan: 0.00 },
+        { at: 0.58, file: "craft_warm_subdrop.mp3",  gain: 0.72, pan: 0.00 },
+      ],
+    },
+    "multi-blade-shutter-wipe": {
+      summary: "5 叶片哑光光闸揭幕配声：立体声光闸波浪切开 + 双区信息轻弹",
+      cues: [
+        { at: 0.08, file: "craft_shutter_wave_lr.mp3", gain: 0.84, pan:  0.00, rate: 1.15 },
+        { at: 0.52, file: "craft_glass_pop_2.mp3",     gain: 0.64, pan: -0.30 },
+        { at: 0.62, file: "craft_glass_pop_3.mp3",     gain: 0.64, pan:  0.30 },
+      ],
+    },
+    "z-axis-metal-deck": {
+      summary: "3D 纵深叠片抽换终镜配声：三次卡牌抽换 + 旗舰 Cmaj9 终镜和弦收束",
+      cues: [
+        { at: 0.14, file: "fs-615337.mp3",              gain: 0.72, pan: -0.25 },
+        { at: 0.36, file: "craft_whoosh_velvet_lr.mp3", gain: 0.68, pan:  0.00 },
+        { at: 0.60, file: "craft_finale_chord.mp3",     gain: 0.76, pan:  0.00 },
+      ],
+    },
+    "orbital-telemetry-rail": {
+      summary: "3D 弧形光轨纵列节点配声：光轨滑线 + 三阶雷达节点依次点亮",
+      cues: [
+        { at: 0.08, file: "craft_line_glide.mp3",   gain: 0.62, pan: -0.25 },
+        { at: 0.28, file: "craft_orbital_ping.mp3", gain: 0.68, pan:  0.00, rate: 0.94 },
+        { at: 0.52, file: "craft_orbital_ping.mp3", gain: 0.72, pan:  0.20, rate: 1.06 },
+        { at: 0.74, file: "craft_orbital_ping.mp3", gain: 0.74, pan:  0.35, rate: 1.16 },
+      ],
+    },
+    "popout-letterbox-crush": {
+      summary: "破框黑场挤压高潮配声：反放钹蓄势 → 挤压瞬间电影重音 Sub-Drop 破框",
+      cues: [
+        { at: 0.06, file: "craft_riser_reverse_cymbal.mp3", gain: 0.76, pan: 0.00 },
+        { at: 0.40, file: "craft_warm_subdrop.mp3",         gain: 0.88, pan: 0.00 },
+        { at: 0.44, file: "craft_cinema_hit_tight.mp3",     gain: 0.74, pan: 0.00 },
+      ],
+    },
+    "beat-burst-counter": {
+      summary: "持续累格发牌计时阵配声：多拍上行玻璃马林巴发牌 + 终值落定",
+      cues: [
+        { at: 0.10, file: "craft_glass_pop_1.mp3",      gain: 0.64, pan: -0.35 },
+        { at: 0.28, file: "craft_glass_pop_2.mp3",      gain: 0.64, pan: -0.10 },
+        { at: 0.46, file: "craft_glass_pop_3.mp3",      gain: 0.64, pan:  0.20 },
+        { at: 0.68, file: "craft_cinema_hit_tight.mp3", gain: 0.76, pan:  0.00 },
+      ],
+    },
+    "rack-focus-sector-fan": {
+      summary: "柔焦底景四卡放大让位配声：柔风展开四卡 + 依次上行轻弹聚焦",
+      cues: [
+        { at: 0.06, file: "craft_whoosh_velvet_lr.mp3", gain: 0.64, pan:  0.00 },
+        { at: 0.28, file: "craft_glass_pop_1.mp3",      gain: 0.62, pan: -0.35 },
+        { at: 0.50, file: "craft_glass_pop_2.mp3",      gain: 0.64, pan:  0.05 },
+        { at: 0.72, file: "craft_glass_pop_3.mp3",      gain: 0.66, pan:  0.35 },
+      ],
+    },
+    "tier-scan-winner": {
+      summary: "三档扫描择优领跑卡配声：两拍精密刻度扫描 + 领跑胜出清脆和声确认",
+      cues: [
+        { at: 0.14, file: "craft_precision_tick.mp3",   gain: 0.68, pan: -0.35, rate: 0.96 },
+        { at: 0.34, file: "craft_precision_tick.mp3",   gain: 0.70, pan:  0.00, rate: 1.06 },
+        { at: 0.56, file: "craft_liquid_glass_tap.mp3", gain: 0.78, pan:  0.35 },
+        { at: 0.64, file: "craft_satin_glint.mp3",      gain: 0.58, pan:  0.35 },
+      ],
+    },
+    "ar-spec-hud": {
+      summary: "实景微倾空间规格铭牌配声：标尺走线滑入 + 液态玻璃铭牌定帧",
+      cues: [
+        { at: 0.08, file: "craft_line_glide.mp3",       gain: 0.64, pan: -0.25 },
+        { at: 0.36, file: "craft_liquid_glass_tap.mp3", gain: 0.72, pan:  0.15 },
+      ],
+    },
+    "laser-slash-headline": {
+      summary: "破晓光刃金句冲击配声：极速甩镜光刃 + 紧致低频定音冲击",
+      cues: [
+        { at: 0.12, file: "craft_whoosh_whip_fast.mp3", gain: 0.84, pan: 0.00 },
+        { at: 0.28, file: "craft_cinema_hit_tight.mp3", gain: 0.86, pan: 0.00 },
+        { at: 0.44, file: "craft_satin_glint.mp3",      gain: 0.60, pan: 0.00 },
+      ],
+    },
+    "laser-wipe-reveal": {
+      summary: "光刃竖向扫屏转场配声：高速立体声扫屏气刃 + 丝绸光边余韵",
+      cues: [
+        { at: 0.14, file: "craft_whoosh_whip_fast.mp3", gain: 0.86, pan: 0.00 },
+        { at: 0.32, file: "craft_satin_glint.mp3",      gain: 0.66, pan: 0.20 },
+      ],
+    },
+    "split-speed-surge": {
+      summary: "40/60 满高分屏同步量比配声：分屏展开柔风 + 双轨攀升雷达清音 + 终值定音",
+      cues: [
+        { at: 0.06, file: "craft_whoosh_velvet_lr.mp3", gain: 0.66, pan:  0.00 },
+        { at: 0.36, file: "craft_orbital_ping.mp3",     gain: 0.68, pan:  0.25 },
+        { at: 0.66, file: "craft_cinema_hit_tight.mp3", gain: 0.74, pan:  0.20 },
+      ],
+    },
+  };
+
+  global.MOTION_SFX_CATALOG = CATALOG;
+  global.MOTION_SFX_RECIPES = RECIPES;
+})(window);

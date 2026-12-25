@@ -9,6 +9,10 @@
   if (isMini) document.body.classList.add("embed-mini");
   if (isEmbed || hideControls) document.body.classList.add("embed-hide-controls");
 
+  // Detect current card slug from path: .../demos/<slug>/index.html
+  const pathMatch = window.location.pathname.match(/\/demos\/([^/]+)\//);
+  const currentSlug = pathMatch ? pathMatch[1] : "";
+
   let currentSkin = window.applyMotionSkin(initialSkin);
   let speed = Number(params.get("speed") || 1);
   let paused = false;
@@ -16,6 +20,115 @@
   let elapsed = 0;
   let lastTs = null;
   let renderFn = null;
+
+  // === Universal Cinema SFX Cue Scheduler (Zero-latency Web Audio) ===
+  // Mini grid thumbnails NEVER emit audio.
+  // Embedded master stage forwards cue events to the parent gallery's unlocked AudioContext.
+  // Standalone demos load sound-recipes.js on demand and play via local AudioContext.
+  let sfxEnabled = false;
+  let recipesLoaded = false;
+  let audioCtx = null;
+  const sfxBuffers = new Map();
+  let firedCueIndices = new Set();
+  let lastProgress = -1;
+
+  function loadRecipesScript(cb) {
+    if (window.MOTION_SFX_RECIPES) {
+      recipesLoaded = true;
+      if (cb) cb();
+      return;
+    }
+    if (recipesLoaded) return;
+    recipesLoaded = true;
+    const s = document.createElement("script");
+    s.src = "../_lib/sound-recipes.js";
+    s.onload = () => { if (cb) cb(); };
+    document.head.appendChild(s);
+  }
+
+  function ensureLocalAudio() {
+    if (!audioCtx) {
+      const Ctx = window.AudioContext || window.webkitAudioContext;
+      if (Ctx) audioCtx = new Ctx();
+    }
+    if (audioCtx && audioCtx.state === "suspended") {
+      audioCtx.resume().catch(() => {});
+    }
+  }
+
+  async function playLocalCue(cue) {
+    if (!sfxEnabled || !audioCtx || isMini) return;
+    const url = "../_lib/sfx/" + cue.file;
+    try {
+      let buf = sfxBuffers.get(url);
+      if (!buf) {
+        const res = await fetch(url);
+        if (!res.ok) return;
+        const ab = await res.arrayBuffer();
+        buf = await audioCtx.decodeAudioData(ab);
+        sfxBuffers.set(url, buf);
+      }
+      const src = audioCtx.createBufferSource();
+      src.buffer = buf;
+      src.playbackRate.value = (cue.rate || 1.0) * Math.max(0.75, Math.min(1.25, speed));
+
+      const gainNode = audioCtx.createGain();
+      gainNode.gain.value = (cue.gain != null ? cue.gain : 0.7) * 0.30;
+
+      if (typeof audioCtx.createStereoPanner === "function") {
+        const panner = audioCtx.createStereoPanner();
+        panner.pan.value = Math.max(-1, Math.min(1, cue.pan || 0));
+        src.connect(gainNode);
+        gainNode.connect(panner);
+        panner.connect(audioCtx.destination);
+      } else {
+        src.connect(gainNode);
+        gainNode.connect(audioCtx.destination);
+      }
+      src.start(0);
+    } catch {}
+  }
+
+  function dispatchAudioCues(progress) {
+    if (isMini || paused || !currentSlug) return;
+    // Detect loop wrap-around or replay reset
+    if (progress < lastProgress - 0.15) {
+      firedCueIndices.clear();
+    }
+    lastProgress = progress;
+
+    // Master stage inside Gallery: notify parent with progress/cues (parent owns unlocked AudioContext)
+    if (isEmbed) {
+      const recipes = window.MOTION_SFX_RECIPES;
+      if (!recipes || !recipes[currentSlug]) return;
+      const cues = recipes[currentSlug].cues || [];
+      cues.forEach((cue, idx) => {
+        if (!firedCueIndices.has(idx) && progress >= cue.at && progress <= cue.at + 0.08) {
+          firedCueIndices.add(idx);
+          try {
+            window.parent.postMessage({ type: "motion-sfx-cue", slug: currentSlug, cue, speed }, "*");
+          } catch {}
+        }
+      });
+      return;
+    }
+
+    // Standalone window mode
+    if (!sfxEnabled || !window.MOTION_SFX_RECIPES) return;
+    const rec = window.MOTION_SFX_RECIPES[currentSlug];
+    if (!rec || !rec.cues) return;
+    rec.cues.forEach((cue, idx) => {
+      if (!firedCueIndices.has(idx) && progress >= cue.at && progress <= cue.at + 0.08) {
+        firedCueIndices.add(idx);
+        playLocalCue(cue);
+      }
+    });
+  }
+
+  // Eagerly load sound recipes only for active master stage (skip for 51 mini thumbnails)
+  if (!isMini) {
+    loadRecipesScript();
+  }
 
   function resizeStage() {
     const stage = document.getElementById("stage");
@@ -34,6 +147,7 @@
       <button class="ctrl-btn" id="dc-play">暂停</button>
       <button class="ctrl-btn" id="dc-replay">重播</button>
       <button class="ctrl-btn" id="dc-speed">${speed}×</button>
+      <button class="ctrl-btn" id="dc-sfx" title="开启或关闭电影级配套音效试听">🔇 音效</button>
       <span style="width:1px;height:14px;background:rgba(255,255,255,0.16);margin:0 2px;"></span>
       <button class="skin-dot" data-skin="deep-orange" title="深橙" style="background:#F59E0B"></button>
       <button class="skin-dot" data-skin="neon" title="霓虹" style="background:#22D3EE"></button>
@@ -48,12 +162,29 @@
     };
     bar.querySelector("#dc-replay").onclick = () => {
       elapsed = 0;
+      firedCueIndices.clear();
+      lastProgress = -1;
       paused = false;
       bar.querySelector("#dc-play").textContent = "暂停";
     };
     bar.querySelector("#dc-speed").onclick = () => {
       speed = speed === 1 ? 0.5 : speed === 0.5 ? 1.5 : 1;
       bar.querySelector("#dc-speed").textContent = `${speed}×`;
+    };
+    bar.querySelector("#dc-sfx").onclick = () => {
+      sfxEnabled = !sfxEnabled;
+      const btn = bar.querySelector("#dc-sfx");
+      btn.textContent = sfxEnabled ? "🔊 音效" : "🔇 音效";
+      btn.style.borderColor = sfxEnabled ? "var(--accent)" : "";
+      btn.style.color = sfxEnabled ? "var(--accent-bright)" : "";
+      if (sfxEnabled) {
+        ensureLocalAudio();
+        loadRecipesScript(() => {
+          elapsed = 0;
+          firedCueIndices.clear();
+          lastProgress = -1;
+        });
+      }
     };
     bar.querySelectorAll(".skin-dot").forEach((dot) => {
       if (dot.dataset.skin === currentSkin.id) dot.classList.add("active");
@@ -73,6 +204,8 @@
       if (renderFn) renderFn(Math.min(elapsed, durationSec), Math.min(1, elapsed / durationSec), currentSkin);
     } else if (data.type === "replay") {
       elapsed = 0;
+      firedCueIndices.clear();
+      lastProgress = -1;
       paused = false;
     } else if (data.type === "set-speed" && typeof data.speed === "number") {
       speed = data.speed;
@@ -89,12 +222,17 @@
     if (!paused) {
       elapsed += dt * speed;
       const cycle = durationSec + 0.65; // 末帧保留 0.65s 停顿后再循环
-      if (elapsed > cycle) elapsed = 0;
+      if (elapsed > cycle) {
+        elapsed = 0;
+        firedCueIndices.clear();
+        lastProgress = -1;
+      }
     }
 
     const clampedT = Math.min(elapsed, durationSec);
     const progress = durationSec > 0 ? clampedT / durationSec : 1;
     if (renderFn) renderFn(clampedT, progress, currentSkin);
+    dispatchAudioCues(progress);
 
     requestAnimationFrame(tick);
   }
