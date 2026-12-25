@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <title>3D 引力星尘聚变与数字奇点雕塑 · gravity-vortex-particle-morph</title>
+  <link rel="stylesheet" href="../_lib/demo-shell.css" />
+  <style>
+    .hud {
+      position: absolute; top: 18px; left: 28px; z-index: 30;
+      display: flex; align-items: center; gap: 7px; padding: 5px 12px; border-radius: 999px;
+      background: var(--surface-glass); border: 1px solid var(--border-strong);
+      font-size: 9.5px; font-weight: 900; color: var(--accent-bright);
+    }
+    .dot { width: 6px; height: 6px; border-radius: 999px; background: var(--accent-bright); box-shadow: 0 0 10px var(--accent-glow); }
+    #cvs { position: absolute; inset: 0; width: 960px; height: 540px; display: block; }
+
+    .hero {
+      position: absolute; inset: 0; z-index: 20;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
+      pointer-events: none; will-change: transform, opacity;
+    }
+    .kicker { font-size: 11px; font-weight: 900; letter-spacing: .28em; color: var(--accent-bright); }
+    .num { font-size: 102px; font-weight: 900; line-height: .96; color: var(--text); margin-top: 4px; }
+    .hd { font-size: 32px; font-weight: 900; color: var(--text); margin-top: 6px; }
+    .sub { font-size: 13px; font-weight: 600; color: var(--text-2); margin-top: 7px; }
+    .badges { display: flex; gap: 9px; margin-top: 17px; }
+    .bd {
+      padding: 4px 12px; border-radius: 999px; background: var(--surface-glass); border: 1px solid var(--border-strong);
+      font-size: 9px; font-weight: 900; color: var(--accent-bright); will-change: transform, opacity;
+    }
+  </style>
+</head>
+<body>
+  <div id="viewport">
+    <div id="stage">
+      <div class="hud mono" id="hud"><span class="dot"></span>GRAVITY SINGULARITY · 3D PARTICLE MORPH</div>
+      <canvas id="cvs" width="1920" height="1080"></canvas>
+      <div class="hero" id="hero">
+        <div class="kicker mono">COMPUTE BREAKTHROUGH</div>
+        <div class="num mono" id="num">100×</div>
+        <div class="hd">重塑算力奇点</div>
+        <div class="sub">520 节点并行协同 · 毫秒级实时聚变渲染</div>
+        <div class="badges mono">
+          <span class="bd" id="b0">ZERO BOTTLENECK</span>
+          <span class="bd" id="b1">REAL-TIME 3D</span>
+          <span class="bd" id="b2">NEXT-GEN CORE</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="../_lib/skins.js"></script>
+  <script src="../_lib/demo-shell.js"></script>
+  <script>
+    const cvs = document.getElementById("cvs"), ctx = cvs.getContext("2d");
+    const hud = document.getElementById("hud"), hero = document.getElementById("hero"), num = document.getElementById("num");
+    const bds = [0,1,2].map(i => document.getElementById("b"+i));
+
+    const COUNT = 520;
+    const SEEDS = [];
+    for (let i = 0; i < COUNT; i++) {
+      const f = i / COUNT;
+      const arm = (i % 3) * ((Math.PI * 2) / 3);
+      const gR = 140 + Math.pow(f, 0.72) * 760;
+      const gAng = arm + f * Math.PI * 7.5;
+      const gY = Math.sin(i * 1.9) * (95 + f * 150);
+
+      const uAng = f * Math.PI * 2 * 13, vAng = f * Math.PI * 2;
+      const R = 245, r = 92;
+      const tX = (R + r * Math.cos(uAng)) * Math.cos(vAng);
+      const tY = r * Math.sin(uAng);
+      const tZ = (R + r * Math.cos(uAng)) * Math.sin(vAng);
+
+      const hAng = f * Math.PI * 2 + Math.sin(i * 0.7) * 0.12;
+      const hRad = 540 + (i % 7) * 32;
+      SEEDS.push({
+        nX: Math.cos(gAng)*gR, nY: gY, nZ: Math.sin(gAng)*gR,
+        tX, tY, tZ,
+        hX: Math.cos(hAng)*hRad, hY: Math.sin(hAng)*hRad*0.62, hZ: Math.cos(i*1.3)*160,
+        size: 2.0 + (i % 5) * 0.85,
+        isSec: i % 4 === 0,
+        phase: i * 0.37,
+      });
+    }
+
+    const smoothstep = (x) => { const u = DemoShell.clamp(x, 0, 1); return u*u*(3-2*u); };
+    const easeOutCubic = (x) => 1 - Math.pow(1 - DemoShell.clamp(x, 0, 1), 3);
+    const easeInOutCubic = (x) => { const u = DemoShell.clamp(x, 0, 1); return u < 0.5 ? 4*u*u*u : 1 - Math.pow(-2*u+2, 3)/2; };
+
+    DemoShell.register({
+      durationSec: 8.2,
+      render(t, _p, skin) {
+        const u = DemoShell.clamp(t / 8.2, 0, 1);
+        const intro = easeOutCubic(DemoShell.clamp(u / 0.10, 0, 1));
+        const toTorus = easeInOutCubic(DemoShell.clamp((u - 0.16) / 0.24, 0, 1));
+        const toHalo = easeInOutCubic(DemoShell.clamp((u - 0.50) / 0.24, 0, 1));
+        const shock = DemoShell.clamp((u - 0.38) / 0.24, 0, 1);
+        const heroIn = smoothstep((u - 0.54) / 0.18);
+
+        hud.style.opacity = intro.toFixed(2);
+        hero.style.opacity = heroIn.toFixed(3);
+        hero.style.transform = `scale(${(0.84 + 0.16 * heroIn + u * 0.03).toFixed(4)})`;
+        num.style.textShadow = skin.isLight ? "0 10px 26px rgba(37,99,235,0.20)" : `0 10px 36px ${skin.accentGlow}`;
+
+        bds.forEach((b, i) => {
+          const bi = smoothstep((u - (0.66 + i * 0.06)) / 0.10);
+          b.style.opacity = bi.toFixed(3);
+          b.style.transform = `translate3d(0, ${((1 - bi) * 8).toFixed(1)}px, 0)`;
+        });
+
+        ctx.clearRect(0, 0, 1920, 1080);
+        ctx.save();
+        ctx.globalAlpha = 0.25 + 0.75 * intro;
+
+        // Core pulse gradient
+        const coreR = 220 + toTorus * 170 + toHalo * 120;
+        const cg = ctx.createRadialGradient(960, 540, 10, 960, 540, coreR);
+        cg.addColorStop(0, skin.accentGlow);
+        cg.addColorStop(0.55, skin.accentSoft);
+        cg.addColorStop(1, "transparent");
+        ctx.fillStyle = cg;
+        ctx.globalAlpha = (skin.isLight ? 0.45 : 0.88) * (0.25 + 0.75 * intro);
+        ctx.beginPath(); ctx.arc(960, 540, coreR, 0, Math.PI * 2); ctx.fill();
+
+        // Gravitational shockwaves
+        if (shock > 0 && shock < 1) {
+          ctx.save();
+          ctx.strokeStyle = skin.accentBright; ctx.lineWidth = 4; ctx.globalAlpha = (1 - shock) * 0.85;
+          ctx.beginPath(); ctx.arc(960, 540, 120 + easeOutCubic(shock) * 620, 0, Math.PI * 2); ctx.stroke();
+          ctx.strokeStyle = skin.secondary; ctx.lineWidth = 2.5; ctx.setLineDash([10, 12]); ctx.globalAlpha = (1 - shock) * 0.7;
+          ctx.beginPath(); ctx.arc(960, 540, 80 + easeOutCubic(DemoShell.clamp((shock - 0.12) / 0.88, 0, 1)) * 540, 0, Math.PI * 2); ctx.stroke();
+          ctx.restore();
+        }
+
+        // Framing orbital ellipse behind revealed number
+        if (heroIn > 0.01) {
+          ctx.save();
+          ctx.translate(960, 540); ctx.rotate(t * 0.07);
+          ctx.strokeStyle = skin.borderStrong; ctx.lineWidth = 2; ctx.setLineDash([8, 12]); ctx.globalAlpha = heroIn * 0.55;
+          ctx.beginPath(); ctx.ellipse(0, 0, 560 + u * 28, 330 + u * 16, 0, 0, Math.PI * 2); ctx.stroke();
+          ctx.restore();
+        }
+
+        // 520 3D Particles
+        const yaw = t * 0.42 + toTorus * 1.2 + toHalo * 0.6;
+        const pitch = 0.48 * (1 - toHalo * 0.78) + Math.sin(t * 0.55) * 0.08;
+        const cy = Math.cos(yaw), sy = Math.sin(yaw), cp = Math.cos(pitch), sp = Math.sin(pitch);
+        const swirl = Math.sin(toTorus * Math.PI) * 0.75 + Math.sin(toHalo * Math.PI) * 0.55;
+        const cs = Math.cos(swirl), ss = Math.sin(swirl);
+
+        for (let i = 0; i < COUNT; i++) {
+          const p = SEEDS[i];
+          const x1 = p.nX + (p.tX - p.nX) * toTorus;
+          const y1 = p.nY + (p.tY - p.nY) * toTorus;
+          const z1 = p.nZ + (p.tZ - p.nZ) * toTorus;
+
+          let x = x1 + (p.hX - x1) * toHalo;
+          let y = y1 + (p.hY - y1) * toHalo + Math.sin(t * 1.5 + p.phase) * 10;
+          let z = z1 + (p.hZ - z1) * toHalo;
+
+          const sx0 = x * cs - z * ss, sz0 = x * ss + z * cs;
+          x = sx0; z = sz0;
+
+          const rx = x * cy + z * sy, rz = -x * sy + z * cy;
+          const ry = y * cp - rz * sp, pz = y * sp + rz * cp;
+          const ps = 1280 / (1280 - pz * 0.65);
+          const sx = 960 + rx * ps, sy2 = 540 + ry * ps;
+          const rad = p.size * ps;
+          const dep = DemoShell.clamp((pz + 650) / 1300, 0.16, 1);
+
+          ctx.fillStyle = p.isSec ? skin.secondary : dep > 0.74 ? (skin.isLight ? skin.accent : "#FFFFFF") : skin.accentBright;
+          ctx.globalAlpha = dep * (skin.isLight ? 0.85 : 0.94) * (0.25 + 0.75 * intro);
+          ctx.beginPath(); ctx.arc(sx, sy2, rad, 0, Math.PI * 2); ctx.fill();
+        }
+        ctx.restore();
+      },
+    });
+  </script>
+</body>
+</html>

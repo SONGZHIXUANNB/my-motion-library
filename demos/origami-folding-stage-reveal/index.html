@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <title>3D 建筑折纸九宫展开与屏风剧场 · origami-folding-stage-reveal</title>
+  <link rel="stylesheet" href="../_lib/demo-shell.css" />
+  <style>
+    .hud {
+      position: absolute; top: 18px; left: 28px; right: 28px; z-index: 40;
+      display: flex; justify-content: space-between; align-items: center; pointer-events: none;
+    }
+    .pill {
+      display: flex; align-items: center; gap: 7px; padding: 5px 12px; border-radius: 999px;
+      background: var(--surface-glass); border: 1px solid var(--border-strong);
+      font-size: 9.5px; font-weight: 900; color: var(--accent-bright);
+    }
+    .dot { width: 6px; height: 6px; border-radius: 999px; background: var(--accent-bright); box-shadow: 0 0 10px var(--accent-glow); }
+    .badge {
+      padding: 4px 11px; border-radius: 999px; background: var(--surface-glass); border: 1px solid var(--border);
+      font-size: 9px; font-weight: 900; color: var(--text-2);
+    }
+
+    .vp { position: absolute; inset: 0; perspective: 1120px; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+    /* 3x3 Origami: full 768x414 -> cell 256x138 */
+    .root { position: relative; width: 256px; height: 138px; transform-style: preserve-3d; will-change: transform, opacity; }
+    .wing { position: absolute; width: 256px; height: 138px; transform-style: preserve-3d; will-change: transform; }
+    .w-top { left: 0; bottom: 100%; transform-origin: center bottom; }
+    .w-bot { left: 0; top: 100%; transform-origin: center top; }
+    .w-left { right: 100%; top: 0; transform-origin: right center; }
+    .w-right { left: 100%; top: 0; transform-origin: left center; }
+
+    .front {
+      position: absolute; inset: 0; overflow: hidden; backface-visibility: hidden;
+      background-image: url('./assets/01_arch.jpg'); background-size: 768px 414px; background-repeat: no-repeat;
+    }
+    .seam { position: absolute; inset: 0; border: 1px solid rgba(255,255,255,0.28); pointer-events: none; will-change: opacity; }
+    .shade { position: absolute; inset: 0; background: #04060A; pointer-events: none; will-change: opacity; }
+    .back {
+      position: absolute; inset: 0; backface-visibility: hidden; transform: rotateY(180deg);
+      background: linear-gradient(135deg, var(--surface-2), var(--surface));
+      border: 1.5px solid var(--border-strong);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 12px; font-weight: 900; color: var(--border-strong);
+    }
+
+    .cap {
+      position: absolute; left: 56px; bottom: 42px; z-index: 45;
+      padding: 11px 18px; border-radius: 14px;
+      background: rgba(9, 12, 18, 0.84); border: 1px solid var(--border-strong);
+      pointer-events: none; opacity: 0; will-change: transform, opacity;
+    }
+    .ct { font-size: 21px; font-weight: 900; color: #F8FAFC; }
+    .cs { font-size: 9.5px; font-weight: 800; color: var(--accent-bright); margin-top: 3px; }
+  </style>
+</head>
+<body>
+  <div id="viewport">
+    <div id="stage">
+      <div class="hud" id="hud">
+        <div class="pill mono"><span class="dot"></span>ARCHITECTURAL ORIGAMI · 3D HINGE UNFOLD</div>
+        <div class="badge mono">UNFOLD · 09 PANELS</div>
+      </div>
+
+      <div class="vp">
+        <div class="root" id="root">
+          <!-- Center (1,1) -->
+          <div class="front" style="background-position:-256px -138px;"><div class="seam"></div></div>
+          <div class="back mono">P5</div>
+
+          <!-- Top (1,0) -->
+          <div class="wing w-top" id="wTop">
+            <div class="front" style="background-position:-256px 0px;"><div class="seam"></div><div class="shade" id="shTop"></div></div>
+            <div class="back mono">P2</div>
+          </div>
+
+          <!-- Bottom (1,2) -->
+          <div class="wing w-bot" id="wBot">
+            <div class="front" style="background-position:-256px -276px;"><div class="seam"></div><div class="shade" id="shBot"></div></div>
+            <div class="back mono">P8</div>
+          </div>
+
+          <!-- Left (0,1) + Corners (0,0) & (0,2) -->
+          <div class="wing w-left" id="wLeft">
+            <div class="front" style="background-position:0px -138px;"><div class="seam"></div><div class="shade" id="shLeft"></div></div>
+            <div class="back mono">P4</div>
+
+            <div class="wing w-top" id="wTL">
+              <div class="front" style="background-position:0px 0px;"><div class="seam"></div><div class="shade" id="shTL"></div></div>
+              <div class="back mono">P1</div>
+            </div>
+            <div class="wing w-bot" id="wBL">
+              <div class="front" style="background-position:0px -276px;"><div class="seam"></div><div class="shade" id="shBL"></div></div>
+              <div class="back mono">P7</div>
+            </div>
+          </div>
+
+          <!-- Right (2,1) + Corners (2,0) & (2,2) -->
+          <div class="wing w-right" id="wRight">
+            <div class="front" style="background-position:-512px -138px;"><div class="seam"></div><div class="shade" id="shRight"></div></div>
+            <div class="back mono">P6</div>
+
+            <div class="wing w-top" id="wTR">
+              <div class="front" style="background-position:-512px 0px;"><div class="seam"></div><div class="shade" id="shTR"></div></div>
+              <div class="back mono">P3</div>
+            </div>
+            <div class="wing w-bot" id="wBR">
+              <div class="front" style="background-position:-512px -276px;"><div class="seam"></div><div class="shade" id="shBR"></div></div>
+              <div class="back mono">P9</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="cap" id="cap">
+        <div class="ct">建筑级立体折艺展幕</div>
+        <div class="cs mono">BAUHAUS GEOMETRY · SEAMLESS 3D UNFOLD</div>
+      </div>
+    </div>
+  </div>
+  <script src="../_lib/skins.js"></script>
+  <script src="../_lib/demo-shell.js"></script>
+  <script>
+    const hud = document.getElementById("hud"), root = document.getElementById("root"), cap = document.getElementById("cap");
+    const wTop = document.getElementById("wTop"), wBot = document.getElementById("wBot");
+    const wLeft = document.getElementById("wLeft"), wRight = document.getElementById("wRight");
+    const wTL = document.getElementById("wTL"), wBL = document.getElementById("wBL"), wTR = document.getElementById("wTR"), wBR = document.getElementById("wBR");
+    const shTop = document.getElementById("shTop"), shBot = document.getElementById("shBot"), shLeft = document.getElementById("shLeft"), shRight = document.getElementById("shRight");
+    const shC = [document.getElementById("shTL"), document.getElementById("shBL"), document.getElementById("shTR"), document.getElementById("shBR")];
+    const seams = Array.from(document.querySelectorAll(".seam"));
+
+    const smoothstep = (x) => { const u = DemoShell.clamp(x, 0, 1); return u*u*(3-2*u); };
+    const easeOutCubic = (x) => 1 - Math.pow(1 - DemoShell.clamp(x, 0, 1), 3);
+    const easeInOutCubic = (x) => { const u = DemoShell.clamp(x, 0, 1); return u < 0.5 ? 4*u*u*u : 1 - Math.pow(-2*u+2, 3)/2; };
+
+    DemoShell.register({
+      durationSec: 8.4,
+      render(t) {
+        const u = DemoShell.clamp(t / 8.4, 0, 1);
+        const intro = easeOutCubic(DemoShell.clamp(u / 0.10, 0, 1));
+        const wingLR = easeInOutCubic(DemoShell.clamp((u - 0.14) / 0.24, 0, 1));
+        const wingTB = easeInOutCubic(DemoShell.clamp((u - 0.24) / 0.24, 0, 1));
+        const corners = easeInOutCubic(DemoShell.clamp((u - 0.42) / 0.24, 0, 1));
+        const trip = easeInOutCubic(DemoShell.clamp((u - 0.68) / 0.18, 0, 1));
+
+        hud.style.opacity = intro.toFixed(2);
+        root.style.opacity = (0.72 + 0.28 * intro).toFixed(3);
+
+        // Start close on the folded jewel box, smoothly dolly out as 9 panels bloom into full 16:9 cinema
+        const unfoldBloom = wingLR * 0.55 + corners * 0.45;
+        const camZ = 210 * (1 - unfoldBloom) + u * 36 + Math.sin(t * 1.0) * 7;
+        const camRY = (16 * (1 - wingLR) - 8 * (1 - corners)) + Math.sin(t * 0.68) * 3.0;
+        const camRX = (12 * (1 - wingTB) + 4) + Math.cos(t * 0.6) * 1.8;
+        root.style.transform = `translate3d(0, 6px, ${camZ.toFixed(1)}px) rotateY(${camRY.toFixed(2)}deg) rotateX(${camRX.toFixed(2)}deg)`;
+
+        const angLeft = -132 * (1 - wingLR) + trip * 10;
+        const angRight = 132 * (1 - wingLR) - trip * 10;
+        const angTop = 132 * (1 - wingTB);
+        const angBot = -132 * (1 - wingTB);
+        const angCT = 136 * (1 - corners);
+        const angCB = -136 * (1 - corners);
+
+        wLeft.style.transform = `rotateY(${angLeft.toFixed(2)}deg)`;
+        wRight.style.transform = `rotateY(${angRight.toFixed(2)}deg)`;
+        wTop.style.transform = `rotateX(${angTop.toFixed(2)}deg)`;
+        wBot.style.transform = `rotateX(${angBot.toFixed(2)}deg)`;
+        wTL.style.transform = `rotateX(${angCT.toFixed(2)}deg)`;
+        wTR.style.transform = `rotateX(${angCT.toFixed(2)}deg)`;
+        wBL.style.transform = `rotateX(${angCB.toFixed(2)}deg)`;
+        wBR.style.transform = `rotateX(${angCB.toFixed(2)}deg)`;
+
+        const lrSh = ((1 - wingLR) * 0.54).toFixed(3);
+        const tbSh = ((1 - wingTB) * 0.54).toFixed(3);
+        const cSh = ((1 - corners) * 0.56).toFixed(3);
+        shLeft.style.opacity = lrSh; shRight.style.opacity = lrSh;
+        shTop.style.opacity = tbSh; shBot.style.opacity = tbSh;
+        shC.forEach(s => { s.style.opacity = cSh; });
+
+        const seamOp = (1 - smoothstep((u - 0.62) / 0.14) * 0.82).toFixed(3);
+        seams.forEach(s => { s.style.opacity = seamOp; });
+
+        const capIn = smoothstep((u - 0.66) / 0.14);
+        cap.style.opacity = capIn.toFixed(3);
+        cap.style.transform = `translate3d(0, ${((1 - capIn) * 11).toFixed(1)}px, 0)`;
+      },
+    });
+  </script>
+</body>
+</html>

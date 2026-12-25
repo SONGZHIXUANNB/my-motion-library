@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <title>VisionOS 流体玻璃折射悬浮卡阵 · liquid-glass-refraction-cards</title>
+  <link rel="stylesheet" href="../_lib/demo-shell.css" />
+  <style>
+    .orb { position: absolute; border-radius: 50%; pointer-events: none; will-change: transform; }
+    .hud {
+      position: absolute; top: 18px; left: 28px; z-index: 30;
+      display: flex; align-items: center; gap: 7px; padding: 5px 12px; border-radius: 999px;
+      background: var(--surface-glass); border: 1px solid var(--border-strong);
+      font-size: 9.5px; font-weight: 900; color: var(--accent-bright);
+    }
+    .dot { width: 6px; height: 6px; border-radius: 999px; background: var(--accent-bright); box-shadow: 0 0 10px var(--accent-glow); }
+
+    .vp { position: absolute; inset: 0; perspective: 1080px; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+    .triad { display: flex; align-items: center; justify-content: center; gap: 22px; transform-style: preserve-3d; will-change: transform, opacity; }
+
+    .glass {
+      position: relative; border-radius: 18px; overflow: hidden;
+      border: 1.5px solid var(--border);
+      box-shadow: 0 18px 46px rgba(0,0,0,.38), inset 0 1px 0 rgba(255,255,255,.26);
+      will-change: transform;
+    }
+    .gl-rim {
+      position: absolute; inset: 0; border-radius: 18px; pointer-events: none;
+      border: 1.8px solid var(--accent-bright); box-shadow: inset 0 0 22px var(--accent-soft);
+      will-change: opacity;
+    }
+    .gl-sheen {
+      position: absolute; top: -20%; bottom: -20%; left: -45%; width: 55%;
+      background: linear-gradient(108deg, transparent 0%, rgba(255,255,255,.26) 50%, transparent 100%);
+      pointer-events: none; will-change: transform, opacity;
+    }
+    .c-left { width: 206px; height: 298px; padding: 18px; display: flex; flex-direction: column; justify-content: space-between; align-items: center; text-align: center; }
+    .c-mid { width: 324px; height: 338px; padding: 13px; display: flex; flex-direction: column; gap: 11px; }
+    .c-right { width: 218px; height: 298px; padding: 18px; display: flex; flex-direction: column; justify-content: space-between; }
+
+    .tag { font-size: 8.5px; font-weight: 900; letter-spacing: .09em; color: var(--accent-bright); }
+    .photo-box { position: relative; flex: 1; border-radius: 12px; overflow: hidden; background: var(--surface); }
+    .photo-box img { width: 100%; height: 100%; object-fit: cover; display: block; will-change: transform; }
+    .p-chip {
+      position: absolute; top: 9px; left: 9px; padding: 3px 9px; border-radius: 999px;
+      background: rgba(9,12,18,.82); border: 1px solid var(--border-strong);
+      font-size: 8px; font-weight: 900; color: var(--accent-bright);
+    }
+    .m-title { font-size: 23px; font-weight: 900; color: var(--text); line-height: 1.12; }
+    .m-sub { font-size: 11px; font-weight: 600; color: var(--text-2); margin-top: 4px; }
+    .cap-l { font-size: 12px; font-weight: 800; color: var(--text-2); }
+
+    .m-list { display: flex; flex-direction: column; gap: 17px; }
+    .m-row { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 6px; }
+    .m-lbl { font-size: 11px; font-weight: 800; color: var(--text-2); }
+    .m-val { font-size: 15px; font-weight: 900; color: var(--text); }
+    .track { height: 6px; border-radius: 999px; background: var(--border); overflow: hidden; }
+    .fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--accent), var(--secondary)); }
+  </style>
+</head>
+<body>
+  <div id="viewport">
+    <div id="stage">
+      <div class="orb" id="orb1" style="width:430px;height:430px;top:40px;left:60px;"></div>
+      <div class="orb" id="orb2" style="width:390px;height:390px;top:120px;left:500px;"></div>
+      <div class="hud mono" id="hud"><span class="dot"></span>SPATIAL LIQUID GLASS · OPTICAL REFRACTION</div>
+
+      <div class="vp">
+        <div class="triad" id="triad">
+          <div class="glass c-left" id="c0">
+            <div class="tag mono">NEURAL ENGINE</div>
+            <svg viewBox="0 0 130 130" style="width:126px;height:126px;">
+              <circle cx="65" cy="65" r="52" fill="none" stroke="var(--border)" stroke-width="8"/>
+              <circle id="ring" cx="65" cy="65" r="52" fill="none" stroke="var(--accent-bright)" stroke-width="8" stroke-linecap="round" stroke-dasharray="326.7" transform="rotate(-90 65 65)"/>
+              <circle cx="65" cy="65" r="40" fill="none" stroke="var(--secondary)" stroke-width="1.6" stroke-dasharray="4 6" opacity="0.7"/>
+              <text x="65" y="72" text-anchor="middle" fill="var(--text)" class="mono" font-size="27" font-weight="900">96%</text>
+            </svg>
+            <div class="cap-l">空间感知算力利用率</div>
+            <div class="gl-sheen" id="sh0"></div><div class="gl-rim" id="rm0"></div>
+          </div>
+
+          <div class="glass c-mid" id="c1">
+            <div class="photo-box">
+              <img id="heroImg" src="./assets/06_hardware.jpg" decoding="async" />
+              <div class="p-chip mono">FLAGSHIP EDITION</div>
+            </div>
+            <div style="padding:2px 6px 4px;">
+              <div class="m-title">空间计算新纪元</div>
+              <div class="m-sub">航空钛金与蓝宝石一体成型</div>
+            </div>
+            <div class="gl-sheen" id="sh1"></div><div class="gl-rim" id="rm1"></div>
+          </div>
+
+          <div class="glass c-right" id="c2">
+            <div class="tag mono" style="color:var(--secondary);">CORE METRICS</div>
+            <div class="m-list">
+              <div><div class="m-row"><span class="m-lbl">光学透光率</span><span class="m-val mono">99.4%</span></div><div class="track"><div class="fill" id="b0"></div></div></div>
+              <div><div class="m-row"><span class="m-lbl">帧间低延迟</span><span class="m-val mono">11 ms</span></div><div class="track"><div class="fill" id="b1"></div></div></div>
+              <div><div class="m-row"><span class="m-lbl">色域覆盖率</span><span class="m-val mono">P3 100%</span></div><div class="track"><div class="fill" id="b2"></div></div></div>
+            </div>
+            <div class="mono" style="font-size:8px;font-weight:800;color:var(--muted);">OPTICAL CALIBRATION · VERIFIED</div>
+            <div class="gl-sheen" id="sh2"></div><div class="gl-rim" id="rm2"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="../_lib/skins.js"></script>
+  <script src="../_lib/demo-shell.js"></script>
+  <script>
+    const hud = document.getElementById("hud"), triad = document.getElementById("triad");
+    const orb1 = document.getElementById("orb1"), orb2 = document.getElementById("orb2");
+    const cards = [0,1,2].map(i => ({
+      el: document.getElementById("c"+i),
+      rm: document.getElementById("rm"+i),
+      sh: document.getElementById("sh"+i),
+    }));
+    const ring = document.getElementById("ring"), heroImg = document.getElementById("heroImg");
+    const bars = [0,1,2].map(i => document.getElementById("b"+i));
+    const barPcts = [95, 88, 100];
+
+    const smoothstep = (x) => { const u = DemoShell.clamp(x, 0, 1); return u*u*(3-2*u); };
+    const easeOutCubic = (x) => 1 - Math.pow(1 - DemoShell.clamp(x, 0, 1), 3);
+    const easeInOutCubic = (x) => { const u = DemoShell.clamp(x, 0, 1); return u < 0.5 ? 4*u*u*u : 1 - Math.pow(-2*u+2, 3)/2; };
+    const band = (u, s, p1, p2, e) => smoothstep((u-s)/(p1-s)) * (1 - smoothstep((u-p2)/(e-p2)));
+
+    DemoShell.register({
+      durationSec: 8.4,
+      render(t, _p, skin) {
+        const u = DemoShell.clamp(t / 8.4, 0, 1);
+        const intro = easeOutCubic(DemoShell.clamp(u / 0.10, 0, 1));
+        hud.style.opacity = intro.toFixed(2);
+        triad.style.opacity = (0.2 + 0.8 * intro).toFixed(3);
+
+        const wL = band(u, 0.08, 0.18, 0.30, 0.40);
+        const wC = band(u, 0.32, 0.42, 0.56, 0.66);
+        const wR = band(u, 0.58, 0.68, 0.78, 0.88);
+        const any = Math.max(wL, wC, wR);
+
+        const camX = wL * 120 - wR * 120;
+        const camZ = -56 * (1 - intro) + any * 46 + u * 24 + Math.sin(t * 1.05) * 7;
+        const camRY = (wL * 7 - wR * 7) + Math.sin(t * 0.7) * 2.2;
+        const camRX = 4 * (1 - intro) + Math.cos(t * 0.65) * 1.4;
+        triad.style.transform = `translate3d(${camX.toFixed(1)}px, 8px, ${camZ.toFixed(1)}px) rotateY(${camRY.toFixed(2)}deg) rotateX(${camRX.toFixed(2)}deg)`;
+
+        orb1.style.background = `radial-gradient(circle, ${skin.accentGlow} 0%, transparent 66%)`;
+        orb2.style.background = `radial-gradient(circle, ${skin.secondary}55 0%, transparent 66%)`;
+        orb1.style.opacity = skin.isLight ? "0.35" : "0.48";
+        orb2.style.opacity = skin.isLight ? "0.28" : "0.40";
+        orb1.style.transform = `translate3d(${(Math.sin(t*0.55)*110 - camX*0.35).toFixed(1)}px, ${(Math.cos(t*0.6)*40).toFixed(1)}px, 0)`;
+        orb2.style.transform = `translate3d(${(Math.cos(t*0.48)*110 - camX*0.35).toFixed(1)}px, ${(Math.sin(t*0.5)*45).toFixed(1)}px, 0)`;
+
+        const bg = skin.isLight
+          ? "linear-gradient(145deg, rgba(255,255,255,0.92), rgba(238,244,252,0.84))"
+          : "linear-gradient(145deg, rgba(26,33,48,0.88), rgba(14,19,29,0.78))";
+
+        const cfg = [
+          { w: wL, ry: 14, z: -20 },
+          { w: wC, ry: 0,  z: 10 },
+          { w: wR, ry: -14, z: -20 },
+        ];
+        cards.forEach((c, i) => {
+          const { w, ry, z } = cfg[i];
+          c.el.style.background = bg;
+          c.el.style.transform = `translateZ(${(z + w * 48).toFixed(1)}px) rotateY(${(ry * (1 - 0.65 * w)).toFixed(2)}deg) scale(${(0.95 + 0.08 * w).toFixed(4)})`;
+          c.rm.style.opacity = w.toFixed(3);
+          c.sh.style.transform = `translate3d(${(w * 280).toFixed(1)}px, 0, 0)`;
+          c.sh.style.opacity = (0.2 + 0.75 * w).toFixed(2);
+        });
+
+        const ringP = easeInOutCubic(DemoShell.clamp((u - 0.06) / 0.28, 0, 1)) * 0.96;
+        ring.style.strokeDashoffset = (326.7 * (1 - ringP)).toFixed(1);
+        heroImg.style.transform = `scale(${(1.03 + 0.05 * wC + u * 0.05).toFixed(4)})`;
+
+        bars.forEach((b, idx) => {
+          const bp = easeInOutCubic(DemoShell.clamp((u - (0.14 + idx * 0.08)) / 0.24, 0, 1));
+          b.style.width = (barPcts[idx] * (0.28 + 0.72 * bp)).toFixed(1) + "%";
+        });
+      },
+    });
+  </script>
+</body>
+</html>

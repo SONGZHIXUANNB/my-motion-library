@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <title>IMAX 3D 多轨流光画卷墙与 C 位抽帧聚光 · cinema-filmstrip-parallax-wall</title>
+  <link rel="stylesheet" href="../_lib/demo-shell.css" />
+  <style>
+    .hud {
+      position: absolute; top: 18px; left: 28px; z-index: 40;
+      display: flex; align-items: center; gap: 7px; padding: 5px 12px; border-radius: 999px;
+      background: var(--surface-glass); border: 1px solid var(--border-strong);
+      font-size: 9.5px; font-weight: 900; color: var(--accent-bright);
+    }
+    .dot { width: 6px; height: 6px; border-radius: 999px; background: var(--accent-bright); box-shadow: 0 0 10px var(--accent-glow); }
+
+    .vp { position: absolute; inset: 0; perspective: 940px; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+    .wall {
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px;
+      transform-style: preserve-3d; will-change: transform, opacity;
+    }
+    .strip { display: flex; gap: 18px; transform-style: preserve-3d; will-change: transform, opacity; }
+    .strip.mid { gap: 30px; }
+
+    .card {
+      position: relative; width: 350px; height: 180px; flex-shrink: 0; border-radius: 13px; overflow: hidden;
+      background: var(--surface-2); border: 1.5px solid var(--border);
+      box-shadow: 0 14px 36px rgba(0,0,0,.46);
+      will-change: transform;
+    }
+    .card img { width: 100%; height: 100%; object-fit: cover; display: block; will-change: transform; }
+    .dim { position: absolute; inset: 0; background: #05070C; pointer-events: none; will-change: opacity; }
+    .rim { position: absolute; inset: 0; border-radius: 13px; border: 2px solid var(--accent-bright); box-shadow: inset 0 0 18px var(--accent-soft); pointer-events: none; opacity: 0; will-change: opacity; }
+
+    .cap {
+      position: absolute; left: 50%; bottom: 38px; z-index: 45;
+      padding: 10px 18px; border-radius: 14px;
+      background: rgba(9, 12, 18, 0.86); border: 1px solid var(--border-strong);
+      display: flex; align-items: center; gap: 12px; pointer-events: none; opacity: 0;
+      will-change: transform, opacity;
+    }
+    .cb { padding: 3px 10px; border-radius: 999px; background: var(--accent); color: var(--accent-ink); font-size: 9.5px; font-weight: 900; }
+    .ct { font-size: 19px; font-weight: 900; color: #F8FAFC; white-space: nowrap; }
+    .cg { font-size: 10px; font-weight: 800; color: #CBD5E1; white-space: nowrap; }
+  </style>
+</head>
+<body>
+  <div id="viewport">
+    <div id="stage">
+      <div class="hud mono" id="hud"><span class="dot"></span>IMAX FILMSTRIP WALL · PARALLAX SPOTLIGHT</div>
+      <div class="vp">
+        <div class="wall" id="wall">
+          <div class="strip" id="topStrip"></div>
+          <div class="strip mid" id="midStrip"></div>
+          <div class="strip" id="botStrip"></div>
+        </div>
+      </div>
+
+      <div class="cap" id="cap0"><span class="cb mono">FRAME 01</span><span class="ct">极速流光超跑</span><span class="cg mono">CONCEPT GT · FILM</span></div>
+      <div class="cap" id="cap1"><span class="cb mono">FRAME 02</span><span class="ct">航空钛金雕塑</span><span class="cg mono">TITANIUM · MACRO</span></div>
+    </div>
+  </div>
+  <script src="../_lib/skins.js"></script>
+  <script src="../_lib/demo-shell.js"></script>
+  <script>
+    const IMGS = [
+      "./assets/01_arch.jpg", "./assets/02_optics.jpg", "./assets/03_studio.jpg",
+      "./assets/04_prism.jpg", "./assets/05_supercar.jpg", "./assets/06_hardware.jpg"
+    ];
+    const hud = document.getElementById("hud"), wall = document.getElementById("wall");
+    const topStrip = document.getElementById("topStrip"), midStrip = document.getElementById("midStrip"), botStrip = document.getElementById("botStrip");
+    const cap0 = document.getElementById("cap0"), cap1 = document.getElementById("cap1");
+
+    function mkCard(src) {
+      const el = document.createElement("div");
+      el.className = "card";
+      el.innerHTML = `<img src="${src}" decoding="async" /><div class="dim"></div><div class="rim"></div>`;
+      return { el, img: el.querySelector("img"), dim: el.querySelector(".dim"), rim: el.querySelector(".rim") };
+    }
+
+    const topCards = [0,1,2,3,4].map(i => { const c = mkCard(IMGS[i]); topStrip.appendChild(c.el); return c; });
+    const midCards = [0,4,5,2].map(i => { const c = mkCard(IMGS[i]); midStrip.appendChild(c.el); return c; });
+    const botCards = [3,4,5,0,1].map(i => { const c = mkCard(IMGS[i]); botStrip.appendChild(c.el); return c; });
+
+    const smoothstep = (x) => { const u = DemoShell.clamp(x, 0, 1); return u*u*(3-2*u); };
+    const easeOutCubic = (x) => 1 - Math.pow(1 - DemoShell.clamp(x, 0, 1), 3);
+    const easeInOutCubic = (x) => { const u = DemoShell.clamp(x, 0, 1); return u < 0.5 ? 4*u*u*u : 1 - Math.pow(-2*u+2, 3)/2; };
+    const band = (u, s, p1, p2, e) => smoothstep((u-s)/(p1-s)) * (1 - smoothstep((u-p2)/(e-p2)));
+
+    DemoShell.register({
+      durationSec: 8.6,
+      render(t) {
+        const u = DemoShell.clamp(t / 8.6, 0, 1);
+        const intro = easeOutCubic(DemoShell.clamp(u / 0.10, 0, 1));
+        hud.style.opacity = intro.toFixed(2);
+        wall.style.opacity = (0.25 + 0.75 * intro).toFixed(3);
+
+        const w1 = band(u, 0.12, 0.22, 0.40, 0.48);
+        const w2 = band(u, 0.50, 0.60, 0.76, 0.85);
+        const any = Math.max(w1, w2);
+
+        const shift = easeInOutCubic(DemoShell.clamp((u - 0.43) / 0.16, 0, 1));
+        const midX = 190 - shift * 380;
+        const topX = -60 - u * 210;
+        const botX = -220 + u * 210;
+
+        const camZ = -90 * (1 - intro) + any * 155 + u * 22 + Math.sin(t * 0.95) * 7;
+        const camRY = -12 * (1 - 0.72 * any) + Math.sin(t * 0.65) * 2.0;
+        const camRX = 6 * (1 - 0.70 * any) + Math.cos(t * 0.55) * 1.2;
+
+        wall.style.transform = `translate3d(0, 0, ${camZ.toFixed(1)}px) rotateY(${camRY.toFixed(2)}deg) rotateX(${camRX.toFixed(2)}deg)`;
+        topStrip.style.transform = `translate3d(${topX.toFixed(1)}px, 0, -45px)`;
+        topStrip.style.opacity = (0.72 - any * 0.34).toFixed(2);
+        midStrip.style.transform = `translate3d(${midX.toFixed(1)}px, 0, 0)`;
+        botStrip.style.transform = `translate3d(${botX.toFixed(1)}px, 0, -45px)`;
+        botStrip.style.opacity = (0.72 - any * 0.34).toFixed(2);
+
+        const ambDim = 0.28 + any * 0.44;
+        topCards.forEach(c => { c.dim.style.opacity = ambDim.toFixed(2); });
+        botCards.forEach(c => { c.dim.style.opacity = ambDim.toFixed(2); });
+
+        midCards.forEach((c, i) => {
+          const hw = i === 1 ? w1 : i === 2 ? w2 : 0;
+          c.el.style.transform = `translateZ(${(hw * 62).toFixed(1)}px) scale(${(1 + hw * 0.14).toFixed(4)})`;
+          c.img.style.transform = `scale(${(1.03 + 0.05 * hw + u * 0.03).toFixed(4)})`;
+          c.dim.style.opacity = ((1 - hw) * ambDim).toFixed(3);
+          c.rim.style.opacity = hw.toFixed(3);
+        });
+
+        cap0.style.opacity = w1.toFixed(3);
+        cap0.style.transform = `translate3d(-50%, ${((1 - w1) * 11).toFixed(1)}px, 0)`;
+        cap1.style.opacity = w2.toFixed(3);
+        cap1.style.transform = `translate3d(-50%, ${((1 - w2) * 11).toFixed(1)}px, 0)`;
+      },
+    });
+  </script>
+</body>
+</html>

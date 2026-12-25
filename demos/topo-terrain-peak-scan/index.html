@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <title>3D 数字孪生等高线地形与峰值脉冲扫描 · topo-terrain-peak-scan</title>
+  <link rel="stylesheet" href="../_lib/demo-shell.css" />
+  <style>
+    .hud {
+      position: absolute; top: 18px; left: 28px; right: 28px; z-index: 25;
+      display: flex; justify-content: space-between; align-items: center; pointer-events: none;
+    }
+    .pill {
+      display: flex; align-items: center; gap: 7px; padding: 5px 12px; border-radius: 999px;
+      background: var(--surface-glass); border: 1px solid var(--border-strong);
+      font-size: 9.5px; font-weight: 900; color: var(--accent-bright);
+    }
+    .dot { width: 6px; height: 6px; border-radius: 999px; background: var(--accent-bright); box-shadow: 0 0 10px var(--accent-glow); }
+    .hd { font-size: 18px; font-weight: 900; color: var(--text); }
+    #cvs { position: absolute; inset: 0; width: 960px; height: 540px; display: block; }
+  </style>
+</head>
+<body>
+  <div id="viewport">
+    <div id="stage">
+      <div class="hud" id="hud">
+        <div class="pill mono"><span class="dot"></span>TOPOGRAPHIC TELEMETRY · 3D TERRAIN SCAN</div>
+        <div class="hd">三轮增长主峰全景</div>
+      </div>
+      <canvas id="cvs" width="1920" height="1080"></canvas>
+    </div>
+  </div>
+  <script src="../_lib/skins.js"></script>
+  <script src="../_lib/demo-shell.js"></script>
+  <script>
+    const cvs = document.getElementById("cvs"), ctx = cvs.getContext("2d"), hud = document.getElementById("hud");
+    const COLS = 28, ROWS = 18;
+    const PEAKS = [
+      { id: "PEAK 01", value: "+340%", label: "首季爆发增速", gx: 7,  gy: 11, amp: 175 },
+      { id: "PEAK 02", value: "1.2M",  label: "核心生态规模", gx: 15, gy: 8,  amp: 235 },
+      { id: "PEAK 03", value: "99.8%", label: "峰值稳定性",   gx: 22, gy: 12, amp: 195 },
+    ];
+    const easeOutCubic = (x) => 1 - Math.pow(1 - DemoShell.clamp(x, 0, 1), 3);
+
+    function sampleH(gx, gy, t) {
+      let h = Math.sin(gx * 0.34 + t * 0.55) * 14 + Math.cos(gy * 0.42 - t * 0.4) * 12;
+      for (const pk of PEAKS) {
+        const dx = gx - pk.gx, dy = gy - pk.gy;
+        h += pk.amp * Math.exp(-(dx*dx*0.11 + dy*dy*0.14));
+      }
+      return h;
+    }
+
+    DemoShell.register({
+      durationSec: 8.2,
+      render(t, _p, skin) {
+        const u = DemoShell.clamp(t / 8.2, 0, 1);
+        const intro = easeOutCubic(DemoShell.clamp(u / 0.11, 0, 1));
+        hud.style.opacity = intro.toFixed(2);
+
+        ctx.clearRect(0, 0, 1920, 1080);
+        ctx.save();
+        ctx.globalAlpha = 0.2 + 0.8 * intro;
+
+        const yaw = (-16 + u * 24 + Math.sin(t * 0.55) * 3) * Math.PI / 180;
+        const pitch = 31 * Math.PI / 180;
+        const scanX = -3 + u * (COLS + 7);
+        const cy = Math.cos(yaw), sy = Math.sin(yaw), cp = Math.cos(pitch), sp = Math.sin(pitch);
+
+        const proj = (gx, gy, h) => {
+          const wx = (gx - COLS / 2) * 58, wz = (gy - ROWS / 2) * 64, wy = -h * (0.25 + 0.75 * intro);
+          const rx = wx*cy + wz*sy, rz = -wx*sy + wz*cy;
+          const ry = wy*cp - rz*sp, pz = wy*sp + rz*cp;
+          const ps = 1520 / (1520 - pz * 0.75);
+          return { sx: 960 + rx*ps, sy: 665 + ry*ps };
+        };
+
+        const grid = [];
+        for (let r = 0; r <= ROWS; r++) {
+          const row = [];
+          for (let c = 0; c <= COLS; c++) {
+            const h = sampleH(c, r, t);
+            const p = proj(c, r, h);
+            row.push({ sx: p.sx, sy: p.sy, h });
+          }
+          grid.push(row);
+        }
+
+        // Longitudinal ribs + scanning wave glow
+        for (let c = 0; c <= COLS; c++) {
+          const sc = DemoShell.clamp(1 - Math.abs(c - scanX) / 3.2, 0, 1);
+          ctx.beginPath();
+          for (let r = 0; r <= ROWS; r++) {
+            const p = grid[r][c];
+            if (r === 0) ctx.moveTo(p.sx, p.sy); else ctx.lineTo(p.sx, p.sy);
+          }
+          ctx.strokeStyle = sc > 0.25 ? skin.accentBright : skin.border;
+          ctx.lineWidth = 1.2 + sc * 3.2;
+          ctx.globalAlpha = (0.28 + sc * 0.72) * (0.2 + 0.8 * intro);
+          ctx.stroke();
+        }
+
+        // Latitudinal elevation ridges
+        for (let r = 0; r <= ROWS; r++) {
+          const row = grid[r];
+          let maxH = 0;
+          ctx.beginPath();
+          for (let c = 0; c <= COLS; c++) {
+            const p = row[c];
+            if (p.h > maxH) maxH = p.h;
+            if (c === 0) ctx.moveTo(p.sx, p.sy); else ctx.lineTo(p.sx, p.sy);
+          }
+          const hot = DemoShell.clamp((maxH - 80) / 140, 0, 1);
+          ctx.strokeStyle = hot > 0.35 ? skin.accentBright : skin.secondary;
+          ctx.lineWidth = 1.4 + hot * 2.4;
+          ctx.globalAlpha = (0.24 + hot * 0.68) * (0.2 + 0.8 * intro);
+          ctx.stroke();
+        }
+
+        // 3 Peak Beacons & Floating Cards
+        PEAKS.forEach((pk, idx) => {
+          const trig = 0.16 + idx * 0.22;
+          const pIn = easeOutCubic(DemoShell.clamp((u - trig) / 0.15, 0, 1));
+          if (pIn <= 0.01) return;
+          const h = sampleH(pk.gx, pk.gy, t);
+          const base = proj(pk.gx, pk.gy, h);
+          const top = proj(pk.gx, pk.gy, h + 150);
+          const pinY = base.sy + (top.sy - base.sy) * pIn;
+          const pulse = (t * 0.9 + idx * 0.33) % 1;
+
+          ctx.save();
+          ctx.globalAlpha = pIn;
+          // Pulse Ellipse
+          ctx.strokeStyle = skin.accentBright; ctx.lineWidth = 2.6;
+          ctx.globalAlpha = (1 - pulse) * 0.85 * pIn;
+          ctx.beginPath(); ctx.ellipse(base.sx, base.sy, 12 + pulse*46, (12 + pulse*46)*0.42, 0, 0, Math.PI*2); ctx.stroke();
+
+          // Stem
+          ctx.globalAlpha = pIn;
+          ctx.setLineDash([6, 6]); ctx.lineWidth = 3; ctx.strokeStyle = skin.accentBright;
+          ctx.beginPath(); ctx.moveTo(base.sx, base.sy); ctx.lineTo(base.sx, pinY); ctx.stroke();
+          ctx.setLineDash([]);
+          ctx.fillStyle = "#FFFFFF"; ctx.strokeStyle = skin.accent; ctx.lineWidth = 3;
+          ctx.beginPath(); ctx.arc(base.sx, base.sy, 7, 0, Math.PI*2); ctx.fill(); ctx.stroke();
+
+          // Floating Glass Card
+          const bx = base.sx - 124, by = pinY - 118;
+          ctx.fillStyle = skin.surfaceGlass; ctx.strokeStyle = skin.borderStrong; ctx.lineWidth = 2;
+          ctx.beginPath(); ctx.roundRect(bx, by, 248, 108, 18); ctx.fill(); ctx.stroke();
+
+          ctx.fillStyle = skin.accentBright; ctx.font = "900 15px Consolas, monospace";
+          ctx.fillText(pk.id, bx + 20, by + 30);
+          ctx.fillStyle = skin.text; ctx.font = "900 38px Consolas, monospace";
+          ctx.fillText(pk.value, bx + 20, by + 72);
+          ctx.fillStyle = skin.text2; ctx.font = "700 17px 'Microsoft YaHei', sans-serif";
+          ctx.fillText(pk.label, bx + 20, by + 97);
+          ctx.restore();
+        });
+        ctx.restore();
+      },
+    });
+  </script>
+</body>
+</html>

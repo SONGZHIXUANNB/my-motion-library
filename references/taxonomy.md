@@ -1,11 +1,17 @@
 # 个人动效库分类体系与总索引（Taxonomy）
 
-> 自动生成自 `references/cards/*.md`，当前共收录 **45 张** 动效卡，覆盖 **2 个项目**，最近更新批次 **2026-12-25**（全部配套配方卡 `.md` + 自包含 Remotion `.tsx` + 离线 `HTML Demo`，支持 4 套皮肤）。
+> 自动生成自 `references/cards/*.md`，当前共收录 **51 张** 动效卡，覆盖 **2 个项目**，最近更新批次 **2026-12-25**（全部配套配方卡 `.md` + 自包含 Remotion `.tsx` + 离线 `HTML Demo`，支持 4 套皮肤）。
 
 ## 0. 按最新入库时间线（最新优先）
 
 | 入库时间 | 卡片 | 项目 | 类别 | 输入 |
 | --- | --- | --- | --- | --- |
+| `2026-12-25 13:14` 🆕 | **3D 建筑折纸九宫展开与屏风剧场** (`origami-folding-stage-reveal`) | 通用商业 | 转场结构 | 图 + 文 |
+| `2026-12-25 13:12` 🆕 | **3D 引力星尘聚变与数字奇点雕塑** (`gravity-vortex-particle-morph`) | 通用商业 | 字幕花字 | 文 |
+| `2026-12-25 12:08` 🆕 | **3D 空间交错巨字光带立体宣言** (`kinetic-typography-ribbon-3d`) | 通用商业 | 字幕花字 | 文 |
+| `2026-12-25 12:06` 🆕 | **IMAX 3D 多轨流光画卷墙与 C 位抽帧聚光** (`cinema-filmstrip-parallax-wall`) | 通用商业 | 素材呈现 | 图 + 场 |
+| `2026-12-25 12:05` 🆕 | **3D 数字孪生等高线地形与峰值脉冲扫描** (`topo-terrain-peak-scan`) | 通用商业 | 数据信息图 | 文 |
+| `2026-12-25 12:04` 🆕 | **VisionOS 流体玻璃折射悬浮卡阵** (`liquid-glass-refraction-cards`) | 通用商业 | 素材呈现 | 图 + 文 |
 | `2026-12-25 11:24` 🆕 | **无限 3D 建筑光廊变速穿梭揭幕** (`architectural-depth-portal`) | 通用商业 | 转场结构 | 图 + 文 |
 | `2026-12-25 11:23` 🆕 | **奢华机械翻页屏 3D 字符矩阵** (`split-flap-kinetic-board`) | 通用商业 | 字幕花字 | 文 |
 | `2026-12-25 11:22` 🆕 | **Apple 级 3D 便当盒矩阵俯冲巡航** (`bentogrid-spotlight-cinema`) | 通用商业 | 素材呈现 | 图 + 文 |
@@ -56,17 +62,17 @@
 
 | 项目 | 数量 | 卡片列表（中文名 · slug） |
 | --- | --- | --- |
-| **通用商业** | 21 | 无限 3D 建筑光廊变速穿梭揭幕 (`architectural-depth-portal`) · 奢华机械翻页屏 3D 字符矩阵 (`split-flap-kinetic-board`) · Apple 级 3D 便当盒矩阵俯冲巡航 (`bentogrid-spotlight-cinema`) · 3D 电影百叶切片空间重构转场 (`cinema-shutter-slice-morph`) · 3D 裸眼地球星轨与全球脉冲航线 (`orbital-globe-routes`) · 3D 巨型棱柱四面翻转空间雕塑 (`kinetic-prism-monolith`) · 3D 纵深画廊实景高速穿梭 (`cinematic-z-corridor`) · 实拍大图 1.85× 光学镜片巡航特写 (`photo-loupe-inspection`) · 商业大片扇形发牌聚光轮播 (`editorial-fan-spotlight`) · 3D 世界画布分站滑移与光丝引路 (`world-canvas-rail`) · 星链知识网络脉冲图谱 (`network-constellation-graph`) · 病灶标红→一键修正卡 (`problem-fix-callout`) · 交互参数映射联动台 (`interactive-param-mapping`) · 双栏 3D 多维评测进度卡 (`dual-metric-scorecard`) · 物理杠杆动态天平秤 (`balance-scale-verdict`) · 3D 斜切多层透视拆解栈 (`layered-stack-explode`) · 网页/App 长页视差巡航特写 (`long-page-scroll-tour`) · 叙事折线生长与拐点揭秘 (`story-line-chart-draw`) · 杂志折页立体翻页转场 (`editorial-page-turn`) · 垂直动态模糊滚轮金句 (`vertical-word-roll-hero`) · 3D 弧面产品轮转展台 (`carousel-3d-showcase`) |
+| **通用商业** | 27 | 3D 建筑折纸九宫展开与屏风剧场 (`origami-folding-stage-reveal`) · 3D 引力星尘聚变与数字奇点雕塑 (`gravity-vortex-particle-morph`) · 3D 空间交错巨字光带立体宣言 (`kinetic-typography-ribbon-3d`) · IMAX 3D 多轨流光画卷墙与 C 位抽帧聚光 (`cinema-filmstrip-parallax-wall`) · 3D 数字孪生等高线地形与峰值脉冲扫描 (`topo-terrain-peak-scan`) · VisionOS 流体玻璃折射悬浮卡阵 (`liquid-glass-refraction-cards`) · 无限 3D 建筑光廊变速穿梭揭幕 (`architectural-depth-portal`) · 奢华机械翻页屏 3D 字符矩阵 (`split-flap-kinetic-board`) · Apple 级 3D 便当盒矩阵俯冲巡航 (`bentogrid-spotlight-cinema`) · 3D 电影百叶切片空间重构转场 (`cinema-shutter-slice-morph`) · 3D 裸眼地球星轨与全球脉冲航线 (`orbital-globe-routes`) · 3D 巨型棱柱四面翻转空间雕塑 (`kinetic-prism-monolith`) · 3D 纵深画廊实景高速穿梭 (`cinematic-z-corridor`) · 实拍大图 1.85× 光学镜片巡航特写 (`photo-loupe-inspection`) · 商业大片扇形发牌聚光轮播 (`editorial-fan-spotlight`) · 3D 世界画布分站滑移与光丝引路 (`world-canvas-rail`) · 星链知识网络脉冲图谱 (`network-constellation-graph`) · 病灶标红→一键修正卡 (`problem-fix-callout`) · 交互参数映射联动台 (`interactive-param-mapping`) · 双栏 3D 多维评测进度卡 (`dual-metric-scorecard`) · 物理杠杆动态天平秤 (`balance-scale-verdict`) · 3D 斜切多层透视拆解栈 (`layered-stack-explode`) · 网页/App 长页视差巡航特写 (`long-page-scroll-tour`) · 叙事折线生长与拐点揭秘 (`story-line-chart-draw`) · 杂志折页立体翻页转场 (`editorial-page-turn`) · 垂直动态模糊滚轮金句 (`vertical-word-roll-hero`) · 3D 弧面产品轮转展台 (`carousel-3d-showcase`) |
 | **视频工作流** | 24 | 双视频同向动量横甩转场 (`whip-pan-video-cut`) · 3D 展墙三机位巡航推轨 (`gallery-wall-dolly`) · 四分屏多机位同步切全屏 (`quad-video-focus`) · 光学玻璃放大镜局部特写 (`optical-magnifier-detail`) · 人物平滑缩小停泊角落让位 (`host-shrink-pip`) · 大标题缩小退居眉标让位 (`title-demote-label`) · 多源贝塞尔光丝汇流合一 (`bezier-source-converge`) · 前后对比拉杆清扫 (`before-after-slider`) · 刚性底边顶推换幕 (`bottom-push-stack-wipe`) · 光学圆孔光圈平滑展开 (`optical-iris-reveal`) · AI 抠像人后大字 3D 视差 (`behind-text-parallax`) · 3D 180° 深转白语义翻牌 (`semantic-card-flip-3d`) · 巨型字形镂空窗透视穿屏 (`text-as-mask-portal`) · 5 叶片工业光闸错峰揭幕 (`multi-blade-shutter-wipe`) · 3D 纵深材质叠片抽换终镜 (`z-axis-metal-deck`) · 3D 弧形光轨纵列微图节点 (`orbital-telemetry-rail`) · AI 抠像 3D 破框黑场挤压 (`popout-letterbox-crush`) · 持续累格发牌计时阵 (`beat-burst-counter`) · 柔焦底景四卡放大让位 (`rack-focus-sector-fan`) · 三档扫描择优领跑卡 (`tier-scan-winner`) · 实景微倾 AR 规格铭牌 (`ar-spec-hud`) · 激光切痕金句冲击 (`laser-slash-headline`) · 激光竖向扫屏转场 (`laser-wipe-reveal`) · 40/60 满高分屏同步量比 (`split-speed-surge`) |
 
 ## 2. 按类别总览
 
 | 类别 | 卡片列表（中文名 · slug） |
 | --- | --- |
-| **转场结构** | 无限 3D 建筑光廊变速穿梭揭幕 (`architectural-depth-portal`) · 3D 电影百叶切片空间重构转场 (`cinema-shutter-slice-morph`) · 杂志折页立体翻页转场 (`editorial-page-turn`) · 双视频同向动量横甩转场 (`whip-pan-video-cut`) · 刚性底边顶推换幕 (`bottom-push-stack-wipe`) · 光学圆孔光圈平滑展开 (`optical-iris-reveal`) · 巨型字形镂空窗透视穿屏 (`text-as-mask-portal`) · 5 叶片工业光闸错峰揭幕 (`multi-blade-shutter-wipe`) · 激光竖向扫屏转场 (`laser-wipe-reveal`) |
-| **字幕花字** | 奢华机械翻页屏 3D 字符矩阵 (`split-flap-kinetic-board`) · 垂直动态模糊滚轮金句 (`vertical-word-roll-hero`) · 大标题缩小退居眉标让位 (`title-demote-label`) · 激光切痕金句冲击 (`laser-slash-headline`) |
-| **素材呈现** | Apple 级 3D 便当盒矩阵俯冲巡航 (`bentogrid-spotlight-cinema`) · 3D 巨型棱柱四面翻转空间雕塑 (`kinetic-prism-monolith`) · 3D 纵深画廊实景高速穿梭 (`cinematic-z-corridor`) · 商业大片扇形发牌聚光轮播 (`editorial-fan-spotlight`) · 3D 世界画布分站滑移与光丝引路 (`world-canvas-rail`) · 交互参数映射联动台 (`interactive-param-mapping`) · 3D 斜切多层透视拆解栈 (`layered-stack-explode`) · 网页/App 长页视差巡航特写 (`long-page-scroll-tour`) · 3D 弧面产品轮转展台 (`carousel-3d-showcase`) · 3D 展墙三机位巡航推轨 (`gallery-wall-dolly`) · 四分屏多机位同步切全屏 (`quad-video-focus`) · 3D 180° 深转白语义翻牌 (`semantic-card-flip-3d`) · 3D 纵深材质叠片抽换终镜 (`z-axis-metal-deck`) · 柔焦底景四卡放大让位 (`rack-focus-sector-fan`) |
-| **数据信息图** | 3D 裸眼地球星轨与全球脉冲航线 (`orbital-globe-routes`) · 星链知识网络脉冲图谱 (`network-constellation-graph`) · 双栏 3D 多维评测进度卡 (`dual-metric-scorecard`) · 叙事折线生长与拐点揭秘 (`story-line-chart-draw`) · 多源贝塞尔光丝汇流合一 (`bezier-source-converge`) · 3D 弧形光轨纵列微图节点 (`orbital-telemetry-rail`) · 持续累格发牌计时阵 (`beat-burst-counter`) · 40/60 满高分屏同步量比 (`split-speed-surge`) |
+| **转场结构** | 3D 建筑折纸九宫展开与屏风剧场 (`origami-folding-stage-reveal`) · 无限 3D 建筑光廊变速穿梭揭幕 (`architectural-depth-portal`) · 3D 电影百叶切片空间重构转场 (`cinema-shutter-slice-morph`) · 杂志折页立体翻页转场 (`editorial-page-turn`) · 双视频同向动量横甩转场 (`whip-pan-video-cut`) · 刚性底边顶推换幕 (`bottom-push-stack-wipe`) · 光学圆孔光圈平滑展开 (`optical-iris-reveal`) · 巨型字形镂空窗透视穿屏 (`text-as-mask-portal`) · 5 叶片工业光闸错峰揭幕 (`multi-blade-shutter-wipe`) · 激光竖向扫屏转场 (`laser-wipe-reveal`) |
+| **字幕花字** | 3D 引力星尘聚变与数字奇点雕塑 (`gravity-vortex-particle-morph`) · 3D 空间交错巨字光带立体宣言 (`kinetic-typography-ribbon-3d`) · 奢华机械翻页屏 3D 字符矩阵 (`split-flap-kinetic-board`) · 垂直动态模糊滚轮金句 (`vertical-word-roll-hero`) · 大标题缩小退居眉标让位 (`title-demote-label`) · 激光切痕金句冲击 (`laser-slash-headline`) |
+| **素材呈现** | IMAX 3D 多轨流光画卷墙与 C 位抽帧聚光 (`cinema-filmstrip-parallax-wall`) · VisionOS 流体玻璃折射悬浮卡阵 (`liquid-glass-refraction-cards`) · Apple 级 3D 便当盒矩阵俯冲巡航 (`bentogrid-spotlight-cinema`) · 3D 巨型棱柱四面翻转空间雕塑 (`kinetic-prism-monolith`) · 3D 纵深画廊实景高速穿梭 (`cinematic-z-corridor`) · 商业大片扇形发牌聚光轮播 (`editorial-fan-spotlight`) · 3D 世界画布分站滑移与光丝引路 (`world-canvas-rail`) · 交互参数映射联动台 (`interactive-param-mapping`) · 3D 斜切多层透视拆解栈 (`layered-stack-explode`) · 网页/App 长页视差巡航特写 (`long-page-scroll-tour`) · 3D 弧面产品轮转展台 (`carousel-3d-showcase`) · 3D 展墙三机位巡航推轨 (`gallery-wall-dolly`) · 四分屏多机位同步切全屏 (`quad-video-focus`) · 3D 180° 深转白语义翻牌 (`semantic-card-flip-3d`) · 3D 纵深材质叠片抽换终镜 (`z-axis-metal-deck`) · 柔焦底景四卡放大让位 (`rack-focus-sector-fan`) |
+| **数据信息图** | 3D 数字孪生等高线地形与峰值脉冲扫描 (`topo-terrain-peak-scan`) · 3D 裸眼地球星轨与全球脉冲航线 (`orbital-globe-routes`) · 星链知识网络脉冲图谱 (`network-constellation-graph`) · 双栏 3D 多维评测进度卡 (`dual-metric-scorecard`) · 叙事折线生长与拐点揭秘 (`story-line-chart-draw`) · 多源贝塞尔光丝汇流合一 (`bezier-source-converge`) · 3D 弧形光轨纵列微图节点 (`orbital-telemetry-rail`) · 持续累格发牌计时阵 (`beat-burst-counter`) · 40/60 满高分屏同步量比 (`split-speed-surge`) |
 | **实景贴片** | 实拍大图 1.85× 光学镜片巡航特写 (`photo-loupe-inspection`) · 光学玻璃放大镜局部特写 (`optical-magnifier-detail`) · AI 抠像 3D 破框黑场挤压 (`popout-letterbox-crush`) · 实景微倾 AR 规格铭牌 (`ar-spec-hud`) |
 | **强调标注** | 病灶标红→一键修正卡 (`problem-fix-callout`) · 物理杠杆动态天平秤 (`balance-scale-verdict`) · 前后对比拉杆清扫 (`before-after-slider`) · 三档扫描择优领跑卡 (`tier-scan-winner`) |
 | **人物互动** | 人物平滑缩小停泊角落让位 (`host-shrink-pip`) · AI 抠像人后大字 3D 视差 (`behind-text-parallax`) |
@@ -75,9 +81,9 @@
 
 | 输入组合 | 可用卡片 |
 | --- | --- |
-| **图 + 文** | 无限 3D 建筑光廊变速穿梭揭幕 (`architectural-depth-portal`) · Apple 级 3D 便当盒矩阵俯冲巡航 (`bentogrid-spotlight-cinema`) · 3D 巨型棱柱四面翻转空间雕塑 (`kinetic-prism-monolith`) · 3D 纵深画廊实景高速穿梭 (`cinematic-z-corridor`) · 实拍大图 1.85× 光学镜片巡航特写 (`photo-loupe-inspection`) · 商业大片扇形发牌聚光轮播 (`editorial-fan-spotlight`) · 3D 世界画布分站滑移与光丝引路 (`world-canvas-rail`) · 3D 弧面产品轮转展台 (`carousel-3d-showcase`) · 前后对比拉杆清扫 (`before-after-slider`) |
-| **文** | 奢华机械翻页屏 3D 字符矩阵 (`split-flap-kinetic-board`) · 3D 裸眼地球星轨与全球脉冲航线 (`orbital-globe-routes`) · 星链知识网络脉冲图谱 (`network-constellation-graph`) · 病灶标红→一键修正卡 (`problem-fix-callout`) · 交互参数映射联动台 (`interactive-param-mapping`) · 双栏 3D 多维评测进度卡 (`dual-metric-scorecard`) · 物理杠杆动态天平秤 (`balance-scale-verdict`) · 3D 斜切多层透视拆解栈 (`layered-stack-explode`) · 叙事折线生长与拐点揭秘 (`story-line-chart-draw`) · 垂直动态模糊滚轮金句 (`vertical-word-roll-hero`) · 大标题缩小退居眉标让位 (`title-demote-label`) · 3D 180° 深转白语义翻牌 (`semantic-card-flip-3d`) · 3D 纵深材质叠片抽换终镜 (`z-axis-metal-deck`) · 持续累格发牌计时阵 (`beat-burst-counter`) |
-| **图 + 场** | 3D 电影百叶切片空间重构转场 (`cinema-shutter-slice-morph`) · 3D 展墙三机位巡航推轨 (`gallery-wall-dolly`) |
+| **图 + 文** | 3D 建筑折纸九宫展开与屏风剧场 (`origami-folding-stage-reveal`) · VisionOS 流体玻璃折射悬浮卡阵 (`liquid-glass-refraction-cards`) · 无限 3D 建筑光廊变速穿梭揭幕 (`architectural-depth-portal`) · Apple 级 3D 便当盒矩阵俯冲巡航 (`bentogrid-spotlight-cinema`) · 3D 巨型棱柱四面翻转空间雕塑 (`kinetic-prism-monolith`) · 3D 纵深画廊实景高速穿梭 (`cinematic-z-corridor`) · 实拍大图 1.85× 光学镜片巡航特写 (`photo-loupe-inspection`) · 商业大片扇形发牌聚光轮播 (`editorial-fan-spotlight`) · 3D 世界画布分站滑移与光丝引路 (`world-canvas-rail`) · 3D 弧面产品轮转展台 (`carousel-3d-showcase`) · 前后对比拉杆清扫 (`before-after-slider`) |
+| **文** | 3D 引力星尘聚变与数字奇点雕塑 (`gravity-vortex-particle-morph`) · 3D 空间交错巨字光带立体宣言 (`kinetic-typography-ribbon-3d`) · 3D 数字孪生等高线地形与峰值脉冲扫描 (`topo-terrain-peak-scan`) · 奢华机械翻页屏 3D 字符矩阵 (`split-flap-kinetic-board`) · 3D 裸眼地球星轨与全球脉冲航线 (`orbital-globe-routes`) · 星链知识网络脉冲图谱 (`network-constellation-graph`) · 病灶标红→一键修正卡 (`problem-fix-callout`) · 交互参数映射联动台 (`interactive-param-mapping`) · 双栏 3D 多维评测进度卡 (`dual-metric-scorecard`) · 物理杠杆动态天平秤 (`balance-scale-verdict`) · 3D 斜切多层透视拆解栈 (`layered-stack-explode`) · 叙事折线生长与拐点揭秘 (`story-line-chart-draw`) · 垂直动态模糊滚轮金句 (`vertical-word-roll-hero`) · 大标题缩小退居眉标让位 (`title-demote-label`) · 3D 180° 深转白语义翻牌 (`semantic-card-flip-3d`) · 3D 纵深材质叠片抽换终镜 (`z-axis-metal-deck`) · 持续累格发牌计时阵 (`beat-burst-counter`) |
+| **图 + 场** | IMAX 3D 多轨流光画卷墙与 C 位抽帧聚光 (`cinema-filmstrip-parallax-wall`) · 3D 电影百叶切片空间重构转场 (`cinema-shutter-slice-morph`) · 3D 展墙三机位巡航推轨 (`gallery-wall-dolly`) |
 | **截图 + 图** | 网页/App 长页视差巡航特写 (`long-page-scroll-tour`) |
 | **场 + 图** | 杂志折页立体翻页转场 (`editorial-page-turn`) · 四分屏多机位同步切全屏 (`quad-video-focus`) |
 | **场** | 双视频同向动量横甩转场 (`whip-pan-video-cut`) · 激光竖向扫屏转场 (`laser-wipe-reveal`) |
@@ -93,28 +99,39 @@
 
 | 语义标签 | 推荐卡片（能量） |
 | --- | --- |
-| **钩子开场** | 无限 3D 建筑光廊变速穿梭揭幕(`architectural-depth-portal`·高) · 奢华机械翻页屏 3D 字符矩阵(`split-flap-kinetic-board`·高) · 垂直动态模糊滚轮金句(`vertical-word-roll-hero`·高) |
+| **品牌亮相** | 3D 建筑折纸九宫展开与屏风剧场(`origami-folding-stage-reveal`·高) · 无限 3D 建筑光廊变速穿梭揭幕(`architectural-depth-portal`·高) · 巨型字形镂空窗透视穿屏(`text-as-mask-portal`·高) |
+| **建筑美学** | 3D 建筑折纸九宫展开与屏风剧场(`origami-folding-stage-reveal`·高) |
+| **转场** | 3D 建筑折纸九宫展开与屏风剧场(`origami-folding-stage-reveal`·高) · 3D 电影百叶切片空间重构转场(`cinema-shutter-slice-morph`·高) · 杂志折页立体翻页转场(`editorial-page-turn`·中) · 双视频同向动量横甩转场(`whip-pan-video-cut`·高) · 刚性底边顶推换幕(`bottom-push-stack-wipe`·中高) · 光学圆孔光圈平滑展开(`optical-iris-reveal`·中高) · 巨型字形镂空窗透视穿屏(`text-as-mask-portal`·高) · 5 叶片工业光闸错峰揭幕(`multi-blade-shutter-wipe`·高) · 激光竖向扫屏转场(`laser-wipe-reveal`·高) |
+| **高级揭幕** | 3D 建筑折纸九宫展开与屏风剧场(`origami-folding-stage-reveal`·高) |
+| **钩子开场** | 3D 引力星尘聚变与数字奇点雕塑(`gravity-vortex-particle-morph`·高) · 3D 空间交错巨字光带立体宣言(`kinetic-typography-ribbon-3d`·高) · 无限 3D 建筑光廊变速穿梭揭幕(`architectural-depth-portal`·高) · 奢华机械翻页屏 3D 字符矩阵(`split-flap-kinetic-board`·高) · 垂直动态模糊滚轮金句(`vertical-word-roll-hero`·高) |
+| **里程碑数字** | 3D 引力星尘聚变与数字奇点雕塑(`gravity-vortex-particle-morph`·高) · 奢华机械翻页屏 3D 字符矩阵(`split-flap-kinetic-board`·高) |
+| **粒子聚变** | 3D 引力星尘聚变与数字奇点雕塑(`gravity-vortex-particle-morph`·高) |
+| **品牌宣言** | 3D 引力星尘聚变与数字奇点雕塑(`gravity-vortex-particle-morph`·高) · 3D 空间交错巨字光带立体宣言(`kinetic-typography-ribbon-3d`·高) · 奢华机械翻页屏 3D 字符矩阵(`split-flap-kinetic-board`·高) · 垂直动态模糊滚轮金句(`vertical-word-roll-hero`·高) |
+| **卖点连切** | 3D 空间交错巨字光带立体宣言(`kinetic-typography-ribbon-3d`·高) · 垂直动态模糊滚轮金句(`vertical-word-roll-hero`·高) |
+| **立体排版** | 3D 空间交错巨字光带立体宣言(`kinetic-typography-ribbon-3d`·高) |
+| **案例展示** | IMAX 3D 多轨流光画卷墙与 C 位抽帧聚光(`cinema-filmstrip-parallax-wall`·高) · 3D 纵深画廊实景高速穿梭(`cinematic-z-corridor`·重) |
+| **多图巡览** | IMAX 3D 多轨流光画卷墙与 C 位抽帧聚光(`cinema-filmstrip-parallax-wall`·高) · 3D 巨型棱柱四面翻转空间雕塑(`kinetic-prism-monolith`·高) · 3D 纵深画廊实景高速穿梭(`cinematic-z-corridor`·重) · 3D 世界画布分站滑移与光丝引路(`world-canvas-rail`·中高) · 3D 展墙三机位巡航推轨(`gallery-wall-dolly`·中) |
+| **焦点放大让位** | IMAX 3D 多轨流光画卷墙与 C 位抽帧聚光(`cinema-filmstrip-parallax-wall`·高) · VisionOS 流体玻璃折射悬浮卡阵(`liquid-glass-refraction-cards`·高) · Apple 级 3D 便当盒矩阵俯冲巡航(`bentogrid-spotlight-cinema`·高) · 商业大片扇形发牌聚光轮播(`editorial-fan-spotlight`·高) |
+| **高潮混剪** | IMAX 3D 多轨流光画卷墙与 C 位抽帧聚光(`cinema-filmstrip-parallax-wall`·高) |
+| **趋势增长** | 3D 数字孪生等高线地形与峰值脉冲扫描(`topo-terrain-peak-scan`·高) · 叙事折线生长与拐点揭秘(`story-line-chart-draw`·中) |
+| **关键拐点** | 3D 数字孪生等高线地形与峰值脉冲扫描(`topo-terrain-peak-scan`·高) · 叙事折线生长与拐点揭秘(`story-line-chart-draw`·中) |
+| **数据可视化** | 3D 数字孪生等高线地形与峰值脉冲扫描(`topo-terrain-peak-scan`·高) · 3D 裸眼地球星轨与全球脉冲航线(`orbital-globe-routes`·高) |
+| **数字孪生** | 3D 数字孪生等高线地形与峰值脉冲扫描(`topo-terrain-peak-scan`·高) |
+| **空间玻璃** | VisionOS 流体玻璃折射悬浮卡阵(`liquid-glass-refraction-cards`·高) |
+| **卖点展示** | VisionOS 流体玻璃折射悬浮卡阵(`liquid-glass-refraction-cards`·高) |
+| **产品矩阵** | VisionOS 流体玻璃折射悬浮卡阵(`liquid-glass-refraction-cards`·高) · Apple 级 3D 便当盒矩阵俯冲巡航(`bentogrid-spotlight-cinema`·高) · 3D 巨型棱柱四面翻转空间雕塑(`kinetic-prism-monolith`·高) · 3D 弧面产品轮转展台(`carousel-3d-showcase`·中高) |
 | **高潮切入** | 无限 3D 建筑光廊变速穿梭揭幕(`architectural-depth-portal`·高) · 光学圆孔光圈平滑展开(`optical-iris-reveal`·中高) · 巨型字形镂空窗透视穿屏(`text-as-mask-portal`·高) · 5 叶片工业光闸错峰揭幕(`multi-blade-shutter-wipe`·高) · 激光竖向扫屏转场(`laser-wipe-reveal`·高) |
-| **品牌亮相** | 无限 3D 建筑光廊变速穿梭揭幕(`architectural-depth-portal`·高) · 巨型字形镂空窗透视穿屏(`text-as-mask-portal`·高) |
 | **纵深穿梭** | 无限 3D 建筑光廊变速穿梭揭幕(`architectural-depth-portal`·高) · 3D 纵深画廊实景高速穿梭(`cinematic-z-corridor`·重) |
-| **品牌宣言** | 奢华机械翻页屏 3D 字符矩阵(`split-flap-kinetic-board`·高) · 垂直动态模糊滚轮金句(`vertical-word-roll-hero`·高) |
-| **里程碑数字** | 奢华机械翻页屏 3D 字符矩阵(`split-flap-kinetic-board`·高) |
 | **机械工艺** | 奢华机械翻页屏 3D 字符矩阵(`split-flap-kinetic-board`·高) |
 | **卖点全景** | Apple 级 3D 便当盒矩阵俯冲巡航(`bentogrid-spotlight-cinema`·高) |
-| **产品矩阵** | Apple 级 3D 便当盒矩阵俯冲巡航(`bentogrid-spotlight-cinema`·高) · 3D 巨型棱柱四面翻转空间雕塑(`kinetic-prism-monolith`·高) · 3D 弧面产品轮转展台(`carousel-3d-showcase`·中高) |
 | **发布会焦点** | Apple 级 3D 便当盒矩阵俯冲巡航(`bentogrid-spotlight-cinema`·高) · 3D 巨型棱柱四面翻转空间雕塑(`kinetic-prism-monolith`·高) · 3D 弧面产品轮转展台(`carousel-3d-showcase`·中高) |
-| **焦点放大让位** | Apple 级 3D 便当盒矩阵俯冲巡航(`bentogrid-spotlight-cinema`·高) · 商业大片扇形发牌聚光轮播(`editorial-fan-spotlight`·高) |
-| **转场** | 3D 电影百叶切片空间重构转场(`cinema-shutter-slice-morph`·高) · 杂志折页立体翻页转场(`editorial-page-turn`·中) · 双视频同向动量横甩转场(`whip-pan-video-cut`·高) · 刚性底边顶推换幕(`bottom-push-stack-wipe`·中高) · 光学圆孔光圈平滑展开(`optical-iris-reveal`·中高) · 巨型字形镂空窗透视穿屏(`text-as-mask-portal`·高) · 5 叶片工业光闸错峰揭幕(`multi-blade-shutter-wipe`·高) · 激光竖向扫屏转场(`laser-wipe-reveal`·高) |
 | **章节切换** | 3D 电影百叶切片空间重构转场(`cinema-shutter-slice-morph`·高) · 杂志折页立体翻页转场(`editorial-page-turn`·中) |
 | **电影级重构** | 3D 电影百叶切片空间重构转场(`cinema-shutter-slice-morph`·高) |
 | **多图演绎** | 3D 电影百叶切片空间重构转场(`cinema-shutter-slice-morph`·高) |
 | **全球布局** | 3D 裸眼地球星轨与全球脉冲航线(`orbital-globe-routes`·高) |
 | **网络连接** | 3D 裸眼地球星轨与全球脉冲航线(`orbital-globe-routes`·高) · 星链知识网络脉冲图谱(`network-constellation-graph`·中高) |
 | **商业宏大叙事** | 3D 裸眼地球星轨与全球脉冲航线(`orbital-globe-routes`·高) |
-| **数据可视化** | 3D 裸眼地球星轨与全球脉冲航线(`orbital-globe-routes`·高) |
 | **空间雕塑** | 3D 巨型棱柱四面翻转空间雕塑(`kinetic-prism-monolith`·高) |
-| **多图巡览** | 3D 巨型棱柱四面翻转空间雕塑(`kinetic-prism-monolith`·高) · 3D 纵深画廊实景高速穿梭(`cinematic-z-corridor`·重) · 3D 世界画布分站滑移与光丝引路(`world-canvas-rail`·中高) · 3D 展墙三机位巡航推轨(`gallery-wall-dolly`·中) |
-| **案例展示** | 3D 纵深画廊实景高速穿梭(`cinematic-z-corridor`·重) |
 | **细节特写** | 实拍大图 1.85× 光学镜片巡航特写(`photo-loupe-inspection`·中) · 光学玻璃放大镜局部特写(`optical-magnifier-detail`·中) |
 | **工艺实证** | 实拍大图 1.85× 光学镜片巡航特写(`photo-loupe-inspection`·中) · 前后对比拉杆清扫(`before-after-slider`·中) |
 | **强调标注** | 实拍大图 1.85× 光学镜片巡航特写(`photo-loupe-inspection`·中) |
@@ -142,11 +159,8 @@
 | **产品演示** | 网页/App 长页视差巡航特写(`long-page-scroll-tour`·中) |
 | **长页滚动** | 网页/App 长页视差巡航特写(`long-page-scroll-tour`·中) |
 | **交互聚焦** | 网页/App 长页视差巡航特写(`long-page-scroll-tour`·中) |
-| **趋势增长** | 叙事折线生长与拐点揭秘(`story-line-chart-draw`·中) |
-| **关键拐点** | 叙事折线生长与拐点揭秘(`story-line-chart-draw`·中) |
 | **商业财经** | 叙事折线生长与拐点揭秘(`story-line-chart-draw`·中) |
 | **杂志画册** | 杂志折页立体翻页转场(`editorial-page-turn`·中) |
-| **卖点连切** | 垂直动态模糊滚轮金句(`vertical-word-roll-hero`·高) |
 | **轮转展示** | 3D 弧面产品轮转展台(`carousel-3d-showcase`·中高) |
 | **镜头横甩** | 双视频同向动量横甩转场(`whip-pan-video-cut`·高) |
 | **并列切换** | 双视频同向动量横甩转场(`whip-pan-video-cut`·高) |
