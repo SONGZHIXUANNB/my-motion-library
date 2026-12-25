@@ -1,46 +1,45 @@
 ---
 name: tier-scan-winner
 标题: 三档扫描择优领跑卡
-项目: 视频工作流
+项目: 通用商业
 类别: 强调标注
 输入: 人(可选) + 文
 语义: 判断, 择优, 结论
 能量: 中
-时长: 2.8s (84 frames)
+时长: 4.6s (138 frames)
 创建时间: 2026-12-22 14:10
-一句话: 并排展示三档相对性能进度条（无虚构分数），一道光带横向扫过后，优胜档打勾放大移至前景并亮出核心卖点胶囊
-适用: 产品“行业领先”结论、多方案比选定案、左侧保留真人右侧出评测结论
+一句话: 3D 纵深三档标尺进度板依次拉出后，优胜档直接沿 Z 轴前突加冕、亮出翡翠绿勾与三枚核心卖点并持续呼吸微推，非选项退入纵深柔暗（干净利落无多余扫光条）
+适用: 产品“行业领跑”结论、三档方案比选定案、代际能力飞跃展示
 代码: template/cards/tier-scan-winner.tsx
 ---
 
 ## 视觉与动作
-1. 右侧面板滑入并排出三档相对性能进度条（常规 / 行业基准 / 本品领跑），绝不编造无出处分数。
-2. 一道主题色竖向扫描光带从左到右扫过三张卡片。
-3. 扫过瞬间，优胜项亮起成功绿勾 `✓`、微微前移放大并弹出 2 枚真实卖点标签，其余两档自然压暗退后。
+1. **3D 纵深评判舞台与全息呼吸**：三档卡片置入带微倾景深与建筑标尺背景的 3D 舞台，相机全程极缓推镜（Ken Burns Slow Dolly）+ 微幅空间呼吸，拒绝扁平死板 PPT 条。
+2. **分段精密量表直出比选（零多余扫描条）**：三档卡片错峰入场并平滑拉出带头部流光点的精密进度条（只展示诚实相对倍增关系，严禁虚构分数），干脆利落不加花哨扫描条干扰视线。
+3. **Z 轴前突加冕 + 非选项纵深退位**：进度到位瞬间，优胜档沿 Z 轴向前突出（`+54px`）、表面轻掠镜面高光、圆章切换为领跑 `✓`、右上角亮起 `★ TOP TIER` 徽标并错峰弹入 3 枚卖点胶囊；其余两档同步向后倾退（`-58px`）压暗，落定后优胜档保持柔和悬浮呼吸直至镜尾。
 
-## 节拍时序
-- `0.00s–0.45s`（0–14f）：三档卡片错峰滑入、进度条拉出。
-- `0.45s–1.15s`（14–35f）：横向扫描光带扫过比选。
-- `0.95s–1.45s`（28–44f）：优胜项打勾放大突出、非选项压暗退后。
-- `1.45s–2.80s`（44–84f）：稳态展示 Hold。
+## 节拍时序（按总时长归一化自适应）
+- `0%–36%`：舞台淡入，三档卡片依次滑入并拉出精密进度条。
+- `36%–58%`：优胜档 Z 轴前突放大、亮出绿勾与 3 枚核心卖点胶囊，非选项倾退压暗。
+- `58%–100%`：优胜档镜面高光轻掠并持续轻微悬浮呼吸 + 整体极缓推镜。
 
 ## 可替换 CONFIG
 ```ts
 {
-  kicker: "PERFORMANCE TIER",
-  headline: "INDUSTRY-LEADING",
-  topBadge: "✓ TOP TIER",
+  kicker: "BENCHMARK VERDICT · 综合实力评估",
+  headline: "行业领跑 · 旗舰代差",
+  topBadge: "★ TOP TIER",
   tiers: [
-    { label: "CONVENTIONAL", tag: "STANDARD", barPct: 58, winner: false },
-    { label: "INDUSTRY AVG", tag: "BASELINE", barPct: 74, winner: false },
-    { label: "NOVA PRO SERIES", tag: "LEADING", barPct: 98, winner: true },
+    { label: "传统入门方案", en: "CONVENTIONAL", tag: "1.0× STANDARD", barPct: 44, winner: false },
+    { label: "行业主流基准", en: "INDUSTRY AVG", tag: "1.5× BASELINE", barPct: 68, winner: false },
+    { label: "新一代旗舰架构", en: "APEX PRO SERIES", tag: "2.8× LEADING", barPct: 98, winner: true },
   ],
-  winnerClaims: ["+15% MAX SPEED", "1s MULTI-PART"],
+  winnerClaims: ["+180% 综合能效", "毫秒级实时响应", "零妥协旗舰交付"],
 }
 ```
 
 ## AI 点名调用词
-> 请用「三档扫描择优领跑卡（`tier-scan-winner`）」展示 `"INDUSTRY-LEADING"` 领跑结论，优胜项写 `"NOVA PRO SERIES"`，卖点标签写 `"+15% MAX SPEED"` 和 `"1s MULTI-PART"`。
+> 请用「三档扫描择优领跑卡（`tier-scan-winner`）」展示 `"行业领跑 · 旗舰代差"` 结论，优胜档写 `"新一代旗舰架构"`，核心卖点写 `"+180% 综合能效"`、`"毫秒级实时响应"` 和 `"零妥协旗舰交付"`。
 
 ## 复用指引
-- 复制 `template/cards/tier-scan-winner.tsx` 与 `template/skins.ts`，默认右侧排布可直接叠在实拍口播人物右侧。
+- 复制 `template/cards/tier-scan-winner.tsx` 与 `template/skins.ts`，按口播时长修改 `durationInFrames` 即可自动自适应节拍，亦可在透明底上叠放于真人实拍右侧。

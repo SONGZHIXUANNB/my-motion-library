@@ -1,59 +1,56 @@
 import React from 'react';
-import { AbsoluteFill, Easing, interpolate, useCurrentFrame, useVideoConfig } from 'remotion';
+import { AbsoluteFill, Img, useCurrentFrame, useVideoConfig } from 'remotion';
 import { getSkin, SkinId } from '../skins';
 
 export const CONFIG = {
-  eyebrow: 'PROCESS COMPARISON · REAL PRECISION',
-  headline: '升级前后一镜实测',
-  beforeTag: 'BEFORE · 传统工艺',
-  afterTag: 'AFTER · 新一代精密架构',
-  beforeMetric: '±0.18 mm',
-  afterMetric: '±0.02 mm',
-  beforeNote: '边缘挂渣 · 需二次人工打磨',
-  afterNote: '镜面零毛刺 · 一次成型直出',
-  beforeScore: '38%',
-  afterScore: '100%',
+  eyebrow: 'VISUAL UPGRADE · REAL COMPARISON',
+  headline: '升级前后一镜直出对比',
+  beforeTag: 'BEFORE · 原始直出灰片',
+  afterTag: 'AFTER · 旗舰影院级精修',
+  beforeSub: 'RAW LOG · 对比度与暗部层次受限',
+  afterSub: 'HDR 10-BIT · 动态范围 +260% 直出',
+  beforeImage: '',
+  afterImage: '',
 };
 
 export const meta = {
   width: 1920,
   height: 1080,
   fps: 30,
-  durationInFrames: 138,
+  durationInFrames: 156,
 };
 
-function computeSliderPct(frame: number): number {
-  if (frame <= 10) return 8;
-  if (frame <= 14) {
-    return interpolate(frame, [10, 14], [8, 6.2], {
-      easing: Easing.out(Easing.quad),
-      extrapolateLeft: 'clamp',
-      extrapolateRight: 'clamp',
-    });
+const clamp01 = (v: number) => Math.max(0, Math.min(1, v));
+const easeOutCubic = (x: number) => 1 - Math.pow(1 - clamp01(x), 3);
+const easeInOutCubic = (x: number) => {
+  const v = clamp01(x);
+  return v < 0.5 ? 4 * v * v * v : 1 - Math.pow(-2 * v + 2, 3) / 2;
+};
+
+function sliderPctAt(u: number): number {
+  if (u <= 0.08) return 12;
+  if (u <= 0.13) {
+    const p = easeOutCubic((u - 0.08) / 0.05);
+    return 12 + (8.5 - 12) * p;
   }
-  if (frame <= 26) {
-    return interpolate(frame, [14, 26], [6.2, 76.5], {
-      easing: Easing.out(Easing.cubic),
-      extrapolateLeft: 'clamp',
-      extrapolateRight: 'clamp',
-    });
+  if (u <= 0.25) {
+    const p = easeOutCubic((u - 0.13) / 0.12);
+    return 8.5 + (84 - 8.5) * p;
   }
-  if (frame <= 38) {
-    return interpolate(frame, [26, 38], [76.5, 70], {
-      easing: Easing.out(Easing.cubic),
-      extrapolateLeft: 'clamp',
-      extrapolateRight: 'clamp',
-    });
+  if (u <= 0.33) {
+    const p = easeOutCubic((u - 0.25) / 0.08);
+    return 84 + (76 - 84) * p;
   }
-  if (frame <= 56) return 70;
-  if (frame <= 104) {
-    return interpolate(frame, [56, 104], [70, 38], {
-      easing: Easing.inOut(Easing.cubic),
-      extrapolateLeft: 'clamp',
-      extrapolateRight: 'clamp',
-    });
+  if (u <= 0.44) {
+    // Gentle living anticipation drift during reading hold
+    return 76 - ((u - 0.33) / 0.11) * 1.2;
   }
-  return 38;
+  if (u <= 0.78) {
+    const p = easeInOutCubic((u - 0.44) / 0.34);
+    return 74.8 + (43.5 - 74.8) * p;
+  }
+  // Never dead-clamp: smooth living micro-breathing drift through end of shot
+  return 43.5 - ((u - 0.78) / 0.22) * 3.5;
 }
 
 export default function BeforeAfterSlider({
@@ -64,305 +61,141 @@ export default function BeforeAfterSlider({
   skin?: SkinId;
 }) {
   const frame = useCurrentFrame();
-  const { fps } = useVideoConfig();
+  const { durationInFrames } = useVideoConfig();
   const skin = getSkin(skinId);
 
-  const sliderPct = computeSliderPct(frame);
-  const prevPct = computeSliderPct(Math.max(0, frame - 1));
-  const velocity = Math.abs(sliderPct - prevPct);
-  const handleStretch = 1 + Math.min(0.18, velocity * 0.022);
-  const enterOp = interpolate(frame, [0, Math.round(fps * 0.22)], [0, 1], {
-    extrapolateLeft: 'clamp',
-    extrapolateRight: 'clamp',
-  });
+  const u = clamp01(frame / Math.max(1, durationInFrames - 1));
+  const prevU = clamp01((frame - 1) / Math.max(1, durationInFrames - 1));
+  const sliderPct = sliderPctAt(u);
+  const vel = Math.abs(sliderPct - sliderPctAt(prevU));
+  const handleStretch = 1 + Math.min(0.22, vel * 0.025);
+  const trailOp = Math.min(0.85, vel * 0.08);
 
-  const renderSurfaceLayer = (mode: 'before' | 'after') => {
-    const isAfter = mode === 'after';
-    const panelBg = isAfter
-      ? skin.isLight
-        ? '#FFFFFF'
-        : '#101725'
-      : skin.isLight
-        ? '#E2E8F0'
-        : '#12151C';
-    const edgeColor = isAfter ? skin.accent : skin.textMuted;
-    const metricColor = isAfter ? skin.accentBright : skin.textMuted;
-
-    return (
-      <div
-        style={{
-          position: 'absolute',
-          inset: 0,
-          backgroundColor: panelBg,
-          backgroundImage: isAfter
-            ? `radial-gradient(circle at 72% 38%, ${skin.accentSoft}, transparent 58%), linear-gradient(to right, ${skin.gridLine} 1px, transparent 1px), linear-gradient(to bottom, ${skin.gridLine} 1px, transparent 1px)`
-            : `repeating-linear-gradient(135deg, rgba(148,163,184,0.05) 0 12px, transparent 12px 24px)`,
-          backgroundSize: isAfter ? '100% 100%, 48px 48px, 48px 48px' : '100% 100%',
-          filter: isAfter ? 'none' : 'saturate(0.28) contrast(0.9)',
-          padding: '54px 64px',
-          display: 'flex',
-          flexDirection: 'column',
-          justifyContent: 'space-between',
-        }}
-      >
-        {/* Top bar */}
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-          <div
-            style={{
-              display: 'inline-flex',
-              alignItems: 'center',
-              gap: 10,
-              padding: '8px 18px',
-              borderRadius: 999,
-              backgroundColor: isAfter ? skin.accentSoft : 'rgba(100,116,139,0.16)',
-              border: `1.5px solid ${isAfter ? skin.borderStrong : skin.border}`,
-              color: isAfter ? skin.accentBright : skin.textMuted,
-              fontFamily: skin.fontMono,
-              fontSize: 18,
-              fontWeight: 800,
-              letterSpacing: '0.06em',
-            }}
-          >
-            <span
-              style={{
-                width: 9,
-                height: 9,
-                borderRadius: '50%',
-                backgroundColor: isAfter ? skin.accent : skin.textMuted,
-              }}
-            />
-            {isAfter ? config.afterTag : config.beforeTag}
-          </div>
-          <div
-            style={{
-              fontFamily: skin.fontMono,
-              fontSize: 18,
-              fontWeight: 700,
-              color: isAfter ? skin.success : skin.textMuted,
-            }}
-          >
-            {isAfter ? 'PASS · GRADE A+' : 'LEGACY · REWORK REQ.'}
-          </div>
-        </div>
-
-        {/* Center precision visual + metric */}
-        <div
-          style={{
-            display: 'grid',
-            gridTemplateColumns: '1.15fr 1fr',
-            gap: 48,
-            alignItems: 'center',
-            marginTop: 12,
-          }}
-        >
-          {/* Left: Precision edge cross-section blueprint */}
-          <div
-            style={{
-              height: 360,
-              borderRadius: 20,
-              border: `1.5px solid ${isAfter ? skin.borderStrong : skin.border}`,
-              backgroundColor: skin.isLight
-                ? isAfter
-                  ? '#F8FAFC'
-                  : '#CBD5E1'
-                : isAfter
-                  ? '#0B101B'
-                  : '#0D1016',
-              padding: 32,
-              display: 'flex',
-              flexDirection: 'column',
-              justifyContent: 'space-between',
-            }}
-          >
-            <div
-              style={{
-                fontFamily: skin.fontMono,
-                fontSize: 15,
-                color: skin.textMuted,
-                letterSpacing: '0.08em',
-              }}
-            >
-              SURFACE PROFILE · 100× MACRO SCAN
-            </div>
-            <svg viewBox="0 0 520 170" style={{ width: '100%', height: 190 }}>
-              <line x1="0" y1="85" x2="520" y2="85" stroke={skin.border} strokeDasharray="6 6" strokeWidth="1.5" />
-              {isAfter ? (
-                <>
-                  <path
-                    d="M 10 85 L 510 85"
-                    fill="none"
-                    stroke={edgeColor}
-                    strokeWidth="6"
-                    strokeLinecap="round"
-                  />
-                  <rect x="10" y="88" width="500" height="58" rx="6" fill={skin.accentSoft} />
-                  {[90, 190, 290, 390, 470].map((cx) => (
-                    <circle key={cx} cx={cx} cy="85" r="5" fill={skin.accentBright} />
-                  ))}
-                </>
-              ) : (
-                <>
-                  <path
-                    d="M 10 85 L 42 74 L 70 98 L 104 68 L 140 104 L 178 72 L 214 97 L 250 66 L 288 106 L 326 75 L 364 101 L 402 69 L 444 96 L 478 77 L 510 89"
-                    fill="none"
-                    stroke={edgeColor}
-                    strokeWidth="5"
-                    strokeLinejoin="round"
-                  />
-                  <rect x="10" y="102" width="500" height="44" rx="6" fill="rgba(100,116,139,0.18)" />
-                </>
-              )}
-            </svg>
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-              <span style={{ fontSize: 22, fontWeight: 700, color: isAfter ? skin.textPrimary : skin.textMuted }}>
-                {isAfter ? config.afterNote : config.beforeNote}
-              </span>
-              <span
-                style={{
-                  fontFamily: skin.fontMono,
-                  fontSize: 22,
-                  fontWeight: 900,
-                  color: isAfter ? skin.accentBright : skin.textMuted,
-                }}
-              >
-                {isAfter ? config.afterScore : config.beforeScore}
-              </span>
-            </div>
-          </div>
-
-          {/* Right: Core numeric readout */}
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 18 }}>
-            <div
-              style={{
-                fontFamily: skin.fontMono,
-                fontSize: 17,
-                color: skin.textMuted,
-                letterSpacing: '0.1em',
-              }}
-            >
-              TOLERANCE READOUT
-            </div>
-            <div
-              style={{
-                fontSize: 112,
-                fontWeight: 900,
-                letterSpacing: '-0.03em',
-                lineHeight: 1.0,
-                color: metricColor,
-                fontFamily: skin.fontMono,
-              }}
-            >
-              {isAfter ? config.afterMetric : config.beforeMetric}
-            </div>
-            <div
-              style={{
-                height: 12,
-                borderRadius: 999,
-                backgroundColor: 'rgba(148,163,184,0.16)',
-                overflow: 'hidden',
-              }}
-            >
-              <div
-                style={{
-                  width: isAfter ? '96%' : '38%',
-                  height: '100%',
-                  borderRadius: 999,
-                  backgroundColor: isAfter ? skin.accent : skin.textMuted,
-                }}
-              />
-            </div>
-            <div style={{ fontSize: 24, color: isAfter ? skin.textSecondary : skin.textMuted, fontWeight: 600 }}>
-              {isAfter ? '稳定性 +260% · 直接交付装配' : '公差漂移明显 · 良率受限'}
-            </div>
-          </div>
-        </div>
-
-        {/* Bottom ruler bar */}
-        <div
-          style={{
-            display: 'flex',
-            justifyContent: 'space-between',
-            fontFamily: skin.fontMono,
-            fontSize: 15,
-            color: skin.textMuted,
-            borderTop: `1px solid ${skin.border}`,
-            paddingTop: 18,
-          }}
-        >
-          <span>00 mm</span>
-          <span>25 mm</span>
-          <span>50 mm</span>
-          <span>75 mm</span>
-          <span>100 mm</span>
-        </div>
-      </div>
-    );
-  };
+  const enterP = easeOutCubic(u / 0.12);
+  // Identical living Ken-Burns slow push on BOTH layers -> 100% pixel-locked
+  const imgScale = 1.03 + u * 0.068;
+  const beforeImgSrc = config.beforeImage || config.afterImage;
+  const afterImgSrc = config.afterImage || config.beforeImage;
 
   return (
     <AbsoluteFill
+      translate="no"
+      className="notranslate"
       style={{
         backgroundColor: skin.bg,
         backgroundImage: `${skin.bgRadial}, linear-gradient(to right, ${skin.gridLine} 1px, transparent 1px), linear-gradient(to bottom, ${skin.gridLine} 1px, transparent 1px)`,
         backgroundSize: '100% 100%, 64px 64px, 64px 64px',
         fontFamily: skin.fontSans,
-        padding: '64px 104px',
+        padding: '48px 72px 52px',
         display: 'flex',
         flexDirection: 'column',
-        gap: 28,
-        opacity: enterOp,
+        gap: 22,
+        opacity: enterP,
       }}
     >
-      {/* Header */}
+      {/* Top Cinema Header */}
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end' }}>
         <div>
-          <div
-            style={{
-              fontFamily: skin.fontMono,
-              fontSize: 18,
-              fontWeight: 800,
-              letterSpacing: '0.12em',
-              color: skin.accentBright,
-              marginBottom: 8,
-            }}
-          >
+          <div style={{ fontFamily: skin.fontMono, fontSize: 16, fontWeight: 800, letterSpacing: '0.16em', color: skin.accentBright }}>
             {config.eyebrow}
           </div>
-          <div style={{ fontSize: 50, fontWeight: 900, color: skin.textPrimary, letterSpacing: '-0.02em' }}>
+          <div style={{ fontSize: 46, fontWeight: 900, color: skin.textPrimary, marginTop: 4, letterSpacing: '-0.01em' }}>
             {config.headline}
           </div>
         </div>
         <div
           style={{
+            display: 'inline-flex',
+            alignItems: 'center',
+            gap: 10,
             fontFamily: skin.fontMono,
-            fontSize: 20,
-            fontWeight: 700,
-            color: skin.textSecondary,
-            padding: '10px 18px',
-            borderRadius: 12,
-            backgroundColor: skin.surface,
-            border: `1px solid ${skin.border}`,
+            fontSize: 18,
+            fontWeight: 800,
+            color: skin.accentBright,
+            backgroundColor: skin.surfaceGlass,
+            border: `1px solid ${skin.borderStrong}`,
+            padding: '10px 20px',
+            borderRadius: 999,
           }}
         >
-          SPLIT {sliderPct.toFixed(0)}%
+          <span style={{ width: 8, height: 8, borderRadius: '50%', backgroundColor: skin.accent }} />
+          SPLIT {Math.round(sliderPct)}%
         </div>
       </div>
 
-      {/* Main Comparison Frame */}
+      {/* Main Cinema Split-Frame Stage */}
       <div
         style={{
           position: 'relative',
           flex: 1,
-          borderRadius: 28,
+          borderRadius: 26,
           overflow: 'hidden',
-          border: `2px solid ${skin.borderStrong}`,
-          boxShadow: '0 28px 80px rgba(0, 0, 0, 0.36)',
+          border: `1.5px solid ${skin.borderStrong}`,
+          boxShadow: '0 28px 80px rgba(0,0,0,0.48)',
+          backgroundColor: '#0A0D14',
         }}
       >
-        {/* Base BEFORE layer */}
-        {renderSurfaceLayer('before')}
+        {/* LAYER 1: BEFORE (Flat Raw Log Look) */}
+        <div style={{ position: 'absolute', inset: 0 }}>
+          {beforeImgSrc ? (
+            <Img
+              src={beforeImgSrc}
+              style={{
+                width: '100%',
+                height: '100%',
+                objectFit: 'cover',
+                filter: 'saturate(0.18) contrast(0.76) brightness(0.72) blur(1.6px)',
+                transform: `scale(${imgScale.toFixed(4)})`,
+              }}
+            />
+          ) : (
+            <div style={{ width: '100%', height: '100%', background: 'linear-gradient(135deg, #1b1f27, #0e1117)' }} />
+          )}
+          <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(180deg, rgba(10,12,18,0.34) 0%, transparent 45%, rgba(10,12,18,0.78) 100%)' }} />
 
-        {/* Clipped AFTER layer */}
+          {/* BEFORE Top-Right Badge */}
+          <div
+            style={{
+              position: 'absolute',
+              top: 28,
+              right: 32,
+              padding: '9px 18px',
+              borderRadius: 999,
+              backgroundColor: 'rgba(15, 20, 30, 0.78)',
+              border: '1px solid rgba(255,255,255,0.18)',
+              fontFamily: skin.fontMono,
+              fontSize: 15,
+              fontWeight: 800,
+              color: '#CBD5E1',
+              letterSpacing: '0.08em',
+            }}
+          >
+            {config.beforeTag}
+          </div>
+
+          {/* BEFORE Bottom-Right Baseline Card */}
+          <div
+            style={{
+              position: 'absolute',
+              right: 32,
+              bottom: 28,
+              padding: '16px 24px',
+              borderRadius: 16,
+              backgroundColor: 'rgba(15, 20, 30, 0.78)',
+              border: '1px solid rgba(255,255,255,0.14)',
+              display: 'flex',
+              alignItems: 'center',
+              gap: 18,
+            }}
+          >
+            <svg width="110" height="36" viewBox="0 0 110 36">
+              <path d="M 4 28 Q 30 24, 56 26 T 106 23" fill="none" stroke="#94A3B8" strokeWidth="3" strokeLinecap="round" />
+            </svg>
+            <div style={{ fontSize: 18, fontWeight: 700, color: '#94A3B8' }}>{config.beforeSub}</div>
+          </div>
+        </div>
+
+        {/* LAYER 2: AFTER (Cinema Master HDR Grade, Clipped Dynamically) */}
         <div
           style={{
             position: 'absolute',
@@ -370,40 +203,119 @@ export default function BeforeAfterSlider({
             clipPath: `inset(0 ${(100 - sliderPct).toFixed(3)}% 0 0)`,
           }}
         >
-          {renderSurfaceLayer('after')}
+          {afterImgSrc ? (
+            <Img
+              src={afterImgSrc}
+              style={{
+                width: '100%',
+                height: '100%',
+                objectFit: 'cover',
+                filter: 'saturate(1.26) contrast(1.14) brightness(1.04)',
+                transform: `scale(${imgScale.toFixed(4)})`,
+              }}
+            />
+          ) : (
+            <div style={{ width: '100%', height: '100%', background: `radial-gradient(circle at 35% 40%, ${skin.accentSoft}, ${skin.bg})` }} />
+          )}
+          <div
+            style={{
+              position: 'absolute',
+              inset: 0,
+              background: `radial-gradient(circle at 28% 25%, ${skin.accentSoft}, transparent 55%), linear-gradient(180deg, rgba(8,12,20,0.22) 0%, transparent 45%, rgba(8,12,20,0.74) 100%)`,
+            }}
+          />
+
+          {/* AFTER Top-Left Badge */}
+          <div
+            style={{
+              position: 'absolute',
+              top: 28,
+              left: 32,
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: 9,
+              padding: '9px 18px',
+              borderRadius: 999,
+              backgroundColor: 'rgba(10, 14, 22, 0.80)',
+              border: `1.5px solid ${skin.accent}`,
+              fontFamily: skin.fontMono,
+              fontSize: 15,
+              fontWeight: 900,
+              color: skin.accentBright,
+              letterSpacing: '0.08em',
+              boxShadow: `0 8px 24px ${skin.accentSoft}`,
+            }}
+          >
+            <span style={{ width: 8, height: 8, borderRadius: '50%', backgroundColor: skin.accent }} />
+            {config.afterTag}
+          </div>
+
+          {/* AFTER Bottom-Left Cinema Luma Curve Card */}
+          <div
+            style={{
+              position: 'absolute',
+              left: 32,
+              bottom: 28,
+              padding: '16px 24px',
+              borderRadius: 16,
+              backgroundColor: 'rgba(10, 14, 22, 0.82)',
+              border: `1px solid ${skin.borderStrong}`,
+              display: 'flex',
+              alignItems: 'center',
+              gap: 18,
+            }}
+          >
+            <svg width="110" height="36" viewBox="0 0 110 36">
+              <path d="M 4 32 C 28 30, 42 8, 72 7 C 88 6, 98 4, 106 4" fill="none" stroke={skin.accentBright} strokeWidth="3.5" strokeLinecap="round" />
+            </svg>
+            <div style={{ fontSize: 18, fontWeight: 800, color: '#FFFFFF' }}>{config.afterSub}</div>
+          </div>
         </div>
 
-        {/* Divider bar & velocity-stretched knob */}
+        {/* Precision Optical Divider + Velocity Light Trail + Milled Glass Handle */}
         <div
           style={{
             position: 'absolute',
             top: 0,
             bottom: 0,
-            left: `${sliderPct}%`,
-            width: 4,
-            marginLeft: -2,
-            backgroundColor: skin.accentBright,
-            boxShadow: `0 0 24px ${skin.accentGlow}`,
+            left: `${sliderPct.toFixed(3)}%`,
+            width: 3,
+            marginLeft: -1.5,
+            backgroundColor: '#FFFFFF',
+            boxShadow: `0 0 24px 4px ${skin.accentGlow}, 12px 0 32px rgba(0,0,0,0.55)`,
             pointerEvents: 'none',
           }}
         >
+          {/* Motion Velocity Glow Ribbon */}
+          <div
+            style={{
+              position: 'absolute',
+              top: 0,
+              bottom: 0,
+              left: -46,
+              width: 92,
+              background: `linear-gradient(90deg, transparent, ${skin.accentGlow}, transparent)`,
+              opacity: trailOp,
+            }}
+          />
+          {/* Milled Optical Glass Dial Knob */}
           <div
             style={{
               position: 'absolute',
               top: '50%',
               left: '50%',
-              width: 72,
-              height: 72,
+              width: 74,
+              height: 74,
               borderRadius: '50%',
-              backgroundColor: skin.accent,
+              background: `radial-gradient(circle at 32% 28%, ${skin.accentBright}, ${skin.accent})`,
               color: skin.accentContrastText,
-              border: '4px solid #FFFFFF',
-              boxShadow: `0 12px 32px rgba(0,0,0,0.45), 0 0 24px ${skin.accentGlow}`,
+              border: '3.5px solid #FFFFFF',
+              boxShadow: `0 14px 36px rgba(0,0,0,0.55), 0 0 28px ${skin.accentGlow}`,
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
               fontFamily: skin.fontMono,
-              fontSize: 24,
+              fontSize: 22,
               fontWeight: 900,
               transform: `translate(-50%, -50%) scaleX(${handleStretch.toFixed(3)})`,
             }}

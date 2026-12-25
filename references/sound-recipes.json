@@ -1294,42 +1294,48 @@
       ]
     },
     "before-after-slider": {
-      "summary": "前后对比拉杆清扫配声：快甩气刃清扫 + 慢拉精密微风定格",
+      "summary": "前后对比拉杆清扫配声：蓄力快甩气刃 + 慢速精密回扫柔风 + 影院定格微音",
       "cues": [
         {
-          "at": 0.18,
+          "at": 0.14,
           "file": "craft_whoosh_whip_fast.mp3",
           "gain": 0.8,
           "pan": 0
         },
         {
-          "at": 0.56,
+          "at": 0.46,
           "file": "craft_whoosh_velvet_rl.mp3",
-          "gain": 0.6,
+          "gain": 0.58,
           "pan": 0
         },
         {
-          "at": 0.78,
+          "at": 0.76,
           "file": "craft_precision_tick.mp3",
-          "gain": 0.65,
-          "pan": -0.15
+          "gain": 0.62,
+          "pan": -0.12
         }
       ]
     },
     "bottom-push-stack-wipe": {
-      "summary": "刚性底边顶推换幕配声：沉稳推气 Whoosh + 顶推到位紧致重音",
+      "summary": "刚性底边顶推换幕配声：沉稳液压推气 Whoosh + 顶推落定紧致重音 + 丝绸光边余韵",
       "cues": [
         {
-          "at": 0.14,
+          "at": 0.16,
           "file": "craft_whoosh_monolith_deep.mp3",
-          "gain": 0.8,
+          "gain": 0.82,
           "pan": 0
         },
         {
-          "at": 0.48,
+          "at": 0.42,
           "file": "craft_cinema_hit_tight.mp3",
-          "gain": 0.74,
+          "gain": 0.72,
           "pan": 0
+        },
+        {
+          "at": 0.54,
+          "file": "craft_satin_glint.mp3",
+          "gain": 0.54,
+          "pan": 0.12
         }
       ]
     },
@@ -1580,33 +1586,39 @@
       ]
     },
     "tier-scan-winner": {
-      "summary": "三档扫描择优领跑卡配声：两拍精密刻度扫描 + 领跑胜出清脆和声确认",
+      "summary": "三档择优领跑卡配声：双拍刻度渐入 + 优胜档 Z 轴加冕清脆玻璃音与柔和和弦",
       "cues": [
         {
-          "at": 0.14,
+          "at": 0.1,
           "file": "craft_precision_tick.mp3",
-          "gain": 0.68,
-          "pan": -0.35,
+          "gain": 0.6,
+          "pan": -0.25,
           "rate": 0.96
         },
         {
-          "at": 0.34,
+          "at": 0.22,
           "file": "craft_precision_tick.mp3",
-          "gain": 0.7,
+          "gain": 0.62,
           "pan": 0,
           "rate": 1.06
         },
         {
-          "at": 0.56,
+          "at": 0.36,
           "file": "craft_liquid_glass_tap.mp3",
-          "gain": 0.78,
-          "pan": 0.35
+          "gain": 0.76,
+          "pan": 0.1
         },
         {
-          "at": 0.64,
+          "at": 0.46,
           "file": "craft_satin_glint.mp3",
-          "gain": 0.58,
-          "pan": 0.35
+          "gain": 0.56,
+          "pan": 0.2
+        },
+        {
+          "at": 0.52,
+          "file": "craft_finale_chord.mp3",
+          "gain": 0.54,
+          "pan": 0
         }
       ]
     },

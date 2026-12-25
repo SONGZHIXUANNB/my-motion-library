@@ -1,30 +1,28 @@
 import React from 'react';
-import {
-  AbsoluteFill,
-  Easing,
-  interpolate,
-  spring,
-  useCurrentFrame,
-  useVideoConfig,
-} from 'remotion';
+import { AbsoluteFill, Easing, Img, interpolate, useCurrentFrame, useVideoConfig } from 'remotion';
 import { getSkin, SkinId } from '../skins';
 
 export const CONFIG = {
-  oldLabel: 'OUTGOING SCENE · 3D VIEW',
-  eyebrow: 'ZERO-WAIT SYNCHRONIZED WORKFLOW',
-  headlineLead: 'CONTINUOUS,',
-  headlineAccent: 'TIME-SAVING',
-  headlineTail: 'THROUGHPUT',
-  trackALabel: 'TRACK A · LIVE PREVIEW',
-  trackBLabel: 'TRACK B · PARALLEL LOADING / UNLOADING',
+  oldBadge: 'ACT I · 建筑纵深',
+  oldTitle: 'OUTGOING SCENE',
+  oldImage: '',
+  eyebrow: 'ZERO-WAIT SYNCHRONIZED PIPELINE',
+  headlineLead: '无缝衔接，',
+  headlineAccent: '全速推进',
+  newImage: '',
+  trackALabel: 'STREAM 01 · 实时 4K 画面渲染',
+  trackBLabel: 'STREAM 02 · 电影母带同步输出',
 };
 
 export const meta = {
   width: 1920,
   height: 1080,
   fps: 30,
-  durationInFrames: 78,
+  durationInFrames: 108,
 };
+
+const clamp01 = (v: number) => Math.max(0, Math.min(1, v));
+const easeOutCubic = (x: number) => 1 - Math.pow(1 - clamp01(x), 3);
 
 export default function BottomPushStackWipe({
   config = CONFIG,
@@ -34,20 +32,28 @@ export default function BottomPushStackWipe({
   skin?: SkinId;
 }) {
   const frame = useCurrentFrame();
-  const { fps } = useVideoConfig();
-  const t = frame / fps;
+  const { fps, durationInFrames } = useVideoConfig();
   const skin = getSkin(skinId);
 
-  // Rigid synchronous push: old pushes to -1080px, new pushes from +1080px -> 0 with heavy ease-out
-  const push = interpolate(t, [0.32, 0.85], [0, 1], {
+  const t = frame / fps;
+  const u = clamp01(frame / Math.max(1, durationInFrames - 1));
+
+  // Heavy hydraulic ease-out vertical stack push
+  const push = interpolate(u, [0.16, 0.50], [0, 1], {
     extrapolateLeft: 'clamp',
     extrapolateRight: 'clamp',
-    easing: Easing.bezier(0.12, 0.9, 0.2, 1),
+    easing: Easing.bezier(0.14, 0.92, 0.22, 1),
   });
-  const contentIn =
-    t >= 0.56
-      ? spring({ frame: frame - Math.round(0.56 * fps), fps, config: { damping: 18, stiffness: 210, mass: 0.8 } })
-      : 0;
+  const seamOp = push > 0.01 && push < 0.99 ? Math.sin(push * Math.PI) : 0;
+  const seamGlintX = -20 + push * 140;
+
+  // Living breathing camera motion on BOTH scenes (never dead-clamps)
+  const oldImgScale = 1.03 + u * 0.06 - push * 0.06;
+  const newSettle = easeOutCubic(push);
+  const newImgScale = 1.12 - newSettle * 0.08 + u * 0.055;
+
+  const contentP = easeOutCubic((u - 0.36) / 0.24);
+  const contentFloatY = Math.sin(t * 1.45) * 4 * contentP;
 
   return (
     <AbsoluteFill
@@ -55,111 +61,227 @@ export default function BottomPushStackWipe({
       className="notranslate"
       style={{ backgroundColor: skin.bg, fontFamily: skin.fontSans, overflow: 'hidden' }}
     >
-      {/* Outgoing Scene rigidly pushed upward */}
+      {/* OUTGOING SCENE (ACT I) — Rigidly Pushed Upward & Recessed into Depth */}
       {push < 0.999 && (
         <AbsoluteFill
           style={{
-            transform: `translateY(${(-push * 1080).toFixed(1)}px)`,
-            background: `radial-gradient(ellipse at 50% 45%, ${skin.surfaceElevated} 0%, ${skin.bg} 82%)`,
-            alignItems: 'center',
-            justifyContent: 'center',
-            fontFamily: skin.fontMono,
-            fontSize: 22,
-            letterSpacing: '0.28em',
-            color: skin.textMuted,
+            transform: `translate3d(0, ${(-push * 1080).toFixed(1)}px, 0)`,
+            backgroundColor: skin.surface,
+            overflow: 'hidden',
           }}
         >
-          {config.oldLabel}
+          {config.oldImage ? (
+            <Img
+              src={config.oldImage}
+              style={{
+                width: '100%',
+                height: '100%',
+                objectFit: 'cover',
+                filter: 'saturate(0.78) brightness(0.66)',
+                transform: `scale(${oldImgScale.toFixed(4)})`,
+              }}
+            />
+          ) : (
+            <AbsoluteFill
+              style={{
+                background: `radial-gradient(ellipse at 50% 45%, ${skin.surfaceElevated} 0%, ${skin.bg} 82%)`,
+              }}
+            />
+          )}
+          {/* Dynamic push shadow veil darkening Scene A as it recedes */}
+          <AbsoluteFill
+            style={{
+              background: `linear-gradient(180deg, rgba(6,9,15,0.28) 0%, rgba(6,9,15,${(0.42 + push * 0.48).toFixed(2)}) 100%)`,
+            }}
+          />
+          <div style={{ position: 'absolute', left: 96, bottom: 96 }}>
+            <div style={{ fontFamily: skin.fontMono, fontSize: 16, fontWeight: 800, letterSpacing: '0.2em', color: '#CBD5E1' }}>
+              {config.oldBadge}
+            </div>
+            <div style={{ fontSize: 48, fontWeight: 900, color: '#F8FAFC', letterSpacing: '0.06em', marginTop: 8 }}>
+              {config.oldTitle}
+            </div>
+          </div>
         </AbsoluteFill>
       )}
 
-      {/* Incoming Scene pushing rigidly from bottom edge with 56px contact shadow */}
+      {/* INCOMING SCENE (ACT II) — Heavy Hydraulic Push From Bottom Edge */}
       <AbsoluteFill
         style={{
-          transform: `translateY(${((1 - push) * 1080).toFixed(1)}px)`,
-          background: `linear-gradient(160deg, ${skin.surfaceElevated} 0%, ${skin.bg} 100%)`,
+          transform: `translate3d(0, ${((1 - push) * 1080).toFixed(1)}px, 0)`,
+          backgroundColor: skin.bg,
+          overflow: 'visible',
         }}
       >
-        {push > 0.01 && push < 0.99 && (
-          <>
-            <div
-              style={{
-                position: 'absolute',
-                top: -56,
-                left: 0,
-                right: 0,
-                height: 56,
-                background: 'linear-gradient(180deg, transparent, rgba(5,7,11,0.7))',
-              }}
-            />
-            <div style={{ position: 'absolute', top: 0, left: 0, right: 0, height: 2, background: 'rgba(255,255,255,0.48)' }} />
-          </>
-        )}
-
+        {/* 96px Physical Contact Shadow Cast Upward onto Outgoing Scene */}
         <div
           style={{
             position: 'absolute',
-            left: 110,
-            right: 110,
-            top: 200,
-            bottom: 200,
-            display: 'flex',
-            flexDirection: 'column',
-            justifyContent: 'center',
-            gap: 32,
-            opacity: contentIn,
-            transform: `translateY(${interpolate(contentIn, [0, 1], [36, 0])}px)`,
+            top: -96,
+            left: 0,
+            right: 0,
+            height: 96,
+            background: 'linear-gradient(180deg, transparent 0%, rgba(3, 5, 10, 0.84) 100%)',
+            opacity: seamOp,
+            pointerEvents: 'none',
+          }}
+        />
+        {/* 2.5px Lit Specular Bevel Seam with Gliding Optical Highlight */}
+        <div
+          style={{
+            position: 'absolute',
+            top: 0,
+            left: 0,
+            right: 0,
+            height: 3,
+            background: `linear-gradient(90deg, ${skin.accentSoft}, rgba(255,255,255,0.72), ${skin.accentSoft})`,
+            opacity: seamOp,
+            zIndex: 30,
+            overflow: 'hidden',
+            pointerEvents: 'none',
           }}
         >
-          <div style={{ textAlign: 'center' }}>
-            <div style={{ fontFamily: skin.fontMono, fontSize: 15, fontWeight: 700, letterSpacing: '0.28em', color: skin.textSecondary, marginBottom: 12 }}>
-              {config.eyebrow}
-            </div>
-            <div style={{ fontSize: 58, fontWeight: 900, letterSpacing: '0.02em', color: skin.textPrimary }}>
-              {config.headlineLead} <span style={{ color: skin.accent }}>{config.headlineAccent}</span> {config.headlineTail}
-            </div>
-          </div>
+          <div
+            style={{
+              position: 'absolute',
+              top: 0,
+              bottom: 0,
+              left: `${seamGlintX.toFixed(1)}%`,
+              width: '28%',
+              background: `linear-gradient(90deg, transparent, #FFFFFF, ${skin.accentBright}, transparent)`,
+            }}
+          />
+        </div>
 
-          {[
-            { label: config.trackALabel, color: skin.accent, dir: 1 },
-            { label: config.trackBLabel, color: skin.secondary, dir: -1 },
-          ].map((track) => {
-            const shiftPx = (t * 240 * track.dir) % 160;
-            return (
+        {/* Clipped Incoming Scene Frame */}
+        <AbsoluteFill style={{ overflow: 'hidden' }}>
+          {config.newImage ? (
+            <Img
+              src={config.newImage}
+              style={{
+                width: '100%',
+                height: '100%',
+                objectFit: 'cover',
+                filter: skin.isLight ? 'saturate(1.06) brightness(0.84)' : 'saturate(1.15) brightness(0.46) contrast(1.08)',
+                transform: `scale(${newImgScale.toFixed(4)})`,
+              }}
+            />
+          ) : (
+            <AbsoluteFill
+              style={{
+                background: `linear-gradient(160deg, ${skin.surfaceElevated} 0%, ${skin.bg} 100%)`,
+              }}
+            />
+          )}
+
+          {/* Atmospheric Scrim & Accent Halo */}
+          <AbsoluteFill
+            style={{
+              background: `radial-gradient(circle at 50% 42%, ${skin.accentSoft} 0%, transparent 56%), linear-gradient(180deg, rgba(6,9,15,0.42) 0%, rgba(6,9,15,0.78) 100%)`,
+            }}
+          />
+
+          {/* Centered Editorial Headline + Dual Live Luminous Stream Dock */}
+          <div
+            style={{
+              position: 'absolute',
+              left: 160,
+              right: 160,
+              top: 0,
+              bottom: 0,
+              display: 'flex',
+              flexDirection: 'column',
+              justifyContent: 'center',
+              gap: 36,
+              opacity: contentP,
+              transform: `translate3d(0, ${((1 - contentP) * 44 + contentFloatY).toFixed(1)}px, 0)`,
+            }}
+          >
+            <div style={{ textAlign: 'center' }}>
               <div
-                key={track.label}
                 style={{
-                  position: 'relative',
-                  height: 88,
-                  borderRadius: 16,
-                  overflow: 'hidden',
-                  background: skin.surfaceGlass,
-                  border: `1.5px solid ${skin.border}`,
-                  display: 'flex',
+                  display: 'inline-flex',
                   alignItems: 'center',
-                  padding: '0 36px',
+                  gap: 10,
+                  padding: '8px 20px',
+                  borderRadius: 999,
+                  backgroundColor: 'rgba(10, 14, 22, 0.72)',
+                  border: `1px solid ${skin.borderStrong}`,
+                  fontFamily: skin.fontMono,
+                  fontSize: 15,
+                  fontWeight: 800,
+                  letterSpacing: '0.22em',
+                  color: skin.accentBright,
                 }}
               >
-                <div
-                  style={{
-                    position: 'absolute',
-                    inset: 0,
-                    backgroundImage: `repeating-linear-gradient(90deg, ${track.color}26 0px, ${track.color}26 36px, transparent 36px, transparent 80px)`,
-                    backgroundPosition: `${shiftPx.toFixed(1)}px 0px`,
-                  }}
-                />
-                <div style={{ position: 'relative', width: '100%', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                  <span style={{ fontFamily: skin.fontMono, fontSize: 19, fontWeight: 800, letterSpacing: '0.16em', color: skin.textPrimary }}>
-                    {track.label}
-                  </span>
-                  <span style={{ fontFamily: skin.fontMono, fontSize: 14, fontWeight: 700, letterSpacing: '0.18em', color: track.color }}>
-                    RUNNING IN PARALLEL ▸▸▸
-                  </span>
-                </div>
+                <span style={{ width: 8, height: 8, borderRadius: '50%', backgroundColor: skin.accent }} />
+                {config.eyebrow}
               </div>
-            );
-          })}
-        </div>
+              <div
+                style={{
+                  fontSize: 78,
+                  fontWeight: 900,
+                  color: '#FFFFFF',
+                  letterSpacing: '0.02em',
+                  marginTop: 22,
+                  textShadow: '0 12px 36px rgba(0,0,0,0.48)',
+                }}
+              >
+                {config.headlineLead}
+                <span style={{ color: skin.accentBright }}>{config.headlineAccent}</span>
+              </div>
+            </div>
+
+            {/* Dual Parallel Luminous Pipeline Modules */}
+            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 26 }}>
+              {[
+                { label: config.trackALabel, color: skin.accent, status: 'SYNCED · 60FPS', phase: 0 },
+                { label: config.trackBLabel, color: skin.secondary, status: 'LOCKED · -15.4 LUFS', phase: 0.45 },
+              ].map((stream, si) => {
+                const sp = easeOutCubic((u - 0.44 - si * 0.06) / 0.22);
+                const pulsePos = (((t * 0.58 + stream.phase) % 1) * 140) - 20;
+                return (
+                  <div
+                    key={stream.label}
+                    style={{
+                      position: 'relative',
+                      overflow: 'hidden',
+                      borderRadius: 20,
+                      padding: '26px 30px',
+                      backgroundColor: 'rgba(11, 15, 24, 0.78)',
+                      border: `1.5px solid ${si === 0 ? skin.borderStrong : 'rgba(255,255,255,0.18)'}`,
+                      boxShadow: '0 20px 48px rgba(0,0,0,0.42)',
+                      opacity: sp,
+                      transform: `translateY(${((1 - sp) * 24).toFixed(1)}px)`,
+                    }}
+                  >
+                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 16 }}>
+                      <span style={{ fontFamily: skin.fontSans, fontSize: 21, fontWeight: 800, color: '#F8FAFC' }}>
+                        {stream.label}
+                      </span>
+                      <span style={{ fontFamily: skin.fontMono, fontSize: 13, fontWeight: 800, letterSpacing: '0.12em', color: stream.color }}>
+                        {stream.status}
+                      </span>
+                    </div>
+                    <div style={{ position: 'relative', height: 8, borderRadius: 999, backgroundColor: 'rgba(255,255,255,0.12)', overflow: 'hidden' }}>
+                      <div style={{ width: `${(52 + sp * 46).toFixed(1)}%`, height: '100%', borderRadius: 999, background: `linear-gradient(90deg, ${stream.color}, #FFFFFF)` }} />
+                      <div
+                        style={{
+                          position: 'absolute',
+                          top: 0,
+                          bottom: 0,
+                          left: `${pulsePos.toFixed(1)}%`,
+                          width: '28%',
+                          background: 'linear-gradient(90deg, transparent, rgba(255,255,255,0.9), transparent)',
+                        }}
+                      />
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        </AbsoluteFill>
       </AbsoluteFill>
     </AbsoluteFill>
   );

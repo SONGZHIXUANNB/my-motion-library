@@ -1,44 +1,46 @@
 ---
 name: bottom-push-stack-wipe
 标题: 刚性底边顶推换幕
-项目: 视频工作流
+项目: 通用商业
 类别: 转场结构
-输入: 场 + 文
+输入: 场 + 图 + 文
 语义: 转场, 章节, 并行
 能量: 中高
-时长: 2.6s (78 frames)
+时长: 3.6s (108 frames)
 创建时间: 2026-12-24 10:51
-一句话: 新场景连同底色以重 ease-out 曲线从底边刚性上推 1080px，物理顶出旧画面，上缘配 56px 接触阴影与 2px 受光接缝边，质感扎实利落
-适用: 段落大换幕、从实拍/3D 切入工艺流程或并行产能展示，取代平淡淡入淡出
+一句话: 真实双实拍大片以重液压 ease-out 曲线从底边刚性顶推换幕，旧幕同步上移微缩退入景深，新幕携 96px 物理接触阴影与流动高光接缝边稳健落位并持续呼吸推进
+适用: 段落大换幕、建筑/外景切入旗舰产品与双轨并行工作流展示，质感沉稳利落
 代码: template/cards/bottom-push-stack-wipe.tsx
 ---
 
 ## 视觉与动作
-1. 新旧两整屏共用同一条重 ease-out 曲线 `cubic-bezier(0.12, 0.9, 0.2, 1)`，旧屏 `translateY(0 → -1080px)`、新屏 `translateY(+1080px → 0)` 严格刚性贴合零滑差。
-2. 推进期间新屏顶缘亮出 `56px` 渐变接触阴影与 `2px` 亮色受光缝，落定瞬间自然隐去，强化真实物理推栈手感。
-3. 推入到位后（~95%），新幕内的主标题与双轨并行流动带再顺势抬起展示。
+1. **双实拍物理液压顶推（Hydraulic Stack Push）**：旧幕全屏实拍（Act I）先持续极缓推镜呼吸；随后新幕全屏实拍（Act II）以重 `ease-out` 曲线从底边刚性上推 `1080px`，旧幕同步被顶出画外并叠加微妙景深缩放（`1.0 → 0.94`）与压暗遮罩，形成电影胶片门般的厚重机械质感。
+2. **96px 物理接触阴影 + 流动受光斜边**：顶推过程中，新幕顶缘实时投射 `96px` 渐变接触阴影与 `2.5px` 受光金属倒角亮线（带横向掠过的高光光斑），落定瞬间平滑隐去。
+3. **反向视差落定 + 持续呼吸 + 双流并行玻璃舱**：新幕实拍到位瞬间顺势完成细腻焦段回正（`1.12 → 1.04`）并无缝衔接持续 Ken Burns 推镜呼吸；中景抬起主标题与双轨实时光带并行进度舱，全片零僵死帧。
 
-## 节拍时序
-- `0.00s–0.32s`（0–10f）：旧屏稳态展示。
-- `0.32s–0.85s`（10–26f）：刚性底边顶推换幕完成，接触阴影随动。
-- `0.62s–1.10s`（19–33f）：新幕标题与双轨并行流带弹入启动。
-- `1.10s–2.60s`（33–78f）：并行流动带匀速运行展示。
+## 节拍时序（按总时长归一化自适应）
+- `0%–18%`：旧幕实拍持续缓推呼吸，展示上一章节收口。
+- `18%–50%`：重液压曲线完成刚性底边顶推，旧幕微缩上推压暗，新幕顶缘亮起接触阴影与流动高光边。
+- `44%–72%`：新幕主标题与双轨实时流光进度舱错峰柔滑浮现。
+- `72%–100%`：新幕背景持续极缓推镜呼吸，双轨流光脉冲顺滑推进直至镜尾。
 
 ## 可替换 CONFIG
 ```ts
 {
-  oldLabel: "OUTGOING SCENE · 3D VIEW",
-  eyebrow: "ZERO-WAIT SYNCHRONIZED WORKFLOW",
-  headlineLead: "CONTINUOUS,",
-  headlineAccent: "TIME-SAVING",
-  headlineTail: "THROUGHPUT",
-  trackALabel: "TRACK A · LIVE PREVIEW",
-  trackBLabel: "TRACK B · PARALLEL LOADING / UNLOADING",
+  oldBadge: "ACT I · 建筑纵深",
+  oldTitle: "OUTGOING SCENE",
+  oldImage: "",
+  eyebrow: "ZERO-WAIT SYNCHRONIZED PIPELINE",
+  headlineLead: "无缝衔接，",
+  headlineAccent: "全速推进",
+  newImage: "",
+  trackALabel: "STREAM 01 · 实时 4K 画面渲染",
+  trackBLabel: "STREAM 02 · 电影母带同步输出",
 }
 ```
 
 ## AI 点名调用词
-> 请用「刚性底边顶推换幕（`bottom-push-stack-wipe`）」把上一镜顶出画外，新幕主标题写 `"CONTINUOUS, TIME-SAVING THROUGHPUT"`。
+> 请用「刚性底边顶推换幕（`bottom-push-stack-wipe`）」把上一幕实拍从底边顶出换幕，新幕主标题写 `"无缝衔接，全速推进"` 并配双轨实时并行流光条。
 
 ## 复用指引
-- 复制 `template/cards/bottom-push-stack-wipe.tsx` 与 `template/skins.ts`，将旧幕层替换为上一镜头内容、新幕层替换为你自己的目标内容即可。
+- 复制 `template/cards/bottom-push-stack-wipe.tsx` 与 `template/skins.ts`，将旧幕与新幕的图片/视频分别填入 `oldImage` / `newImage`（或替换为自定义组件），按转场总时长自动适配曲线节奏。

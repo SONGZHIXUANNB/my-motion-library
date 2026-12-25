@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-25T07:25:53.275Z",
+  "generatedAt": "2026-12-25T07:54:53.838Z",
   "latestDate": "2026-12-25",
   "count": 51,
   "projects": [
@@ -845,49 +845,49 @@
     {
       "slug": "before-after-slider",
       "title": "前后对比拉杆清扫",
-      "project": "视频工作流",
+      "project": "通用商业",
       "category": "强调标注",
       "input": "图 + 文",
       "semantics": [
         "对比",
         "升级前后",
-        "工艺实证"
+        "实拍实证"
       ],
       "energy": "中",
-      "duration": "4.6s (138 frames)",
+      "duration": "5.2s (156 frames)",
       "createdAt": "2026-12-24 11:30",
       "createdDate": "2026-12-24",
-      "summary": "同机位「旧态 / 升级态」双层精准叠放，金属拉杆先反向轻拉蓄力再 5:1 快甩过冲回弹，停顿一拍后慢扫回拉定格，快慢反差一眼证明升级幅度",
-      "usage": "AI 优化前后、老工艺 vs 新方案、软件改版前后的高说服力一镜对比",
+      "summary": "同机位真实高清大片「原始态 / 影院升级态」像素级精准叠放，精密玻璃拉杆先蓄力回拉再 5:1 快甩慢扫并同步持续呼吸推镜，一眼证明画质与体验代差",
+      "usage": "影像调色/画质增强前后、AI 渲染重构对比、设计改版与产品升级实测",
       "codePath": "template/cards/before-after-slider.tsx",
       "demoPath": "demos/before-after-slider/index.html",
       "recipePath": "references/cards/before-after-slider.md",
-      "aiPrompt": "请用「前后对比拉杆清扫（`before-after-slider`）」对比 `\"传统工艺 ±0.18mm\"` 与 `\"新一代精密架构 ±0.02mm\"`，保持快甩慢扫节奏。",
-      "configSnippet": "```ts\n{\n  eyebrow: \"PROCESS COMPARISON · REAL PRECISION\",\n  headline: \"升级前后一镜实测\",\n  beforeTag: \"BEFORE · 传统工艺\",\n  afterTag: \"AFTER · 新一代精密架构\",\n  beforeMetric: \"±0.18 mm\",\n  afterMetric: \"±0.02 mm\",\n  beforeNote: \"边缘挂渣 · 需二次人工打磨\",\n  afterNote: \"镜面零毛刺 · 一次成型直出\",\n  beforeScore: \"38%\",\n  afterScore: \"100%\",\n}\n```",
+      "aiPrompt": "请用「前后对比拉杆清扫（`before-after-slider`）」对比 `\"原始直出灰片\"` 与 `\"旗舰影院级精修\"`，保留 5:1 快甩慢扫拉杆与双层同步呼吸推镜。",
+      "configSnippet": "```ts\n{\n  eyebrow: \"VISUAL UPGRADE · REAL COMPARISON\",\n  headline: \"升级前后一镜直出对比\",\n  beforeTag: \"BEFORE · 原始直出灰片\",\n  afterTag: \"AFTER · 旗舰影院级精修\",\n  beforeSub: \"RAW LOG · 对比度与暗部层次受限\",\n  afterSub: \"HDR 10-BIT · 动态范围 +260% 直出\",\n  beforeImage: \"\",\n  afterImage: \"\",\n}\n```",
       "isLatest": false
     },
     {
       "slug": "bottom-push-stack-wipe",
       "title": "刚性底边顶推换幕",
-      "project": "视频工作流",
+      "project": "通用商业",
       "category": "转场结构",
-      "input": "场 + 文",
+      "input": "场 + 图 + 文",
       "semantics": [
         "转场",
         "章节",
         "并行"
       ],
       "energy": "中高",
-      "duration": "2.6s (78 frames)",
+      "duration": "3.6s (108 frames)",
       "createdAt": "2026-12-24 10:51",
       "createdDate": "2026-12-24",
-      "summary": "新场景连同底色以重 ease-out 曲线从底边刚性上推 1080px，物理顶出旧画面，上缘配 56px 接触阴影与 2px 受光接缝边，质感扎实利落",
-      "usage": "段落大换幕、从实拍/3D 切入工艺流程或并行产能展示，取代平淡淡入淡出",
+      "summary": "真实双实拍大片以重液压 ease-out 曲线从底边刚性顶推换幕，旧幕同步上移微缩退入景深，新幕携 96px 物理接触阴影与流动高光接缝边稳健落位并持续呼吸推进",
+      "usage": "段落大换幕、建筑/外景切入旗舰产品与双轨并行工作流展示，质感沉稳利落",
       "codePath": "template/cards/bottom-push-stack-wipe.tsx",
       "demoPath": "demos/bottom-push-stack-wipe/index.html",
       "recipePath": "references/cards/bottom-push-stack-wipe.md",
-      "aiPrompt": "请用「刚性底边顶推换幕（`bottom-push-stack-wipe`）」把上一镜顶出画外，新幕主标题写 `\"CONTINUOUS, TIME-SAVING THROUGHPUT\"`。",
-      "configSnippet": "```ts\n{\n  oldLabel: \"OUTGOING SCENE · 3D VIEW\",\n  eyebrow: \"ZERO-WAIT SYNCHRONIZED WORKFLOW\",\n  headlineLead: \"CONTINUOUS,\",\n  headlineAccent: \"TIME-SAVING\",\n  headlineTail: \"THROUGHPUT\",\n  trackALabel: \"TRACK A · LIVE PREVIEW\",\n  trackBLabel: \"TRACK B · PARALLEL LOADING / UNLOADING\",\n}\n```",
+      "aiPrompt": "请用「刚性底边顶推换幕（`bottom-push-stack-wipe`）」把上一幕实拍从底边顶出换幕，新幕主标题写 `\"无缝衔接，全速推进\"` 并配双轨实时并行流光条。",
+      "configSnippet": "```ts\n{\n  oldBadge: \"ACT I · 建筑纵深\",\n  oldTitle: \"OUTGOING SCENE\",\n  oldImage: \"\",\n  eyebrow: \"ZERO-WAIT SYNCHRONIZED PIPELINE\",\n  headlineLead: \"无缝衔接，\",\n  headlineAccent: \"全速推进\",\n  newImage: \"\",\n  trackALabel: \"STREAM 01 · 实时 4K 画面渲染\",\n  trackBLabel: \"STREAM 02 · 电影母带同步输出\",\n}\n```",
       "isLatest": false
     },
     {
@@ -1136,7 +1136,7 @@
     {
       "slug": "tier-scan-winner",
       "title": "三档扫描择优领跑卡",
-      "project": "视频工作流",
+      "project": "通用商业",
       "category": "强调标注",
       "input": "人(可选) + 文",
       "semantics": [
@@ -1145,16 +1145,16 @@
         "结论"
       ],
       "energy": "中",
-      "duration": "2.8s (84 frames)",
+      "duration": "4.6s (138 frames)",
       "createdAt": "2026-12-22 14:10",
       "createdDate": "2026-12-22",
-      "summary": "并排展示三档相对性能进度条（无虚构分数），一道光带横向扫过后，优胜档打勾放大移至前景并亮出核心卖点胶囊",
-      "usage": "产品“行业领先”结论、多方案比选定案、左侧保留真人右侧出评测结论",
+      "summary": "3D 纵深三档标尺进度板依次拉出后，优胜档直接沿 Z 轴前突加冕、亮出翡翠绿勾与三枚核心卖点并持续呼吸微推，非选项退入纵深柔暗（干净利落无多余扫光条）",
+      "usage": "产品“行业领跑”结论、三档方案比选定案、代际能力飞跃展示",
       "codePath": "template/cards/tier-scan-winner.tsx",
       "demoPath": "demos/tier-scan-winner/index.html",
       "recipePath": "references/cards/tier-scan-winner.md",
-      "aiPrompt": "请用「三档扫描择优领跑卡（`tier-scan-winner`）」展示 `\"INDUSTRY-LEADING\"` 领跑结论，优胜项写 `\"NOVA PRO SERIES\"`，卖点标签写 `\"+15% MAX SPEED\"` 和 `\"1s MULTI-PART\"`。",
-      "configSnippet": "```ts\n{\n  kicker: \"PERFORMANCE TIER\",\n  headline: \"INDUSTRY-LEADING\",\n  topBadge: \"✓ TOP TIER\",\n  tiers: [\n    { label: \"CONVENTIONAL\", tag: \"STANDARD\", barPct: 58, winner: false },\n    { label: \"INDUSTRY AVG\", tag: \"BASELINE\", barPct: 74, winner: false },\n    { label: \"NOVA PRO SERIES\", tag: \"LEADING\", barPct: 98, winner: true },\n  ],\n  winnerClaims: [\"+15% MAX SPEED\", \"1s MULTI-PART\"],\n}\n```",
+      "aiPrompt": "请用「三档扫描择优领跑卡（`tier-scan-winner`）」展示 `\"行业领跑 · 旗舰代差\"` 结论，优胜档写 `\"新一代旗舰架构\"`，核心卖点写 `\"+180% 综合能效\"`、`\"毫秒级实时响应\"` 和 `\"零妥协旗舰交付\"`。",
+      "configSnippet": "```ts\n{\n  kicker: \"BENCHMARK VERDICT · 综合实力评估\",\n  headline: \"行业领跑 · 旗舰代差\",\n  topBadge: \"★ TOP TIER\",\n  tiers: [\n    { label: \"传统入门方案\", en: \"CONVENTIONAL\", tag: \"1.0× STANDARD\", barPct: 44, winner: false },\n    { label: \"行业主流基准\", en: \"INDUSTRY AVG\", tag: \"1.5× BASELINE\", barPct: 68, winner: false },\n    { label: \"新一代旗舰架构\", en: \"APEX PRO SERIES\", tag: \"2.8× LEADING\", barPct: 98, winner: true },\n  ],\n  winnerClaims: [\"+180% 综合能效\", \"毫秒级实时响应\", \"零妥协旗舰交付\"],\n}\n```",
       "isLatest": false
     },
     {

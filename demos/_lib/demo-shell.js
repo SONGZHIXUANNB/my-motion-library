@@ -137,7 +137,11 @@
     stage.style.transform = `scale(${scale})`;
   }
   window.addEventListener("resize", resizeStage);
+  window.addEventListener("load", resizeStage);
   window.addEventListener("DOMContentLoaded", resizeStage);
+  if (typeof ResizeObserver === "function") {
+    new ResizeObserver(resizeStage).observe(document.documentElement);
+  }
 
   function mountControls() {
     if (document.getElementById("demo-controls")) return;

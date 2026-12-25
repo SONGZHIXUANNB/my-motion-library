@@ -5,33 +5,117 @@
   <title>刚性底边顶推换幕 · bottom-push-stack-wipe</title>
   <link rel="stylesheet" href="../_lib/demo-shell.css" />
   <style>
-    .old { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 45%, var(--surface-2), var(--bg)); display: flex; align-items: center; justify-content: center; font-family: var(--mono); font-size: 12px; letter-spacing: 0.28em; color: var(--text-muted); }
-    .next { position: absolute; inset: 0; background: linear-gradient(160deg, var(--surface-2) 0%, var(--bg) 100%); }
-    .seam-sh { position: absolute; top: -32px; left: 0; right: 0; height: 32px; background: linear-gradient(180deg, transparent, rgba(5,7,11,0.72)); }
-    .seam-ln { position: absolute; top: 0; left: 0; right: 0; height: 1.5px; background: rgba(255,255,255,0.48); }
-    .inner { position: absolute; left: 56px; right: 56px; top: 96px; bottom: 96px; display: flex; flex-direction: column; justify-content: center; gap: 18px; }
-    .eye { text-align: center; font-family: var(--mono); font-size: 8.5px; font-weight: 700; letter-spacing: 0.28em; color: var(--text-2); margin-bottom: 6px; }
-    .hl { text-align: center; font-size: 29px; font-weight: 900; color: var(--text); }
-    .hl span { color: var(--accent); }
-    .track { position: relative; height: 46px; border-radius: 10px; overflow: hidden; background: var(--surface); border: 1px solid var(--border); display: flex; align-items: center; padding: 0 18px; }
-    .stripes { position: absolute; inset: 0; }
-    .trow { position: relative; width: 100%; display: flex; justify-content: space-between; font-family: var(--mono); font-size: 9.5px; font-weight: 800; letter-spacing: 0.14em; color: var(--text); }
+    .scene { position: absolute; inset: 0; will-change: transform; }
+    .scene-clip { position: absolute; inset: 0; overflow: hidden; }
+    .scene-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; will-change: transform; }
+    .old-img { filter: saturate(0.78) brightness(0.66); }
+    .new-img { filter: saturate(1.15) brightness(0.48) contrast(1.08); }
+    body.light .new-img { filter: saturate(1.06) brightness(0.76); }
+
+    .old-veil { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(6,9,15,0.26) 0%, rgba(6,9,15,0.72) 100%); }
+    .old-copy { position: absolute; left: 48px; bottom: 46px; }
+    .old-badge { font-family: var(--mono); font-size: 9px; font-weight: 800; letter-spacing: 0.2em; color: #CBD5E1; }
+    .old-title { font-size: 26px; font-weight: 900; color: #F8FAFC; letter-spacing: 0.06em; margin-top: 4px; }
+
+    .seam-sh {
+      position: absolute; top: -54px; left: 0; right: 0; height: 54px;
+      background: linear-gradient(180deg, transparent 0%, rgba(3, 5, 10, 0.86) 100%);
+      pointer-events: none;
+    }
+    .seam-ln {
+      position: absolute; top: 0; left: 0; right: 0; height: 2px; z-index: 30;
+      background: linear-gradient(90deg, var(--accent-soft), rgba(255,255,255,0.76), var(--accent-soft));
+      overflow: hidden; pointer-events: none;
+    }
+    .seam-glint {
+      position: absolute; top: 0; bottom: 0; width: 28%;
+      background: linear-gradient(90deg, transparent, #FFFFFF, var(--accent-bright), transparent);
+    }
+
+    .new-scrim {
+      position: absolute; inset: 0;
+      background: radial-gradient(circle at 50% 42%, var(--accent-soft) 0%, transparent 56%), linear-gradient(180deg, rgba(6,9,15,0.42) 0%, rgba(6,9,15,0.78) 100%);
+    }
+    .inner {
+      position: absolute; left: 78px; right: 78px; top: 0; bottom: 0;
+      display: flex; flex-direction: column; justify-content: center; gap: 20px;
+      will-change: transform, opacity;
+    }
+    .head-block { text-align: center; }
+    .eye {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 4px 12px; border-radius: 999px;
+      background: rgba(10, 14, 22, 0.74); border: 1px solid var(--border-strong);
+      font-family: var(--mono); font-size: 8.5px; font-weight: 800; letter-spacing: 0.2em; color: var(--accent-bright);
+    }
+    .eye-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 8px var(--accent-glow); }
+    .hl {
+      font-size: 40px; font-weight: 900; color: #FFFFFF; letter-spacing: 0.02em;
+      margin-top: 11px; text-shadow: 0 8px 24px rgba(0,0,0,0.48);
+    }
+    .hl span { color: var(--accent-bright); }
+
+    .streams { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .stream {
+      position: relative; overflow: hidden;
+      border-radius: 12px; padding: 14px 16px;
+      background: rgba(11, 15, 24, 0.80);
+      border: 1.5px solid rgba(255,255,255,0.16);
+      box-shadow: 0 12px 28px rgba(0,0,0,0.42);
+      will-change: transform, opacity;
+    }
+    .stream.primary { border-color: var(--border-strong); }
+    .s-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 9px; gap: 8px; }
+    .s-label { font-size: 11.5px; font-weight: 800; color: #F8FAFC; }
+    .s-stat { font-family: var(--mono); font-size: 7.5px; font-weight: 800; letter-spacing: 0.1em; color: var(--accent-bright); }
+    .stream:not(.primary) .s-stat { color: var(--secondary); }
+    .s-track { position: relative; height: 5px; border-radius: 999px; background: rgba(255,255,255,0.12); overflow: hidden; }
+    .s-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--accent), #FFFFFF); }
+    .stream:not(.primary) .s-fill { background: linear-gradient(90deg, var(--secondary), #FFFFFF); }
+    .s-pulse {
+      position: absolute; top: 0; bottom: 0; width: 28%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.92), transparent);
+    }
   </style>
 </head>
 <body>
   <div id="viewport">
     <div id="stage">
-      <div class="old" id="old">OUTGOING SCENE · 3D VIEW</div>
-      <div class="next" id="next">
-        <div class="seam-sh" id="sh"></div>
-        <div class="seam-ln" id="ln"></div>
-        <div class="inner" id="inner">
-          <div>
-            <div class="eye">ZERO-WAIT SYNCHRONIZED WORKFLOW</div>
-            <div class="hl">CONTINUOUS, <span>TIME-SAVING</span> THROUGHPUT</div>
+      <!-- Scene A (Outgoing) -->
+      <div class="scene" id="oldEl">
+        <div class="scene-clip">
+          <img class="scene-img old-img" id="oldImg" src="./assets/01_arch.jpg" alt="Outgoing" />
+          <div class="old-veil" id="oldVeil"></div>
+          <div class="old-copy">
+            <div class="old-badge">ACT I · 建筑纵深</div>
+            <div class="old-title">OUTGOING SCENE</div>
           </div>
-          <div class="track"><div class="stripes" id="stA"></div><div class="trow"><span>TRACK A · ACTIVE PIPELINE</span><span id="tagA">RUNNING IN PARALLEL ▸▸▸</span></div></div>
-          <div class="track"><div class="stripes" id="stB"></div><div class="trow"><span>TRACK B · PARALLEL LOADING / UNLOADING</span><span id="tagB">RUNNING IN PARALLEL ▸▸▸</span></div></div>
+        </div>
+      </div>
+
+      <!-- Scene B (Incoming) -->
+      <div class="scene" id="nextEl">
+        <div class="seam-sh" id="sh"></div>
+        <div class="seam-ln" id="ln"><div class="seam-glint" id="seamGlint"></div></div>
+        <div class="scene-clip">
+          <img class="scene-img new-img" id="newImg" src="./assets/06_hardware.jpg" alt="Incoming" />
+          <div class="new-scrim"></div>
+          <div class="inner" id="inner">
+            <div class="head-block">
+              <div class="eye"><span class="eye-dot"></span>ZERO-WAIT SYNCHRONIZED PIPELINE</div>
+              <div class="hl">无缝衔接，<span>全速推进</span></div>
+            </div>
+            <div class="streams">
+              <div class="stream primary" id="s0">
+                <div class="s-row"><span class="s-label">STREAM 01 · 实时 4K 画面渲染</span><span class="s-stat">SYNCED · 60FPS</span></div>
+                <div class="s-track"><div class="s-fill" id="f0"></div><div class="s-pulse" id="p0"></div></div>
+              </div>
+              <div class="stream" id="s1">
+                <div class="s-row"><span class="s-label">STREAM 02 · 电影母带同步输出</span><span class="s-stat">LOCKED · -15.4 LUFS</span></div>
+                <div class="s-track"><div class="s-fill" id="f1"></div><div class="s-pulse" id="p1"></div></div>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </div>
@@ -39,30 +123,54 @@
   <script src="../_lib/skins.js"></script>
   <script src="../_lib/demo-shell.js"></script>
   <script>
-    const oldEl = document.getElementById("old"), nextEl = document.getElementById("next");
-    const sh = document.getElementById("sh"), ln = document.getElementById("ln"), inner = document.getElementById("inner");
-    const stA = document.getElementById("stA"), stB = document.getElementById("stB");
-    const tagA = document.getElementById("tagA"), tagB = document.getElementById("tagB");
-    const pushEase = DemoShell.cubicBezier(0.12, 0.9, 0.2, 1);
+    const oldEl = document.getElementById("oldEl");
+    const oldImg = document.getElementById("oldImg");
+    const oldVeil = document.getElementById("oldVeil");
+    const nextEl = document.getElementById("nextEl");
+    const newImg = document.getElementById("newImg");
+    const sh = document.getElementById("sh");
+    const ln = document.getElementById("ln");
+    const seamGlint = document.getElementById("seamGlint");
+    const inner = document.getElementById("inner");
+    const sEls = [document.getElementById("s0"), document.getElementById("s1")];
+    const fEls = [document.getElementById("f0"), document.getElementById("f1")];
+    const pEls = [document.getElementById("p0"), document.getElementById("p1")];
+
+    const clamp01 = (v) => DemoShell.clamp(v, 0, 1);
+    const easeOutCubic = (x) => 1 - Math.pow(1 - clamp01(x), 3);
+    const pushEase = DemoShell.cubicBezier(0.14, 0.92, 0.22, 1);
 
     DemoShell.register({
-      durationSec: 2.6,
-      render(t, _p, skin) {
-        const push = pushEase(DemoShell.clamp((t - 0.32) / 0.53, 0, 1));
-        oldEl.style.transform = `translateY(${(-push * 540).toFixed(1)}px)`;
-        nextEl.style.transform = `translateY(${((1 - push) * 540).toFixed(1)}px)`;
-        sh.style.opacity = ln.style.opacity = push > 0.01 && push < 0.99 ? 1 : 0;
+      durationSec: 3.6,
+      render(t) {
+        const u = clamp01(t / 3.6);
+        const push = pushEase(clamp01((u - 0.16) / 0.34));
+        const seamOp = push > 0.01 && push < 0.99 ? Math.sin(push * Math.PI) : 0;
 
-        const ci = DemoShell.spring(t, 0.56, 0.38);
-        inner.style.opacity = ci;
-        inner.style.transform = `translateY(${((1 - ci) * 20).toFixed(1)}px)`;
+        oldEl.style.transform = `translate3d(0, ${(-push * 540).toFixed(1)}px, 0)`;
+        oldImg.style.transform = `scale(${(1.03 + u * 0.06 - push * 0.06).toFixed(4)})`;
+        oldVeil.style.opacity = (0.62 + push * 0.38).toFixed(3);
 
-        tagA.style.color = skin.accent;
-        tagB.style.color = skin.secondary;
-        stA.style.backgroundImage = `repeating-linear-gradient(90deg, ${skin.accent}28 0px, ${skin.accent}28 20px, transparent 20px, transparent 44px)`;
-        stB.style.backgroundImage = `repeating-linear-gradient(90deg, ${skin.secondary}28 0px, ${skin.secondary}28 20px, transparent 20px, transparent 44px)`;
-        stA.style.backgroundPosition = `${((t * 120) % 88).toFixed(1)}px 0`;
-        stB.style.backgroundPosition = `${((-t * 120) % 88).toFixed(1)}px 0`;
+        nextEl.style.transform = `translate3d(0, ${((1 - push) * 540).toFixed(1)}px, 0)`;
+        sh.style.opacity = ln.style.opacity = seamOp.toFixed(3);
+        seamGlint.style.left = (-20 + push * 140).toFixed(1) + "%";
+
+        const newSettle = easeOutCubic(push);
+        newImg.style.transform = `scale(${(1.12 - newSettle * 0.08 + u * 0.055).toFixed(4)})`;
+
+        const cp = easeOutCubic((u - 0.36) / 0.24);
+        const floatY = Math.sin(t * 1.45) * 2.5 * cp;
+        inner.style.opacity = cp.toFixed(3);
+        inner.style.transform = `translate3d(0, ${((1 - cp) * 24 + floatY).toFixed(1)}px, 0)`;
+
+        sEls.forEach((el, si) => {
+          const sp = easeOutCubic((u - 0.44 - si * 0.06) / 0.22);
+          el.style.opacity = sp.toFixed(3);
+          el.style.transform = `translateY(${((1 - sp) * 14).toFixed(1)}px)`;
+          fEls[si].style.width = (52 + sp * 46).toFixed(1) + "%";
+          const pulsePos = (((t * 0.58 + si * 0.45) % 1) * 140) - 20;
+          pEls[si].style.left = pulsePos.toFixed(1) + "%";
+        });
       },
     });
   </script>
