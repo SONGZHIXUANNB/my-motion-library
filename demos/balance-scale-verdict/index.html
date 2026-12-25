@@ -75,25 +75,27 @@
     const panL = document.getElementById("panL"), panR = document.getElementById("panR"), verdict = document.getElementById("verdict");
 
     DemoShell.register({
-      durationSec: 4.5,
+      durationSec: 7.2,
       render(t) {
-        const f = t * 30;
-        const hIn = DemoShell.easeOut(DemoShell.clamp(f / 14, 0, 1));
+        const u = DemoShell.clamp(t / 7.2, 0, 1);
+        const hIn = DemoShell.easeOut(DemoShell.clamp(u / 0.1, 0, 1));
         hdr.style.opacity = hIn.toFixed(2);
         hdr.style.transform = `translateY(${((1 - hIn) * 8).toFixed(1)}px)`;
 
-        const lPush = DemoShell.spring(t, 18 / 30, 0.72);
-        const rPush = DemoShell.spring(t, 48 / 30, 0.78);
-        const deg = -10.5 * lPush + 22 * rPush;
+        const lPush = DemoShell.spring(t, 0.8, 0.95);
+        const rPush = DemoShell.spring(t, 2.5, 1.1);
+        // Subtle living micro-rocking so the balance scale never dead-freezes
+        const breatheDeg = Math.sin(t * 1.45) * 1.15;
+        const deg = -10.5 * lPush + 21.5 * rPush + breatheDeg;
         const rad = (deg * Math.PI) / 180;
         const px = 480, py = 235, hb = 215;
         const lx = px - Math.cos(rad) * hb, ly = py - Math.sin(rad) * hb;
         const rx = px + Math.cos(rad) * hb, ry = py + Math.sin(rad) * hb;
-        const lit = f >= 68;
+        const winW = DemoShell.easeOut(DemoShell.clamp((t - 3.3) / 0.65, 0, 1));
 
         beam.setAttribute("x1", lx.toFixed(1)); beam.setAttribute("y1", ly.toFixed(1));
         beam.setAttribute("x2", rx.toFixed(1)); beam.setAttribute("y2", ry.toFixed(1));
-        beam.setAttribute("stroke", lit ? "var(--accent-bright)" : "var(--text-2)");
+        beam.setAttribute("stroke", winW > 0.4 ? "var(--accent-bright)" : "var(--text-2)");
 
         lh1.setAttribute("x1", lx); lh1.setAttribute("y1", ly); lh1.setAttribute("x2", lx - 55); lh1.setAttribute("y2", ly + 56);
         lh2.setAttribute("x1", lx); lh2.setAttribute("y1", ly); lh2.setAttribute("x2", lx + 55); lh2.setAttribute("y2", ly + 56);
@@ -102,20 +104,22 @@
         rh1.setAttribute("x1", rx); rh1.setAttribute("y1", ry); rh1.setAttribute("x2", rx - 55); rh1.setAttribute("y2", ry + 56);
         rh2.setAttribute("x1", rx); rh2.setAttribute("y1", ry); rh2.setAttribute("x2", rx + 55); rh2.setAttribute("y2", ry + 56);
         rp.setAttribute("x1", rx - 82); rp.setAttribute("y1", ry + 56); rp.setAttribute("x2", rx + 82); rp.setAttribute("y2", ry + 56);
-        rp.setAttribute("stroke", lit ? "var(--accent-bright)" : "var(--text-2)");
+        rp.setAttribute("stroke", winW > 0.4 ? "var(--accent-bright)" : "var(--text-2)");
 
+        const lIn = DemoShell.easeOut(DemoShell.clamp((t - 0.65) / 0.45, 0, 1));
         panL.style.left = `${(lx - 115).toFixed(1)}px`;
         panL.style.top = `${(ly + 64).toFixed(1)}px`;
-        panL.style.opacity = DemoShell.clamp((f - 16) / 10, 0, lit ? 0.68 : 1).toFixed(2);
+        panL.style.opacity = (lIn * (1 - 0.34 * winW)).toFixed(2);
 
+        const rIn = DemoShell.easeOut(DemoShell.clamp((t - 2.35) / 0.45, 0, 1));
         panR.style.left = `${(rx - 115).toFixed(1)}px`;
         panR.style.top = `${(ry + 64).toFixed(1)}px`;
-        panR.style.opacity = DemoShell.clamp((f - 44) / 10, 0, 1).toFixed(2);
-        panR.classList.toggle("lit", lit);
+        panR.style.opacity = rIn.toFixed(2);
+        panR.classList.toggle("lit", winW > 0.4);
 
-        const vp = DemoShell.spring(t, 82 / 30, 0.5);
+        const vp = DemoShell.spring(t, 4.1, 0.7);
         verdict.style.opacity = DemoShell.clamp(vp, 0, 1).toFixed(2);
-        verdict.style.transform = `translate(-50%, ${((1 - vp) * 14).toFixed(1)}px) scale(${(0.92 + 0.08 * vp).toFixed(3)})`;
+        verdict.style.transform = `translate(-50%, ${((1 - vp) * 14 + Math.sin(t * 1.8) * 1.8).toFixed(1)}px) scale(${(0.92 + 0.08 * vp).toFixed(3)})`;
       },
     });
   </script>

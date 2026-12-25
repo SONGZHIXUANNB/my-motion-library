@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <title>商业大片扇形发牌聚光轮播 · editorial-fan-spotlight</title>
+  <link rel="stylesheet" href="../_lib/demo-shell.css" />
+  <style>
+    .eb { position: absolute; top: 22px; left: 30px; font-size: 9.5px; font-weight: 900; letter-spacing: 0.16em; color: var(--accent-bright); z-index: 20; }
+    .wrap { position: absolute; inset: 0; perspective: 1000px; }
+    .card {
+      position: absolute; left: 50%; top: 54%;
+      width: 440px; height: 260px; margin-left: -220px; margin-top: -130px;
+      border-radius: 16px; overflow: hidden;
+      border: 1.5px solid var(--border); background: var(--surface);
+      will-change: transform, opacity, filter;
+    }
+    .card img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .tag {
+      position: absolute; top: 12px; left: 12px;
+      padding: 4px 10px; border-radius: 999px;
+      background: rgba(10,14,22,0.82); border: 1px solid var(--border-strong);
+      font-size: 9.5px; font-weight: 900; color: var(--accent-bright);
+    }
+    .foot {
+      position: absolute; bottom: 24px; left: 50%;
+      padding: 8px 22px; border-radius: 999px;
+      background: var(--surface-glass); border: 1px solid var(--border-strong);
+      font-size: 13px; font-weight: 900; color: var(--text); white-space: nowrap; z-index: 40;
+    }
+  </style>
+</head>
+<body>
+  <div id="viewport">
+    <div id="stage">
+      <div class="eb mono">EDITORIAL FAN DECK · SPOTLIGHT</div>
+      <div class="wrap">
+        <div class="card" id="c0"><img src="./assets/01_arch.jpg"/><div class="tag mono">01 · ARCHITECTURE</div></div>
+        <div class="card" id="c1"><img src="./assets/02_optics.jpg"/><div class="tag mono">02 · OPTICS LAB</div></div>
+        <div class="card" id="c2"><img src="./assets/03_studio.jpg"/><div class="tag mono">03 · DIRECTOR STUDIO</div></div>
+        <div class="card" id="c3"><img src="./assets/04_prism.jpg"/><div class="tag mono">04 · LIGHT PRISM</div></div>
+        <div class="foot" id="foot">聚光 01 · 包豪斯几何光影建筑切面</div>
+      </div>
+    </div>
+  </div>
+  <script src="../_lib/skins.js"></script>
+  <script src="../_lib/demo-shell.js"></script>
+  <script>
+    const cards = [0,1,2,3].map(i => document.getElementById("c"+i));
+    const foot = document.getElementById("foot");
+    const CAPS = [
+      "聚光 01 · 包豪斯几何光影建筑切面",
+      "聚光 02 · 电影级全画幅光学镀膜微距",
+      "聚光 03 · 未来极简导演数字工作空间",
+      "聚光 04 · 水晶棱镜折射焦散光影静物",
+    ];
+    const easeInOutCubic = (x) => {
+      const u = DemoShell.clamp(x, 0, 1);
+      return u < 0.5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2;
+    };
+    const easeOutBack = (x) => {
+      const u = DemoShell.clamp(x, 0, 1);
+      const c1 = 1.35, c3 = c1 + 1;
+      return 1 + c3 * Math.pow(u - 1, 3) + c1 * Math.pow(u - 1, 2);
+    };
+    const lerp = (a, b, w) => a + (b - a) * w;
+
+    // Continuous smooth focus weight per card over normalized progress u (0..1) -> calm 9.0s pacing
+    function focusWeight(u, idx) {
+      const start = 0.12 + idx * 0.21;
+      const inDur = 0.075, outStart = start + 0.165, outDur = 0.065;
+      if (u <= start) return 0;
+      if (u < start + inDur) return easeInOutCubic((u - start) / inDur);
+      if (idx === 3) return 1;
+      if (u < outStart) return 1;
+      if (u < outStart + outDur) return 1 - easeInOutCubic((u - outStart) / outDur);
+      return 0;
+    }
+
+    DemoShell.register({
+      durationSec: 9.0,
+      render(t) {
+        const u = DemoShell.clamp(t / 9.0, 0, 1);
+        const ws = [0,1,2,3].map(i => focusWeight(u, i));
+        let maxW = 0, active = 0;
+        ws.forEach((w, i) => { if (w >= maxW) { maxW = w; active = i; } });
+
+        foot.textContent = CAPS[active];
+        foot.style.opacity = (0.35 + 0.65 * maxW).toFixed(2);
+        foot.style.transform = `translate(-50%, ${((1 - maxW) * 7).toFixed(1)}px)`;
+
+        cards.forEach((c, i) => {
+          const offset = i - 1.5;
+          const dealP = easeOutBack(DemoShell.clamp((u - i * 0.016) / 0.09, 0, 1));
+          const dealOp = DemoShell.clamp((u - i * 0.016) / 0.045, 0, 1);
+
+          const fanX = offset * 170 * dealP;
+          const fanY = (Math.abs(offset) * 26 + 20) * dealP + (1 - dealP) * 90;
+          const fanRot = offset * 10 * dealP;
+          const fanSc = 0.76 * dealP + 0.1;
+          const fanZ = -45 - Math.abs(offset) * 20;
+
+          const w = ws[i];
+          const breatheY = Math.sin(t * 2.0 + i * 1.1) * 5 * (0.4 + 0.6 * w);
+          const breatheRotY = Math.sin(t * 1.5 + i) * 3.2 * w;
+          const driftSc = 1 + (t / 6.0) * 0.045;
+          const tx = lerp(fanX, Math.sin(t * 1.2 + i) * 4, w);
+          const ty = lerp(fanY + breatheY * 0.6, -17 + breatheY, w);
+          const rot = lerp(fanRot, 0, w);
+          const sc = lerp(fanSc, 1.15 + Math.sin(t * 1.8 + i) * 0.015, w);
+          const z = lerp(fanZ, 130 + t * 4, w);
+          const bright = lerp(0.62, 1.0, w);
+
+          c.style.zIndex = String(Math.round(10 + w * 20 - Math.abs(offset)));
+          c.style.opacity = (dealOp * lerp(0.76, 1.0, w)).toFixed(2);
+          c.style.filter = `brightness(${bright.toFixed(3)})`;
+          c.style.borderColor = w > 0.4 ? "var(--accent-bright)" : "var(--border)";
+          c.style.boxShadow = `0 22px 54px rgba(0,0,0,${(0.45 + 0.2 * w).toFixed(2)}), 0 0 ${(28 * w).toFixed(1)}px var(--accent-glow)`;
+          c.style.transform = `translate3d(${tx.toFixed(1)}px, ${ty.toFixed(1)}px, ${z.toFixed(1)}px) rotate(${rot.toFixed(2)}deg) rotateY(${breatheRotY.toFixed(2)}deg) scale(${sc.toFixed(4)})`;
+          c.querySelector("img").style.transform = `scale(${(driftSc + 0.03 * w).toFixed(4)})`;
+        });
+      },
+    });
+  </script>
+</body>
+</html>

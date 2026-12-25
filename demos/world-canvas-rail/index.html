@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <title>3D 世界画布分站滑移与光丝引路 · world-canvas-rail</title>
+  <link rel="stylesheet" href="../_lib/demo-shell.css" />
+  <style>
+    .hud {
+      position: absolute; top: 20px; left: 28px; right: 28px; z-index: 20;
+      display: flex; justify-content: space-between; align-items: center; pointer-events: none;
+    }
+    .pill {
+      display: flex; align-items: center; gap: 7px; padding: 5px 12px; border-radius: 999px;
+      background: var(--surface-glass); border: 1px solid var(--border-strong);
+      font-size: 9.5px; font-weight: 900; color: var(--accent-bright);
+    }
+    .dot { width: 6px; height: 6px; border-radius: 999px; background: var(--accent-bright); box-shadow: 0 0 10px var(--accent-glow); }
+    .steps {
+      display: flex; gap: 5px; padding: 4px 8px; border-radius: 999px;
+      background: var(--surface-glass); border: 1px solid var(--border);
+    }
+    .step { font-size: 9px; font-weight: 900; padding: 2px 7px; border-radius: 999px; color: var(--muted); transition: background 0.25s, color 0.25s; }
+    .step.on { background: var(--accent); color: var(--accent-ink); }
+    .vp { position: absolute; inset: 0; perspective: 950px; overflow: hidden; }
+    .world { position: absolute; top: 0; left: 0; width: 3200px; height: 540px; transform-style: preserve-3d; }
+    .st {
+      position: absolute; top: 88px; width: 520px; height: 344px;
+      border-radius: 18px; overflow: hidden;
+      background: var(--surface); border: 1.5px solid var(--border);
+      will-change: transform, filter;
+    }
+    .st img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .cap {
+      position: absolute; left: 16px; right: 16px; bottom: 14px;
+      padding: 10px 14px; border-radius: 12px;
+      background: rgba(9,12,18,0.8); backdrop-filter: blur(8px);
+      border: 1px solid rgba(255,255,255,0.14);
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .idx {
+      font-size: 10.5px; font-weight: 900; padding: 2px 9px; border-radius: 999px;
+      background: var(--accent); color: var(--accent-ink); margin-right: 9px;
+    }
+    .nm { font-size: 16px; font-weight: 900; color: #fff; }
+    .tg { font-size: 10px; font-weight: 800; color: #CBD5E1; }
+  </style>
+</head>
+<body>
+  <div id="viewport">
+    <div id="stage">
+      <div class="hud" id="hud">
+        <div class="pill mono"><span class="dot"></span>3D WORLD CANVAS · GUIDING BEAM</div>
+        <div class="steps mono">
+          <span class="step on" id="sp0">01</span>
+          <span class="step" id="sp1">02</span>
+          <span class="step" id="sp2">03</span>
+          <span class="step" id="sp3">04</span>
+        </div>
+      </div>
+
+      <div class="vp">
+        <div class="world" id="world">
+          <svg viewBox="0 0 3200 540" style="position:absolute;inset:0;width:3200px;height:540px;pointer-events:none;z-index:10;">
+            <path d="M 420 260 C 590 120, 720 400, 960 260 C 1180 120, 1340 400, 1600 260 C 1820 120, 1980 400, 2240 260" fill="none" stroke="var(--border)" stroke-width="2.5" stroke-dasharray="6 8"/>
+            <path id="beamFg" d="M 420 260 C 590 120, 720 400, 960 260 C 1180 120, 1340 400, 1600 260 C 1820 120, 1980 400, 2240 260" fill="none" stroke="var(--accent-bright)" stroke-width="4" stroke-linecap="round"/>
+            <circle id="beamDot" cx="420" cy="260" r="7.5" fill="#fff" stroke="var(--accent-bright)" stroke-width="3.5"/>
+          </svg>
+
+          <div class="st" id="st0" style="left:160px;"><img src="./assets/01_arch.jpg"/><div class="cap" id="cp0"><div><span class="idx mono">01</span><span class="nm">包豪斯几何光影</span></div><span class="tg mono">BAUHAUS · FORM</span></div></div>
+          <div class="st" id="st1" style="left:800px;"><img src="./assets/02_optics.jpg"/><div class="cap" id="cp1"><div><span class="idx mono">02</span><span class="nm">电影级光学镀膜</span></div><span class="tg mono">OPTICS · MACRO</span></div></div>
+          <div class="st" id="st2" style="left:1440px;"><img src="./assets/03_studio.jpg"/><div class="cap" id="cp2"><div><span class="idx mono">03</span><span class="nm">未来导演工作台</span></div><span class="tg mono">STUDIO · SPACE</span></div></div>
+          <div class="st" id="st3" style="left:2080px;"><img src="./assets/04_prism.jpg"/><div class="cap" id="cp3"><div><span class="idx mono">04</span><span class="nm">水晶棱镜焦散场</span></div><span class="tg mono">PRISM · CAUSTICS</span></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="../_lib/skins.js"></script>
+  <script src="../_lib/demo-shell.js"></script>
+  <script>
+    const world = document.getElementById("world"), hud = document.getElementById("hud");
+    const beamFg = document.getElementById("beamFg"), beamDot = document.getElementById("beamDot");
+    const beamLen = beamFg.getTotalLength();
+    beamFg.style.strokeDasharray = beamLen;
+    const sts = [0,1,2,3].map(i => document.getElementById("st"+i));
+    const cps = [0,1,2,3].map(i => document.getElementById("cp"+i));
+    const sps = [0,1,2,3].map(i => document.getElementById("sp"+i));
+
+    const easeInOutQuart = (x) => {
+      const u = DemoShell.clamp(x, 0, 1);
+      return u < 0.5 ? 8 * u * u * u * u : 1 - Math.pow(-2 * u + 2, 4) / 2;
+    };
+
+    // Normalized stop-and-go ease-in-out rail (u in 0..1) -> calm 9.0s cinematic pacing
+    function getRailPos(u) {
+      const segs = [[0.14, 0.28], [0.41, 0.55], [0.68, 0.82]];
+      let pos = 0;
+      for (const [s, e] of segs) {
+        if (u >= e) pos += 1;
+        else if (u > s) pos += easeInOutQuart((u - s) / (e - s));
+      }
+      return pos;
+    }
+
+    DemoShell.register({
+      durationSec: 9.0,
+      render(t) {
+        const u = DemoShell.clamp(t / 9.0, 0, 1);
+        const intro = easeInOutQuart(DemoShell.clamp(u / 0.07, 0, 1));
+        hud.style.opacity = intro.toFixed(2);
+        world.style.opacity = intro.toFixed(2);
+
+        const rail = getRailPos(u);
+        const leadRail = getRailPos(DemoShell.clamp(u + 0.035, 0, 1));
+        // Continuous slow drift so the world never dead-stops during dwell
+        const camX = 72 - rail * 635 - u * 38;
+        const breatheZ = Math.sin(t * 1.15) * 12 + u * 28;
+        const tiltY = Math.sin(rail * Math.PI) * 2.2 + Math.sin(t * 0.85) * 1.3;
+        world.style.transform = `translate3d(${camX.toFixed(1)}px, ${(Math.sin(t * 1.0) * 3.5).toFixed(1)}px, ${breatheZ.toFixed(1)}px) rotateY(${tiltY.toFixed(2)}deg)`;
+
+        const bp = DemoShell.clamp((leadRail + 0.08) / 3.08, 0, 1);
+        beamFg.style.strokeDashoffset = (beamLen * (1 - bp)).toFixed(1);
+        const pt = beamFg.getPointAtLength(beamLen * bp);
+        beamDot.setAttribute("cx", pt.x.toFixed(1));
+        beamDot.setAttribute("cy", pt.y.toFixed(1));
+
+        const nearest = Math.round(rail);
+        sts.forEach((c, i) => {
+          // Continuous smoothstep focus weight (0 -> 1 -> 0): zero sudden jump!
+          const dist = Math.abs(rail - i);
+          const raw = DemoShell.clamp(1 - dist / 0.82, 0, 1);
+          const w = raw * raw * (3 - 2 * raw);
+
+          const baseRot = i % 2 === 0 ? 12 : -10;
+          const floatY = Math.sin(t * 1.7 + i * 1.3) * 5 * (0.4 + 0.6 * w);
+          const rotY = baseRot * (1 - 0.78 * w) + Math.sin(t * 1.3 + i) * 1.8 * w;
+          const sc = 0.9 + 0.15 * w + Math.sin(t * 1.6 + i) * 0.008 * w;
+          const z = -20 + 48 * w;
+          const bright = 0.62 + 0.38 * w;
+
+          sps[i].classList.toggle("on", i === nearest);
+          c.style.borderColor = w > 0.45 ? "var(--accent-bright)" : "var(--border)";
+          c.style.boxShadow = `0 22px 54px rgba(0,0,0,${(0.45 + 0.2 * w).toFixed(2)}), 0 0 ${(28 * w).toFixed(1)}px var(--accent-glow)`;
+          c.style.filter = `brightness(${bright.toFixed(3)})`;
+          c.style.transform = `translate3d(0, ${floatY.toFixed(1)}px, ${z.toFixed(1)}px) rotateY(${rotY.toFixed(2)}deg) scale(${sc.toFixed(4)})`;
+          c.querySelector("img").style.transform = `scale(${(1 + 0.05 * w + (t / 6.0) * 0.03).toFixed(4)})`;
+          cps[i].style.opacity = (0.45 + 0.55 * w).toFixed(2);
+          cps[i].style.transform = `translateY(${((1 - w) * 7).toFixed(1)}px)`;
+        });
+      },
+    });
+  </script>
+</body>
+</html>

@@ -98,39 +98,49 @@
       return el;
     });
 
+    const easeInOutQuart = (x) => {
+      const u = DemoShell.clamp(x, 0, 1);
+      return u < 0.5 ? 8 * u * u * u * u : 1 - Math.pow(-2 * u + 2, 4) / 2;
+    };
+
     DemoShell.register({
-      durationSec: 4.8,
+      durationSec: 7.5,
       render(t) {
-        const f = t * 30;
-        const hIn = DemoShell.easeOut(DemoShell.clamp(f / 14, 0, 1));
+        const u = DemoShell.clamp(t / 7.5, 0, 1);
+        const hIn = easeInOutQuart(DemoShell.clamp(u / 0.08, 0, 1));
         hdrEl.style.opacity = hIn.toFixed(2);
         hdrEl.style.transform = `translateY(${((1 - hIn) * 8).toFixed(1)}px)`;
 
-        const exp = DemoShell.spring(t, 14 / 30, 0.72);
+        const exp = easeInOutQuart(DemoShell.clamp((u - 0.06) / 0.22, 0, 1));
         spineEl.style.height = `${(260 * exp).toFixed(1)}px`;
         spineEl.style.opacity = (0.7 * exp).toFixed(2);
 
-        const isHold = f >= 114;
-        const scan = DemoShell.clamp((f - 46) / 68, 0, 0.999) * LAYERS.length;
-        const active = f < 46 ? -1 : isHold ? -2 : Math.floor(scan);
+        // Continuous Gaussian scan wave across 0..4 (zero Math.floor hard jump!) + full-stack breathing hold
+        const scanCenter = DemoShell.clamp((u - 0.28) / 0.52, 0, 1) * (LAYERS.length - 1);
+        const scanActive = u >= 0.24 && u < 0.84;
+        const holdBlend = easeInOutQuart(DemoShell.clamp((u - 0.80) / 0.12, 0, 1));
 
         LAYERS.forEach((_, i) => {
           const offset = i - (LAYERS.length - 1) / 2;
+          const dist = Math.abs(scanCenter - i);
+          const waveW = scanActive ? Math.exp(-(dist * dist) / 0.42) : 0;
+          const w = Math.max(waveW, holdBlend * 0.85);
+
+          const floatY = Math.sin(t * 1.45 + i * 0.85) * 4.5;
           const ySpread = offset * 56 * exp;
-          const xShift = offset * -9 * exp;
-          const lit = active === i || isHold;
-          const lift = active === i ? -7 : 0;
-          const floatY = isHold ? Math.sin((f - 114) * 0.08 + i * 0.7) * 2 : 0;
-          const op = DemoShell.clamp((f - i * 2) / 12, 0, 1);
+          const xShift = offset * -9 * exp + Math.sin(t * 0.9 + i) * 2;
+          const lift = -9 * w;
+          const op = DemoShell.clamp((u - i * 0.015) / 0.08, 0, 1);
 
           slices[i].style.opacity = op.toFixed(2);
-          slices[i].style.transform = `translate3d(${xShift.toFixed(1)}px, ${(ySpread + lift + floatY).toFixed(1)}px, ${(LAYERS.length - i) * 9}px) rotateX(48deg) rotateZ(-14deg)`;
-          slices[i].classList.toggle("lit", lit);
+          slices[i].style.borderColor = w > 0.4 ? "var(--accent-bright)" : "var(--border)";
+          slices[i].style.boxShadow = `0 12px 26px rgba(0,0,0,0.32), 0 0 ${(20 * w).toFixed(1)}px var(--accent-glow)`;
+          slices[i].style.transform = `translate3d(${xShift.toFixed(1)}px, ${(ySpread + lift + floatY).toFixed(1)}px, ${((LAYERS.length - i) * 9 + 12 * w).toFixed(1)}px) rotateX(48deg) rotateZ(-14deg) scale(${(1 + 0.03 * w).toFixed(4)})`;
 
-          const rIn = DemoShell.spring(t, (22 + i * 5) / 30, 0.45);
-          rows[i].style.opacity = DemoShell.clamp(rIn, 0, 1).toFixed(2);
-          rows[i].style.transform = `translateX(${((1 - rIn) * 16 + (active === i ? -5 : 0)).toFixed(1)}px)`;
-          rows[i].classList.toggle("lit", lit);
+          const rIn = easeInOutQuart(DemoShell.clamp((u - (0.12 + i * 0.025)) / 0.12, 0, 1));
+          rows[i].style.opacity = rIn.toFixed(2);
+          rows[i].style.borderColor = w > 0.4 ? "var(--accent-bright)" : "var(--border)";
+          rows[i].style.transform = `translateX(${((1 - rIn) * 16 - 6 * w).toFixed(1)}px)`;
         });
       },
     });

@@ -56,24 +56,24 @@
       <div class="bg-stage"></div>
 
       <div class="deck-wrap" id="deckWrap">
-        <div class="deck-eye">MODULAR STATIONS // MULTI-SHEET DECK</div>
+        <div class="deck-eye">FLAGSHIP CRAFT · MATERIAL ARCHITECTURE</div>
         <div class="deck" id="deck">
-          <div class="slab" id="sl0"><div class="sheen" id="sh0"></div><div class="s-top"><span style="color:var(--accent)">STATION 01</span><span style="color:var(--muted)">HEAVY PLATE</span></div><div><div class="s-title">CARBON STEEL</div><div class="s-bar" style="background:var(--accent)"></div></div></div>
-          <div class="slab" id="sl1"><div class="sheen" id="sh1"></div><div class="s-top"><span style="color:var(--secondary)">STATION 02</span><span style="color:var(--muted)">MIRROR EDGE</span></div><div><div class="s-title">STAINLESS STEEL</div><div class="s-bar" style="background:var(--secondary)"></div></div></div>
-          <div class="slab" id="sl2"><div class="sheen" id="sh2"></div><div class="s-top"><span style="color:var(--accent-bright)">STATION 03</span><span style="color:var(--muted)">HIGH-SPEED</span></div><div><div class="s-title">ALUMINUM ALLOY</div><div class="s-bar" style="background:var(--accent-bright)"></div></div></div>
+          <div class="slab" id="sl0"><div class="sheen" id="sh0"></div><div class="s-top"><span style="color:var(--accent)">LAYER 01</span><span style="color:var(--muted)">AEROSPACE FRAME</span></div><div><div class="s-title">航空级钛合金</div><div class="s-bar" style="background:var(--accent)"></div></div></div>
+          <div class="slab" id="sl1"><div class="sheen" id="sh1"></div><div class="s-top"><span style="color:var(--secondary)">LAYER 02</span><span style="color:var(--muted)">OPTICAL SHIELD</span></div><div><div class="s-title">超瓷晶光学镀膜</div><div class="s-bar" style="background:var(--secondary)"></div></div></div>
+          <div class="slab" id="sl2"><div class="sheen" id="sh2"></div><div class="s-top"><span style="color:var(--accent-bright)">LAYER 03</span><span style="color:var(--muted)">SILICON CORE</span></div><div><div class="s-title">3nm 神经网络引擎</div><div class="s-bar" style="background:var(--accent-bright)"></div></div></div>
         </div>
       </div>
 
       <div class="burst" id="burst"></div>
 
       <div class="finale" id="finale">
-        <div class="f-eye">ALL WITH</div>
-        <div class="f-hero">ONE <span style="color:var(--accent)">MACHINE</span></div>
+        <div class="f-eye">ALL UNIFIED IN</div>
+        <div class="f-hero">ONE <span style="color:var(--accent)">PLATFORM</span></div>
         <div class="f-beam" id="fBeam"></div>
         <div class="lineup">
-          <div class="lcard" id="lc0"><div class="lc-k">01 // FLAGSHIP</div><div class="lc-n">S SERIES</div><div class="lc-r">DUAL-CHUCK TUBE</div></div>
-          <div class="lcard" id="lc1" style="border-color:var(--secondary)"><div class="lc-k" style="color:var(--secondary)">02 // FLAGSHIP</div><div class="lc-n">A6P</div><div class="lc-r">SCANNING CUTTING</div></div>
-          <div class="lcard" id="lc2" style="border-color:var(--secondary)"><div class="lc-k" style="color:var(--secondary)">03 // FLAGSHIP</div><div class="lc-n">L SERIES</div><div class="lc-r">ULTRA-LARGE SHEET</div></div>
+          <div class="lcard" id="lc0"><div class="lc-k">01 // PRO EDITION</div><div class="lc-n">STUDIO AIR</div><div class="lc-r">ULTRA-LIGHT FLAGSHIP</div></div>
+          <div class="lcard" id="lc1" style="border-color:var(--secondary)"><div class="lc-k" style="color:var(--secondary)">02 // CREATOR</div><div class="lc-n">VISION PRO</div><div class="lc-r">SPATIAL COMPUTING</div></div>
+          <div class="lcard" id="lc2" style="border-color:var(--secondary)"><div class="lc-k" style="color:var(--secondary)">03 // ENTERPRISE</div><div class="lc-n">CORE ULTRA</div><div class="lc-r">AI WORKSTATION</div></div>
         </div>
       </div>
     </div>
@@ -86,51 +86,54 @@
     const burst = document.getElementById("burst");
     const finale = document.getElementById("finale");
     const fBeam = document.getElementById("fBeam");
-    const times = [[0.08, 0.92], [0.88, 1.74], [1.68, 2.95]];
+    const times = [[0.15, 1.35], [1.25, 2.55], [2.45, 4.10]];
     const impCurve = DemoShell.cubicBezier(0.55, 0, 1, 0.45);
 
     DemoShell.register({
-      durationSec: 4.8,
+      durationSec: 7.2,
       render(t, _p, skin) {
-        const imp = impCurve(DemoShell.clamp((t - 2.56) / 0.34, 0, 1));
+        const imp = impCurve(DemoShell.clamp((t - 3.65) / 0.55, 0, 1));
         deckWrap.style.opacity = (1 - imp).toFixed(3);
         deck.style.transform = `scale(${(1 - 0.74 * imp).toFixed(3)})`;
 
         for (let i = 0; i < 3; i++) {
           const [st, en] = times[i];
-          const deal = DemoShell.spring(t, st, 0.42);
-          const cur = t >= st && t < en;
+          const deal = DemoShell.spring(t, st, 0.65);
+          const center = (st + en) * 0.5;
+          const w = Math.exp(-Math.pow((t - center) / 0.65, 2));
+          const floatY = Math.sin(t * 1.6 + i) * 4;
           const bx = (i - 1) * 98 * (1 - imp);
-          const by = (i - 1) * 32 * (1 - imp) + (1 - deal) * 60;
-          const bz = (i - 1) * 48 + (cur ? 36 : 0);
+          const by = (i - 1) * 32 * (1 - imp) + (1 - deal) * 60 + floatY;
+          const bz = (i - 1) * 48 + 38 * w;
           const col = i === 0 ? skin.accent : i === 1 ? skin.secondary : skin.accentBright;
 
           const sl = document.getElementById("sl" + i);
-          sl.style.opacity = (deal * (cur ? 1 : 0.72)).toFixed(3);
-          sl.style.borderColor = cur ? col : skin.border;
-          sl.style.boxShadow = cur ? `0 18px 40px rgba(0,0,0,0.65), 0 0 24px ${skin.accentGlow}` : "0 12px 28px rgba(0,0,0,0.45)";
-          sl.style.transform = `translate3d(${bx.toFixed(1)}px, ${by.toFixed(1)}px, ${bz}px) rotateY(-14deg) rotateX(8deg)`;
+          sl.style.opacity = (deal * (0.68 + 0.32 * w)).toFixed(3);
+          sl.style.borderColor = w > 0.45 ? col : skin.border;
+          sl.style.boxShadow = `0 16px 38px rgba(0,0,0,0.58), 0 0 ${(24 * w).toFixed(1)}px ${skin.accentGlow}`;
+          sl.style.transform = `translate3d(${bx.toFixed(1)}px, ${by.toFixed(1)}px, ${bz.toFixed(1)}px) rotateY(-14deg) rotateX(8deg) scale(${(1 + 0.04 * w).toFixed(4)})`;
 
-          const shP = DemoShell.clamp((t - st) / 0.85, 0, 1);
+          const shP = DemoShell.clamp((t - st) / 1.15, 0, 1);
           document.getElementById("sh" + i).style.left = (-40 + shP * 180).toFixed(1) + "%";
         }
 
-        const bIn = DemoShell.clamp((t - 2.72) / 0.18, 0, 1);
-        const bOut = 1 - DemoShell.clamp((t - 2.90) / 0.32, 0, 1);
+        const bIn = DemoShell.clamp((t - 3.92) / 0.25, 0, 1);
+        const bOut = 1 - DemoShell.clamp((t - 4.18) / 0.45, 0, 1);
         const bVal = bIn * bOut;
         burst.style.opacity = bVal.toFixed(3);
         burst.style.background = `radial-gradient(circle at 50% 48%, rgba(255,255,255,0.92) 0%, ${skin.accentGlow} 34%, transparent 74%)`;
 
-        const fp = DemoShell.spring(t, 2.84, 0.48);
+        const fp = DemoShell.spring(t, 4.12, 0.72);
+        const breatheSc = 1 + Math.max(0, t - 4.4) * 0.008;
         finale.style.opacity = fp.toFixed(3);
-        finale.style.transform = `scale(${(0.92 + 0.08 * fp).toFixed(3)})`;
-        fBeam.style.width = (DemoShell.easeOut(DemoShell.clamp((t - 2.84) / 0.48, 0, 1)) * 290).toFixed(1) + "px";
+        finale.style.transform = `scale(${((0.92 + 0.08 * fp) * breatheSc).toFixed(4)}) translateY(${(Math.sin(t * 1.4) * 3 * fp).toFixed(1)}px)`;
+        fBeam.style.width = (DemoShell.easeOut(DemoShell.clamp((t - 4.12) / 0.65, 0, 1)) * 290).toFixed(1) + "px";
 
         for (let j = 0; j < 3; j++) {
-          const cp = DemoShell.spring(t, 3.05 + j * 0.14, 0.42);
+          const cp = DemoShell.spring(t, 4.45 + j * 0.18, 0.58);
           const lc = document.getElementById("lc" + j);
           lc.style.opacity = cp.toFixed(3);
-          lc.style.transform = `translateY(${((1 - cp) * 16).toFixed(1)}px)`;
+          lc.style.transform = `translateY(${((1 - cp) * 16 + Math.sin(t * 1.6 + j) * 2.5 * cp).toFixed(1)}px)`;
         }
       },
     });

@@ -17,11 +17,11 @@
 <body>
   <div id="viewport">
     <div id="stage">
-      <div class="hdr"><span style="color:var(--text-2);font-weight:700;">● INDUSTRY APPLICATIONS · 行业精切应用</span><span style="color:var(--accent);background:var(--accent-soft);padding:2px 8px;border-radius:4px;">BODOR · P-SERIES</span></div>
+      <div class="hdr"><span style="color:var(--text-2);font-weight:700;">● COMMERCIAL SECTORS · 全场景生态矩阵</span><span style="color:var(--accent);background:var(--accent-soft);padding:2px 8px;border-radius:4px;">BRAND · ECOSYSTEM</span></div>
       <div class="fan" id="fan"></div>
       <div class="bar">
-        <div style="display:flex;align-items:center;gap:12px;"><span id="bTag" style="font-family:var(--mono);font-size:10px;font-weight:800;background:var(--accent);color:var(--accent-ink);padding:4px 10px;border-radius:5px;">ALL</span><strong id="bTitle" style="font-size:16px;">全场景核心应用</strong></div>
-        <span id="bSpec" style="font-size:12px;color:var(--text-2);">家具制造 · 钣金加工坊 · 橱柜机柜 · 电梯制造</span>
+        <div style="display:flex;align-items:center;gap:12px;"><span id="bTag" style="font-family:var(--mono);font-size:10px;font-weight:800;background:var(--accent);color:var(--accent-ink);padding:4px 10px;border-radius:5px;">ALL</span><strong id="bTitle" style="font-size:16px;">四大核心商业场景</strong></div>
+        <span id="bSpec" style="font-size:12px;color:var(--text-2);">消费电子 · 智能出行 · 数字创作 · 企业服务</span>
       </div>
     </div>
   </div>
@@ -29,10 +29,10 @@
   <script src="../_lib/demo-shell.js"></script>
   <script>
     const items = [
-      { index: "01", en: "FURNITURE", zh: "家具制造", spec: "金属椅架 · 镂空装饰板精切" },
-      { index: "02", en: "JOB SHOPS", zh: "钣金加工坊", spec: "多品种小批量 · 极速换产排料" },
-      { index: "03", en: "CABINETS", zh: "橱柜机柜", spec: "不锈钢门板 · 精密散热开孔" },
-      { index: "04", en: "ELEVATORS", zh: "电梯制造", spec: "镜面轿厢板 · 零毛刺高光切面" },
+      { index: "01", en: "CONSUMER", zh: "消费电子", spec: "旗舰手机与可穿戴设备 · 极致美学体验" },
+      { index: "02", en: "MOBILITY", zh: "智能出行", spec: "全景数字座舱 · 毫秒级多模态交互" },
+      { index: "03", en: "CREATIVE", zh: "数字创作", spec: "AI 辅助影像与动效 · 十倍生产力跃迁" },
+      { index: "04", en: "ENTERPRISE", zh: "企业服务", spec: "云端协同知识中枢 · 安全可控高可用" },
     ];
     const fan = document.getElementById("fan");
     const bTag = document.getElementById("bTag"), bTitle = document.getElementById("bTitle"), bSpec = document.getElementById("bSpec");
@@ -45,36 +45,39 @@
       fan.appendChild(d);
       return d;
     });
+    const easeInOutQuart = (x) => { const u = DemoShell.clamp(x, 0, 1); return u < 0.5 ? 8*u*u*u*u : 1 - Math.pow(-2*u+2, 4)/2; };
     DemoShell.register({
-      durationSec: 4.8,
+      durationSec: 7.2,
       render(t) {
-        const start = 0.4, slot = 0.85, fin = start + items.length * slot;
-        const isFin = t >= fin;
-        const active = isFin ? -1 : items.findIndex((_, i) => t >= start + i * slot && t < start + (i + 1) * slot);
+        const u = DemoShell.clamp(t / 7.2, 0, 1);
+        const scanPos = DemoShell.clamp((u - 0.12) / 0.66, 0, 1) * 3;
+        const holdW = easeInOutQuart(DemoShell.clamp((u - 0.80) / 0.12, 0, 1));
+        const nearest = u > 0.82 ? -1 : Math.round(scanPos);
+
         els.forEach((el, idx) => {
-          const st = start + idx * slot;
-          const appeared = t >= st - 0.12;
-          const foc = active === idx;
-          const fp = foc ? DemoShell.spring(t, st, 0.36) : 0;
-          const rp = DemoShell.spring(t, st - 0.12, 0.36);
-          const shiftX = active >= 0 && !foc ? (idx < active ? -16 : 16) : 0;
-          const rot = foc || isFin ? 0 : (idx - 1.5) * 3;
-          const liftY = foc ? -14 * fp : isFin ? -4 : appeared ? 4 : 22;
-          const sc = foc ? 1 + 0.15 * fp : isFin ? 1.02 : appeared ? 0.94 : 0.86;
-          el.classList.toggle("active", foc || isFin);
-          el.style.zIndex = foc ? 15 : 5;
-          el.style.opacity = isFin ? 1 : foc ? 1 : appeared ? 0.5 * DemoShell.clamp(rp, 0, 1) : 0;
-          el.style.transform = `translate3d(${shiftX}px, ${liftY}px, 0) rotate(${rot}deg) scale(${sc})`;
+          const deal = easeInOutQuart(DemoShell.clamp((u - idx * 0.03) / 0.12, 0, 1));
+          const dist = Math.abs(scanPos - idx);
+          const rawW = u >= 0.10 && u < 0.86 ? Math.exp(-(dist * dist) / 0.36) : 0;
+          const w = Math.max(rawW, holdW * 0.6);
+          const floatY = Math.sin(t * 1.5 + idx * 0.9) * 4;
+          const rot = (idx - 1.5) * 3.5 * (1 - w);
+          const liftY = -16 * rawW - 4 * holdW + floatY + (1 - deal) * 24;
+          const sc = 0.92 + 0.17 * rawW + 0.08 * holdW;
+
+          el.classList.toggle("active", w > 0.45);
+          el.style.zIndex = String(Math.round(5 + rawW * 15));
+          el.style.opacity = (deal * (0.55 + 0.45 * w)).toFixed(2);
+          el.style.transform = `translate3d(0, ${liftY.toFixed(1)}px, 0) rotate(${rot.toFixed(2)}deg) scale(${sc.toFixed(4)})`;
         });
-        if (active >= 0) {
-          const cur = items[active];
+        if (nearest >= 0) {
+          const cur = items[nearest];
           bTag.textContent = "SECTOR " + cur.index;
           bTitle.textContent = `${cur.en} · ${cur.zh}`;
           bSpec.textContent = cur.spec;
         } else {
           bTag.textContent = "ALL SECTORS";
-          bTitle.textContent = "全场景核心应用 · 一站式覆盖";
-          bSpec.textContent = "家具制造 · 钣金加工坊 · 橱柜机柜 · 电梯制造";
+          bTitle.textContent = "四大核心商业场景 · 全域覆盖";
+          bSpec.textContent = "消费电子 · 智能出行 · 数字创作 · 企业服务";
         }
       },
     });

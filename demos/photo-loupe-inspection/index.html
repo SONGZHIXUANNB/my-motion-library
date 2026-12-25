@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <title>实拍大图 1.85× 光学镜片巡航特写 · photo-loupe-inspection</title>
+  <link rel="stylesheet" href="../_lib/demo-shell.css" />
+  <style>
+    .eb { position: absolute; top: 18px; left: 56px; font-size: 9.5px; font-weight: 900; letter-spacing: 0.16em; color: var(--accent-bright); z-index: 20; }
+    .base {
+      position: absolute; inset: 46px 56px 44px;
+      border-radius: 18px; overflow: hidden;
+      border: 1.5px solid var(--border-strong); box-shadow: 0 24px 60px rgba(0,0,0,0.55);
+    }
+    .base img { width: 100%; height: 100%; object-fit: cover; display: block; filter: brightness(0.76) contrast(1.06); }
+    .lens {
+      position: absolute; width: 200px; height: 200px; border-radius: 999px;
+      overflow: hidden; border: 3px solid var(--accent-bright);
+      box-shadow: 0 18px 46px rgba(0,0,0,0.68), 0 0 28px var(--accent-glow), inset 0 0 22px rgba(255,255,255,0.2);
+      pointer-events: none; z-index: 12; will-change: transform, left, top, opacity;
+    }
+    .lens-in {
+      position: absolute; left: 0; top: 0; width: 848px; height: 450px;
+      background-image: url('./assets/02_optics.jpg');
+      background-size: cover; background-position: center;
+      transform-origin: top left;
+    }
+    .cross { position: absolute; inset: 0; }
+    .cross::before, .cross::after { content: ''; position: absolute; background: rgba(255,255,255,0.45); }
+    .cross::before { left: 50%; top: 18%; bottom: 18%; width: 1px; }
+    .cross::after { top: 50%; left: 18%; right: 18%; height: 1px; }
+    .callout {
+      position: absolute; right: 76px; bottom: 62px; z-index: 18;
+      padding: 12px 18px; border-radius: 12px;
+      background: rgba(10,14,22,0.86); backdrop-filter: blur(10px);
+      border: 1.5px solid var(--accent-bright); min-width: 245px;
+    }
+    .ctag { font-size: 9.5px; font-weight: 900; color: var(--accent-bright); margin-bottom: 4px; }
+    .cttl { font-size: 15.5px; font-weight: 900; color: #fff; margin-bottom: 3px; }
+    .cdesc { font-size: 10.5px; color: #CBD5E1; }
+  </style>
+</head>
+<body>
+  <div id="viewport">
+    <div id="stage">
+      <div class="eb mono">1.85× OPTICAL LOUPE · MACRO INSPECTION</div>
+      <div class="base"><img src="./assets/02_optics.jpg" alt="Optics"/></div>
+      <div class="lens" id="lens">
+        <div class="lens-in" id="lensIn"></div>
+        <div class="cross"></div>
+      </div>
+      <div class="callout" id="callout">
+        <div class="ctag mono" id="ctag">STOP 01 / 03 · 1.85× ZOOM</div>
+        <div class="cttl" id="cttl">精密镁合金机身倒角</div>
+        <div class="cdesc" id="cdesc">1.85× 光学镜片实时检视哑光金属拉丝质感</div>
+      </div>
+    </div>
+  </div>
+  <script src="../_lib/skins.js"></script>
+  <script src="../_lib/demo-shell.js"></script>
+  <script>
+    const lens = document.getElementById("lens"), lensIn = document.getElementById("lensIn"), callout = document.getElementById("callout");
+    const ctag = document.getElementById("ctag"), cttl = document.getElementById("cttl"), cdesc = document.getElementById("cdesc");
+    const PTS = [[340, 270], [495, 225], [645, 295]];
+    const STOPS = [
+      ["STOP 01 / 03 · 1.85× ZOOM", "精密镁合金机身倒角", "1.85× 光学镜片实时检视哑光金属拉丝质感"],
+      ["STOP 02 / 03 · 1.85× ZOOM", "多层纳米抗反射光学镀膜", "捕捉镜片边缘琥珀金与冷青双色高光色散"],
+      ["STOP 03 / 03 · 1.85× ZOOM", "暗场明暗对比与焦外过渡", "黑曜石底座微弱镜面反射 · 商业棚拍级锐度"],
+    ];
+    const easeInOutQuart = (x) => {
+      const u = DemoShell.clamp(x, 0, 1);
+      return u < 0.5 ? 8 * u * u * u * u : 1 - Math.pow(-2 * u + 2, 4) / 2;
+    };
+    const lerp = (a, b, w) => a + (b - a) * w;
+
+    DemoShell.register({
+      durationSec: 8.4,
+      render(t) {
+        const u = DemoShell.clamp(t / 8.4, 0, 1);
+        const popIn = easeInOutQuart(DemoShell.clamp(u / 0.08, 0, 1));
+        const m1 = easeInOutQuart(DemoShell.clamp((u - 0.28) / 0.16, 0, 1));
+        const m2 = easeInOutQuart(DemoShell.clamp((u - 0.60) / 0.16, 0, 1));
+
+        let lx = lerp(PTS[0][0], PTS[1][0], m1);
+        let ly = lerp(PTS[0][1], PTS[1][1], m1);
+        lx = lerp(lx, PTS[2][0], m2) + Math.sin(t * 1.25) * 12;
+        ly = lerp(ly, PTS[2][1], m2) + Math.cos(t * 1.05) * 9;
+
+        const r = 100, zoom = 1.85 + Math.sin(t * 1.1) * 0.06;
+        const breatheSc = 0.76 + 0.24 * popIn + Math.sin(t * 1.2) * 0.015;
+        lens.style.opacity = popIn.toFixed(2);
+        lens.style.transform = `scale(${breatheSc.toFixed(3)})`;
+        lens.style.left = `${(lx - r).toFixed(1)}px`;
+        lens.style.top = `${(ly - r).toFixed(1)}px`;
+        lensIn.style.transform = `translate(${(r - (lx - 56) * zoom).toFixed(1)}px, ${(r - (ly - 46) * zoom).toFixed(1)}px) scale(${zoom})`;
+
+        const idx = u < 0.35 ? 0 : u < 0.68 ? 1 : 2;
+        ctag.textContent = STOPS[idx][0];
+        cttl.textContent = STOPS[idx][1];
+        cdesc.textContent = STOPS[idx][2];
+        callout.style.opacity = popIn.toFixed(2);
+      },
+    });
+  </script>
+</body>
+</html>

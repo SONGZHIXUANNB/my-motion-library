@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-24T07:42:57.351Z",
-  "latestDate": "2026-12-24",
-  "count": 37,
+  "generatedAt": "2026-12-25T03:03:53.382Z",
+  "latestDate": "2026-12-25",
+  "count": 39,
   "projects": [
     "通用商业",
     "视频工作流"
@@ -13,6 +13,103 @@
     "royal-blue"
   ],
   "cards": [
+    {
+      "slug": "cinematic-z-corridor",
+      "title": "3D 纵深画廊实景高速穿梭",
+      "project": "通用商业",
+      "category": "素材呈现",
+      "input": "图 + 文",
+      "semantics": [
+        "纵深穿梭",
+        "案例展示",
+        "多图巡览"
+      ],
+      "energy": "重",
+      "duration": "4.8s (144 frames)",
+      "createdAt": "2026-12-25 10:18",
+      "createdDate": "2026-12-25",
+      "summary": "四张商业视觉大片沿 Z 轴左右交错排布在深邃 3D 空间走廊中，镜头高速前推贴身穿越前三张，最终稳态定格在第四张主视觉大片上",
+      "usage": "品牌形象开场、多场景案例快速巡礼、视觉高潮推进与收束定格等「纵深穿梭 / 案例展示」口播段落",
+      "codePath": "template/cards/cinematic-z-corridor.tsx",
+      "demoPath": "demos/cinematic-z-corridor/index.html",
+      "recipePath": "references/cards/cinematic-z-corridor.md",
+      "aiPrompt": "请用「3D 纵深画廊实景高速穿梭（`cinematic-z-corridor`）」串起我的 4 张视觉大片，替换 `shots` 的图片与标题。",
+      "configSnippet": "```ts\n{\n  eyebrow: \"3D Z-CORRIDOR · CINEMATIC FLYTHROUGH\",\n  shots: [\n    { label: \"01 · 建筑结构纵深\", image: \"./assets/01_arch.jpg\" },\n    { label: \"02 · 精密光学微距\", image: \"./assets/02_optics.jpg\" },\n    { label: \"03 · 沉浸创作空间\", image: \"./assets/03_studio.jpg\" },\n    { label: \"04 · 棱镜光影收束\", image: \"./assets/04_prism.jpg\" },\n  ],\n}\n```",
+      "isLatest": true
+    },
+    {
+      "slug": "photo-loupe-inspection",
+      "title": "实拍大图 1.85× 光学镜片巡航特写",
+      "project": "通用商业",
+      "category": "实景贴片",
+      "input": "图 + 文",
+      "semantics": [
+        "细节特写",
+        "工艺实证",
+        "强调标注"
+      ],
+      "energy": "中",
+      "duration": "4.8s (144 frames)",
+      "createdAt": "2026-12-25 10:17",
+      "createdDate": "2026-12-25",
+      "summary": "在全幅商业棚拍大片上，一只真实 1.85× 折射放大的圆形光学放大镜沿光滑弧线巡航检视微距工艺细节，右下角同步切换三段材质与参数读数",
+      "usage": "工业设计工艺特写、镜头/芯片/手表/材质细节检视、高精设计稿局部放大讲解等「证据指出 / 细节特写」口播段落",
+      "codePath": "template/cards/photo-loupe-inspection.tsx",
+      "demoPath": "demos/photo-loupe-inspection/index.html",
+      "recipePath": "references/cards/photo-loupe-inspection.md",
+      "aiPrompt": "请用「实拍大图 1.85× 光学镜片巡航特写（`photo-loupe-inspection`）」检视我的产品实拍图，替换 `image` 和 3 段 `stops` 细节说明。",
+      "configSnippet": "```ts\n{\n  eyebrow: \"1.85× OPTICAL LOUPE · MACRO INSPECTION\",\n  image: \"./assets/02_optics.jpg\",\n  stops: [\n    { title: \"精密镁合金机身倒角\", desc: \"1.85× 光学镜片实时检视哑光金属拉丝质感\" },\n    { title: \"多层纳米抗反射光学镀膜\", desc: \"捕捉镜片边缘琥珀金与冷青双色高光色散\" },\n    { title: \"暗场明暗对比与焦外过渡\", desc: \"黑曜石底座微弱镜面反射 · 商业棚拍级锐度\" },\n  ],\n}\n```",
+      "isLatest": true
+    },
+    {
+      "slug": "editorial-fan-spotlight",
+      "title": "商业大片扇形发牌聚光轮播",
+      "project": "通用商业",
+      "category": "素材呈现",
+      "input": "图 + 文",
+      "semantics": [
+        "多图发牌",
+        "扇形精选",
+        "焦点放大让位"
+      ],
+      "energy": "高",
+      "duration": "4.8s (144 frames)",
+      "createdAt": "2026-12-25 10:16",
+      "createdDate": "2026-12-25",
+      "summary": "四张 16:9 实拍商业视觉图斜飞展开为立体扇形卡阵，聚光灯按节拍轮流抽出一张放大居中并同步切换底部说明，其余卡片退后压暗营造景深",
+      "usage": "作品集精选、多场景方案轮播、四大核心卖点实拍展示、品牌视觉大片巡礼等「并列展示/精选聚焦」口播段落",
+      "codePath": "template/cards/editorial-fan-spotlight.tsx",
+      "demoPath": "demos/editorial-fan-spotlight/index.html",
+      "recipePath": "references/cards/editorial-fan-spotlight.md",
+      "aiPrompt": "请用「商业大片扇形发牌聚光轮播（`editorial-fan-spotlight`）」展示我的 4 张实拍素材图，替换 4 张图的 `image` 与 `caption`。",
+      "configSnippet": "```ts\n{\n  eyebrow: \"EDITORIAL FAN DECK · SPOTLIGHT\",\n  cards: [\n    { tag: \"01 · ARCHITECTURE\", caption: \"聚光 01 · 包豪斯几何光影建筑切面\", image: \"./assets/01_arch.jpg\" },\n    { tag: \"02 · OPTICS LAB\", caption: \"聚光 02 · 电影级全画幅光学镀膜微距\", image: \"./assets/02_optics.jpg\" },\n    { tag: \"03 · DIRECTOR STUDIO\", caption: \"聚光 03 · 未来极简导演数字工作空间\", image: \"./assets/03_studio.jpg\" },\n    { tag: \"04 · LIGHT PRISM\", caption: \"聚光 04 · 水晶棱镜折射焦散光影静物\", image: \"./assets/04_prism.jpg\" },\n  ],\n}\n```",
+      "isLatest": true
+    },
+    {
+      "slug": "world-canvas-rail",
+      "title": "3D 世界画布分站滑移与光丝引路",
+      "project": "通用商业",
+      "category": "素材呈现",
+      "input": "图 + 文",
+      "semantics": [
+        "世界画布",
+        "多图巡览",
+        "流程推进",
+        "零硬切转场"
+      ],
+      "energy": "中高",
+      "duration": "5.0s (150 frames)",
+      "createdAt": "2026-12-25 10:02",
+      "createdDate": "2026-12-25",
+      "summary": "四张实拍素材在统一 3D 透视世界画布中带倾角分站排布，镜头平滑横移推近（上一站留残影、下一站露半身），发光贝塞尔光丝跨站牵引视线彻底消除 PPT 拼接感",
+      "usage": "多案例串联、产品四大亮点巡览、工作流分步演进、章节一镜到底过渡等「流程与时序 / 多图演绎」口播段落（对应工作流 3D 世界画布铁律）",
+      "codePath": "template/cards/world-canvas-rail.tsx",
+      "demoPath": "demos/world-canvas-rail/index.html",
+      "recipePath": "references/cards/world-canvas-rail.md",
+      "aiPrompt": "请用「3D 世界画布分站滑移与光丝引路（`world-canvas-rail`）」串联我的 4 张素材图，把 4 站标题与 `image` 路径替换成我的案例内容。",
+      "configSnippet": "```ts\n{\n  eyebrow: \"3D WORLD CANVAS · GUIDING BEAM\",\n  stations: [\n    { index: \"01\", title: \"包豪斯几何光影\", tag: \"BAUHAUS · FORM\", image: \"./assets/01_arch.jpg\" },\n    { index: \"02\", title: \"电影级光学镀膜\", tag: \"OPTICS · MACRO\", image: \"./assets/02_optics.jpg\" },\n    { index: \"03\", title: \"未来导演工作台\", tag: \"STUDIO · SPACE\", image: \"./assets/03_studio.jpg\" },\n    { index: \"04\", title: \"水晶棱镜焦散场\", tag: \"PRISM · CAUSTICS\", image: \"./assets/04_prism.jpg\" },\n  ],\n}\n```",
+      "isLatest": true
+    },
     {
       "slug": "network-constellation-graph",
       "title": "星链知识网络脉冲图谱",
@@ -35,7 +132,7 @@
       "recipePath": "references/cards/network-constellation-graph.md",
       "aiPrompt": "请用「星链知识网络脉冲图谱（`network-constellation-graph`）」展示 `\"我的知识库/产业链生态网络\"`，把中心枢纽与 6 个周边节点文案替换掉。",
       "configSnippet": "```ts\n{\n  eyebrow: \"TOPOLOGY GRAPH · ECOSYSTEM NETWORK\",\n  headline: \"全球 AI 算力供应链：核心枢纽与生态网络\",\n  hubLabel: \"核心算力底座\",\n  nodes: [\"晶圆代工\", \"HBM 存储\", \"高速互连\", \"模型生态\", \"云端集群\", \"端侧终端\"],\n  statNodes: 1480,\n  statLinks: 8620,\n  statNodesLabel: \"活跃生态节点\",\n  statLinksLabel: \"实时协同关联\",\n}\n```",
-      "isLatest": true
+      "isLatest": false
     },
     {
       "slug": "problem-fix-callout",
@@ -59,7 +156,7 @@
       "recipePath": "references/cards/problem-fix-callout.md",
       "aiPrompt": "请用「病灶标红→一键修正卡（`problem-fix-callout`）」讲 `\"常见问题与修正方案\"`，先标红错误病灶再扫光修正打绿勾。",
       "configSnippet": "```ts\n{\n  eyebrow: \"DIAGNOSTIC & FIX · BEFORE → AFTER\",\n  headline: \"落地页首屏转化暴跌：一键定位与修复\",\n  errorBadge: \"✗ 病灶：CTA 按钮被浮层遮挡 · 跳出率 68%\",\n  fixedBadge: \"✓ 已修正：层级重构留白 · 转化率 +42%\",\n  issueTitle: \"信息堆叠 + 核心按钮被遮挡\",\n  issueNote: \"视觉焦点冲突\",\n  fixTitle: \"单焦视觉动线 + 首屏强对比 CTA\",\n  fixNote: \"3 秒看清核心价值\",\n}\n```",
-      "isLatest": true
+      "isLatest": false
     },
     {
       "slug": "interactive-param-mapping",
@@ -83,7 +180,7 @@
       "recipePath": "references/cards/interactive-param-mapping.md",
       "aiPrompt": "请用「交互参数映射联动台（`interactive-param-mapping`）」演示 `\"旋钮参数如何实时驱动右侧画面联动变化\"`，把左侧旋钮与滑杆标签改成我的业务参数。",
       "configSnippet": "```ts\n{\n  eyebrow: \"INTERACTIVE MAPPING · LIVE CONTROL\",\n  headline: \"动一个参数，画面如何毫秒级联动响应\",\n  knobLabel: \"主控增益 · EXPOSURE\",\n  sliderALabel: \"景深虚化\",\n  sliderBLabel: \"色彩暖度\",\n  previewTitle: \"LIVE VIEWFINDER · 实时映射输出\",\n  lockBadge: \"✓ 黄金映射区间已锁定\",\n}\n```",
-      "isLatest": true
+      "isLatest": false
     },
     {
       "slug": "dual-metric-scorecard",
@@ -107,7 +204,7 @@
       "recipePath": "references/cards/dual-metric-scorecard.md",
       "aiPrompt": "请用「双栏 3D 多维评测进度卡（`dual-metric-scorecard`）」对比 `\"方案 A\"` 和 `\"方案 B\"` 的三项实测维度与底部耗时差。",
       "configSnippet": "```ts\n{\n  eyebrow: \"BENCHMARK LAB · HEAD-TO-HEAD REVIEW\",\n  headline: \"旗舰端侧芯片实测：三维度盲测复盘\",\n  left: {\n    badge: \"MODEL A · WINNER\",\n    name: \"A19 Pro 旗舰架构\",\n    subtitle: \"高能效 · 强表现力\",\n    metrics: [\n      { label: \"能效表现\", value: 94 },\n      { label: \"图形渲染\", value: 89 },\n      { label: \"端侧推理\", value: 92 },\n    ],\n    timeLabel: \"单轮实测耗时\",\n    timeText: \"25 分钟\",\n    timePct: 68,\n  },\n  right: {\n    badge: \"MODEL B\",\n    name: \"X-Gen Ultra 平台\",\n    subtitle: \"稳健 · 工程向\",\n    metrics: [\n      { label: \"能效表现\", value: 81 },\n      { label: \"图形渲染\", value: 86 },\n      { label: \"端侧推理\", value: 78 },\n    ],\n    timeLabel: \"单轮实测耗时\",\n    timeText: \"35 分钟\",\n    timePct: 95,\n  },\n}\n```",
-      "isLatest": true
+      "isLatest": false
     },
     {
       "slug": "balance-scale-verdict",
@@ -131,7 +228,7 @@
       "recipePath": "references/cards/balance-scale-verdict.md",
       "aiPrompt": "请用「物理杠杆动态天平秤（`balance-scale-verdict`）」对比 `\"第三方采购\"` 和 `\"核心链路自研\"`，最后天平倾向右侧并打出结论。",
       "configSnippet": "```ts\n{\n  eyebrow: \"STRATEGIC TRADE-OFF · DECISION SCALE\",\n  headline: \"核心增长引擎：自研底座 vs 第三方采购\",\n  leftTitle: \"第三方 SaaS 采购\",\n  leftTag: \"OPTION A\",\n  leftPoints: [\"7 天快速上线\", \"按席位持续付费\"],\n  rightTitle: \"核心链路自研\",\n  rightTag: \"OPTION B · 胜出\",\n  rightPoints: [\"数据资产完全闭环\", \"边际成本趋近于零\", \"高壁垒差异化体验\"],\n  verdict: \"结论：长期复用核心链路，优先自研沉淀资产\",\n}\n```",
-      "isLatest": true
+      "isLatest": false
     },
     {
       "slug": "layered-stack-explode",
@@ -155,7 +252,7 @@
       "recipePath": "references/cards/layered-stack-explode.md",
       "aiPrompt": "请用「3D 斜切多层透视拆解栈（`layered-stack-explode`）」讲 `\"智能座舱全栈五层解耦架构\"`，把 5 层分别改成我的业务层级与右侧指标。",
       "configSnippet": "```ts\n{\n  eyebrow: \"SYSTEM ARCHITECTURE · LAYERED EXPLOSION\",\n  headline: \"智能座舱全栈五层解耦架构\",\n  layers: [\n    { tag: \"L5\", title: \"多模态交互层\", desc: \"语音 · 手势 · AR-HUD 零延迟响应\", metric: \"12ms\" },\n    { tag: \"L4\", title: \"场景引擎层\", desc: \"跨端应用流转与意图预测调度\", metric: \"120 FPS\" },\n    { tag: \"L3\", title: \"端侧大模型层\", desc: \"本地 7B 量化推理 · 断网可用\", metric: \"48 tok/s\" },\n    { tag: \"L2\", title: \"异构算力底座\", desc: \"NPU + GPU 统一内存池零拷贝\", metric: \"254 TOPS\" },\n    { tag: \"L1\", title: \"车控安全内核\", desc: \"ASIL-D 功能安全与域控隔离总线\", metric: \"99.99%\" },\n  ],\n}\n```",
-      "isLatest": true
+      "isLatest": false
     },
     {
       "slug": "long-page-scroll-tour",
@@ -179,7 +276,7 @@
       "recipePath": "references/cards/long-page-scroll-tour.md",
       "aiPrompt": "请用「网页/App 长页视差巡航特写（`long-page-scroll-tour`）」演示 `\"app.workspace.ai/studio\"` 的长页滚动并让光标点击高亮 `\"Auto-Sync Pipeline\"`。",
       "configSnippet": "```ts\n{\n  url: \"app.workspace.ai/studio\",\n  heroTitle: \"Automate Every Creative Flow\",\n  heroSub: \"统一创意工作台 · 实时协作、版本追踪与一键发布\",\n  featureTitle: \"智能工作流引擎\",\n  highlightCard: \"Auto-Sync Pipeline\",\n  highlightMetric: \"3.8× FASTER\",\n  screenshotSrc: \"\",\n}\n```",
-      "isLatest": true
+      "isLatest": false
     },
     {
       "slug": "story-line-chart-draw",
@@ -203,7 +300,7 @@
       "recipePath": "references/cards/story-line-chart-draw.md",
       "aiPrompt": "请用「叙事折线生长与拐点揭秘（`story-line-chart-draw`）」讲 `\"AI 原生工具企业渗透率拐点\"`，拐点标 `\"Q2 2025 · 关键拐点突破\"`，峰顶增幅写 `\"+312%\"`。",
       "configSnippet": "```ts\n{\n  eyebrow: \"MARKET INTELLIGENCE · GROWTH TRAJECTORY\",\n  headline: \"AI 原生工具企业渗透率拐点\",\n  heroNumber: 312,\n  heroPrefix: \"+\",\n  heroSuffix: \"%\",\n  heroLabel: \"两年累计复合增幅\",\n  milestoneLabel: \"Q2 2025 · 关键拐点突破\",\n  milestoneValue: \"48.6%\",\n  xLabels: [\"2023\", \"2024 H1\", \"2024 H2\", \"2025 Q2\", \"2025 Q4\", \"2026 Q2\", \"2026 Q4\"],\n}\n```",
-      "isLatest": true
+      "isLatest": false
     },
     {
       "slug": "editorial-page-turn",
@@ -227,7 +324,7 @@
       "recipePath": "references/cards/editorial-page-turn.md",
       "aiPrompt": "请用「杂志折页立体翻页转场（`editorial-page-turn`）」把 `\"01 · 光影与木构的静谧秩序\"` 立体翻页切换到 `\"02 · 海岸极简玻璃悬挑宅\"`。",
       "configSnippet": "```ts\n{\n  issue: \"MONOGRAPH · ISSUE 04\",\n  pageA: {\n    chapter: \"01 · KYOTO TIMBER\",\n    title: \"光影与木构的静谧秩序\",\n    caption: \"自然采光穿过多层格栅，在室内投出随时间游走的几何节律\",\n    imageSrc: \"\",\n  },\n  pageB: {\n    chapter: \"02 · NORDIC GLASS\",\n    title: \"海岸极简玻璃悬挑宅\",\n    caption: \"大跨度超白玻消弭建筑与海平线的边界，留白即风景\",\n    imageSrc: \"\",\n  },\n}\n```",
-      "isLatest": true
+      "isLatest": false
     },
     {
       "slug": "vertical-word-roll-hero",
@@ -251,7 +348,7 @@
       "recipePath": "references/cards/vertical-word-roll-hero.md",
       "aiPrompt": "请用「垂直动态模糊滚轮金句（`vertical-word-roll-hero`）」做开场钩子，前导写 `\"让每一次表达自带\"`，滚轮词依次切 `\"清晰度 / 节奏感 / 辨识度 / 电影感\"`。",
       "configSnippet": "```ts\n{\n  eyebrow: \"NEXT-GEN CREATIVE WORKFLOW\",\n  prefix: \"让每一次表达自带\",\n  words: [\"清晰度\", \"节奏感\", \"辨识度\", \"电影感\"],\n  subline: \"从品牌发布会到深度科普 · 一句话锁死观众注意力\",\n}\n```",
-      "isLatest": true
+      "isLatest": false
     },
     {
       "slug": "carousel-3d-showcase",
@@ -275,7 +372,7 @@
       "recipePath": "references/cards/carousel-3d-showcase.md",
       "aiPrompt": "请用「3D 弧面产品轮转展台（`carousel-3d-showcase`）」轮转展示 5 款消费电子硬件新品，停靠展示前 3 款并同步底部参数条。",
       "configSnippet": "```ts\n{\n  eyebrow: \"FLAGSHIP LINEUP · 3D SHOWCASE\",\n  headline: \"新一代全场景消费硬件矩阵\",\n  items: [\n    { badge: \"AUDIO\", name: \"Studio Air Pro\", spec: \"空间音频 · 42h 续航\", price: \"$349\", imageSrc: \"\" },\n    { badge: \"WEARABLE\", name: \"Chrono Watch X\", spec: \"蓝宝石镜面 · 双频定位\", price: \"$499\", imageSrc: \"\" },\n    { badge: \"CAMERA\", name: \"Leica-Style M1\", spec: \"全画幅传感器 · 4K120\", price: \"$1,899\", imageSrc: \"\" },\n    { badge: \"COMPUTE\", name: \"Book Air 14\", spec: \"CNC 阳极铝 · 1.18 kg\", price: \"$1,299\", imageSrc: \"\" },\n    { badge: \"MOBILE\", name: \"Pocket Fold\", spec: \"超薄铰链 · 6.9 英寸屏\", price: \"$1,099\", imageSrc: \"\" },\n  ],\n}\n```",
-      "isLatest": true
+      "isLatest": false
     },
     {
       "slug": "whip-pan-video-cut",
@@ -299,7 +396,7 @@
       "recipePath": "references/cards/whip-pan-video-cut.md",
       "aiPrompt": "请用「双视频同向动量横甩转场（`whip-pan-video-cut`）」把实拍 A 镜与实拍 B 镜做一次电影级向左横甩无缝衔接。",
       "configSnippet": "```ts\n{\n  direction: \"left\",\n  shotATag: \"SHOT A · FACTORY FLOOR\",\n  shotATitle: \"高速上料与双卡盘装夹\",\n  shotASrc: \"\",\n  shotBTag: \"SHOT B · PRECISION MACRO\",\n  shotBTitle: \"零毛刺镜面精切直出\",\n  shotBSrc: \"\",\n}\n```",
-      "isLatest": true
+      "isLatest": false
     },
     {
       "slug": "gallery-wall-dolly",
@@ -323,7 +420,7 @@
       "recipePath": "references/cards/gallery-wall-dolly.md",
       "aiPrompt": "请用「3D 展墙三机位巡航推轨（`gallery-wall-dolly`）」把 3 张产品实拍图/视频挂到 3D 展墙上依次推近特写再拉回全景对比。",
       "configSnippet": "```ts\n{\n  eyebrow: \"3D GALLERY WALL · DOLLY TOUR\",\n  items: [\n    { tag: \"CASE 01 · S SERIES\", title: \"高速双卡盘切管\", mediaSrc: \"\" },\n    { tag: \"CASE 02 · A6P\", title: \"高反紫铜零毛刺\", mediaSrc: \"\" },\n    { tag: \"CASE 03 · L SERIES\", title: \"超大台面双工位\", mediaSrc: \"\" },\n  ],\n}\n```",
-      "isLatest": true
+      "isLatest": false
     },
     {
       "slug": "quad-video-focus",
@@ -347,55 +444,7 @@
       "recipePath": "references/cards/quad-video-focus.md",
       "aiPrompt": "请用「四分屏多机位同步切全屏（`quad-video-focus`）」并行放 4 路产品实拍视频，然后在 2.15 秒把右上角 `CAM 02` 丝滑放大接管全屏。",
       "configSnippet": "```ts\n{\n  focusIndex: 1,\n  heroHeadline: \"CAM 02 · 镜面高速切割特写\",\n  quads: [\n    { cam: \"CAM 01\", label: \"上料机械臂\", mediaSrc: \"\" },\n    { cam: \"CAM 02\", label: \"主刀头高速穿孔\", mediaSrc: \"\" },\n    { cam: \"CAM 03\", label: \"双卡盘同步旋转\", mediaSrc: \"\" },\n    { cam: \"CAM 04\", label: \"成品无损下料\", mediaSrc: \"\" },\n  ],\n}\n```",
-      "isLatest": true
-    },
-    {
-      "slug": "photo-deck-fan",
-      "title": "多图斜飞发牌扇形聚光抽卡",
-      "project": "视频工作流",
-      "category": "素材呈现",
-      "input": "图",
-      "semantics": [
-        "多图发牌",
-        "扇形精选",
-        "焦点放大让位"
-      ],
-      "energy": "高",
-      "duration": "4.8s (144 frames)",
-      "createdAt": "2026-12-24 11:43",
-      "createdDate": "2026-12-24",
-      "summary": "5 张实拍产品图先在桌面叠成实体牌堆蓄力下压，随后以硬加速发牌弧线甩开成对称扇形，最后主角卡平滑抬升 1.28× 回正聚焦、邻卡自动平让压暗",
-      "usage": "一组多图产品卖点、行业应用案例、实拍样件集锦的连贯出场与重点挑讲（融合工作流 A02 发牌 + A03 扇形 + A07 放大让位）",
-      "codePath": "template/cards/photo-deck-fan.tsx",
-      "demoPath": "demos/photo-deck-fan/index.html",
-      "recipePath": "references/cards/photo-deck-fan.md",
-      "aiPrompt": "请用「多图斜飞发牌扇形聚光抽卡（`photo-deck-fan`）」把 5 张产品实拍图发牌展开成扇形，并聚焦放大第 3 张 `\"高反紫铜精密件\"`。",
-      "configSnippet": "```ts\n{\n  eyebrow: \"PHOTO DECK · DEAL & SPOTLIGHT\",\n  headline: \"五大实拍应用场景精选\",\n  focusIndex: 2,\n  cards: [\n    { tag: \"AUTO\", title: \"汽车结构件\", caption: \"高频批量无毛刺切割\", imageSrc: \"\" },\n    { tag: \"STEEL\", title: \"重工钢构\", caption: \"厚板坡口一次成型\", imageSrc: \"\" },\n    { tag: \"PRECISION\", title: \"高反紫铜精密件\", caption: \"±0.02mm 镜面直出 · 主推方案\", imageSrc: \"\" },\n    { tag: \"TUBE\", title: \"型材管件\", caption: \"双卡盘全自动零尾料\", imageSrc: \"\" },\n    { tag: \"ENERGY\", title: \"新能源托盘\", caption: \"大台面连续满产交付\", imageSrc: \"\" },\n  ],\n}\n```",
-      "isLatest": true
-    },
-    {
-      "slug": "z-corridor-gallery",
-      "title": "3D 纵深画廊走廊穿梭",
-      "project": "视频工作流",
-      "category": "素材呈现",
-      "input": "图 + 场",
-      "semantics": [
-        "多图巡览",
-        "纵深穿梭",
-        "案例展示"
-      ],
-      "energy": "重",
-      "duration": "5.0s (150 frames)",
-      "createdAt": "2026-12-24 11:42",
-      "createdDate": "2026-12-24",
-      "summary": "6 张实拍产品图或视频沿 Z 轴左右交替立于深色 3D 走廊，相机随轻微 S 型呼吸前推穿行，每张图经过焦点平面时自动锐化高光、身后自然景深虚化卸载，终镜正中定格主角",
-      "usage": "展示多款机型、多组实拍案例、工厂场景集锦或连续多图证据（对应工作流 A04 纵深穿梭）",
-      "codePath": "template/cards/z-corridor-gallery.tsx",
-      "demoPath": "demos/z-corridor-gallery/index.html",
-      "recipePath": "references/cards/z-corridor-gallery.md",
-      "aiPrompt": "请用「3D 纵深画廊走廊穿梭（`z-corridor-gallery`）」串起 6 张实拍产品图/视频沿 Z 轴穿梭展示，最后定格在 `\"旗舰一体化整机\"`。",
-      "configSnippet": "```ts\n{\n  eyebrow: \"3D CORRIDOR · MULTI-SHOT FLYTHROUGH\",\n  items: [\n    { code: \"01\", title: \"双卡盘高速进给\", tag: \"WORKSHOP · 01\", mediaSrc: \"\" },\n    { code: \"02\", title: \"零毛刺镜面断面\", tag: \"MACRO · 02\", mediaSrc: \"\" },\n    { code: \"03\", title: \"重载管材自动夹持\", tag: \"TUBE · 03\", mediaSrc: \"\" },\n    { code: \"04\", title: \"高反材料稳定加工\", tag: \"COPPER · 04\", mediaSrc: \"\" },\n    { code: \"05\", title: \"双工位同步流水线\", tag: \"FACTORY · 05\", mediaSrc: \"\" },\n    { code: \"06\", title: \"旗舰一体化整机\", tag: \"FLAGSHIP · HERO\", mediaSrc: \"\" },\n  ],\n}\n```",
-      "isLatest": true
+      "isLatest": false
     },
     {
       "slug": "optical-magnifier-detail",
@@ -419,7 +468,7 @@
       "recipePath": "references/cards/optical-magnifier-detail.md",
       "aiPrompt": "请用「光学玻璃放大镜局部特写（`optical-magnifier-detail`）」把参数表中的 `\"±0.02 mm\"` 局部放大 1.85 倍并连线指向原位。",
       "configSnippet": "```ts\n{\n  sheetTitle: \"BODOR QC REPORT · SPEC VERIFICATION\",\n  sheetId: \"BATCH #2026-S9\",\n  rows: [\n    { code: \"01\", item: \"主轴最高转速\", spec: \"230 r/min\", status: \"OK\" },\n    { code: \"02\", item: \"定位重复精度\", spec: \"±0.02 mm\", status: \"TARGET\" },\n    { code: \"03\", item: \"卡盘夹持范围\", spec: \"Ø10 – Ø350 mm\", status: \"OK\" },\n    { code: \"04\", item: \"切面粗糙度 Ra\", spec: \"≤ 1.6 μm\", status: \"OK\" },\n  ],\n  calloutLabel: \"1.85× OPTICAL ZOOM · ZERO BURR\",\n}\n```",
-      "isLatest": true
+      "isLatest": false
     },
     {
       "slug": "host-shrink-pip",
@@ -443,7 +492,7 @@
       "recipePath": "references/cards/host-shrink-pip.md",
       "aiPrompt": "请用「人物平滑缩小停泊角落让位（`host-shrink-pip`）」把过长口播人物缩到左下角圆窗，右侧主舞台展示 `\"全流程产能与精度实测\"`。",
       "configSnippet": "```ts\n{\n  hostName: \"KEYNOTE HOST · LIVE\",\n  panelEyebrow: \"SYSTEM TELEMETRY · REAL-TIME OUTPUT\",\n  panelTitle: \"全流程产能与精度实测\",\n  panelSubtitle: \"人物停泊角落继续讲解，核心数据与产品视图占据 72% 主视觉舞台\",\n  metrics: [\n    { label: \"整机加速响应\", value: \"+165%\", pct: 92 },\n    { label: \"有效切割良率\", value: \"99.8%\", pct: 98 },\n    { label: \"单班综合效率\", value: \"2.4×\", pct: 84 },\n  ],\n  chipSide: \"left\",\n}\n```",
-      "isLatest": true
+      "isLatest": false
     },
     {
       "slug": "title-demote-label",
@@ -467,7 +516,7 @@
       "recipePath": "references/cards/title-demote-label.md",
       "aiPrompt": "请用「大标题缩小退居眉标让位（`title-demote-label`）」做章节开场，大标题改成 `\"Precision\"`，下方三张卡填 `\"230 r/min / ±0.02 mm / 24/7\"`。",
       "configSnippet": "```ts\n{\n  chapterCode: \"CHAPTER 01\",\n  prefix: \"01 /\",\n  title: \"Precision\",\n  period: \".\",\n  lead: \"把核心主题钉在左上角，下方空间直接展开论据与产品证据\",\n  cards: [\n    { tag: \"SPEED\", metric: \"230 r/min\", desc: \"双卡盘高频同步加速\" },\n    { tag: \"QUALITY\", metric: \"±0.02 mm\", desc: \"镜面无毛刺一次成型\" },\n    { tag: \"UPTIME\", metric: \"24/7\", desc: \"连续重载稳定交付\" },\n  ],\n}\n```",
-      "isLatest": true
+      "isLatest": false
     },
     {
       "slug": "bezier-source-converge",
@@ -491,7 +540,7 @@
       "recipePath": "references/cards/bezier-source-converge.md",
       "aiPrompt": "请用「多源贝塞尔光丝汇流合一（`bezier-source-converge`）」表现 `\"平面高速切割 / 重型管材加工 / 自动上下料 / AI 视觉质检\"` 汇聚进 `\"ONE · INTEGRATED CORE\"`。",
       "configSnippet": "```ts\n{\n  eyebrow: \"UNIFIED ARCHITECTURE · 4-IN-1 CONVERGENCE\",\n  sources: [\"平面高速切割\", \"重型管材加工\", \"自动上下料\", \"AI 视觉质检\"],\n  hubTitle: \"ONE\",\n  hubSubtitle: \"INTEGRATED CORE\",\n  endCaption: \"四路工序归于一套智能架构\",\n}\n```",
-      "isLatest": true
+      "isLatest": false
     },
     {
       "slug": "before-after-slider",
@@ -515,7 +564,7 @@
       "recipePath": "references/cards/before-after-slider.md",
       "aiPrompt": "请用「前后对比拉杆清扫（`before-after-slider`）」对比 `\"传统工艺 ±0.18mm\"` 与 `\"新一代精密架构 ±0.02mm\"`，保持快甩慢扫节奏。",
       "configSnippet": "```ts\n{\n  eyebrow: \"PROCESS COMPARISON · REAL PRECISION\",\n  headline: \"升级前后一镜实测\",\n  beforeTag: \"BEFORE · 传统工艺\",\n  afterTag: \"AFTER · 新一代精密架构\",\n  beforeMetric: \"±0.18 mm\",\n  afterMetric: \"±0.02 mm\",\n  beforeNote: \"边缘挂渣 · 需二次人工打磨\",\n  afterNote: \"镜面零毛刺 · 一次成型直出\",\n  beforeScore: \"38%\",\n  afterScore: \"100%\",\n}\n```",
-      "isLatest": true
+      "isLatest": false
     },
     {
       "slug": "bottom-push-stack-wipe",
@@ -539,7 +588,7 @@
       "recipePath": "references/cards/bottom-push-stack-wipe.md",
       "aiPrompt": "请用「刚性底边顶推换幕（`bottom-push-stack-wipe`）」把上一镜顶出画外，新幕主标题写 `\"CONTINUOUS, TIME-SAVING THROUGHPUT\"`。",
       "configSnippet": "```ts\n{\n  oldLabel: \"OUTGOING SCENE · 3D VIEW\",\n  eyebrow: \"ZERO-WAIT SYNCHRONIZED WORKFLOW\",\n  headlineLead: \"CONTINUOUS,\",\n  headlineAccent: \"TIME-SAVING\",\n  headlineTail: \"THROUGHPUT\",\n  trackALabel: \"TRACK A · ACTIVE CUTTING\",\n  trackBLabel: \"TRACK B · PARALLEL LOADING / UNLOADING\",\n}\n```",
-      "isLatest": true
+      "isLatest": false
     },
     {
       "slug": "optical-iris-reveal",
@@ -563,7 +612,7 @@
       "recipePath": "references/cards/optical-iris-reveal.md",
       "aiPrompt": "请用「光学圆孔光圈平滑展开（`optical-iris-reveal`）」切入微距画面，角标副题写 `\"ANTI-REFLECTION SCANNING\"`，主标写 `\"HIGH-REFLECTIVE BREAKTHROUGH\"`。",
       "configSnippet": "```ts\n{\n  badgeTag: \"ANTI-REFLECTION SCANNING\",\n  badgeTitle: \"HIGH-REFLECTIVE BREAKTHROUGH\",\n  centerCaption: \"OPTICAL MACRO DETAIL VIEW\",\n}\n```",
-      "isLatest": true
+      "isLatest": false
     },
     {
       "slug": "behind-text-parallax",
@@ -587,7 +636,7 @@
       "recipePath": "references/cards/behind-text-parallax.md",
       "aiPrompt": "请用「AI 抠像人后大字 3D 视差（`behind-text-parallax`）」做第二幕开场，人后大字写 `\"A6P\"`，眉题写 `\"02 · NEXT-GEN ARCHITECTURE\"`。",
       "configSnippet": "```ts\n{\n  giantTitle: \"A6P\",\n  eyebrow: \"02 · NEXT-GEN ARCHITECTURE\",\n  subtitle: \"SCANNING CUTTING SYSTEM\",\n}\n```",
-      "isLatest": true
+      "isLatest": false
     },
     {
       "slug": "semantic-card-flip-3d",
@@ -611,7 +660,7 @@
       "recipePath": "references/cards/semantic-card-flip-3d.md",
       "aiPrompt": "请用「3D 180° 深转白语义翻牌（`semantic-card-flip-3d`）」展示 3 个应用场景与对应收益。",
       "configSnippet": "```ts\n{\n  eyebrow: \"IDEAL INDUSTRIES · PERFORMANCE REVEAL\",\n  cards: [\n    { index: \"01\", frontTitle: \"FURNITURE\", frontSub: \"Tubular frames\", backHeadline: \"ZERO BURR\", backSub: \"Ready-to-weld joints\" },\n    { index: \"02\", frontTitle: \"LEISURE GOODS\", frontSub: \"Fitness & outdoor\", backHeadline: \"HIGH SPEED\", backSub: \"230 r/min agile batch\" },\n    { index: \"03\", frontTitle: \"JOB SHOPS\", frontSub: \"Custom orders\", backHeadline: \"FAST SWITCH\", backSub: \"1.0s centering · zero scrap\" },\n  ],\n}\n```",
-      "isLatest": true
+      "isLatest": false
     },
     {
       "slug": "text-as-mask-portal",
@@ -635,7 +684,7 @@
       "recipePath": "references/cards/text-as-mask-portal.md",
       "aiPrompt": "请用「巨型字形镂空窗透视穿屏（`text-as-mask-portal`）」切入产品高潮画面，镂空字母改成 `\"S\"`，眉题写 `\"INSIDE THE ARCHITECTURE\"`。",
       "configSnippet": "```ts\n{\n  letter: \"S\",\n  eyebrow: \"INSIDE THE ARCHITECTURE\",\n  subline: \"DUAL-CHUCK PASS · PRECISION CUTTING\",\n  revealTitle: \"FULL-SCREEN 3D WORLD\",\n  revealTag: \"SEAMLESS PORTAL ENTRY\",\n}\n```",
-      "isLatest": true
+      "isLatest": false
     },
     {
       "slug": "multi-blade-shutter-wipe",

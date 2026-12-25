@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <title>3D 纵深画廊实景高速穿梭 · cinematic-z-corridor</title>
+  <link rel="stylesheet" href="../_lib/demo-shell.css" />
+  <style>
+    .eb { position: absolute; top: 22px; left: 30px; font-size: 9.5px; font-weight: 900; letter-spacing: 0.16em; color: var(--accent-bright); z-index: 20; }
+    .corridor { position: absolute; inset: 0; perspective: 620px; overflow: hidden; }
+    .zcard {
+      position: absolute; left: 50%; top: 52%;
+      width: 480px; height: 280px; margin-left: -240px; margin-top: -140px;
+      border-radius: 16px; overflow: hidden;
+      border: 1.5px solid var(--border-strong); background: var(--surface);
+      will-change: transform, opacity;
+    }
+    .zcard img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .zlbl {
+      position: absolute; left: 14px; bottom: 14px;
+      padding: 6px 12px; border-radius: 8px;
+      background: rgba(8,11,18,0.82); border: 1px solid var(--border-strong);
+      font-size: 13px; font-weight: 900; color: #fff;
+    }
+  </style>
+</head>
+<body>
+  <div id="viewport">
+    <div id="stage">
+      <div class="eb mono">3D Z-CORRIDOR · CINEMATIC FLYTHROUGH</div>
+      <div class="corridor">
+        <div class="zcard" id="z0"><img src="./assets/01_arch.jpg"/><div class="zlbl">01 · 建筑结构纵深</div></div>
+        <div class="zcard" id="z1"><img src="./assets/02_optics.jpg"/><div class="zlbl">02 · 精密光学微距</div></div>
+        <div class="zcard" id="z2"><img src="./assets/03_studio.jpg"/><div class="zlbl">03 · 沉浸创作空间</div></div>
+        <div class="zcard" id="z3"><img src="./assets/04_prism.jpg"/><div class="zlbl">04 · 棱镜光影收束</div></div>
+      </div>
+    </div>
+  </div>
+  <script src="../_lib/skins.js"></script>
+  <script src="../_lib/demo-shell.js"></script>
+  <script>
+    const zCards = [0,1,2,3].map(i => document.getElementById("z"+i));
+    const ZPOS = [-240, -780, -1320, -1840];
+    const XSIDES = [-200, 200, -190, 0];
+    const easeInOutQuart = (x) => {
+      const u = DemoShell.clamp(x, 0, 1);
+      return u < 0.5 ? 8 * u * u * u * u : 1 - Math.pow(-2 * u + 2, 4) / 2;
+    };
+
+    // Normalized flythrough (u in 0..1) + continuous slow breathing drift -> calm 8.4s pacing
+    function getCamZ(u) {
+      const s1 = easeInOutQuart(DemoShell.clamp((u - 0.06) / 0.21, 0, 1)) * 560;
+      const s2 = easeInOutQuart(DemoShell.clamp((u - 0.29) / 0.21, 0, 1)) * 560;
+      const s3 = easeInOutQuart(DemoShell.clamp((u - 0.52) / 0.26, 0, 1)) * 710;
+      const drift = u * 130; // continuous breathing forward dolly
+      return s1 + s2 + s3 + drift;
+    }
+
+    DemoShell.register({
+      durationSec: 8.4,
+      render(t) {
+        const u = DemoShell.clamp(t / 8.4, 0, 1);
+        const camZ = getCamZ(u);
+        zCards.forEach((c, i) => {
+          const isLast = i === 3;
+          const relZ = ZPOS[i] + camZ;
+          // Final hero smoothly slows into continuous Ken-Burns breathing push (no dead clamp)
+          const finalZ = isLast
+            ? (relZ < 20 ? relZ : 20 + (relZ - 20) * 0.28)
+            : relZ;
+          const heroW = isLast ? DemoShell.clamp((finalZ + 280) / 300, 0, 1) : 0;
+          const swayY = Math.sin(t * 1.05 + i * 1.1) * 5.5;
+          const swayRot = Math.sin(t * 0.9 + i) * 2.2;
+          const rotY = isLast ? (1 - heroW) * 14 + swayRot * heroW : (XSIDES[i] < 0 ? 20 : -20) + swayRot * 0.4;
+          const imgScale = isLast ? 1 + heroW * 0.055 + u * 0.035 : 1 + u * 0.04;
+          let op = 1;
+          if (!isLast && finalZ > 160) op = DemoShell.clamp(1 - (finalZ - 160) / 160, 0, 1);
+          if (finalZ < -1350) op = DemoShell.clamp(1 + (finalZ + 1350) / 420, 0, 1);
+
+          c.style.opacity = op.toFixed(2);
+          c.style.borderColor = heroW > 0.5 ? "var(--accent-bright)" : "var(--border-strong)";
+          c.style.boxShadow = `0 26px 64px rgba(0,0,0,0.62), 0 0 ${(32 * heroW).toFixed(1)}px var(--accent-glow)`;
+          c.style.transform = `translate3d(${XSIDES[i]}px, ${(isLast ? swayY : (i % 2 === 0 ? -16 : 16) + swayY).toFixed(1)}px, ${finalZ.toFixed(1)}px) rotateY(${rotY.toFixed(2)}deg)`;
+          c.querySelector("img").style.transform = `scale(${imgScale.toFixed(4)})`;
+        });
+      },
+    });
+  </script>
+</body>
+</html>
