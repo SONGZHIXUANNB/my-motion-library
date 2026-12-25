@@ -5,23 +5,146 @@
   <title>柔焦底景四卡放大让位 · rack-focus-sector-fan</title>
   <link rel="stylesheet" href="../_lib/demo-shell.css" />
   <style>
-    .hdr { position: absolute; top: 22px; left: 42px; right: 42px; display: flex; justify-content: space-between; font-family: var(--mono); font-size: 10px; }
-    .fan { position: absolute; left: 42px; right: 42px; top: 72px; height: 300px; display: flex; align-items: center; justify-content: center; gap: 16px; perspective: 900px; }
-    .card { width: 196px; height: 242px; background: var(--surface); border: 1.5px solid var(--border); border-radius: 12px; padding: 14px; display: flex; flex-direction: column; justify-content: space-between; }
-    .card.active { background: var(--surface-2); border-color: var(--accent); box-shadow: 0 18px 36px rgba(0,0,0,0.5), 0 0 22px var(--accent-soft); }
-    .iconbox { height: 96px; border-radius: 8px; background: var(--bg); border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; font-family: var(--mono); font-size: 28px; font-weight: 900; color: var(--secondary); }
-    .card.active .iconbox { border-color: var(--border-strong); color: var(--accent); }
-    .bar { position: absolute; left: 42px; right: 42px; bottom: 44px; height: 64px; background: var(--surface); border: 1px solid var(--border-strong); border-radius: 10px; padding: 0 20px; display: flex; align-items: center; justify-content: space-between; }
+    .bg-wrap {
+      position: absolute; inset: -32px;
+      filter: blur(20px) brightness(0.38) saturate(1.25);
+      transform-origin: center center;
+      will-change: transform;
+    }
+    body.light .bg-wrap {
+      filter: blur(22px) brightness(1.06) saturate(1.1);
+      opacity: 0.24;
+    }
+    .bg-photo {
+      position: absolute; inset: 0;
+      width: 100%; height: 100%; object-fit: cover;
+      opacity: 0; will-change: opacity;
+    }
+    .grid-veil {
+      position: absolute; inset: 0;
+      background-image: var(--radial), linear-gradient(to right, var(--grid) 1px, transparent 1px), linear-gradient(to bottom, var(--grid) 1px, transparent 1px);
+      background-size: 100% 100%, 40px 40px, 40px 40px;
+      opacity: 0.55;
+      pointer-events: none;
+    }
+    .halo {
+      position: absolute; top: 44%; left: 50%;
+      width: 420px; height: 280px; margin-left: -210px; margin-top: -140px;
+      border-radius: 50%;
+      background: radial-gradient(circle, var(--accent-glow) 0%, transparent 68%);
+      opacity: 0.36; pointer-events: none;
+    }
+    body.light .halo { opacity: 0.20; }
+
+    .hdr {
+      position: absolute; top: 22px; left: 42px; right: 42px; z-index: 20;
+      display: flex; justify-content: space-between; align-items: center;
+      font-family: var(--mono); font-size: 9.5px;
+    }
+    .hdr-left {
+      display: inline-flex; align-items: center; gap: 7px;
+      padding: 5px 12px; border-radius: 999px;
+      background: var(--surface-glass); border: 1px solid var(--border);
+      color: var(--text-2); font-weight: 800; letter-spacing: 0.14em;
+    }
+    .hdr-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 8px var(--accent-glow); }
+    .hdr-right {
+      padding: 4px 11px; border-radius: 999px;
+      background: var(--accent-soft); border: 1px solid var(--border-strong);
+      color: var(--accent-bright); font-weight: 800; letter-spacing: 0.14em;
+    }
+
+    .fan {
+      position: absolute; left: 36px; right: 36px; top: 66px; height: 344px; z-index: 10;
+      display: flex; align-items: center; justify-content: center; gap: 16px;
+      will-change: transform;
+    }
+    .card {
+      width: 204px; height: 296px;
+      border-radius: 14px; overflow: hidden; position: relative;
+      background: var(--surface-2); border: 1.5px solid var(--border);
+      display: flex; flex-direction: column;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.36);
+      will-change: transform, opacity;
+    }
+    .card.active {
+      border-color: var(--accent);
+      box-shadow: 0 22px 52px rgba(0, 0, 0, 0.56), 0 0 26px var(--accent-soft);
+    }
+    .media-box { position: relative; height: 58%; overflow: hidden; background: var(--bg); }
+    .media-box img { width: 100%; height: 100%; object-fit: cover; display: block; will-change: transform; }
+    .media-fade {
+      position: absolute; inset: 0;
+      background: linear-gradient(180deg, rgba(0,0,0,0.08) 0%, transparent 52%, var(--surface-2) 100%);
+    }
+    .idx-pill {
+      position: absolute; top: 9px; left: 9px;
+      padding: 3px 8px; border-radius: 999px;
+      background: rgba(10, 14, 22, 0.74); border: 1px solid rgba(255,255,255,0.18);
+      font-family: var(--mono); font-size: 8.5px; font-weight: 900; letter-spacing: 0.12em; color: #F8FAFC;
+    }
+    .card.active .idx-pill { border-color: var(--accent); color: var(--accent-bright); }
+
+    .card-body {
+      flex: 1; padding: 10px 13px 13px;
+      display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .en-tag { font-family: var(--mono); font-size: 8.5px; font-weight: 800; letter-spacing: 0.14em; color: var(--muted); }
+    .card.active .en-tag { color: var(--accent-bright); }
+    .zh-title { font-size: 17px; font-weight: 900; color: var(--text); margin-top: 3px; line-height: 1.15; }
+    .spec-line { font-size: 9.5px; color: var(--text-2); line-height: 1.4; border-top: 1px solid var(--border); padding-top: 7px; }
+    .sheen {
+      position: absolute; inset: 0; pointer-events: none;
+      background: linear-gradient(112deg, transparent 36%, rgba(255,255,255,0.24) 50%, transparent 64%);
+      will-change: transform, opacity;
+    }
+
+    .bar {
+      position: absolute; left: 42px; right: 42px; bottom: 28px; height: 64px; z-index: 20;
+      background: var(--surface-glass); border: 1px solid var(--border-strong);
+      border-radius: 12px; overflow: hidden;
+      display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .prog-row { display: flex; gap: 4px; padding: 0 14px; height: 3px; }
+    .prog-seg { flex: 1; height: 3px; background: var(--border); border-radius: 2px; overflow: hidden; }
+    .prog-fill { width: 0%; height: 100%; background: var(--accent); }
+    .bar-inner {
+      flex: 1; padding: 0 18px;
+      display: flex; align-items: center; justify-content: space-between; gap: 14px;
+    }
+    .bar-left { display: flex; align-items: center; gap: 11px; min-width: 0; }
+    .b-tag {
+      flex-shrink: 0; white-space: nowrap;
+      font-family: var(--mono); font-size: 9.5px; font-weight: 900; letter-spacing: 0.08em;
+      background: var(--accent); color: var(--accent-ink); padding: 4px 10px; border-radius: 6px;
+    }
+    .b-title { font-size: 15px; font-weight: 900; color: var(--text); white-space: nowrap; }
+    .b-spec { font-size: 11px; color: var(--text-2); white-space: nowrap; }
   </style>
 </head>
 <body>
   <div id="viewport">
     <div id="stage">
-      <div class="hdr"><span style="color:var(--text-2);font-weight:700;">● COMMERCIAL SECTORS · 全场景生态矩阵</span><span style="color:var(--accent);background:var(--accent-soft);padding:2px 8px;border-radius:4px;">BRAND · ECOSYSTEM</span></div>
+      <div class="bg-wrap" id="bgWrap"></div>
+      <div class="grid-veil"></div>
+      <div class="halo" id="halo"></div>
+
+      <div class="hdr" id="hdr">
+        <span class="hdr-left"><span class="hdr-dot"></span>COMMERCIAL ECOSYSTEM · 全域商业生态</span>
+        <span class="hdr-right">APEX · STUDIO</span>
+      </div>
+
       <div class="fan" id="fan"></div>
-      <div class="bar">
-        <div style="display:flex;align-items:center;gap:12px;"><span id="bTag" style="font-family:var(--mono);font-size:10px;font-weight:800;background:var(--accent);color:var(--accent-ink);padding:4px 10px;border-radius:5px;">ALL</span><strong id="bTitle" style="font-size:16px;">四大核心商业场景</strong></div>
-        <span id="bSpec" style="font-size:12px;color:var(--text-2);">消费电子 · 智能出行 · 数字创作 · 企业服务</span>
+
+      <div class="bar" id="bar">
+        <div class="prog-row" id="progRow"></div>
+        <div class="bar-inner">
+          <div class="bar-left">
+            <span class="b-tag" id="bTag">SECTOR 01</span>
+            <strong class="b-title" id="bTitle">ARCHITECTURE · 建筑空间美学</strong>
+          </div>
+          <span class="b-spec" id="bSpec">光影结构重构 · 极简先锋地标设计</span>
+        </div>
       </div>
     </div>
   </div>
@@ -29,46 +152,125 @@
   <script src="../_lib/demo-shell.js"></script>
   <script>
     const items = [
-      { index: "01", en: "CONSUMER", zh: "消费电子", spec: "旗舰手机与可穿戴设备 · 极致美学体验" },
-      { index: "02", en: "MOBILITY", zh: "智能出行", spec: "全景数字座舱 · 毫秒级多模态交互" },
-      { index: "03", en: "CREATIVE", zh: "数字创作", spec: "AI 辅助影像与动效 · 十倍生产力跃迁" },
-      { index: "04", en: "ENTERPRISE", zh: "企业服务", spec: "云端协同知识中枢 · 安全可控高可用" },
+      { index: "01", en: "ARCHITECTURE", zh: "建筑空间美学", spec: "光影结构重构 · 极简先锋地标设计", img: "./assets/01_arch.jpg" },
+      { index: "02", en: "MOBILITY",     zh: "智能电动出行", spec: "空气动力流体雕塑 · 旗舰数字座舱", img: "./assets/05_supercar.jpg" },
+      { index: "03", en: "HARDWARE",     zh: "旗舰工业设计", spec: "钛金属蓝宝石工艺 · 精密声学质感", img: "./assets/06_hardware.jpg" },
+      { index: "04", en: "STUDIO",       zh: "沉浸数字创作", spec: "电影级实时工作流 · 全链路质感交付", img: "./assets/03_studio.jpg" },
     ];
+
+    const bgWrap = document.getElementById("bgWrap");
+    const halo = document.getElementById("halo");
+    const hdr = document.getElementById("hdr");
     const fan = document.getElementById("fan");
-    const bTag = document.getElementById("bTag"), bTitle = document.getElementById("bTitle"), bSpec = document.getElementById("bSpec");
-    const els = items.map((it) => {
-      const d = document.createElement("div");
-      d.className = "card";
-      d.innerHTML = `<div style="display:flex;justify-content:space-between;font-family:var(--mono);font-size:9px;font-weight:800;"><span style="color:var(--accent);">SECTOR ${it.index}</span><span>●</span></div>
-        <div class="iconbox">${it.index}</div>
-        <div><div style="font-size:16px;font-weight:900;">${it.en}</div><div style="font-size:12px;font-weight:700;color:var(--text-2);margin-top:2px;">${it.zh}</div></div>`;
-      fan.appendChild(d);
-      return d;
+    const bar = document.getElementById("bar");
+    const progRow = document.getElementById("progRow");
+    const bTag = document.getElementById("bTag");
+    const bTitle = document.getElementById("bTitle");
+    const bSpec = document.getElementById("bSpec");
+
+    const bgEls = items.map((it) => {
+      const img = document.createElement("img");
+      img.className = "bg-photo";
+      img.src = it.img;
+      bgWrap.appendChild(img);
+      return img;
     });
-    const easeInOutQuart = (x) => { const u = DemoShell.clamp(x, 0, 1); return u < 0.5 ? 8*u*u*u*u : 1 - Math.pow(-2*u+2, 4)/2; };
+
+    const segFills = items.map(() => {
+      const seg = document.createElement("div");
+      seg.className = "prog-seg";
+      const fill = document.createElement("div");
+      fill.className = "prog-fill";
+      seg.appendChild(fill);
+      progRow.appendChild(seg);
+      return fill;
+    });
+
+    const cardObjs = items.map((it) => {
+      const el = document.createElement("div");
+      el.className = "card";
+      el.innerHTML = `
+        <div class="media-box">
+          <img src="${it.img}" alt="${it.zh}" />
+          <div class="media-fade"></div>
+          <span class="idx-pill">SECTOR ${it.index}</span>
+        </div>
+        <div class="card-body">
+          <div>
+            <div class="en-tag">${it.en}</div>
+            <div class="zh-title">${it.zh}</div>
+          </div>
+          <div class="spec-line">${it.spec}</div>
+        </div>
+        <div class="sheen"></div>
+      `;
+      fan.appendChild(el);
+      return {
+        el,
+        img: el.querySelector(".media-box img"),
+        sheen: el.querySelector(".sheen"),
+      };
+    });
+
+    const clamp01 = (v) => DemoShell.clamp(v, 0, 1);
+    const easeOutCubic = (x) => 1 - Math.pow(1 - clamp01(x), 3);
+    const easeInOutQuart = (x) => {
+      const v = clamp01(x);
+      return v < 0.5 ? 8 * v * v * v * v : 1 - Math.pow(-2 * v + 2, 4) / 2;
+    };
+
     DemoShell.register({
       durationSec: 7.2,
       render(t) {
-        const u = DemoShell.clamp(t / 7.2, 0, 1);
-        const scanPos = DemoShell.clamp((u - 0.12) / 0.66, 0, 1) * 3;
-        const holdW = easeInOutQuart(DemoShell.clamp((u - 0.80) / 0.12, 0, 1));
-        const nearest = u > 0.82 ? -1 : Math.round(scanPos);
+        const u = clamp01(t / 7.2);
+        const scanNorm = easeInOutQuart((u - 0.12) / 0.64);
+        const scanPos = scanNorm * 3;
+        const finaleW = easeInOutQuart((u - 0.78) / 0.14);
+        const focusEnv = easeOutCubic((u - 0.08) / 0.08) * (1 - finaleW);
 
-        els.forEach((el, idx) => {
-          const deal = easeInOutQuart(DemoShell.clamp((u - idx * 0.03) / 0.12, 0, 1));
+        // Living Rack-Focus backdrop dolly
+        bgWrap.style.transform = `scale(${(1.07 + u * 0.08).toFixed(4)})`;
+        bgEls.forEach((bg, idx) => {
           const dist = Math.abs(scanPos - idx);
-          const rawW = u >= 0.10 && u < 0.86 ? Math.exp(-(dist * dist) / 0.36) : 0;
-          const w = Math.max(rawW, holdW * 0.6);
-          const floatY = Math.sin(t * 1.5 + idx * 0.9) * 4;
-          const rot = (idx - 1.5) * 3.5 * (1 - w);
-          const liftY = -16 * rawW - 4 * holdW + floatY + (1 - deal) * 24;
-          const sc = 0.92 + 0.17 * rawW + 0.08 * holdW;
-
-          el.classList.toggle("active", w > 0.45);
-          el.style.zIndex = String(Math.round(5 + rawW * 15));
-          el.style.opacity = (deal * (0.55 + 0.45 * w)).toFixed(2);
-          el.style.transform = `translate3d(0, ${liftY.toFixed(1)}px, 0) rotate(${rot.toFixed(2)}deg) scale(${sc.toFixed(4)})`;
+          const w = finaleW > 0.5 ? (idx === 0 ? 1 : 0) : Math.exp(-(dist * dist) / 0.55);
+          bg.style.opacity = clamp01(w).toFixed(3);
         });
+
+        const haloX = 18 + (scanPos / 3) * 64 * (1 - finaleW) + 32 * finaleW;
+        halo.style.left = haloX.toFixed(1) + "%";
+        hdr.style.opacity = easeOutCubic(u / 0.1).toFixed(3);
+        bar.style.opacity = easeOutCubic((u - 0.04) / 0.1).toFixed(3);
+        fan.style.transform = `scale(${(1 + u * 0.025).toFixed(4)})`;
+
+        cardObjs.forEach(({ el, img, sheen }, idx) => {
+          const deal = easeOutCubic((u - idx * 0.028) / 0.13);
+          const dist = Math.abs(scanPos - idx);
+          const rawFocus = Math.exp(-(dist * dist) / 0.34) * focusEnv;
+          const highlightW = Math.max(rawFocus, finaleW * 0.85);
+
+          const signedDelta = idx - scanPos;
+          const yieldX = Math.tanh(signedDelta * 1.6) * (1 - rawFocus) * 24 * focusEnv;
+          const floatY = Math.sin(t * 1.55 + idx * 1.15) * 3.8;
+          const fanRot = (idx - 1.5) * 2.8 * (1 - highlightW);
+          const rotY = DemoShell.clamp(-signedDelta * 9.5, -14, 14) * (1 - rawFocus) * (1 - finaleW);
+          const liftY = (1 - deal) * 30 - 15 * rawFocus - 4 * finaleW + floatY;
+          const sc = 0.90 + 0.19 * rawFocus + 0.09 * finaleW;
+
+          el.classList.toggle("active", highlightW > 0.45);
+          el.style.zIndex = String(Math.round(10 + rawFocus * 30));
+          el.style.opacity = (deal * (0.48 + 0.52 * highlightW)).toFixed(3);
+          el.style.transform = `perspective(900px) translate3d(${yieldX.toFixed(1)}px, ${liftY.toFixed(1)}px, ${(rawFocus * 36).toFixed(1)}px) rotate(${fanRot.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg) scale(${sc.toFixed(4)})`;
+
+          img.style.transform = `scale(${(1.04 + u * 0.08 + rawFocus * 0.04).toFixed(4)})`;
+          const sheenX = -130 + clamp01(1 - (idx - scanPos + 0.55) / 1.1) * 260;
+          sheen.style.transform = `translateX(${sheenX.toFixed(1)}%)`;
+          sheen.style.opacity = (rawFocus * 0.78).toFixed(3);
+
+          const segFill = finaleW > 0.5 ? 1 : clamp01(scanPos - idx + 0.5);
+          segFills[idx].style.width = (segFill * 100).toFixed(1) + "%";
+        });
+
+        const nearest = finaleW > 0.5 ? -1 : Math.round(scanPos);
         if (nearest >= 0) {
           const cur = items[nearest];
           bTag.textContent = "SECTOR " + cur.index;
@@ -76,8 +278,8 @@
           bSpec.textContent = cur.spec;
         } else {
           bTag.textContent = "ALL SECTORS";
-          bTitle.textContent = "四大核心商业场景 · 全域覆盖";
-          bSpec.textContent = "消费电子 · 智能出行 · 数字创作 · 企业服务";
+          bTitle.textContent = "四大核心商业场景 · 全域矩阵覆盖";
+          bSpec.textContent = "建筑美学 · 智能出行 · 旗舰硬件 · 数字创作";
         }
       },
     });

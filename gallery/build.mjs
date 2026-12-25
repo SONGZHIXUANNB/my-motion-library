@@ -48,6 +48,7 @@ function renderGalleryHtml({ assetPrefix, buildDate, buildVer }) {
       font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif;
       min-height: 100vh;
     }
+    body.modal-open { overflow: hidden; }
     .mono { font-family: "JetBrains Mono", "Cascadia Code", Consolas, monospace; }
 
     /* 顶部导航 */
@@ -77,14 +78,62 @@ function renderGalleryHtml({ assetPrefix, buildDate, buildVer }) {
     .skin-btn.active { border-color: var(--accent); background: var(--accent-soft); color: var(--accent-bright); }
     .swatch { width: 10px; height: 10px; border-radius: 50%; }
 
-    .main { max-width: 1420px; margin: 0 auto; padding: 22px 28px 64px; }
+    .main { max-width: 1420px; margin: 0 auto; padding: 20px 28px 64px; }
+
+    /* 原地放大沉浸预览弹窗（Lightbox Modal） */
+    .lightbox-backdrop {
+      position: fixed; inset: 0; z-index: 120;
+      display: flex; align-items: center; justify-content: center;
+      padding: 20px;
+      background: rgba(7, 10, 16, 0.78);
+      backdrop-filter: blur(14px);
+      opacity: 0; visibility: hidden; pointer-events: none;
+      transition: opacity 0.2s ease, visibility 0.2s ease;
+    }
+    body.light .lightbox-backdrop { background: rgba(15, 23, 42, 0.56); }
+    .lightbox-backdrop.open {
+      opacity: 1; visibility: visible; pointer-events: auto;
+    }
+    .stage-modal {
+      width: min(1380px, 96vw);
+      max-height: 92vh;
+      overflow-y: auto;
+      background: var(--surface);
+      border: 1.5px solid var(--border-strong);
+      border-radius: 22px;
+      box-shadow: 0 32px 96px rgba(0, 0, 0, 0.58);
+      transform: scale(0.93) translateY(14px);
+      transition: transform 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+      display: flex; flex-direction: column;
+    }
+    .lightbox-backdrop.open .stage-modal {
+      transform: scale(1) translateY(0);
+    }
+    .modal-topbar {
+      position: sticky; top: 0; z-index: 10;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+      padding: 13px 20px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+    }
+    .modal-nav { display: flex; align-items: center; gap: 8px; }
+    .modal-counter {
+      padding: 4px 10px; border-radius: 999px;
+      background: var(--surface-2); border: 1px solid var(--border);
+      font-size: 12px; font-weight: 800; color: var(--text-2);
+    }
+    .modal-close {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 34px; height: 34px; border-radius: 10px;
+      background: var(--surface-2); border: 1px solid var(--border);
+      color: var(--text); font-size: 18px; font-weight: 800; cursor: pointer;
+    }
+    .modal-close:hover { border-color: var(--accent); color: var(--accent-bright); background: var(--accent-soft); }
 
     /* 主舞台：左大预览 + 右配方面板 */
     .stage-panel {
-      display: grid; grid-template-columns: 1.55fr 1fr; gap: 22px;
-      background: var(--surface); border: 1.5px solid var(--border-strong); border-radius: 20px;
-      padding: 20px; margin-bottom: 24px;
-      box-shadow: 0 22px 60px rgba(0, 0, 0, 0.35);
+      display: grid; grid-template-columns: 1.65fr 1fr; gap: 22px;
+      padding: 20px;
     }
     @media (max-width: 1040px) { .stage-panel { grid-template-columns: 1fr; } }
 
@@ -214,6 +263,16 @@ function renderGalleryHtml({ assetPrefix, buildDate, buildVer }) {
       pointer-events: none;
     }
     .g-thumb iframe { width: 100%; height: 100%; border: none; display: block; }
+    .zoom-hint {
+      position: absolute; bottom: 8px; left: 8px; z-index: 4;
+      padding: 3px 9px; border-radius: 999px;
+      background: rgba(11, 14, 20, 0.82); border: 1px solid var(--border-strong);
+      color: var(--accent-bright); font-size: 10.5px; font-weight: 800;
+      opacity: 0; transform: translateY(4px);
+      transition: opacity 0.16s ease, transform 0.16s ease;
+      backdrop-filter: blur(6px);
+    }
+    .g-card:hover .zoom-hint { opacity: 1; transform: translateY(0); }
     .new-badge {
       position: absolute; top: 10px; left: 10px; z-index: 4;
       padding: 3px 9px; border-radius: 999px;
@@ -250,7 +309,10 @@ function renderGalleryHtml({ assetPrefix, buildDate, buildVer }) {
       .skin-bar { width: 100%; overflow-x: auto; flex-wrap: nowrap; padding-bottom: 2px; }
       .skin-btn { flex: 0 0 auto; padding: 5px 11px; font-size: 12px; }
       .main { padding: 14px 14px 48px; }
-      .stage-panel { padding: 14px; gap: 16px; border-radius: 14px; }
+      .lightbox-backdrop { padding: 10px; }
+      .stage-modal { width: 100%; max-height: 94vh; border-radius: 16px; }
+      .modal-topbar { padding: 10px 14px; }
+      .stage-panel { padding: 14px; gap: 16px; }
       .search-box { width: 100%; }
       .search-box input { flex: 1; min-width: 0; }
       .grid { grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 14px; }
@@ -278,58 +340,6 @@ function renderGalleryHtml({ assetPrefix, buildDate, buildVer }) {
   </header>
 
   <main class="main">
-    <section class="stage-panel">
-      <div class="player-wrap">
-        <div class="iframe-box">
-          <iframe id="masterFrame" title="Master Stage"></iframe>
-        </div>
-        <div class="player-controls">
-          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
-            <button class="btn" id="btnReplay">↻ 重播</button>
-            <button class="btn" id="btnPause">暂停</button>
-            <button class="btn" id="btnSpeed">1× 速度</button>
-            <button class="btn" id="btnSfxToggle" title="点击开启或关闭画廊实时电影音效试听">🔇 开启电影音效</button>
-            <input type="range" id="sfxVol" class="sfx-vol" min="0" max="100" value="45" title="调节试听音量（正式成片可在 Studio/母带脚本自由精调）" />
-            <span class="sfx-live mono" id="sfxLiveBadge">音效静音中</span>
-          </div>
-          <a id="btnOpenStandalone" class="btn mono" target="_blank" rel="noreferrer" style="text-decoration:none;">独立窗口打开 ↗</a>
-        </div>
-      </div>
-
-      <div class="inspector">
-        <div>
-          <div style="display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:8px;">
-            <h2 id="insTitle" style="font-size:24px;font-weight:900;"></h2>
-            <span id="insSlug" class="mono" style="font-size:12px;color:var(--muted);"></span>
-          </div>
-          <div class="ins-tags" id="insTags" style="margin-bottom:12px;"></div>
-          <p id="insSummary" style="font-size:14px;color:var(--text-2);line-height:1.55;margin-bottom:10px;"></p>
-          <p id="insUsage" style="font-size:13px;color:var(--muted);line-height:1.45;margin-bottom:14px;"></p>
-
-          <div style="font-size:11px;color:var(--accent-bright);font-weight:800;margin-bottom:6px;" class="mono">AI 点名调用词</div>
-          <div class="prompt-box" id="insPrompt"></div>
-
-          <div class="sfx-panel" id="sfxPanel">
-            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px;">
-              <span style="font-size:11px;color:var(--accent-bright);font-weight:800;" class="mono">🎬 配套通用电影音效配方（点击单个可试听）</span>
-              <span style="font-size:10.5px;color:var(--muted);" class="mono" id="sfxCount"></span>
-            </div>
-            <div class="sfx-sum" id="sfxSummary"></div>
-            <div class="sfx-chips" id="sfxChips"></div>
-          </div>
-
-          <pre class="code-drawer mono" id="codeDrawer"></pre>
-        </div>
-
-        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:8px;">
-          <button class="btn primary" id="copyPrompt">复制 AI 调用词</button>
-          <button class="btn" id="copyConfig">复制 CONFIG</button>
-          <button class="btn" id="copyLink">复制卡片链接</button>
-          <button class="btn" id="toggleTsx">查看 / 复制 TSX 源码</button>
-        </div>
-      </div>
-    </section>
-
     <section class="project-bar">
       <span class="project-label mono">PROJECT · 项目</span>
       <div class="proj-tabs" id="projTabs"></div>
@@ -351,6 +361,77 @@ function renderGalleryHtml({ assetPrefix, buildDate, buildVer }) {
 
     <section class="grid" id="cardGrid"></section>
   </main>
+
+  <div class="lightbox-backdrop" id="lightboxBackdrop" role="dialog" aria-modal="true" aria-labelledby="insTitle">
+    <div class="stage-modal" id="stageModal">
+      <div class="modal-topbar">
+        <div class="modal-nav">
+          <button class="btn" id="btnPrevCard" title="上一张动效 (←)">← 上一张</button>
+          <span class="modal-counter mono" id="modalCounter">1 / ${enrichedCards.length}</span>
+          <button class="btn" id="btnNextCard" title="下一张动效 (→)">下一张 →</button>
+        </div>
+        <div class="skin-bar">
+          <button class="skin-btn active" data-skin="deep-orange"><span class="swatch" style="background:#F59E0B"></span>深橙</button>
+          <button class="skin-btn" data-skin="neon"><span class="swatch" style="background:#22D3EE"></span>霓虹</button>
+          <button class="skin-btn" data-skin="tactical-lime"><span class="swatch" style="background:#B8E92D"></span>黑绿</button>
+          <button class="skin-btn" data-skin="royal-blue"><span class="swatch" style="background:#2563EB"></span>宝蓝</button>
+        </div>
+        <button class="modal-close" id="btnCloseModal" title="关闭预览 (ESC)">×</button>
+      </div>
+
+      <section class="stage-panel">
+        <div class="player-wrap">
+          <div class="iframe-box">
+            <iframe id="masterFrame" title="Master Stage"></iframe>
+          </div>
+          <div class="player-controls">
+            <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+              <button class="btn" id="btnReplay">↻ 重播</button>
+              <button class="btn" id="btnPause">暂停</button>
+              <button class="btn" id="btnSpeed">1× 速度</button>
+              <button class="btn" id="btnSfxToggle" title="点击开启或关闭画廊实时电影音效试听">🔇 开启电影音效</button>
+              <input type="range" id="sfxVol" class="sfx-vol" min="0" max="100" value="45" title="调节试听音量（正式成片可在 Studio/母带脚本自由精调）" />
+              <span class="sfx-live mono" id="sfxLiveBadge">音效静音中</span>
+            </div>
+            <a id="btnOpenStandalone" class="btn mono" target="_blank" rel="noreferrer" style="text-decoration:none;">独立窗口打开 ↗</a>
+          </div>
+        </div>
+
+        <div class="inspector">
+          <div>
+            <div style="display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:8px;">
+              <h2 id="insTitle" style="font-size:24px;font-weight:900;"></h2>
+              <span id="insSlug" class="mono" style="font-size:12px;color:var(--muted);"></span>
+            </div>
+            <div class="ins-tags" id="insTags" style="margin-bottom:12px;"></div>
+            <p id="insSummary" style="font-size:14px;color:var(--text-2);line-height:1.55;margin-bottom:10px;"></p>
+            <p id="insUsage" style="font-size:13px;color:var(--muted);line-height:1.45;margin-bottom:14px;"></p>
+
+            <div style="font-size:11px;color:var(--accent-bright);font-weight:800;margin-bottom:6px;" class="mono">AI 点名调用词</div>
+            <div class="prompt-box" id="insPrompt"></div>
+
+            <div class="sfx-panel" id="sfxPanel">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px;">
+                <span style="font-size:11px;color:var(--accent-bright);font-weight:800;" class="mono">🎬 配套通用电影音效配方（点击单个可试听）</span>
+                <span style="font-size:10.5px;color:var(--muted);" class="mono" id="sfxCount"></span>
+              </div>
+              <div class="sfx-sum" id="sfxSummary"></div>
+              <div class="sfx-chips" id="sfxChips"></div>
+            </div>
+
+            <pre class="code-drawer mono" id="codeDrawer"></pre>
+          </div>
+
+          <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:8px;">
+            <button class="btn primary" id="copyPrompt">复制 AI 调用词</button>
+            <button class="btn" id="copyConfig">复制 CONFIG</button>
+            <button class="btn" id="copyLink">复制卡片链接</button>
+            <button class="btn" id="toggleTsx">查看 / 复制 TSX 源码</button>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
 
   <div id="toast">已复制到剪贴板</div>
 
@@ -482,7 +563,7 @@ function renderGalleryHtml({ assetPrefix, buildDate, buildVer }) {
 
     window.addEventListener("message", (ev) => {
       const d = ev.data || {};
-      if (d.type === "motion-sfx-cue" && d.slug === selectedSlug && d.cue) {
+      if (modalOpen && d.type === "motion-sfx-cue" && d.slug === selectedSlug && d.cue) {
         playGallerySfx(d.cue, d.speed || speed, false);
       }
     });
@@ -500,9 +581,14 @@ function renderGalleryHtml({ assetPrefix, buildDate, buildVer }) {
       });
     }
 
-    const initialSlug = CARDS.some((c) => c.slug === paramCard) ? paramCard : (sortCards(CARDS)[0]?.slug || "");
-    let selectedSlug = initialSlug;
+    const initialCardParam = CARDS.some((c) => c.slug === paramCard) ? paramCard : "";
+    let selectedSlug = initialCardParam;
+    let modalOpen = false;
+    let visibleList = [];
 
+    const lightboxBackdrop = document.getElementById("lightboxBackdrop");
+    const stageModal = document.getElementById("stageModal");
+    const modalCounter = document.getElementById("modalCounter");
     const masterFrame = document.getElementById("masterFrame");
     const gridEl = document.getElementById("cardGrid");
     const projTabs = document.getElementById("projTabs");
@@ -512,9 +598,14 @@ function renderGalleryHtml({ assetPrefix, buildDate, buildVer }) {
     const codeDrawer = document.getElementById("codeDrawer");
     sortSelect.value = activeSort;
 
-    function buildShareUrl() {
+    function buildShareUrl(forceSlug) {
       const url = new URL(window.location.href);
-      if (selectedSlug) url.searchParams.set("card", selectedSlug);
+      const cardForUrl = forceSlug !== undefined ? forceSlug : (modalOpen ? selectedSlug : "");
+      if (cardForUrl) {
+        url.searchParams.set("card", cardForUrl);
+      } else {
+        url.searchParams.delete("card");
+      }
       if (activeProject && activeProject !== "全部") {
         url.searchParams.set("project", activeProject);
       } else {
@@ -569,10 +660,21 @@ function renderGalleryHtml({ assetPrefix, buildDate, buildVer }) {
       }
     }
 
-    function selectCard(slug, opts = {}) {
-      selectedSlug = slug;
+    function updateModalCounter() {
+      const pool = visibleList.length ? visibleList : CARDS;
+      const idx = pool.findIndex((item) => item.slug === selectedSlug);
+      modalCounter.textContent = idx >= 0 ? (idx + 1) + " / " + pool.length : "— / " + pool.length;
+    }
+
+    function openCardModal(slug, opts = {}) {
       const c = CARDS.find((item) => item.slug === slug);
       if (!c) return;
+      selectedSlug = slug;
+      modalOpen = true;
+      paused = false;
+      document.getElementById("btnPause").textContent = "暂停";
+      codeDrawer.classList.remove("open");
+
       masterFrame.src = ASSET_PREFIX + c.demoPath + "?embed=1&skin=" + currentSkin + "&v=" + BUILD_VER;
       document.getElementById("btnOpenStandalone").href = ASSET_PREFIX + c.demoPath + "?skin=" + currentSkin + "&v=" + BUILD_VER;
       document.getElementById("insTitle").textContent = c.title;
@@ -597,11 +699,44 @@ function renderGalleryHtml({ assetPrefix, buildDate, buildVer }) {
         .join("");
 
       codeDrawer.textContent = c.tsxSource;
+      updateModalCounter();
+      lightboxBackdrop.classList.add("open");
+      document.body.classList.add("modal-open");
+      stageModal.scrollTop = 0;
+
       document.querySelectorAll(".g-card").forEach((el) =>
         el.classList.toggle("selected", el.dataset.slug === slug)
       );
       if (opts.syncUrl !== false) syncUrl();
     }
+
+    function closeCardModal() {
+      if (!modalOpen) return;
+      modalOpen = false;
+      lightboxBackdrop.classList.remove("open");
+      document.body.classList.remove("modal-open");
+      masterFrame.src = "about:blank";
+      const badge = document.getElementById("sfxLiveBadge");
+      if (badge) {
+        badge.classList.remove("active");
+        badge.textContent = sfxEnabled ? "🔊 电影音效待命" : "音效静音中";
+      }
+      syncUrl();
+    }
+
+    function stepCard(delta) {
+      const pool = visibleList.length ? visibleList : CARDS;
+      if (!pool.length) return;
+      const idx = pool.findIndex((item) => item.slug === selectedSlug);
+      const nextIdx = idx < 0 ? 0 : (idx + delta + pool.length) % pool.length;
+      openCardModal(pool[nextIdx].slug);
+    }
+
+    masterFrame.addEventListener("load", () => {
+      if (modalOpen && speed !== 1) {
+        try { masterFrame.contentWindow.postMessage({ type: "set-speed", speed }, "*"); } catch {}
+      }
+    });
 
     function getProjectCards() {
       return activeProject === "全部"
@@ -627,12 +762,7 @@ function renderGalleryHtml({ assetPrefix, buildDate, buildVer }) {
           activeSem = "";
           renderFilters();
           renderGrid();
-          const scoped = sortCards(getProjectCards());
-          if (scoped.length && !scoped.some((c) => c.slug === selectedSlug)) {
-            selectCard(scoped[0].slug);
-          } else {
-            syncUrl();
-          }
+          syncUrl();
         };
       });
 
@@ -669,11 +799,13 @@ function renderGalleryHtml({ assetPrefix, buildDate, buildVer }) {
         })
       );
 
+      visibleList = list;
       gridEl.innerHTML = list
         .map((c) => \`
           <article class="g-card \${c.slug === selectedSlug ? 'selected' : ''}" data-slug="\${c.slug}">
             <div class="g-thumb">
               \${c.isLatest ? '<span class="new-badge mono">NEW</span>' : ''}
+              <span class="zoom-hint">放大预览 ↗</span>
               \${c.createdDate ? \`<span class="date-badge mono">\${c.createdDate}</span>\` : ''}
               <iframe loading="lazy" src="\${ASSET_PREFIX}\${c.demoPath}?embed=1&mini=1&skin=\${currentSkin}&v=\${BUILD_VER}" title="\${c.title}"></iframe>
             </div>
@@ -693,11 +825,33 @@ function renderGalleryHtml({ assetPrefix, buildDate, buildVer }) {
 
       gridEl.querySelectorAll(".g-card").forEach((el) => {
         el.onclick = () => {
-          selectCard(el.dataset.slug);
-          window.scrollTo({ top: 0, behavior: "smooth" });
+          openCardModal(el.dataset.slug);
         };
       });
+      if (modalOpen) updateModalCounter();
     }
+
+    document.getElementById("btnCloseModal").onclick = closeCardModal;
+    document.getElementById("btnPrevCard").onclick = () => stepCard(-1);
+    document.getElementById("btnNextCard").onclick = () => stepCard(1);
+    lightboxBackdrop.addEventListener("click", (e) => {
+      if (e.target === lightboxBackdrop) closeCardModal();
+    });
+    window.addEventListener("keydown", (e) => {
+      if (!modalOpen) return;
+      if (e.key === "Escape") {
+        closeCardModal();
+      } else if (e.key === "ArrowLeft") {
+        e.preventDefault();
+        stepCard(-1);
+      } else if (e.key === "ArrowRight") {
+        e.preventDefault();
+        stepCard(1);
+      } else if (e.key === " " && !/INPUT|TEXTAREA|SELECT|BUTTON/.test(document.activeElement?.tagName || "")) {
+        e.preventDefault();
+        document.getElementById("btnPause").click();
+      }
+    });
 
     document.querySelectorAll(".skin-btn").forEach((btn) => {
       btn.onclick = () => applyGalleryTheme(btn.dataset.skin);
@@ -744,7 +898,7 @@ function renderGalleryHtml({ assetPrefix, buildDate, buildVer }) {
       if (c) copyText(c.configSnippet, "CONFIG 配置");
     };
     document.getElementById("copyLink").onclick = () => {
-      copyText(buildShareUrl(), "单卡直达链接");
+      copyText(buildShareUrl(selectedSlug), "单卡直达链接");
     };
     document.getElementById("toggleTsx").onclick = () => {
       codeDrawer.classList.toggle("open");
@@ -760,7 +914,11 @@ function renderGalleryHtml({ assetPrefix, buildDate, buildVer }) {
     applyGalleryTheme(initialSkin, { syncUrl: false });
     renderFilters();
     renderGrid();
-    if (initialSlug) selectCard(initialSlug, { syncUrl: true });
+    if (initialCardParam) {
+      openCardModal(initialCardParam, { syncUrl: true });
+    } else {
+      syncUrl();
+    }
   </script>
 </body>
 </html>

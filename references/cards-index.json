@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-25T06:35:56.333Z",
+  "generatedAt": "2026-12-25T07:25:53.275Z",
   "latestDate": "2026-12-25",
   "count": 51,
   "projects": [
@@ -1112,25 +1112,25 @@
     {
       "slug": "rack-focus-sector-fan",
       "title": "柔焦底景四卡放大让位",
-      "project": "视频工作流",
+      "project": "通用商业",
       "category": "素材呈现",
-      "input": "场 + 文",
+      "input": "图 + 场 + 文",
       "semantics": [
         "结构",
         "列举",
         "先总后分"
       ],
       "energy": "中",
-      "duration": "4.8s (144 frames)",
+      "duration": "7.2s (216 frames)",
       "createdAt": "2026-12-22 14:10",
       "createdDate": "2026-12-22",
-      "summary": "四张暗磨砂玻璃卡悬浮于柔焦底景前，随口播拍点逐张抬起放大且左右自然让开，底部细节条同步联动，末尾四卡齐亮定格",
-      "usage": "四大行业应用、四大核心功能、多模块总分拆解，拒绝切黑屏 PPT 的电影感方案",
+      "summary": "实时联动柔焦实拍底景 + 四张带高清大图的 3D 磨砂玻璃卡，随高斯焦点波平滑放大并令左右卡优雅让位，末段四卡齐亮呼吸收尾",
+      "usage": "四大核心卖点、四大商业场景、产品矩阵全景拆解，电影级光学跟焦（Rack Focus）质感",
       "codePath": "template/cards/rack-focus-sector-fan.tsx",
       "demoPath": "demos/rack-focus-sector-fan/index.html",
       "recipePath": "references/cards/rack-focus-sector-fan.md",
-      "aiPrompt": "请用「柔焦底景四卡放大让位（`rack-focus-sector-fan`）」依次聚焦 `\"家具制造\"`、`\"钣金加工坊\"`、`\"现代空间\"`、`\"电梯制造\"` 四个行业，末尾四卡齐亮收尾。",
-      "configSnippet": "```ts\n{\n  headerTag: \"INDUSTRY APPLICATIONS · 行业精切应用\",\n  brandBadge: \"NOVA · PRO SERIES\",\n  items: [\n    { index: \"01\", en: \"FURNITURE\", zh: \"家具制造\", spec: \"金属椅架 · 镂空装饰板精切\" },\n    { index: \"02\", en: \"JOB SHOPS\", zh: \"钣金加工坊\", spec: \"多品种小批量 · 极速换产排料\" },\n    { index: \"03\", en: \"INTERIOR\", zh: \"现代空间\", spec: \"轻奢空间美学 · 精密结构设计\" },\n    { index: \"04\", en: \"ELEVATORS\", zh: \"电梯制造\", spec: \"镜面轿厢板 · 零毛刺高光切面\" },\n  ],\n  finaleTitle: \"全场景核心应用 · 一站式覆盖\",\n}\n```",
+      "aiPrompt": "请用「柔焦底景四卡放大让位（`rack-focus-sector-fan`）」依次光学跟焦展示 `\"建筑空间美学\"`、`\"智能电动出行\"`、`\"旗舰工业设计\"`、`\"沉浸数字创作\"` 四个场景，配实拍大图与底景联动，末尾四卡齐亮呼吸收尾。",
+      "configSnippet": "```ts\n{\n  headerTag: \"COMMERCIAL ECOSYSTEM · 全域商业生态\",\n  brandBadge: \"APEX · STUDIO\",\n  items: [\n    { index: \"01\", en: \"ARCHITECTURE\", zh: \"建筑空间美学\", spec: \"光影结构重构 · 极简先锋地标设计\", image: \"\" },\n    { index: \"02\", en: \"MOBILITY\", zh: \"智能电动出行\", spec: \"空气动力流体雕塑 · 旗舰数字座舱\", image: \"\" },\n    { index: \"03\", en: \"HARDWARE\", zh: \"旗舰工业设计\", spec: \"钛金属蓝宝石工艺 · 精密声学质感\", image: \"\" },\n    { index: \"04\", en: \"STUDIO\", zh: \"沉浸数字创作\", spec: \"电影级实时工作流 · 全链路质感交付\", image: \"\" },\n  ],\n  finaleTitle: \"四大核心商业场景 · 全域矩阵覆盖\",\n  finaleSpec: \"建筑美学 · 智能出行 · 旗舰硬件 · 数字创作\",\n}\n```",
       "isLatest": false
     },
     {
@@ -1207,25 +1207,25 @@
     },
     {
       "slug": "laser-wipe-reveal",
-      "title": "极光光刃竖向扫屏转场",
-      "project": "视频工作流",
+      "title": "光学棱镜光刃斜切扫屏转场",
+      "project": "通用商业",
       "category": "转场结构",
-      "input": "场",
+      "input": "场 + 图",
       "semantics": [
         "转场",
         "高潮切入"
       ],
       "energy": "高",
-      "duration": "1.6s (48 frames)",
+      "duration": "3.2s (96 frames)",
       "createdAt": "2026-12-22 14:08",
       "createdDate": "2026-12-22",
-      "summary": "一道高能竖直亮光刃从左向右切开旧画面，通过 clipPath 实时揭露下一高燃 3D 场景，干脆利落零硬切",
-      "usage": "实拍或分屏切入全屏高能舞台、产品微观演示、章节利落切换",
+      "summary": "电影宽银幕 5 层光学棱镜光刃以 -6° 动势斜切旧实拍画面，伴随横贯变形镜头眩光与视差缩放丝滑揭露新幕，落定后持续呼吸推进",
+      "usage": "实拍大景切入旗舰产品高光镜头、前后两幕强对比转场、高潮章节破局揭幕",
       "codePath": "template/cards/laser-wipe-reveal.tsx",
       "demoPath": "demos/laser-wipe-reveal/index.html",
       "recipePath": "references/cards/laser-wipe-reveal.md",
-      "aiPrompt": "请用「极光光刃竖向扫屏转场（`laser-wipe-reveal`）」从上一幕切开揭露下一幕，新幕标题写 `\"全屏高燃 3D 舞台已揭露\"`。",
-      "configSnippet": "```ts\n{\n  fromLabel: \"PREVIOUS SCENE · 40/60 分屏对比\",\n  toBadge: \"INSIDE THE CHAMBER\",\n  toHeadline: \"全屏高燃 3D 工作台已揭露\",\n}\n```",
+      "aiPrompt": "请用「光学棱镜光刃斜切扫屏转场（`laser-wipe-reveal`）」从旧幕斜切揭露新幕实拍，新幕眉标写 `\"ACT II · 旗舰新境\"`、主标题写 `\"全感官视觉新篇章\"`。",
+      "configSnippet": "```ts\n{\n  fromBadge: \"ACT I · 空间序幕\",\n  fromTitle: \"ARCHITECTURAL DEPTH\",\n  fromImage: \"\",\n  toBadge: \"ACT II · 旗舰新境\",\n  toHeadline: \"全感官视觉新篇章\",\n  toSubline: \"ANAMORPHIC OPTICAL PRISM TRANSITION\",\n  toImage: \"\",\n}\n```",
       "isLatest": false
     },
     {

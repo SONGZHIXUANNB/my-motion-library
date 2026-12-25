@@ -2,40 +2,210 @@
 <html lang="zh-CN" translate="no" class="notranslate">
 <head>
   <meta charset="UTF-8" />
-  <title>高能竖向光刃扫屏转场 · laser-wipe-reveal</title>
+  <title>光学棱镜光刃斜切扫屏转场 · laser-wipe-reveal</title>
   <link rel="stylesheet" href="../_lib/demo-shell.css" />
   <style>
-    .old { position: absolute; inset: 0; background: var(--surface); display: flex; align-items: center; justify-content: center; font-family: var(--mono); font-size: 16px; color: var(--muted); letter-spacing: 0.14em; }
-    .next { position: absolute; inset: 0; background: var(--bg); background-image: var(--radial), linear-gradient(to right, var(--grid) 1px, transparent 1px), linear-gradient(to bottom, var(--grid) 1px, transparent 1px); background-size: 100% 100%, 40px 40px, 40px 40px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; }
-    .badge { font-family: var(--mono); font-size: 11px; font-weight: 800; letter-spacing: 0.24em; color: var(--accent); background: var(--accent-soft); border: 1px solid var(--border-strong); padding: 4px 12px; border-radius: 4px; }
-    .title { font-size: 34px; font-weight: 900; color: var(--text); }
-    .beam { position: absolute; top: 0; bottom: 0; width: 8px; margin-left: -4px; background: linear-gradient(180deg, var(--accent), #fff, var(--accent)); box-shadow: 0 0 28px 8px var(--accent-glow), 0 0 10px #fff; }
+    .scene { position: absolute; inset: 0; overflow: hidden; }
+    .scene-img {
+      position: absolute; inset: 0;
+      width: 100%; height: 100%; object-fit: cover;
+      will-change: transform;
+    }
+    .from-img { filter: saturate(0.65) brightness(0.58) contrast(1.08); }
+    body.light .from-img { filter: saturate(0.75) brightness(0.88); }
+    .to-img { filter: saturate(1.16) brightness(0.78) contrast(1.1); }
+    body.light .to-img { filter: saturate(1.12) brightness(0.95) contrast(1.04); }
+
+    .from-scrim {
+      position: absolute; inset: 0;
+      background: linear-gradient(180deg, rgba(8,11,18,0.25) 0%, rgba(8,11,18,0.72) 100%);
+    }
+    .to-scrim {
+      position: absolute; inset: 0;
+      background: linear-gradient(90deg, rgba(6,9,15,0.82) 0%, rgba(6,9,15,0.32) 56%, rgba(6,9,15,0.12) 100%);
+    }
+    .from-copy { position: absolute; left: 48px; bottom: 44px; }
+    .from-badge { font-family: var(--mono); font-size: 9px; font-weight: 800; letter-spacing: 0.2em; color: #CBD5E1; }
+    .from-title { font-size: 24px; font-weight: 900; color: #F8FAFC; letter-spacing: 0.04em; margin-top: 4px; }
+
+    .to-copy {
+      position: absolute; left: 54px; top: 50%;
+      max-width: 480px; will-change: transform, opacity;
+    }
+    .to-badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-family: var(--mono); font-size: 9.5px; font-weight: 800; letter-spacing: 0.2em;
+      color: var(--accent-bright); background: rgba(10, 14, 22, 0.72);
+      border: 1px solid var(--border-strong); padding: 4px 12px; border-radius: 999px;
+    }
+    .to-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 8px var(--accent-glow); }
+    .to-headline {
+      font-size: 42px; font-weight: 900; color: #FFFFFF; line-height: 1.08;
+      margin-top: 12px; text-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+    }
+    .to-rule {
+      margin-top: 11px; height: 2px; border-radius: 2px;
+      background: linear-gradient(90deg, var(--accent-bright), transparent);
+    }
+    .to-sub {
+      font-family: var(--mono); font-size: 9px; font-weight: 700; letter-spacing: 0.2em;
+      color: #CBD5E1; margin-top: 10px;
+    }
+
+    /* 5-Layer Anamorphic Optical Prism Blade */
+    .blade-wrap {
+      position: absolute; top: -12%; bottom: -12%;
+      width: 190px; margin-left: -95px;
+      transform: rotate(7.4deg);
+      pointer-events: none; will-change: left, opacity;
+    }
+    .blade-wash {
+      position: absolute; inset: 0;
+      background: linear-gradient(90deg, transparent 0%, var(--accent-soft) 35%, var(--accent-glow) 50%, var(--accent-soft) 65%, transparent 100%);
+    }
+    .blade-prism-r {
+      position: absolute; top: 0; bottom: 0; left: 50%; width: 22px; margin-left: -3px;
+      background: linear-gradient(90deg, transparent, rgba(56, 189, 248, 0.58), transparent);
+    }
+    .blade-prism-l {
+      position: absolute; top: 0; bottom: 0; left: 50%; width: 26px; margin-left: -22px;
+      background: linear-gradient(90deg, transparent, var(--accent-glow), transparent);
+    }
+    .blade-core {
+      position: absolute; top: 0; bottom: 0; left: 50%; width: 3.5px; margin-left: -1.75px;
+      background: linear-gradient(180deg, var(--accent), #FFFFFF 28%, #FFFFFF 72%, var(--accent));
+      box-shadow: 0 0 22px 5px var(--accent-glow), 0 0 9px 2px #FFFFFF;
+    }
+
+    /* Horizontal Anamorphic Lens Flare */
+    .flare-glow {
+      position: absolute; width: 660px; height: 12px; margin-left: -330px; margin-top: -6px;
+      background: radial-gradient(ellipse at center, #FFFFFF 0%, var(--accent-bright) 24%, var(--accent-glow) 48%, transparent 74%);
+      pointer-events: none; will-change: left, top, opacity;
+    }
+    .flare-line {
+      position: absolute; width: 820px; height: 2px; margin-left: -410px; margin-top: -1px;
+      background: linear-gradient(90deg, transparent 0%, var(--accent-bright) 34%, #FFFFFF 50%, var(--accent-bright) 66%, transparent 100%);
+      pointer-events: none; will-change: left, top, opacity;
+    }
+
+    .hud-top {
+      position: absolute; top: 18px; left: 26px; right: 26px;
+      display: flex; justify-content: space-between;
+      font-family: var(--mono); font-size: 8px; font-weight: 700; letter-spacing: 0.18em;
+      color: rgba(248, 250, 252, 0.68); pointer-events: none;
+    }
   </style>
 </head>
 <body>
   <div id="viewport">
     <div id="stage">
-      <div class="old">PREVIOUS SCENE · 40/60 分屏对比</div>
-      <div class="next" id="next">
-        <div class="badge">INSIDE THE CHAMBER</div>
-        <div class="title">全屏高燃 3D 工作台已揭露</div>
+      <!-- Scene A (Outgoing) -->
+      <div class="scene">
+        <img class="scene-img from-img" id="fromImg" src="./assets/01_arch.jpg" alt="Act I" />
+        <div class="from-scrim"></div>
+        <div class="from-copy">
+          <div class="from-badge">ACT I · 空间序幕</div>
+          <div class="from-title">ARCHITECTURAL DEPTH</div>
+        </div>
       </div>
-      <div class="beam" id="beam"></div>
+
+      <!-- Scene B (Incoming, Revealed via -6° Diagonal Optical Clip) -->
+      <div class="scene" id="nextScene">
+        <img class="scene-img to-img" id="toImg" src="./assets/05_supercar.jpg" alt="Act II" />
+        <div class="to-scrim"></div>
+        <div class="to-copy" id="toCopy">
+          <div class="to-badge"><span class="to-dot"></span>ACT II · 旗舰新境</div>
+          <div class="to-headline">全感官视觉新篇章</div>
+          <div class="to-rule" id="toRule"></div>
+          <div class="to-sub">ANAMORPHIC OPTICAL PRISM TRANSITION</div>
+        </div>
+      </div>
+
+      <!-- 5-Layer Optical Prism Blade -->
+      <div class="blade-wrap" id="blade">
+        <div class="blade-wash"></div>
+        <div class="blade-prism-l"></div>
+        <div class="blade-prism-r"></div>
+        <div class="blade-core"></div>
+      </div>
+
+      <!-- Anamorphic Horizontal Lens Flare -->
+      <div class="flare-glow" id="flareGlow"></div>
+      <div class="flare-line" id="flareLine"></div>
+
+      <div class="hud-top">
+        <span>OPTICAL WIPE // -6.0°</span>
+        <span>REC · 4K 2.39:1</span>
+      </div>
     </div>
   </div>
   <script src="../_lib/skins.js"></script>
   <script src="../_lib/demo-shell.js"></script>
   <script>
-    const next = document.getElementById("next");
-    const beam = document.getElementById("beam");
+    const fromImg = document.getElementById("fromImg");
+    const nextScene = document.getElementById("nextScene");
+    const toImg = document.getElementById("toImg");
+    const toCopy = document.getElementById("toCopy");
+    const toRule = document.getElementById("toRule");
+    const blade = document.getElementById("blade");
+    const flareGlow = document.getElementById("flareGlow");
+    const flareLine = document.getElementById("flareLine");
+
+    const clamp01 = (v) => DemoShell.clamp(v, 0, 1);
+    const easeOutCubic = (x) => 1 - Math.pow(1 - clamp01(x), 3);
+    const easeInOutQuart = (x) => {
+      const v = clamp01(x);
+      return v < 0.5 ? 8 * v * v * v * v : 1 - Math.pow(-2 * v + 2, 4) / 2;
+    };
+
     DemoShell.register({
-      durationSec: 1.6,
+      durationSec: 3.2,
       render(t) {
-        const p = DemoShell.easeInOut(DemoShell.clamp((t - 0.2) / 0.65, 0, 1));
-        const pct = p * 100;
-        next.style.clipPath = `inset(0 ${100 - pct}% 0 0)`;
-        beam.style.left = pct + "%";
-        beam.style.opacity = p > 0 && p < 1 ? Math.sin(p * Math.PI) : 0;
+        const u = clamp01(t / 3.2);
+        const sweepRaw = clamp01((u - 0.18) / 0.48);
+        const sweepP = easeInOutQuart(sweepRaw);
+
+        const slantPct = 7.5;
+        const centerX = -10 + sweepP * 120;
+        const topX = DemoShell.clamp(centerX + slantPct * 0.5, 0, 100);
+        const botX = DemoShell.clamp(centerX - slantPct * 0.5, 0, 100);
+
+        nextScene.style.clipPath = `polygon(0% 0%, ${topX.toFixed(2)}% 0%, ${botX.toFixed(2)}% 100%, 0% 100%)`;
+
+        // Continuous breathing Ken-Burns push on BOTH scenes
+        const fromScale = 1.03 + u * 0.07;
+        const fromShiftX = -sweepP * 16;
+        fromImg.style.transform = `translate3d(${fromShiftX.toFixed(1)}px, 0, 0) scale(${fromScale.toFixed(4)})`;
+
+        const toSettle = easeOutCubic(sweepRaw);
+        const toScale = 1.11 - toSettle * 0.08 + u * 0.06;
+        const toShiftX = (1 - toSettle) * 24;
+        toImg.style.transform = `translate3d(${toShiftX.toFixed(1)}px, 0, 0) scale(${toScale.toFixed(4)})`;
+
+        // Editorial copy glides in behind the blade and breathes
+        const titleP = easeOutCubic((u - 0.44) / 0.26);
+        const titleY = (1 - titleP) * 16 - (u > 0.44 ? (u - 0.44) * 5 : 0);
+        toCopy.style.opacity = titleP.toFixed(3);
+        toCopy.style.transform = `translate3d(0, calc(-50% + ${titleY.toFixed(1)}px), 0)`;
+        toRule.style.width = (44 + titleP * 96).toFixed(0) + "px";
+
+        // 5-Layer Optical Blade & Anamorphic Horizontal Flare
+        const velSurge = Math.sin(sweepRaw * Math.PI);
+        const beamOp = sweepRaw > 0 && sweepRaw < 1 ? Math.pow(velSurge, 0.72) : 0;
+        const flareOp = sweepRaw > 0 && sweepRaw < 1 ? Math.pow(velSurge, 1.35) : 0;
+        const flareY = 46 + Math.sin(sweepP * Math.PI * 1.4) * 6;
+
+        blade.style.left = centerX.toFixed(2) + "%";
+        blade.style.opacity = beamOp.toFixed(3);
+
+        flareGlow.style.left = centerX.toFixed(2) + "%";
+        flareGlow.style.top = flareY.toFixed(1) + "%";
+        flareGlow.style.opacity = (flareOp * 0.92).toFixed(3);
+
+        flareLine.style.left = centerX.toFixed(2) + "%";
+        flareLine.style.top = flareY.toFixed(1) + "%";
+        flareLine.style.opacity = flareOp.toFixed(3);
       },
     });
   </script>

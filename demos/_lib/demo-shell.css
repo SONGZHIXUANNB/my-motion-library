@@ -25,6 +25,9 @@ html, body {
 #stage {
   width: 960px;
   height: 540px;
+  min-width: 960px;
+  min-height: 540px;
+  flex: 0 0 960px;
   position: relative;
   overflow: hidden;
   transform-origin: center center;

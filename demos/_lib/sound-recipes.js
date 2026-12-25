@@ -456,12 +456,14 @@
       ],
     },
     "rack-focus-sector-fan": {
-      summary: "柔焦底景四卡放大让位配声：柔风展开四卡 + 依次上行轻弹聚焦",
+      summary: "柔焦活底景四卡光学跟焦配声：柔风入场 + 4 卡递进玻璃马林巴聚焦 + 全景暖和弦收束",
       cues: [
-        { at: 0.06, file: "craft_whoosh_velvet_lr.mp3", gain: 0.64, pan:  0.00 },
-        { at: 0.28, file: "craft_glass_pop_1.mp3",      gain: 0.62, pan: -0.35 },
-        { at: 0.50, file: "craft_glass_pop_2.mp3",      gain: 0.64, pan:  0.05 },
-        { at: 0.72, file: "craft_glass_pop_3.mp3",      gain: 0.66, pan:  0.35 },
+        { at: 0.05, file: "craft_whoosh_velvet_lr.mp3", gain: 0.62, pan:  0.00 },
+        { at: 0.16, file: "craft_glass_pop_1.mp3",      gain: 0.60, pan: -0.45 },
+        { at: 0.36, file: "craft_glass_pop_2.mp3",      gain: 0.62, pan: -0.15 },
+        { at: 0.56, file: "craft_glass_pop_3.mp3",      gain: 0.64, pan:  0.18 },
+        { at: 0.72, file: "craft_liquid_glass_tap.mp3", gain: 0.64, pan:  0.45 },
+        { at: 0.82, file: "craft_finale_chord.mp3",     gain: 0.60, pan:  0.00 },
       ],
     },
     "tier-scan-winner": {
@@ -489,10 +491,12 @@
       ],
     },
     "laser-wipe-reveal": {
-      summary: "光刃竖向扫屏转场配声：高速立体声扫屏气刃 + 丝绸光边余韵",
+      summary: "光学棱镜光刃斜切扫屏配声：反放张力预热 + 极速横扫气刃 + 丝绒低频落点与光学炫光余韵",
       cues: [
-        { at: 0.14, file: "craft_whoosh_whip_fast.mp3", gain: 0.86, pan: 0.00 },
-        { at: 0.32, file: "craft_satin_glint.mp3",      gain: 0.66, pan: 0.20 },
+        { at: 0.14, file: "craft_riser_reverse_cymbal.mp3", gain: 0.56, pan: -0.35 },
+        { at: 0.34, file: "craft_whoosh_whip_fast.mp3",     gain: 0.82, pan:  0.05 },
+        { at: 0.44, file: "craft_warm_subdrop.mp3",         gain: 0.68, pan:  0.00 },
+        { at: 0.54, file: "craft_satin_glint.mp3",          gain: 0.62, pan:  0.28 },
       ],
     },
     "split-speed-surge": {
