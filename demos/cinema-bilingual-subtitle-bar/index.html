@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="zh-CN" translate="no" class="notranslate">
+<head>
+  <meta charset="UTF-8" />
+  <title>电影级中英双语高级字幕条 · cinema-bilingual-subtitle-bar</title>
+  <link rel="stylesheet" href="../_lib/demo-shell.css" />
+  <style>
+    .bg-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: brightness(0.66) contrast(1.06); will-change: transform; }
+    .bar-top { position: absolute; top: 0; left: 0; right: 0; height: 42px; background: #04060A; z-index: 10; }
+    .bar-bot { position: absolute; bottom: 0; left: 0; right: 0; height: 42px; background: #04060A; z-index: 10; }
+    .scrim { position: absolute; left: 0; right: 0; bottom: 0; height: 168px; background: linear-gradient(180deg, transparent 0%, rgba(4,6,10,0.88) 100%); z-index: 12; pointer-events: none; }
+    .cue-box {
+      position: absolute; left: 60px; right: 60px; bottom: 54px; z-index: 20;
+      text-align: center; will-change: transform, opacity;
+    }
+    .zh { font-size: 25px; font-weight: 800; color: #F8FAFC; letter-spacing: 0.04em; line-height: 1.32; text-shadow: 0 3px 12px rgba(0,0,0,0.9); }
+    .zh span { color: var(--accent-bright); font-weight: 900; }
+    .en { margin-top: 5px; font-family: var(--mono); font-size: 9.5px; font-weight: 700; letter-spacing: 0.16em; color: rgba(226,232,240,0.78); text-shadow: 0 2px 8px rgba(0,0,0,0.9); }
+  </style>
+</head>
+<body>
+  <div id="viewport">
+    <div id="stage">
+      <img class="bg-img" id="bgImg" src="./assets/05_supercar.jpg" alt="Cinema" />
+      <div class="bar-top"></div>
+      <div class="bar-bot"></div>
+      <div class="scrim"></div>
+      <div class="cue-box" id="cueBox">
+        <div class="zh" id="zhEl"></div>
+        <div class="en" id="enEl"></div>
+      </div>
+    </div>
+  </div>
+  <script src="../_lib/skins.js"></script>
+  <script src="../_lib/demo-shell.js"></script>
+  <script>
+    const cues = [
+      { start: 0.12, end: 2.50, lead: "真正的高级感，藏在", ac: "每一帧空间呼吸", tail: "之中。", en: "TRUE LUXURY LIVES IN THE BREATH BETWEEN EVERY SINGLE FRAME." },
+      { start: 2.65, end: 5.08, lead: "告别拼贴模板，建立属于你的", ac: "电影级视觉秩序", tail: "。", en: "BEYOND TEMPLATES — CRAFTING YOUR OWN CINEMATIC VISUAL ORDER." },
+    ];
+    const bgImg = document.getElementById("bgImg"), cueBox = document.getElementById("cueBox");
+    const zhEl = document.getElementById("zhEl"), enEl = document.getElementById("enEl");
+    let lastIdx = -1;
+    const clamp01 = (v) => DemoShell.clamp(v, 0, 1);
+    const easeOutCubic = (x) => 1 - Math.pow(1 - clamp01(x), 3);
+
+    DemoShell.register({
+      durationSec: 5.2,
+      render(t) {
+        const u = clamp01(t / 5.2);
+        bgImg.style.transform = `scale(${(1.03 + u * 0.068).toFixed(4)})`;
+
+        const idx = cues.findIndex((c) => t >= c.start && t <= c.end);
+        if (idx !== lastIdx) {
+          lastIdx = idx;
+          if (idx >= 0) {
+            const c = cues[idx];
+            zhEl.innerHTML = `${c.lead}<span>${c.ac}</span>${c.tail}`;
+            enEl.textContent = c.en;
+          }
+        }
+        if (idx >= 0) {
+          const c = cues[idx];
+          const inP = easeOutCubic((t - c.start) / 0.24);
+          const outP = easeOutCubic((c.end - t) / 0.20);
+          cueBox.style.opacity = Math.min(inP, outP).toFixed(3);
+          cueBox.style.transform = `translate3d(0, ${((1 - inP) * 9).toFixed(1)}px, 0)`;
+        } else {
+          cueBox.style.opacity = "0";
+        }
+      },
+    });
+  </script>
+</body>
+</html>

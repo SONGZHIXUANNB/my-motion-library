@@ -1,25 +1,24 @@
 import React from 'react';
-import {
-  AbsoluteFill,
-  Easing,
-  interpolate,
-  useCurrentFrame,
-  useVideoConfig,
-} from 'remotion';
+import { AbsoluteFill, Img, useCurrentFrame, useVideoConfig } from 'remotion';
 import { getSkin, SkinId } from '../skins';
 
 export const CONFIG = {
-  giantTitle: 'A6P',
   eyebrow: '02 · NEXT-GEN ARCHITECTURE',
-  subtitle: 'SPATIAL VISION ARCHITECTURE',
+  subtitle: 'SPATIAL PARALLAX SYSTEM',
+  giantWord: 'APEX PRO',
+  hostCutoutImage: '',
+  backdropImage: '',
 };
 
 export const meta = {
   width: 1920,
   height: 1080,
   fps: 30,
-  durationInFrames: 96,
+  durationInFrames: 126,
 };
+
+const clamp01 = (v: number) => Math.max(0, Math.min(1, v));
+const easeOutCubic = (x: number) => 1 - Math.pow(1 - clamp01(x), 3);
 
 export default function BehindTextParallax({
   config = CONFIG,
@@ -29,21 +28,19 @@ export default function BehindTextParallax({
   skin?: SkinId;
 }) {
   const frame = useCurrentFrame();
-  const { fps } = useVideoConfig();
-  const t = frame / fps;
+  const { fps, durationInFrames } = useVideoConfig();
   const skin = getSkin(skinId);
 
-  const rise = interpolate(t, [0.1, 0.85], [0, 1], {
-    extrapolateLeft: 'clamp',
-    extrapolateRight: 'clamp',
-    easing: Easing.bezier(0.16, 1, 0.3, 1),
-  });
-  const exit = interpolate(t, [2.7, 3.2], [1, 0], {
-    extrapolateLeft: 'clamp',
-    extrapolateRight: 'clamp',
-  });
-  const syncZoom = 1 + interpolate(t, [0, 3.2], [0, 0.028], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
-  const parallaxX = interpolate(t, [0.4, 3.2], [0, -28], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
+  const t = frame / fps;
+  const u = clamp01(frame / Math.max(1, durationInFrames - 1));
+  const rise = easeOutCubic((u - 0.04) / 0.26);
+
+  // Opposite 3D depth parallax between background giant text and foreground presenter
+  const bgScale = 1.04 + u * 0.06;
+  const textDriftX = 24 - u * 64;
+  const hostScale = 1.0 + u * 0.065;
+  const hostDriftX = -12 + u * 28;
+  const hostFloatY = Math.sin(t * 1.2) * 4;
 
   return (
     <AbsoluteFill
@@ -51,84 +48,111 @@ export default function BehindTextParallax({
       className="notranslate"
       style={{ backgroundColor: skin.bg, fontFamily: skin.fontSans, overflow: 'hidden' }}
     >
-      {/* Layer 1: Base studio background (pixel-locked to syncZoom) */}
+      {/* Layer 1: Moody Studio Bokeh Backdrop */}
+      {config.backdropImage ? (
+        <Img
+          src={config.backdropImage}
+          style={{
+            width: '100%',
+            height: '100%',
+            objectFit: 'cover',
+            filter: skin.isLight ? 'blur(12px) brightness(1.06)' : 'blur(12px) brightness(0.36) saturate(1.1)',
+            opacity: skin.isLight ? 0.28 : 0.92,
+            transform: `scale(${bgScale.toFixed(4)})`,
+          }}
+        />
+      ) : (
+        <AbsoluteFill style={{ background: skin.bgRadial }} />
+      )}
       <AbsoluteFill
         style={{
-          background: `radial-gradient(ellipse at 50% 40%, ${skin.surfaceElevated} 0%, ${skin.bg} 78%)`,
-          transform: `scale(${syncZoom.toFixed(4)})`,
+          background: `radial-gradient(circle at 50% 44%, ${skin.accentSoft} 0%, transparent 62%)`,
         }}
       />
 
-      {/* Layer 2 (BEHIND PRESENTER): Monumental Architectural Typography */}
+      {/* Layer 2: Monumental Architectural Typography Behind Presenter's Shoulders */}
       <div
         style={{
           position: 'absolute',
-          top: 174,
+          top: 148,
           left: 0,
           right: 0,
+          zIndex: 10,
           display: 'flex',
-          justifyContent: 'center',
+          flexDirection: 'column',
+          alignItems: 'center',
           overflow: 'hidden',
-          opacity: rise * exit,
+          opacity: rise,
         }}
       >
         <div
           style={{
-            fontSize: 352,
+            fontFamily: skin.fontMono,
+            fontSize: 300,
             fontWeight: 900,
-            lineHeight: 0.86,
-            letterSpacing: `${interpolate(rise, [0, 1], [0.18, 0.08]).toFixed(3)}em`,
+            lineHeight: 0.9,
+            whiteSpace: 'nowrap',
+            letterSpacing: `${(0.16 - 0.12 * rise).toFixed(3)}em`,
             color: skin.textPrimary,
-            textShadow: '0 24px 68px rgba(0,0,0,0.68)',
-            transform: `translateY(${interpolate(rise, [0, 1], [220, 0]).toFixed(1)}px) translateX(${parallaxX.toFixed(1)}px)`,
+            textShadow: skin.isLight ? '0 16px 40px rgba(15,23,42,0.14)' : `0 22px 64px rgba(0,0,0,0.72), 0 0 42px ${skin.accentSoft}`,
+            transform: `translate3d(${textDriftX.toFixed(1)}px, ${((1 - rise) * 160).toFixed(1)}px, 0)`,
           }}
         >
-          {config.giantTitle}
+          {config.giantWord}
         </div>
       </div>
 
-      {/* Layer 3 (TOP FOREGROUND): Presenter Cutout Silhouette placeholder (1:1 pixel-locked to syncZoom!) */}
-      <svg
-        width="1920"
-        height="1080"
-        viewBox="0 0 1920 1080"
-        fill="none"
-        style={{
-          position: 'absolute',
-          inset: 0,
-          transform: `scale(${syncZoom.toFixed(4)})`,
-          filter: 'drop-shadow(0 14px 28px rgba(0,0,0,0.62))',
-        }}
-      >
-        <defs>
-          <linearGradient id="hostSil" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="#334155" />
-            <stop offset="100%" stopColor="#0F172A" />
-          </linearGradient>
-        </defs>
-        <ellipse cx="960" cy="445" rx="92" ry="112" fill="url(#hostSil)" stroke="rgba(255,255,255,0.18)" strokeWidth="2" />
-        <path
-          d="M 740 1080 C 748 790, 815 620, 960 620 C 1105 620, 1172 790, 1180 1080 Z"
-          fill="url(#hostSil)"
-          stroke="rgba(255,255,255,0.18)"
-          strokeWidth="2"
-        />
-      </svg>
-
-      {/* Layer 4: Clean Editorial Chapter Eyebrow clear of presenter */}
+      {/* Layer 3: Foreground AI-Matted Presenter Cutout (Crisp Depth Separation) */}
       <div
         style={{
           position: 'absolute',
-          top: 96,
-          left: 96,
-          opacity: rise * exit,
-          transform: `translateY(${interpolate(rise, [0, 1], [16, 0])}px)`,
+          left: '50%',
+          bottom: -18,
+          width: 720,
+          height: 890,
+          marginLeft: -360,
+          zIndex: 20,
+          display: 'flex',
+          alignItems: 'flex-end',
+          justifyContent: 'center',
+          pointerEvents: 'none',
+          transform: `translate3d(${hostDriftX.toFixed(1)}px, ${hostFloatY.toFixed(1)}px, 0) scale(${hostScale.toFixed(4)})`,
+          transformOrigin: '50% 100%',
         }}
       >
-        <div style={{ fontFamily: skin.fontMono, fontSize: 14, fontWeight: 700, letterSpacing: '0.26em', color: skin.accent }}>
+        {config.hostCutoutImage ? (
+          <Img
+            src={config.hostCutoutImage}
+            style={{
+              height: '100%',
+              width: 'auto',
+              objectFit: 'contain',
+              filter: `drop-shadow(0 24px 52px rgba(0,0,0,0.72)) drop-shadow(0 0 28px ${skin.accentSoft})`,
+            }}
+          />
+        ) : (
+          <svg viewBox="0 0 420 560" style={{ height: '94%', width: 'auto' }}>
+            <ellipse cx="210" cy="148" rx="64" ry="78" fill="#334155" stroke={skin.accent} strokeWidth="2.5" />
+            <path d="M 54 560 C 60 360, 110 264, 210 264 C 310 264, 360 360, 366 560 Z" fill="#1E293B" stroke={skin.accent} strokeWidth="2.5" />
+          </svg>
+        )}
+      </div>
+
+      {/* Top Left Editorial Chapter Caption */}
+      <div
+        style={{
+          position: 'absolute',
+          top: 52,
+          left: 76,
+          zIndex: 25,
+          opacity: rise,
+          transform: `translateY(${((1 - rise) * 18).toFixed(1)}px)`,
+        }}
+      >
+        <div style={{ fontFamily: skin.fontMono, fontSize: 16, fontWeight: 900, letterSpacing: '0.24em', color: skin.accentBright }}>
           {config.eyebrow}
         </div>
-        <div style={{ fontSize: 30, fontWeight: 800, letterSpacing: '0.08em', color: skin.textPrimary, marginTop: 6 }}>
+        <div style={{ fontSize: 28, fontWeight: 900, letterSpacing: '0.08em', color: skin.textPrimary, marginTop: 6 }}>
           {config.subtitle}
         </div>
       </div>

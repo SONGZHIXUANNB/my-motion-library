@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="zh-CN" translate="no" class="notranslate">
+<head>
+  <meta charset="UTF-8" />
+  <title>人物置身 3D 弧形全息数据驾驶舱 · host-glass-telemetry-cockpit</title>
+  <link rel="stylesheet" href="../_lib/demo-shell.css" />
+  <style>
+    .bg-studio {
+      position: absolute; inset: -24px;
+      width: calc(100% + 48px); height: calc(100% + 48px); object-fit: cover;
+      filter: blur(16px) brightness(0.32) saturate(1.1); opacity: 0.85;
+      will-change: transform;
+    }
+    body.light .bg-studio { filter: blur(18px) brightness(1.06); opacity: 0.24; }
+    .grid-veil {
+      position: absolute; inset: 0; opacity: 0.62; pointer-events: none;
+      background-image: var(--radial), linear-gradient(to right, var(--grid) 1px, transparent 1px), linear-gradient(to bottom, var(--grid) 1px, transparent 1px);
+      background-size: 100% 100%, 36px 36px, 36px 36px;
+    }
+
+    .hdr {
+      position: absolute; top: 18px; left: 36px; right: 36px; z-index: 30;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .hdr-l {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 4px 12px; border-radius: 999px;
+      background: var(--surface-glass); border: 1px solid var(--border-strong);
+      font-family: var(--mono); font-size: 8px; font-weight: 800; letter-spacing: 0.16em; color: var(--accent-bright);
+    }
+    .hdr-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 8px var(--accent-glow); }
+    .hdr-r {
+      padding: 4px 11px; border-radius: 999px;
+      background: var(--surface-glass); border: 1px solid var(--border);
+      font-family: var(--mono); font-size: 8px; font-weight: 800; letter-spacing: 0.14em; color: var(--text-2);
+    }
+
+    .host-wrap {
+      position: absolute; left: 50%; bottom: -10px;
+      width: 340px; height: 446px; margin-left: -170px; z-index: 12;
+      display: flex; align-items: flex-end; justify-content: center;
+      pointer-events: none; transform-origin: 50% 100%;
+      will-change: transform, opacity;
+    }
+    .host-wrap img {
+      height: 100%; width: auto; object-fit: contain; display: block;
+      filter: drop-shadow(0 12px 28px rgba(0,0,0,0.65)) drop-shadow(0 0 18px var(--accent-soft));
+    }
+
+    .wing {
+      position: absolute; top: 72px; width: 274px; height: 312px; z-index: 22;
+      border-radius: 14px; padding: 15px 16px;
+      background: var(--surface-glass); border: 1.5px solid var(--border-strong);
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.45), 0 0 20px var(--accent-soft);
+      display: flex; flex-direction: column; justify-content: space-between;
+      will-change: transform, opacity;
+    }
+    .wing.left { left: 30px; }
+    .wing.right { right: 30px; }
+
+    .m-kicker { font-family: var(--mono); font-size: 7.5px; font-weight: 800; letter-spacing: 0.14em; color: var(--accent-bright); }
+    .wing.right .m-kicker { color: var(--secondary); }
+    .m-title { font-size: 14.5px; font-weight: 900; color: var(--text); margin-top: 3px; }
+    .kpi-big { font-family: var(--mono); font-size: 46px; font-weight: 900; line-height: 1; color: var(--accent-bright); letter-spacing: -0.03em; }
+    .m-foot { font-size: 9.5px; color: var(--text-2); border-top: 1px solid var(--border); padding-top: 8px; }
+
+    .ring-wrap { position: relative; display: flex; align-items: center; justify-content: center; height: 102px; }
+    .ring-val { position: absolute; text-align: center; }
+    .ring-num { font-family: var(--mono); font-size: 21px; font-weight: 900; color: var(--text); }
+    .ring-sub { font-family: var(--mono); font-size: 7px; font-weight: 800; color: var(--accent-bright); letter-spacing: 0.12em; }
+
+    .stat-list { display: flex; flex-direction: column; gap: 6px; }
+    .stat-row {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 5.5px 9px; border-radius: 7px;
+      background: var(--bg); border: 1px solid var(--border);
+    }
+    .stat-row span:first-child { font-size: 9px; font-weight: 700; color: var(--text-2); }
+    .stat-row span:last-child { font-family: var(--mono); font-size: 9.5px; font-weight: 900; color: var(--accent-bright); }
+
+    .dock {
+      position: absolute; left: 112px; right: 112px; bottom: 20px; height: 58px; z-index: 26;
+      border-radius: 12px; padding: 0 18px;
+      background: rgba(10, 14, 22, 0.86); border: 1.5px solid var(--border-strong);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.52);
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    }
+    .dock-l { font-family: var(--mono); font-size: 8px; font-weight: 900; letter-spacing: 0.14em; color: var(--accent-bright); white-space: nowrap; }
+    .spec-bars { flex: 1; display: flex; align-items: center; justify-content: center; gap: 4px; height: 30px; }
+    .sbar { width: 3.5px; height: 8px; border-radius: 99px; background: var(--secondary); opacity: 0.88; }
+    .sbar.ac { background: var(--accent-bright); }
+    .dock-r { width: 118px; display: flex; flex-direction: column; gap: 4px; }
+    .dock-r-top { display: flex; justify-content: space-between; font-family: var(--mono); font-size: 7px; font-weight: 800; color: #CBD5E1; }
+    .dock-track { height: 4px; border-radius: 99px; background: rgba(255,255,255,0.14); overflow: hidden; }
+    .dock-fill { height: 100%; width: 0%; background: var(--accent-bright); }
+  </style>
+</head>
+<body>
+  <div id="viewport">
+    <div id="stage">
+      <img class="bg-studio" id="bgStudio" src="./assets/03_studio.jpg" alt="Studio" />
+      <div class="grid-veil"></div>
+
+      <div class="hdr" id="hdr">
+        <span class="hdr-l"><span class="hdr-dot"></span>SPATIAL HUD · 实时全息数据驾驶舱</span>
+        <span class="hdr-r" id="tcReadout">TC 00:00:00 // LIVE TELEMETRY</span>
+      </div>
+
+      <div class="host-wrap" id="hostWrap">
+        <img src="./assets/host_cutout.png" alt="Host" />
+      </div>
+
+      <div class="wing left" id="wingL">
+        <div><div class="m-kicker">MODULE 01 // GROWTH CURVE</div><div class="m-title">核心性能增长曲线</div></div>
+        <div class="kpi-big" id="kpiNum">+0%</div>
+        <svg viewBox="0 0 420 175" style="width:100%;height:106px;overflow:visible;">
+          <defs>
+            <linearGradient id="ag" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="var(--accent)" stop-opacity="0.36"/>
+              <stop offset="100%" stop-color="var(--accent)" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+          <line x1="0" y1="40" x2="420" y2="40" stroke="var(--border)" stroke-dasharray="4 6" stroke-width="1.2"/>
+          <line x1="0" y1="90" x2="420" y2="90" stroke="var(--border)" stroke-dasharray="4 6" stroke-width="1.2"/>
+          <line x1="0" y1="140" x2="420" y2="140" stroke="var(--border)" stroke-dasharray="4 6" stroke-width="1.2"/>
+          <path id="areaPath" d="M 8 156 C 85 152, 130 132, 195 108 C 260 84, 325 48, 410 18 L 410 166 L 8 166 Z" fill="url(#ag)" opacity="0"/>
+          <path id="curvePath" d="M 8 156 C 85 152, 130 132, 195 108 C 260 84, 325 48, 410 18" fill="none" stroke="var(--accent-bright)" stroke-width="6" stroke-linecap="round" stroke-dasharray="460" stroke-dashoffset="460"/>
+          <circle id="curveTip" cx="410" cy="18" r="9" fill="#FFFFFF" opacity="0"/>
+        </svg>
+        <div class="m-foot">跨代际吞吐量连续实测</div>
+      </div>
+
+      <div class="wing right" id="wingR">
+        <div><div class="m-kicker">MODULE 02 // PRECISION MATRIX</div><div class="m-title">系统综合准确率</div></div>
+        <div class="ring-wrap">
+          <svg width="98" height="98" viewBox="0 0 184 184">
+            <circle cx="92" cy="92" r="72" fill="none" stroke="var(--border)" stroke-width="15"/>
+            <circle id="ringArc" cx="92" cy="92" r="72" fill="none" stroke="var(--accent-bright)" stroke-width="15" stroke-linecap="round" stroke-dasharray="452.4" stroke-dashoffset="452.4" transform="rotate(-90 92 92)"/>
+          </svg>
+          <div class="ring-val"><div class="ring-num" id="ringNum">0.0%</div><div class="ring-sub">VERIFIED</div></div>
+        </div>
+        <div class="stat-list">
+          <div class="stat-row" id="sr0"><span>实时帧率锁定</span><span>60.0 FPS</span></div>
+          <div class="stat-row" id="sr1"><span>渲染延迟</span><span>4.2 ms</span></div>
+          <div class="stat-row" id="sr2"><span>响度母带基准</span><span>-15.4 LUFS</span></div>
+        </div>
+      </div>
+
+      <div class="dock" id="dock">
+        <span class="dock-l">● LIVE VOICE SPECTRUM</span>
+        <div class="spec-bars" id="specBars"></div>
+        <div class="dock-r">
+          <div class="dock-r-top"><span>SYNC PROGRESS</span><span id="dockPct">0%</span></div>
+          <div class="dock-track"><div class="dock-fill" id="dockFill"></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="../_lib/skins.js"></script>
+  <script src="../_lib/demo-shell.js"></script>
+  <script>
+    const bgStudio = document.getElementById("bgStudio");
+    const hdr = document.getElementById("hdr"), tcReadout = document.getElementById("tcReadout");
+    const hostWrap = document.getElementById("hostWrap");
+    const wingL = document.getElementById("wingL"), wingR = document.getElementById("wingR");
+    const kpiNum = document.getElementById("kpiNum");
+    const areaPath = document.getElementById("areaPath"), curvePath = document.getElementById("curvePath"), curveTip = document.getElementById("curveTip");
+    const ringArc = document.getElementById("ringArc"), ringNum = document.getElementById("ringNum");
+    const srs = [0, 1, 2].map((i) => document.getElementById("sr" + i));
+    const dock = document.getElementById("dock"), dockPct = document.getElementById("dockPct"), dockFill = document.getElementById("dockFill");
+    const specBarsEl = document.getElementById("specBars");
+
+    const sbars = Array.from({ length: 24 }).map((_, i) => {
+      const s = document.createElement("span");
+      s.className = i % 3 === 0 ? "sbar ac" : "sbar";
+      specBarsEl.appendChild(s);
+      return s;
+    });
+
+    const clamp01 = (v) => DemoShell.clamp(v, 0, 1);
+    const easeOutCubic = (x) => 1 - Math.pow(1 - clamp01(x), 3);
+
+    DemoShell.register({
+      durationSec: 6.4,
+      render(t) {
+        const u = clamp01(t / 6.4);
+        const enterP = easeOutCubic(u / 0.16);
+        const dataP = easeOutCubic((u - 0.16) / 0.44);
+        const swayY = Math.sin(t * 1.1) * 2.2;
+
+        bgStudio.style.transform = `scale(${(1.05 + u * 0.06).toFixed(4)})`;
+        hdr.style.opacity = enterP.toFixed(3);
+        tcReadout.textContent = `TC 00:0${Math.floor(t)}:${String(Math.floor((t % 1) * 30)).padStart(2, "0")} // LIVE TELEMETRY`;
+
+        hostWrap.style.opacity = enterP.toFixed(3);
+        hostWrap.style.transform = `translate3d(0, ${(Math.sin(t * 1.15) * 2.5).toFixed(1)}px, 0) scale(${(1.0 + u * 0.05).toFixed(4)})`;
+
+        wingL.style.opacity = enterP.toFixed(3);
+        wingL.style.transform = `perspective(860px) translate3d(${((1 - enterP) * -42).toFixed(1)}px, ${(Math.sin(t * 1.4) * 3.5).toFixed(1)}px, 0) rotateY(${(20 + swayY).toFixed(2)}deg)`;
+
+        wingR.style.opacity = enterP.toFixed(3);
+        wingR.style.transform = `perspective(860px) translate3d(${((1 - enterP) * 42).toFixed(1)}px, ${(Math.sin(t * 1.4 + 1.6) * 3.5).toFixed(1)}px, 0) rotateY(${(-20 + swayY).toFixed(2)}deg)`;
+
+        kpiNum.textContent = "+" + Math.round(248 * dataP) + "%";
+        areaPath.setAttribute("opacity", dataP.toFixed(3));
+        curvePath.setAttribute("stroke-dashoffset", (460 * (1 - dataP)).toFixed(1));
+        curveTip.setAttribute("opacity", dataP > 0.9 ? "1" : "0");
+
+        ringArc.setAttribute("stroke-dashoffset", (452.4 * (1 - 0.994 * dataP)).toFixed(1));
+        ringNum.textContent = (99.4 * dataP).toFixed(1) + "%";
+
+        srs.forEach((el, si) => {
+          const sp = easeOutCubic((u - 0.30 - si * 0.08) / 0.20);
+          el.style.opacity = sp.toFixed(3);
+          el.style.transform = `translateY(${((1 - sp) * 6).toFixed(1)}px)`;
+        });
+
+        dock.style.opacity = enterP.toFixed(3);
+        dock.style.transform = `translateY(${((1 - enterP) * 16).toFixed(1)}px)`;
+        dockPct.textContent = Math.round(u * 100) + "%";
+        dockFill.style.width = (u * 100).toFixed(1) + "%";
+
+        sbars.forEach((b, bi) => {
+          const h = 5 + Math.abs(Math.sin(t * 6.5 + bi * 0.55) * Math.cos(t * 2.4 + bi * 0.3)) * 22;
+          b.style.height = h.toFixed(1) + "px";
+        });
+      },
+    });
+  </script>
+</body>
+</html>

@@ -5,24 +5,49 @@
   <title>AI 抠像人后大字 3D 视差 · behind-text-parallax</title>
   <link rel="stylesheet" href="../_lib/demo-shell.css" />
   <style>
-    .bg { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 40%, var(--surface-2) 0%, var(--bg) 78%); }
-    .title-wrap { position: absolute; top: 88px; left: 0; right: 0; display: flex; justify-content: center; overflow: hidden; }
-    .giant { font-size: 176px; font-weight: 900; line-height: 0.86; color: var(--text); text-shadow: 0 12px 34px rgba(0,0,0,0.68); }
-    .cap { position: absolute; top: 48px; left: 48px; }
-    .eye { font-family: var(--mono); font-size: 8px; font-weight: 700; letter-spacing: 0.24em; color: var(--accent); }
-    .sub { font-size: 15px; font-weight: 800; letter-spacing: 0.08em; color: var(--text); margin-top: 3px; }
+    .bg-img {
+      position: absolute; inset: -20px; width: calc(100% + 40px); height: calc(100% + 40px);
+      object-fit: cover; filter: blur(11px) brightness(0.36) saturate(1.1); opacity: 0.92;
+      will-change: transform;
+    }
+    body.light .bg-img { filter: blur(12px) brightness(1.06); opacity: 0.28; }
+    .glow { position: absolute; inset: 0; background: radial-gradient(circle at 50% 44%, var(--accent-soft) 0%, transparent 62%); pointer-events: none; }
+
+    .title-wrap {
+      position: absolute; top: 70px; left: 0; right: 0; z-index: 10;
+      display: flex; justify-content: center; overflow: hidden;
+    }
+    .giant {
+      font-family: var(--mono); font-size: 152px; font-weight: 900; line-height: 0.9; white-space: nowrap;
+      color: var(--text);
+      text-shadow: 0 12px 34px rgba(0,0,0,0.72), 0 0 24px var(--accent-soft);
+      will-change: transform, letter-spacing;
+    }
+    body.light .giant { text-shadow: 0 10px 26px rgba(15,23,42,0.14); }
+
+    .host-wrap {
+      position: absolute; left: 50%; bottom: -10px;
+      width: 368px; height: 448px; margin-left: -184px; z-index: 20;
+      display: flex; align-items: flex-end; justify-content: center;
+      pointer-events: none; transform-origin: 50% 100%; will-change: transform;
+    }
+    .host-wrap img {
+      height: 100%; width: auto; object-fit: contain; display: block;
+      filter: drop-shadow(0 14px 32px rgba(0,0,0,0.72)) drop-shadow(0 0 18px var(--accent-soft));
+    }
+
+    .cap { position: absolute; top: 26px; left: 38px; z-index: 25; }
+    .eye { font-family: var(--mono); font-size: 8.5px; font-weight: 900; letter-spacing: 0.24em; color: var(--accent-bright); }
+    .sub { font-size: 15px; font-weight: 900; letter-spacing: 0.08em; color: var(--text); margin-top: 3px; }
   </style>
 </head>
 <body>
   <div id="viewport">
     <div id="stage">
-      <div class="bg" id="bg"></div>
-      <div class="title-wrap" id="tw"><div class="giant" id="giant">A6P</div></div>
-      <svg id="host" width="960" height="540" viewBox="0 0 960 540" fill="none" style="position:absolute;inset:0;filter:drop-shadow(0 8px 16px rgba(0,0,0,0.6));">
-        <defs><linearGradient id="hs" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#334155"/><stop offset="100%" stop-color="#0F172A"/></linearGradient></defs>
-        <ellipse cx="480" cy="222" rx="46" ry="56" fill="url(#hs)" stroke="rgba(255,255,255,0.18)" stroke-width="1.2"/>
-        <path d="M 370 540 C 374 395, 408 310, 480 310 C 552 310, 586 395, 590 540 Z" fill="url(#hs)" stroke="rgba(255,255,255,0.18)" stroke-width="1.2"/>
-      </svg>
+      <img class="bg-img" id="bgImg" src="./assets/03_studio.jpg" alt="Studio" />
+      <div class="glow"></div>
+      <div class="title-wrap" id="tw"><div class="giant" id="giant">APEX PRO</div></div>
+      <div class="host-wrap" id="hostWrap"><img src="./assets/host_cutout.png" alt="Host" /></div>
       <div class="cap" id="cap">
         <div class="eye">02 · NEXT-GEN ARCHITECTURE</div>
         <div class="sub">SPATIAL PARALLAX SYSTEM</div>
@@ -32,21 +57,25 @@
   <script src="../_lib/skins.js"></script>
   <script src="../_lib/demo-shell.js"></script>
   <script>
-    const bg = document.getElementById("bg"), host = document.getElementById("host");
-    const tw = document.getElementById("tw"), giant = document.getElementById("giant"), cap = document.getElementById("cap");
-    const ease = DemoShell.cubicBezier(0.16, 1, 0.3, 1);
+    const bgImg = document.getElementById("bgImg"), tw = document.getElementById("tw"), giant = document.getElementById("giant");
+    const hostWrap = document.getElementById("hostWrap"), cap = document.getElementById("cap");
+    const clamp01 = (v) => DemoShell.clamp(v, 0, 1);
+    const easeOutCubic = (x) => 1 - Math.pow(1 - clamp01(x), 3);
 
     DemoShell.register({
-      durationSec: 3.2,
+      durationSec: 4.2,
       render(t) {
-        const rise = ease(DemoShell.clamp((t - 0.1) / 0.75, 0, 1));
-        const exit = 1 - DemoShell.clamp((t - 2.7) / 0.5, 0, 1);
-        const zoom = 1 + 0.028 * DemoShell.clamp(t / 3.2, 0, 1);
-        const drift = -16 * DemoShell.clamp((t - 0.4) / 2.8, 0, 1);
-        bg.style.transform = host.style.transform = `scale(${zoom.toFixed(4)})`;
-        tw.style.opacity = cap.style.opacity = rise * exit;
-        giant.style.letterSpacing = `${(0.18 - 0.10 * rise).toFixed(3)}em`;
-        giant.style.transform = `translateY(${((1 - rise) * 110).toFixed(1)}px) translateX(${drift.toFixed(1)}px)`;
+        const u = clamp01(t / 4.2);
+        const rise = easeOutCubic((u - 0.04) / 0.26);
+
+        bgImg.style.transform = `scale(${(1.04 + u * 0.06).toFixed(4)})`;
+        tw.style.opacity = cap.style.opacity = rise.toFixed(3);
+        giant.style.letterSpacing = (0.16 - 0.12 * rise).toFixed(3) + "em";
+        giant.style.transform = `translate3d(${(14 - u * 34).toFixed(1)}px, ${((1 - rise) * 86).toFixed(1)}px, 0)`;
+
+        const hX = -7 + u * 15;
+        const hY = Math.sin(t * 1.2) * 2.2;
+        hostWrap.style.transform = `translate3d(${hX.toFixed(1)}px, ${hY.toFixed(1)}px, 0) scale(${(1.0 + u * 0.065).toFixed(4)})`;
         cap.style.transform = `translateY(${((1 - rise) * 10).toFixed(1)}px)`;
       },
     });

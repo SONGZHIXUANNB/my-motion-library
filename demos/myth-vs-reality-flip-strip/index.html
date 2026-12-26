@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="zh-CN" translate="no" class="notranslate">
+<head>
+  <meta charset="UTF-8" />
+  <title>常见误区划除 × 真相大字逆转条 · myth-vs-reality-flip-strip</title>
+  <link rel="stylesheet" href="../_lib/demo-shell.css" />
+  <style>
+    #stage { display: flex; align-items: center; justify-content: center; }
+    .stack { width: 740px; display: flex; flex-direction: column; gap: 18px; will-change: transform; }
+    .top { text-align: center; }
+    .eye {
+      display: inline-flex; padding: 4px 13px; border-radius: 999px;
+      background: var(--surface-glass); border: 1px solid var(--border-strong);
+      font-family: var(--mono); font-size: 8.5px; font-weight: 900; letter-spacing: 0.2em; color: var(--accent-bright);
+    }
+    .myth {
+      position: relative; padding: 22px 28px; border-radius: 14px;
+      background: var(--surface-glass); border: 1.5px solid var(--border);
+      display: flex; align-items: center; gap: 16px;
+      will-change: transform, opacity;
+    }
+    .myth.struck { border-color: var(--danger); }
+    .m-tag {
+      flex-shrink: 0; padding: 4px 11px; border-radius: 999px;
+      background: rgba(239,68,68,0.16); border: 1.5px solid var(--danger);
+      color: var(--danger); font-size: 10px; font-weight: 900; white-space: nowrap;
+    }
+    .m-txt { position: relative; font-size: 21px; font-weight: 800; color: var(--text-2); line-height: 1.3; }
+    .slash {
+      position: absolute; left: -6px; right: -6px; top: 52%; height: 3.5px; margin-top: -1.75px;
+      border-radius: 3px; background: var(--danger); box-shadow: 0 0 12px rgba(239,68,68,0.75);
+    }
+
+    .real {
+      position: relative; overflow: hidden; padding: 26px 30px; border-radius: 16px;
+      background: var(--surface-2); border: 2px solid var(--accent);
+      box-shadow: 0 20px 52px rgba(0,0,0,0.52), 0 0 28px var(--accent-soft);
+      display: flex; flex-direction: column; gap: 12px;
+      will-change: transform, opacity;
+    }
+    .r-top { display: flex; justify-content: space-between; align-items: center; }
+    .r-tag {
+      padding: 5px 13px; border-radius: 999px; background: var(--accent); color: var(--accent-ink);
+      font-size: 10px; font-weight: 900;
+    }
+    .r-ok { font-family: var(--mono); font-size: 9px; font-weight: 800; color: var(--success); letter-spacing: 0.12em; }
+    .r-txt { font-size: 26px; font-weight: 900; color: var(--text); line-height: 1.25; }
+    .r-proof { font-size: 12px; font-weight: 800; color: var(--accent-bright); border-top: 1px solid var(--border); padding-top: 10px; }
+    .glint {
+      position: absolute; inset: 0; pointer-events: none;
+      background: linear-gradient(112deg, transparent 36%, rgba(255,255,255,0.22) 50%, transparent 64%);
+    }
+  </style>
+</head>
+<body>
+  <div id="viewport">
+    <div id="stage">
+      <div class="stack" id="stack">
+        <div class="top" id="top"><span class="eye">MYTH VS REALITY · 认知纠偏反转</span></div>
+        <div class="myth" id="myth">
+          <span class="m-tag">✕ 常见误区</span>
+          <div class="m-txt">“高端商业宣传片只能靠重金外包拍半个月”<div class="slash" id="slash"></div></div>
+        </div>
+        <div class="real" id="real">
+          <div class="r-top"><span class="r-tag">✓ 真实答案</span><span class="r-ok">● PROVEN REALITY</span></div>
+          <div class="r-txt">关系驱动 + 电影声音引擎，1 人半天直出广播级成片</div>
+          <div class="r-proof">▸ 实测效率 10× 跃升 · 16:9 / 9:16 同步交付</div>
+          <div class="glint" id="glint"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="../_lib/skins.js"></script>
+  <script src="../_lib/demo-shell.js"></script>
+  <script>
+    const stack = document.getElementById("stack"), topEl = document.getElementById("top");
+    const myth = document.getElementById("myth"), slash = document.getElementById("slash");
+    const real = document.getElementById("real"), glint = document.getElementById("glint");
+    const clamp01 = (v) => DemoShell.clamp(v, 0, 1);
+    const easeOutCubic = (x) => 1 - Math.pow(1 - clamp01(x), 3);
+    const easeInOutQuart = (x) => { const v = clamp01(x); return v < 0.5 ? 8*v*v*v*v : 1 - Math.pow(-2*v+2, 4)/2; };
+
+    DemoShell.register({
+      durationSec: 4.8,
+      render(t) {
+        const u = clamp01(t / 4.8);
+        const enterP = easeOutCubic(u / 0.16);
+        const strikeP = easeInOutQuart((u - 0.26) / 0.16);
+        const recedeP = easeOutCubic((u - 0.34) / 0.18);
+        const realP = easeOutCubic((u - 0.40) / 0.22);
+
+        stack.style.transform = `scale(${(0.99 + u * 0.042).toFixed(4)})`;
+        topEl.style.opacity = enterP.toFixed(3);
+
+        myth.classList.toggle("struck", strikeP > 0.2);
+        myth.style.opacity = (enterP * (1 - recedeP * 0.56)).toFixed(3);
+        myth.style.transform = `perspective(960px) translate3d(0, ${((1 - enterP) * 18 - recedeP * 6).toFixed(1)}px, ${(-recedeP * 40).toFixed(1)}px) rotateX(${(recedeP * 7).toFixed(2)}deg) scale(${(1 - recedeP * 0.06).toFixed(4)})`;
+        slash.style.clipPath = `inset(0 ${((1 - strikeP) * 100).toFixed(1)}% 0 0)`;
+
+        const floatY = Math.sin(t * 1.4) * 2.8;
+        real.style.opacity = realP.toFixed(3);
+        real.style.transform = `perspective(960px) translate3d(0, ${((1 - realP) * 28 + floatY).toFixed(1)}px, ${(realP * 24).toFixed(1)}px) scale(${(0.94 + realP * 0.07).toFixed(4)})`;
+
+        const gp = clamp01((u - 0.54) / 0.24);
+        glint.style.transform = `translateX(${(-130 + easeInOutQuart(gp) * 280).toFixed(1)}%)`;
+        glint.style.opacity = (gp > 0 && gp < 1 ? Math.sin(gp * Math.PI) * 0.85 : 0).toFixed(3);
+      },
+    });
+  </script>
+</body>
+</html>

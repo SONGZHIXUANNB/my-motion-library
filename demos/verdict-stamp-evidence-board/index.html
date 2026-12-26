@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="zh-CN" translate="no" class="notranslate">
+<head>
+  <meta charset="UTF-8" />
+  <title>多维证据链拍板印章裁决板 · verdict-stamp-evidence-board</title>
+  <link rel="stylesheet" href="../_lib/demo-shell.css" />
+  <style>
+    #stage { display: flex; align-items: center; justify-content: center; }
+    .board { position: relative; width: 760px; display: flex; flex-direction: column; gap: 18px; will-change: transform, opacity; }
+    .hdr { text-align: center; }
+    .eye { font-family: var(--mono); font-size: 8.5px; font-weight: 900; letter-spacing: 0.22em; color: var(--accent-bright); }
+    .hl { font-size: 31px; font-weight: 900; color: var(--text); margin-top: 5px; }
+    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .ev {
+      padding: 18px 17px; border-radius: 14px;
+      background: var(--surface-2); border: 1.5px solid var(--border);
+      box-shadow: 0 12px 30px rgba(0,0,0,0.34);
+      display: flex; flex-direction: column; justify-content: space-between; gap: 11px;
+      will-change: transform, opacity;
+    }
+    .ev.done { border-color: var(--border-strong); }
+    .ev-top { display: flex; justify-content: space-between; align-items: center; }
+    .ev-id { font-family: var(--mono); font-size: 7.5px; font-weight: 900; letter-spacing: 0.14em; color: var(--muted); }
+    .chk {
+      width: 20px; height: 20px; border-radius: 50%; background: var(--success); color: #FFFFFF;
+      display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 900;
+    }
+    .ev-m { font-family: var(--mono); font-size: 22px; font-weight: 900; color: var(--accent-bright); line-height: 1.1; }
+    .ev-t { font-size: 15px; font-weight: 900; color: var(--text); margin-top: 6px; }
+    .ev-d { font-size: 10px; color: var(--text-2); line-height: 1.45; border-top: 1px solid var(--border); padding-top: 8px; }
+
+    .stamp-wrap { position: relative; align-self: center; margin-top: 4px; }
+    .ripple {
+      position: absolute; inset: 0; border-radius: 12px; border: 2px solid var(--accent-bright);
+      pointer-events: none;
+    }
+    .stamp {
+      padding: 10px 26px; border-radius: 11px;
+      background: var(--surface-glass); border: 2.5px solid var(--accent);
+      box-shadow: 0 14px 36px rgba(0,0,0,0.52), 0 0 24px var(--accent-glow), inset 0 0 0 2.5px var(--bg);
+      display: flex; align-items: center; gap: 12px;
+      will-change: transform, opacity;
+    }
+    .st-en { font-family: var(--mono); font-size: 23px; font-weight: 900; letter-spacing: 0.16em; color: var(--accent-bright); }
+    .st-div { width: 1.5px; height: 20px; background: var(--border-strong); }
+    .st-zh { font-size: 14px; font-weight: 900; color: var(--text); }
+  </style>
+</head>
+<body>
+  <div id="viewport">
+    <div id="stage">
+      <div class="board" id="board">
+        <div class="hdr">
+          <div class="eye">EVIDENCE BOARD · 三维实证定论</div>
+          <div class="hl">经得起逐帧验证的交付标准</div>
+        </div>
+        <div class="grid">
+          <div class="ev" id="e0"><div class="ev-top"><span class="ev-id">EVIDENCE 01</span><span class="chk" id="ck0">✓</span></div><div><div class="ev-m">BT.709 100%</div><div class="ev-t">画质编码规范</div></div><div class="ev-d">无损中转帧 + 全链路色彩校准</div></div>
+          <div class="ev" id="e1"><div class="ev-top"><span class="ev-id">EVIDENCE 02</span><span class="chk" id="ck1">✓</span></div><div><div class="ev-m">±0.01 sec</div><div class="ev-t">音画峰值对齐</div></div><div class="ev-d">实测 10ms RMS 峰值扣偏移</div></div>
+          <div class="ev" id="e2"><div class="ev-top"><span class="ev-id">EVIDENCE 03</span><span class="chk" id="ck2">✓</span></div><div><div class="ev-m">-15.4 LUFS</div><div class="ev-t">响度母带标准</div></div><div class="ev-d">人声智能闪避 · 零削波失真</div></div>
+        </div>
+        <div class="stamp-wrap">
+          <div class="ripple" id="ripple"></div>
+          <div class="stamp" id="stamp"><span class="st-en">VERIFIED</span><span class="st-div"></span><span class="st-zh">实测全项通过</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="../_lib/skins.js"></script>
+  <script src="../_lib/demo-shell.js"></script>
+  <script>
+    const board = document.getElementById("board"), stamp = document.getElementById("stamp"), ripple = document.getElementById("ripple");
+    const evs = [0,1,2].map(i => ({ el: document.getElementById("e"+i), ck: document.getElementById("ck"+i) }));
+    const clamp01 = (v) => DemoShell.clamp(v, 0, 1);
+    const easeOutCubic = (x) => 1 - Math.pow(1 - clamp01(x), 3);
+
+    DemoShell.register({
+      durationSec: 5.2,
+      render(t) {
+        const u = clamp01(t / 5.2);
+        const enterP = easeOutCubic(u / 0.14);
+        const stampRaw = clamp01((u - 0.50) / 0.11);
+        const stampEase = 1 - Math.pow(1 - stampRaw, 4);
+        const impactAge = Math.max(0, u - 0.59);
+        const shake = impactAge > 0 && impactAge < 0.12 ? Math.sin(impactAge * 140) * Math.exp(-impactAge * 28) * 6 : 0;
+
+        board.style.opacity = enterP.toFixed(3);
+        board.style.transform = `translate3d(0, ${shake.toFixed(1)}px, 0) scale(${(0.99 + u * 0.04).toFixed(4)})`;
+
+        evs.forEach(({ el, ck }, idx) => {
+          const p = easeOutCubic((u - 0.12 - idx * 0.11) / 0.18);
+          const cp = easeOutCubic((u - 0.24 - idx * 0.11) / 0.12);
+          el.classList.toggle("done", cp > 0.5);
+          el.style.opacity = p.toFixed(3);
+          el.style.transform = `translate3d(0, ${((1 - p) * 20 + Math.sin(t * 1.4 + idx * 1.2) * 2.5).toFixed(1)}px, 0)`;
+          ck.style.opacity = cp.toFixed(3);
+          ck.style.transform = `scale(${(0.6 + cp * 0.4).toFixed(3)})`;
+        });
+
+        stamp.style.opacity = (stampRaw > 0 ? clamp01(stampRaw * 3) : 0).toFixed(3);
+        stamp.style.transform = `rotate(-4deg) scale(${(2.15 - stampEase * 1.15).toFixed(4)})`;
+
+        const rp = clamp01((u - 0.59) / 0.24);
+        ripple.style.opacity = (rp > 0 && rp < 1 ? (1 - rp) * 0.8 : 0).toFixed(3);
+        ripple.style.transform = `rotate(-4deg) scale(${(1 + rp * 0.65).toFixed(3)})`;
+      },
+    });
+  </script>
+</body>
+</html>

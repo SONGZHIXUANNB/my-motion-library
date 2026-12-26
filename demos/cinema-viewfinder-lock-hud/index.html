@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="zh-CN" translate="no" class="notranslate">
+<head>
+  <meta charset="UTF-8" />
+  <title>电影监视器自动追焦锁定框 · cinema-viewfinder-lock-hud</title>
+  <link rel="stylesheet" href="../_lib/demo-shell.css" />
+  <style>
+    .bg-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; will-change: transform; }
+    .scrim { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(5,7,12,0.58) 0%, transparent 18%, transparent 78%, rgba(5,7,12,0.74) 100%); pointer-events: none; }
+    .corner { position: absolute; width: 18px; height: 18px; border-color: rgba(248,250,252,0.72); border-style: solid; border-width: 0; }
+    .c-tl { top: 24px; left: 30px; border-top-width: 1.5px; border-left-width: 1.5px; }
+    .c-tr { top: 24px; right: 30px; border-top-width: 1.5px; border-right-width: 1.5px; }
+    .c-bl { bottom: 24px; left: 30px; border-bottom-width: 1.5px; border-left-width: 1.5px; }
+    .c-br { bottom: 24px; right: 30px; border-bottom-width: 1.5px; border-right-width: 1.5px; }
+
+    .top-bar {
+      position: absolute; top: 26px; left: 58px; right: 58px;
+      display: flex; justify-content: space-between; align-items: center;
+      font-family: var(--mono); font-size: 8.5px; font-weight: 800; letter-spacing: 0.14em; color: #F8FAFC;
+    }
+    .rec { display: inline-flex; align-items: center; gap: 5px; color: #EF4444; }
+    .rec-dot { width: 6px; height: 6px; border-radius: 50%; background: #EF4444; box-shadow: 0 0 8px #EF4444; }
+
+    .af-box { position: absolute; left: 50%; top: 51%; will-change: transform, width, height; }
+    .af-c { position: absolute; width: 16px; height: 16px; border-style: solid; border-width: 0; border-color: var(--accent-bright); }
+    .af-tl { top: 0; left: 0; border-top-width: 2px; border-left-width: 2px; }
+    .af-tr { top: 0; right: 0; border-top-width: 2px; border-right-width: 2px; }
+    .af-bl { bottom: 0; left: 0; border-bottom-width: 2px; border-left-width: 2px; }
+    .af-br { bottom: 0; right: 0; border-bottom-width: 2px; border-right-width: 2px; }
+    .af-box.locked .af-c { border-color: var(--success); box-shadow: 0 0 10px rgba(34,197,94,0.45); }
+    .ch-h { position: absolute; left: 50%; top: 50%; width: 12px; height: 1.5px; margin-left: -6px; margin-top: -0.75px; background: var(--accent-bright); }
+    .ch-v { position: absolute; left: 50%; top: 50%; width: 1.5px; height: 12px; margin-left: -0.75px; margin-top: -6px; background: var(--accent-bright); }
+    .af-box.locked .ch-h, .af-box.locked .ch-v { background: var(--success); }
+    .af-tag {
+      position: absolute; top: -24px; left: 0;
+      padding: 3px 8px; border-radius: 4px;
+      background: rgba(10, 14, 22, 0.84); border: 1px solid var(--accent-bright);
+      font-family: var(--mono); font-size: 7.5px; font-weight: 900; letter-spacing: 0.14em; color: var(--accent-bright);
+      white-space: nowrap;
+    }
+    .af-box.locked .af-tag { border-color: var(--success); color: var(--success); }
+
+    .bot-bar {
+      position: absolute; left: 58px; right: 58px; bottom: 26px;
+      display: flex; justify-content: space-between; align-items: flex-end;
+    }
+    .sub-k { font-family: var(--mono); font-size: 7.5px; font-weight: 800; letter-spacing: 0.16em; color: var(--accent-bright); }
+    .sub-t { font-size: 15px; font-weight: 900; color: #FFFFFF; margin-top: 2px; }
+    .bot-r { display: flex; align-items: center; gap: 14px; }
+    .hist {
+      display: flex; align-items: flex-end; gap: 2px; height: 22px; padding: 3px 6px;
+      border-radius: 5px; background: rgba(10,14,22,0.74); border: 1px solid rgba(255,255,255,0.16);
+    }
+    .hbar { width: 3px; height: 8px; border-radius: 1px; background: #E2E8F0; opacity: 0.86; }
+    .hbar.hi { background: var(--accent-bright); }
+    .tc { font-family: var(--mono); font-size: 11.5px; font-weight: 900; color: #FFFFFF; letter-spacing: 0.1em; }
+  </style>
+</head>
+<body>
+  <div id="viewport">
+    <div id="stage">
+      <img class="bg-img" id="bgImg" src="./assets/05_supercar.jpg" alt="Monitor" />
+      <div class="scrim"></div>
+      <div class="corner c-tl"></div><div class="corner c-tr"></div><div class="corner c-bl"></div><div class="corner c-br"></div>
+
+      <div class="top-bar" id="topBar">
+        <div style="display:flex;align-items:center;gap:8px;"><span class="rec"><span class="rec-dot" id="recDot"></span>REC</span><span style="opacity:.4">|</span><span>ARRI ALEXA 35 · 4.6K RAW</span></div>
+        <span style="color:#CBD5E1;">50mm T1.4 · ISO 800 · 5600K</span>
+      </div>
+
+      <div class="af-box" id="afBox">
+        <div class="af-c af-tl"></div><div class="af-c af-tr"></div><div class="af-c af-bl"></div><div class="af-c af-br"></div>
+        <div class="ch-h"></div><div class="ch-v"></div>
+        <div class="af-tag" id="afTag">○ AF SEEKING...</div>
+      </div>
+
+      <div class="bot-bar" id="botBar">
+        <div>
+          <div class="sub-k">OPTICAL TRACKING ACTIVE</div>
+          <div class="sub-t">SUBJECT LOCK · 旗舰实拍真机</div>
+        </div>
+        <div class="bot-r">
+          <div class="hist" id="hist"></div>
+          <div class="tc" id="tc">00:00:00:00</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="../_lib/skins.js"></script>
+  <script src="../_lib/demo-shell.js"></script>
+  <script>
+    const bgImg = document.getElementById("bgImg"), topBar = document.getElementById("topBar");
+    const recDot = document.getElementById("recDot"), afBox = document.getElementById("afBox");
+    const afTag = document.getElementById("afTag"), botBar = document.getElementById("botBar");
+    const histEl = document.getElementById("hist"), tcEl = document.getElementById("tc");
+
+    const hbars = Array.from({ length: 16 }).map((_, i) => {
+      const s = document.createElement("span");
+      s.className = i > 12 ? "hbar hi" : "hbar";
+      histEl.appendChild(s);
+      return s;
+    });
+
+    const clamp01 = (v) => DemoShell.clamp(v, 0, 1);
+    const easeOutCubic = (x) => 1 - Math.pow(1 - clamp01(x), 3);
+
+    DemoShell.register({
+      durationSec: 5.0,
+      render(t) {
+        const u = clamp01(t / 5.0);
+        const enterP = easeOutCubic(u / 0.14);
+        bgImg.style.transform = `scale(${(1.03 + u * 0.075).toFixed(4)})`;
+        topBar.style.opacity = botBar.style.opacity = afBox.style.opacity = enterP.toFixed(3);
+        recDot.style.opacity = Math.sin(t * 5.5) > -0.25 ? "1" : "0.25";
+
+        const locked = u >= 0.38;
+        const lockP = easeOutCubic((u - 0.36) / 0.12);
+        const hx = locked ? 0 : Math.sin(t * 7.5) * 16 * (1 - lockP);
+        const hy = locked ? 0 : Math.cos(t * 5.8) * 10 * (1 - lockP);
+        const bw = 276 - lockP * 48 + Math.sin(t * 2.2) * 2;
+        const bh = 168 - lockP * 28 + Math.sin(t * 2.2) * 1.5;
+
+        afBox.classList.toggle("locked", locked);
+        afBox.style.width = bw.toFixed(1) + "px";
+        afBox.style.height = bh.toFixed(1) + "px";
+        afBox.style.marginLeft = (-bw / 2).toFixed(1) + "px";
+        afBox.style.marginTop = (-bh / 2).toFixed(1) + "px";
+        afBox.style.transform = `translate3d(${hx.toFixed(1)}px, ${hy.toFixed(1)}px, 0)`;
+        afTag.textContent = locked ? "● AF-C LOCKED" : "○ AF SEEKING...";
+
+        hbars.forEach((b, bi) => {
+          const bell = Math.exp(-Math.pow((bi - 7.5) / 5.2, 2));
+          const h = 3 + bell * 13 + Math.sin(t * 4.5 + bi * 0.7) * 2;
+          b.style.height = Math.max(2, h).toFixed(1) + "px";
+        });
+        tcEl.textContent = `00:00:0${Math.floor(t)}:${String(Math.floor((t % 1) * 30)).padStart(2, "0")}`;
+      },
+    });
+  </script>
+</body>
+</html>

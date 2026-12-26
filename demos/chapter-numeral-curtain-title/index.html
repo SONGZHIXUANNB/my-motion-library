@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="zh-CN" translate="no" class="notranslate">
+<head>
+  <meta charset="UTF-8" />
+  <title>巨型章节编号电影开篇幕 · chapter-numeral-curtain-title</title>
+  <link rel="stylesheet" href="../_lib/demo-shell.css" />
+  <style>
+    #stage { display: flex; align-items: center; justify-content: center; }
+    .aura {
+      position: absolute; left: 50%; top: 50%; width: 520px; height: 280px; margin-left: -260px; margin-top: -140px;
+      border-radius: 50%; background: radial-gradient(circle, var(--accent-glow) 0%, transparent 66%);
+      pointer-events: none;
+    }
+    .big-num {
+      position: absolute; font-family: var(--mono); font-size: 290px; font-weight: 900; line-height: 0.85;
+      letter-spacing: -0.04em; color: rgba(255, 255, 255, 0.055);
+      pointer-events: none; user-select: none; will-change: transform, opacity;
+    }
+    body.light .big-num { color: rgba(15, 23, 42, 0.065); }
+    .lockup {
+      position: relative; z-index: 10; text-align: center;
+      display: flex; flex-direction: column; align-items: center;
+      will-change: transform;
+    }
+    .eye { font-family: var(--mono); font-size: 10.5px; font-weight: 900; letter-spacing: 0.32em; color: var(--accent-bright); }
+    .hl { font-size: 58px; font-weight: 900; color: var(--text); line-height: 1.12; margin-top: 11px; }
+    .rule {
+      margin-top: 16px; height: 2px; border-radius: 2px;
+      background: linear-gradient(90deg, transparent, var(--accent-bright), transparent);
+      box-shadow: 0 0 14px var(--accent-glow);
+    }
+    .sub { margin-top: 15px; font-size: 14.5px; font-weight: 600; color: var(--text-2); letter-spacing: 0.06em; }
+  </style>
+</head>
+<body>
+  <div id="viewport">
+    <div id="stage">
+      <div class="aura" id="aura"></div>
+      <div class="big-num" id="bigNum">01</div>
+      <div class="lockup" id="lockup">
+        <div class="eye" id="eye">CHAPTER ONE · 第一篇章</div>
+        <div class="hl" id="hl">重塑空间表达</div>
+        <div class="rule" id="rule"></div>
+        <div class="sub" id="sub">当三维运镜与声音美学严丝合缝，每一帧都是电影。</div>
+      </div>
+    </div>
+  </div>
+  <script src="../_lib/skins.js"></script>
+  <script src="../_lib/demo-shell.js"></script>
+  <script>
+    const aura = document.getElementById("aura"), bigNum = document.getElementById("bigNum");
+    const lockup = document.getElementById("lockup"), eye = document.getElementById("eye");
+    const hl = document.getElementById("hl"), rule = document.getElementById("rule"), sub = document.getElementById("sub");
+
+    const clamp01 = (v) => DemoShell.clamp(v, 0, 1);
+    const easeOutCubic = (x) => 1 - Math.pow(1 - clamp01(x), 3);
+    const easeInOutQuart = (x) => { const v = clamp01(x); return v < 0.5 ? 8*v*v*v*v : 1 - Math.pow(-2*v+2, 4)/2; };
+
+    DemoShell.register({
+      durationSec: 4.0,
+      render(t, _p, skin) {
+        const u = clamp01(t / 4.0);
+        const bgP = easeOutCubic(u / 0.24);
+        const lineP = easeInOutQuart((u - 0.08) / 0.26);
+        const titleP = easeOutCubic((u - 0.16) / 0.28);
+        const subP = easeOutCubic((u - 0.34) / 0.24);
+
+        aura.style.opacity = ((skin.isLight ? 0.14 : 0.24) * bgP).toFixed(3);
+        bigNum.style.opacity = bgP.toFixed(3);
+        bigNum.style.transform = `translate3d(${(-30 + u * 60).toFixed(1)}px, 0, 0) scale(${(1.0 + u * 0.04).toFixed(4)})`;
+
+        lockup.style.transform = `translate3d(${(9 - u * 18).toFixed(1)}px, 0, 0) scale(${(0.98 + u * 0.055).toFixed(4)})`;
+        eye.style.opacity = hl.style.opacity = titleP.toFixed(3);
+        eye.style.transform = `translateY(${((1 - titleP) * 10).toFixed(1)}px)`;
+        hl.style.letterSpacing = (0.18 - titleP * 0.10).toFixed(3) + "em";
+        hl.style.transform = `translateY(${((1 - titleP) * 18).toFixed(1)}px)`;
+        rule.style.width = (lineP * 220).toFixed(1) + "px";
+
+        sub.style.opacity = subP.toFixed(3);
+        sub.style.transform = `translateY(${((1 - subP) * 10).toFixed(1)}px)`;
+      },
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="zh-CN" translate="no" class="notranslate">
+<head>
+  <meta charset="UTF-8" />
+  <title>人物肩侧 3D 悬浮卡片翻涌剧场 · host-shoulder-hologram-deck</title>
+  <link rel="stylesheet" href="../_lib/demo-shell.css" />
+  <style>
+    .glow-l {
+      position: absolute; left: 22%; top: 56%;
+      width: 380px; height: 380px; margin-left: -190px; margin-top: -190px;
+      border-radius: 50%; background: radial-gradient(circle, var(--accent-soft) 0%, transparent 68%);
+      opacity: 0.72; pointer-events: none;
+    }
+    .glow-floor {
+      position: absolute; left: 65%; bottom: 34px;
+      width: 400px; height: 60px; margin-left: -200px;
+      border-radius: 50%; background: radial-gradient(ellipse at center, var(--accent-glow) 0%, transparent 72%);
+      opacity: 0.34; pointer-events: none;
+    }
+    body.light .glow-floor { opacity: 0.18; }
+
+    .hdr {
+      position: absolute; top: 20px; left: 36px; right: 36px; z-index: 35;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .hdr-l {
+      display: inline-flex; align-items: center; gap: 7px;
+      padding: 4px 12px; border-radius: 999px;
+      background: var(--surface-glass); border: 1px solid var(--border-strong);
+      font-family: var(--mono); font-size: 8.5px; font-weight: 800; letter-spacing: 0.16em; color: var(--accent-bright);
+    }
+    .hdr-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 8px var(--accent-glow); }
+    .dots { display: flex; gap: 6px; }
+    .step-dot { height: 5px; width: 8px; border-radius: 99px; background: var(--border); }
+    .step-dot.active { width: 24px; background: var(--accent); }
+
+    .host-wrap {
+      position: absolute; left: 10px; bottom: -8px;
+      width: 368px; height: 468px; z-index: 18;
+      display: flex; align-items: flex-end; justify-content: center;
+      pointer-events: none; transform-origin: 45% 100%;
+      will-change: transform, opacity;
+    }
+    .host-wrap img {
+      height: 100%; width: auto; object-fit: contain; display: block;
+      transform: scaleX(-1);
+      filter: drop-shadow(0 14px 32px rgba(0,0,0,0.62)) drop-shadow(0 0 18px var(--accent-soft));
+    }
+
+    .voice-badge {
+      position: absolute; left: 36px; bottom: 26px; z-index: 30;
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 5px 12px; border-radius: 999px;
+      background: rgba(10, 14, 22, 0.84); border: 1px solid var(--border-strong);
+    }
+    .vbars { display: flex; align-items: center; gap: 2.5px; height: 12px; }
+    .vbar { width: 2.5px; height: 6px; border-radius: 99px; background: var(--accent-bright); }
+    .vname { font-size: 9.5px; font-weight: 800; color: #F8FAFC; }
+
+    .deck-stage {
+      position: absolute; left: 40%; right: 36px; top: 68px; bottom: 54px; z-index: 20;
+    }
+    .d-card {
+      position: absolute; left: 28px; top: 22px;
+      width: 424px; height: 350px;
+      border-radius: 16px; overflow: hidden;
+      background: var(--surface-2); border: 1.5px solid var(--border);
+      box-shadow: 0 14px 32px rgba(0,0,0,0.38);
+      display: flex; flex-direction: column;
+      will-change: transform, opacity;
+    }
+    .d-card.front {
+      border-color: var(--accent);
+      box-shadow: 0 22px 54px rgba(0,0,0,0.56), 0 0 28px var(--accent-soft);
+    }
+    .d-media { position: relative; height: 58%; overflow: hidden; background: var(--bg); }
+    .d-media img { width: 100%; height: 100%; object-fit: cover; display: block; will-change: transform; }
+    .d-fade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,0.12) 0%, transparent 52%, var(--surface-2) 100%); }
+    .d-top {
+      position: absolute; top: 12px; left: 14px; right: 14px;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .d-tag {
+      padding: 3px 9px; border-radius: 999px;
+      background: rgba(10, 14, 22, 0.80); border: 1px solid var(--accent);
+      font-family: var(--mono); font-size: 8px; font-weight: 900; letter-spacing: 0.14em; color: var(--accent-bright);
+    }
+    .d-metric {
+      padding: 3px 9px; border-radius: 999px;
+      background: var(--accent); font-family: var(--mono); font-size: 8px; font-weight: 900; color: var(--accent-ink);
+    }
+    .d-body { flex: 1; padding: 12px 18px 15px; display: flex; flex-direction: column; justify-content: space-between; }
+    .d-title { font-size: 20px; font-weight: 900; color: var(--text); line-height: 1.15; }
+    .d-desc { font-size: 11px; color: var(--text-2); margin-top: 5px; line-height: 1.4; }
+    .d-foot {
+      display: flex; justify-content: space-between; align-items: center;
+      border-top: 1px solid var(--border); padding-top: 8px;
+      font-family: var(--mono); font-size: 8px; font-weight: 800; color: var(--muted);
+    }
+    .d-foot span:last-child { color: var(--accent-bright); }
+  </style>
+</head>
+<body>
+  <div id="viewport">
+    <div id="stage">
+      <div class="glow-l"></div>
+      <div class="glow-floor"></div>
+
+      <div class="hdr" id="hdr">
+        <span class="hdr-l"><span class="hdr-dot"></span>OVER-THE-SHOULDER · 3D HOLOGRAM DECK</span>
+        <div class="dots" id="dots">
+          <span class="step-dot active"></span><span class="step-dot"></span><span class="step-dot"></span>
+        </div>
+      </div>
+
+      <div class="host-wrap" id="hostWrap">
+        <img src="./assets/host_cutout.png" alt="Host" />
+      </div>
+
+      <div class="voice-badge" id="voiceBadge">
+        <div class="vbars"><span class="vbar" id="vb0"></span><span class="vbar" id="vb1"></span><span class="vbar" id="vb2"></span><span class="vbar" id="vb3"></span></div>
+        <span class="vname">主讲人视角</span>
+      </div>
+
+      <div class="deck-stage" id="deckStage"></div>
+    </div>
+  </div>
+  <script src="../_lib/skins.js"></script>
+  <script src="../_lib/demo-shell.js"></script>
+  <script>
+    const deck = [
+      { index: "01", tag: "INSIGHT 01", title: "打破扁平 PPT 视觉疲劳", metric: "3D DEPTH",  desc: "让核心画面直接悬浮于讲者肩侧空间", img: "./assets/01_arch.jpg" },
+      { index: "02", tag: "INSIGHT 02", title: "双层实拍 × 数据同频",   metric: "LIVE SYNC", desc: "真实影像承载情绪，精炼指标锁住论点", img: "./assets/03_studio.jpg" },
+      { index: "03", tag: "INSIGHT 03", title: "丝滑抛牌零硬切连贯感", metric: "60 FPS",    desc: "纯 GPU 合成 3D 翻涌，全程呼吸不僵死", img: "./assets/06_hardware.jpg" },
+    ];
+
+    const hdr = document.getElementById("hdr");
+    const hostWrap = document.getElementById("hostWrap");
+    const voiceBadge = document.getElementById("voiceBadge");
+    const deckStage = document.getElementById("deckStage");
+    const dotEls = Array.from(document.querySelectorAll(".step-dot"));
+    const vbs = [0, 1, 2, 3].map((i) => document.getElementById("vb" + i));
+
+    const cardObjs = deck.map((item) => {
+      const el = document.createElement("div");
+      el.className = "d-card";
+      el.innerHTML = `
+        <div class="d-media">
+          <img src="${item.img}" alt="${item.title}" />
+          <div class="d-fade"></div>
+          <div class="d-top"><span class="d-tag">${item.tag}</span><span class="d-metric">${item.metric}</span></div>
+        </div>
+        <div class="d-body">
+          <div><div class="d-title">${item.title}</div><div class="d-desc">${item.desc}</div></div>
+          <div class="d-foot"><span>CARD ${item.index} / 03</span><span>HOLOGRAM DECK ▸</span></div>
+        </div>
+      `;
+      deckStage.appendChild(el);
+      return { el, img: el.querySelector("img") };
+    });
+
+    const clamp01 = (v) => DemoShell.clamp(v, 0, 1);
+    const easeOutCubic = (x) => 1 - Math.pow(1 - clamp01(x), 3);
+    const easeInOutQuart = (x) => { const v = clamp01(x); return v < 0.5 ? 8*v*v*v*v : 1 - Math.pow(-2*v+2, 4)/2; };
+
+    DemoShell.register({
+      durationSec: 6.8,
+      render(t) {
+        const u = clamp01(t / 6.8);
+        const enterP = easeOutCubic(u / 0.14);
+
+        const toss1 = easeInOutQuart((u - 0.28) / 0.20);
+        const toss2 = easeInOutQuart((u - 0.60) / 0.20);
+        const deckPhase = toss1 + toss2;
+
+        hdr.style.opacity = enterP.toFixed(3);
+        voiceBadge.style.opacity = enterP.toFixed(3);
+
+        const hostScale = 1.0 + u * 0.048;
+        const hostFloatY = Math.sin(t * 1.15) * 2.8;
+        hostWrap.style.opacity = enterP.toFixed(3);
+        hostWrap.style.transform = `translate3d(0, ${hostFloatY.toFixed(1)}px, 0) scale(${hostScale.toFixed(4)})`;
+
+        vbs.forEach((b, i) => {
+          b.style.height = (3.5 + Math.abs(Math.sin(t * 7.2 + i * 1.3)) * 8.5).toFixed(1) + "px";
+        });
+
+        const activeDot = Math.round(deckPhase);
+        dotEls.forEach((d, i) => d.classList.toggle("active", i === activeDot));
+
+        cardObjs.forEach(({ el, img }, idx) => {
+          const rawRel = idx - deckPhase;
+          let slotX = 0, slotY = 0, slotZ = 0, rotY = -12, rotZ = 0, sc = 1, op = 1, zIdx = 20;
+
+          if (rawRel >= 0) {
+            slotX = rawRel * 34;
+            slotY = rawRel * -14;
+            slotZ = -rawRel * 60;
+            rotY = -11 - rawRel * 3.5;
+            sc = 1 - rawRel * 0.085;
+            op = 1 - rawRel * 0.28;
+            zIdx = 25 - Math.round(rawRel * 6);
+          } else {
+            const tossP = clamp01(-rawRel);
+            const arc = Math.sin(tossP * Math.PI);
+            slotX = -arc * 88 + tossP * 68;
+            slotY = -arc * 62 + tossP * -28;
+            slotZ = -tossP * 120;
+            rotY = -11 + arc * 14 - tossP * 7;
+            rotZ = -arc * 7;
+            sc = 1 - tossP * 0.17;
+            op = 1 - tossP * 0.56;
+            zIdx = tossP < 0.42 ? 28 : 10 - idx;
+          }
+
+          const isFront = Math.abs(rawRel) < 0.35;
+          const floatY = Math.sin(t * 1.55 + idx * 1.2) * 4.2;
+
+          el.classList.toggle("front", isFront);
+          el.style.zIndex = String(zIdx);
+          el.style.opacity = (enterP * clamp01(op)).toFixed(3);
+          el.style.transform = `perspective(960px) translate3d(${slotX.toFixed(1)}px, ${(slotY + floatY + (1 - enterP) * 24).toFixed(1)}px, ${slotZ.toFixed(1)}px) rotateY(${rotY.toFixed(2)}deg) rotateZ(${rotZ.toFixed(2)}deg) scale(${sc.toFixed(4)})`;
+          img.style.transform = `scale(${(1.04 + u * 0.08).toFixed(4)})`;
+        });
+      },
+    });
+  </script>
+</body>
+</html>

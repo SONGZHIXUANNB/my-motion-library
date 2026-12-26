@@ -5,6 +5,8 @@ description: 个人专属口播与产品展示动效技能库（配方卡 + 自�
 
 # My Motion Library — 个人动效技能库
 
+> **本地资产库根目录**：`c:\Users\017421\Desktop\my-motion-library`（共 **71 张** 跨行业通用电影商业大片动效卡：实景贴片 8 · 强调标注 8 · 数据信息图 9 · 字幕花字 10 · 转场结构 10 · 人物互动 10 · 素材呈现 16；内置原地放大弹窗画廊、全库 71 套独立音效配方与 `deep-orange / neon / tactical-lime / royal-blue` 4 套全同步换肤引擎）。
+
 本库采用 **“骨架与外皮分离 + 三件套同步”** 工程范式：每张动效卡包含：
 1. `references/cards/<slug>.md` — 配方卡（何时使用、节拍时序、可替换字段、AI 调用词）
 2. `template/cards/<slug>.tsx` — 自包含 Remotion 组件源码（导出 `CONFIG`、`meta` 与默认组件）

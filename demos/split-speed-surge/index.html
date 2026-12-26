@@ -5,44 +5,63 @@
   <title>40/60 满高分屏同步量比 · split-speed-surge</title>
   <link rel="stylesheet" href="../_lib/demo-shell.css" />
   <style>
-    .host { position: absolute; left: 0; top: 0; height: 100%; background: var(--surface); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; }
-    .host-ring { width: 84px; height: 84px; border-radius: 50%; border: 1.5px dashed var(--border-strong); display: flex; align-items: center; justify-content: center; font-family: var(--mono); font-size: 10px; color: var(--muted); }
-    .panel { position: absolute; top: 0; width: 600px; height: 540px; background: var(--bg); border-left: 2px solid var(--accent); box-shadow: -12px 0 30px rgba(0,0,0,0.55); padding: 24px 26px; display: flex; flex-direction: column; justify-content: space-between; }
-    .hdr { display: flex; justify-content: space-between; align-items: center; font-family: var(--mono); font-size: 10px; }
-    .cards { display: flex; gap: 16px; flex: 1; margin-top: 16px; perspective: 800px; }
-    .card { flex: 1; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 16px; display: flex; flex-direction: column; justify-content: space-between; }
-    .card.up { background: var(--surface-2); border-color: var(--border-strong); }
-    .track { position: relative; height: 14px; background: var(--bg); border-radius: 4px; overflow: hidden; border: 1px solid var(--border); }
-    .bar { height: 100%; }
-    .num { font-family: var(--mono); font-size: 38px; font-weight: 900; line-height: 1; }
-    .delta { font-family: var(--mono); font-size: 14px; font-weight: 900; padding: 3px 8px; border-radius: 5px; background: var(--accent); color: var(--accent-ink); }
+    #stage { display: grid; grid-template-columns: 40% 60%; }
+    .left { position: relative; overflow: hidden; background: #0C1018; }
+    .left img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; will-change: transform; }
+    .l-scrim { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(6,9,15,0.12) 0%, transparent 48%, rgba(6,9,15,0.88) 100%); }
+    .l-meta { position: absolute; left: 20px; right: 20px; bottom: 22px; }
+    .wave { display: inline-flex; align-items: center; gap: 3px; padding: 3px 9px; border-radius: 999px; background: rgba(10,14,22,0.82); border: 1px solid var(--border-strong); margin-bottom: 5px; }
+    .wb { width: 2.5px; height: 6px; border-radius: 99px; background: var(--accent-bright); }
+    .wt { font-family: var(--mono); font-size: 7px; font-weight: 800; color: #F8FAFC; margin-left: 3px; }
+    .hname { font-size: 16px; font-weight: 900; color: #FFFFFF; }
+    .seam { position: absolute; top: 0; right: 0; bottom: 0; width: 2px; background: linear-gradient(180deg, transparent, var(--accent-bright), transparent); box-shadow: 0 0 14px var(--accent-glow); }
+
+    .right { padding: 32px 38px; display: flex; flex-direction: column; justify-content: center; gap: 18px; will-change: transform, opacity; }
+    .eye { font-family: var(--mono); font-size: 8.5px; font-weight: 900; letter-spacing: 0.18em; color: var(--accent-bright); }
+    .hl { font-size: 27px; font-weight: 900; color: var(--text); margin-top: 4px; }
+    .card { padding: 16px 18px; border-radius: 13px; background: var(--surface-glass); border: 1.5px solid var(--border); }
+    .card.pro { background: var(--surface-2); border: 2px solid var(--accent); box-shadow: 0 16px 40px rgba(0,0,0,0.48), 0 0 24px var(--accent-soft); }
+    .c-row { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 9px; }
+    .c-lbl { font-size: 13.5px; font-weight: 800; color: var(--text-2); }
+    .card.pro .c-lbl { font-size: 15.5px; font-weight: 900; color: var(--text); }
+    .c-num { font-family: var(--mono); font-size: 25px; font-weight: 900; color: var(--muted); }
+    .card.pro .c-num { font-size: 46px; line-height: 0.95; color: var(--accent-bright); }
+    .s-badge { display: inline-block; margin-top: 5px; padding: 3px 9px; border-radius: 999px; background: var(--accent); color: var(--accent-ink); font-family: var(--mono); font-size: 8px; font-weight: 900; }
+    .track { height: 10px; border-radius: 999px; background: var(--bg); border: 1px solid var(--border); overflow: hidden; }
+    .card.pro .track { height: 12px; border-color: var(--border-strong); }
+    .fill { height: 100%; width: 0%; border-radius: 999px; background: var(--muted); position: relative; }
+    .card.pro .fill { background: linear-gradient(90deg, var(--accent), var(--accent-bright)); box-shadow: 0 0 12px var(--accent-glow); }
+    .tip { position: absolute; right: 0; top: 0; bottom: 0; width: 16px; border-radius: 999px; background: linear-gradient(90deg, transparent, #FFFFFF); }
   </style>
 </head>
 <body>
   <div id="viewport">
     <div id="stage">
-      <div class="host" id="host"><div class="host-ring">40% HOST</div><span style="font-family:var(--mono);font-size:9px;color:var(--muted);">FULL-HEIGHT SPLIT</span></div>
-      <div class="panel" id="panel">
-        <div class="hdr"><span style="color:var(--text-2);font-weight:700;">● PEAK THROUGHPUT</span><span style="color:var(--accent);background:var(--accent-soft);padding:2px 8px;border-radius:4px;">APEX · PRO SERIES</span></div>
-        <div class="cards">
-          <div class="card" style="transform:rotateY(4deg);">
-            <div><div style="font-family:var(--mono);font-size:9px;color:var(--secondary);">BASELINE · 01</div><div style="font-size:18px;font-weight:900;">STANDARD</div></div>
-            <div style="height:140px;border-radius:8px;background:var(--bg);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:12px;color:var(--secondary);" id="lBox">1.00x</div>
-            <div>
-              <div style="display:flex;justify-content:space-between;font-family:var(--mono);font-size:10px;margin-bottom:5px;"><span style="color:var(--muted);">SCALE</span><span style="color:var(--secondary);" id="lMult">0.00x</span></div>
-              <div class="track"><div class="bar" id="lBar" style="background:var(--secondary);"></div></div>
-              <div class="num" id="lNum" style="color:var(--secondary);margin-top:10px;">0%</div>
-            </div>
+      <div class="left">
+        <img id="hostImg" src="./assets/host_studio.jpg" alt="Host" />
+        <div class="l-scrim"></div>
+        <div class="l-meta" id="lMeta">
+          <div class="wave"><span class="wb" id="wb0"></span><span class="wb" id="wb1"></span><span class="wb" id="wb2"></span><span class="wb" id="wb3"></span><span class="wt">LIVE</span></div>
+          <div class="hname">苏晚晴 · 实测解读</div>
+        </div>
+        <div class="seam"></div>
+      </div>
+
+      <div class="right" id="rightCol">
+        <div>
+          <div class="eye">THROUGHPUT BENCHMARK · 同步实测对比</div>
+          <div class="hl">新一代吞吐量全面超车</div>
+        </div>
+        <div class="card" id="baseCard">
+          <div class="c-row"><span class="c-lbl">传统标准方案</span><span class="c-num" id="baseNum">0.0×</span></div>
+          <div class="track"><div class="fill" id="baseFill"></div></div>
+        </div>
+        <div class="card pro" id="proCard">
+          <div class="c-row" style="align-items:center;">
+            <div><div class="c-lbl">APEX PRO 旗舰架构</div><span class="s-badge" id="surgeBadge">★ +220% SURGE</span></div>
+            <span class="c-num" id="proNum">0.0×</span>
           </div>
-          <div class="card up" style="transform:rotateY(-4deg);">
-            <div><div style="font-family:var(--mono);font-size:9px;color:var(--accent);">UPGRADED · 02</div><div style="font-size:18px;font-weight:900;">NEW P-SERIES</div></div>
-            <div style="height:140px;border-radius:8px;background:var(--bg);border:1px solid var(--border-strong);display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:13px;font-weight:800;color:var(--accent);" id="rBox">1.00x</div>
-            <div>
-              <div style="display:flex;justify-content:space-between;font-family:var(--mono);font-size:10px;margin-bottom:5px;"><span style="color:var(--text-2);">SPEED</span><span style="color:var(--accent);font-weight:700;" id="rMult">0.00x</span></div>
-              <div class="track"><div style="position:absolute;left:74%;top:0;bottom:0;width:1.5px;background:var(--secondary);z-index:2;"></div><div class="bar" id="rBar" style="background:var(--accent);"></div></div>
-              <div style="display:flex;align-items:baseline;gap:8px;margin-top:10px;"><span class="num" id="rNum" style="color:var(--accent);">0%</span><span class="delta" id="delta">+0%</span></div>
-            </div>
-          </div>
+          <div class="track"><div class="fill" id="proFill"><div class="tip"></div></div></div>
         </div>
       </div>
     </div>
@@ -50,30 +69,39 @@
   <script src="../_lib/skins.js"></script>
   <script src="../_lib/demo-shell.js"></script>
   <script>
-    const host = document.getElementById("host");
-    const panel = document.getElementById("panel");
-    const lBar = document.getElementById("lBar"), rBar = document.getElementById("rBar");
-    const lNum = document.getElementById("lNum"), rNum = document.getElementById("rNum");
-    const lMult = document.getElementById("lMult"), rMult = document.getElementById("rMult");
-    const rBox = document.getElementById("rBox"), delta = document.getElementById("delta");
+    const hostImg = document.getElementById("hostImg"), lMeta = document.getElementById("lMeta");
+    const rightCol = document.getElementById("rightCol"), baseCard = document.getElementById("baseCard"), proCard = document.getElementById("proCard");
+    const baseNum = document.getElementById("baseNum"), baseFill = document.getElementById("baseFill");
+    const proNum = document.getElementById("proNum"), proFill = document.getElementById("proFill"), surgeBadge = document.getElementById("surgeBadge");
+    const wbs = [0,1,2,3].map(i => document.getElementById("wb"+i));
+
+    const clamp01 = (v) => DemoShell.clamp(v, 0, 1);
+    const easeOutCubic = (x) => 1 - Math.pow(1 - clamp01(x), 3);
+    const easeInOutQuart = (x) => { const v = clamp01(x); return v < 0.5 ? 8*v*v*v*v : 1 - Math.pow(-2*v+2, 4)/2; };
+
     DemoShell.register({
-      durationSec: 4.2,
+      durationSec: 4.8,
       render(t) {
-        const sp = DemoShell.easeInOut(DemoShell.clamp(t / 0.65, 0, 1));
-        host.style.width = (960 - sp * 600) + "px";
-        panel.style.left = (960 - sp * 600) + "px";
-        const base = DemoShell.clamp((t - 1.0) / 1.15, 0, 1);
-        const boost = DemoShell.clamp((t - 2.15) / 0.9, 0, 1);
-        lBar.style.width = (74 * base) + "%";
-        rBar.style.width = (74 * base + 18 * boost) + "%";
-        lNum.textContent = Math.round(100 * base) + "%";
-        rNum.textContent = Math.round(100 * base + 15 * boost) + "%";
-        lMult.textContent = (1 * base).toFixed(2) + "x";
-        const rm = (1 * base + 0.15 * boost).toFixed(2) + "x";
-        rMult.textContent = rm;
-        rBox.textContent = rm + " SURGE";
-        delta.style.opacity = boost > 0.05 ? 1 : 0;
-        delta.textContent = "+" + Math.round(15 * boost) + "%";
+        const u = clamp01(t / 4.8);
+        const enterP = easeOutCubic(u / 0.16);
+        const baseP = easeOutCubic((u - 0.14) / 0.34);
+        const proP = easeInOutQuart((u - 0.14) / 0.46);
+        const badgeP = easeOutCubic((u - 0.54) / 0.18);
+
+        hostImg.style.transform = `scale(${(1.02 + u * 0.065).toFixed(4)})`;
+        lMeta.style.opacity = rightCol.style.opacity = enterP.toFixed(3);
+        rightCol.style.transform = `scale(${(0.99 + u * 0.03).toFixed(4)})`;
+
+        wbs.forEach((b, i) => { b.style.height = (3.5 + Math.abs(Math.sin(t * 7.5 + i * 1.2)) * 7.5).toFixed(1) + "px"; });
+
+        baseCard.style.opacity = (1 - badgeP * 0.35).toFixed(3);
+        baseNum.textContent = (1.0 * baseP).toFixed(1) + "×";
+        baseFill.style.width = (32 * baseP).toFixed(1) + "%";
+
+        proCard.style.transform = `translateY(${(Math.sin(t * 1.6) * 2.5 * badgeP).toFixed(1)}px) scale(${(1 + badgeP * 0.025).toFixed(4)})`;
+        proNum.textContent = (3.2 * proP).toFixed(1) + "×";
+        proFill.style.width = (98 * proP).toFixed(1) + "%";
+        surgeBadge.style.opacity = badgeP.toFixed(3);
       },
     });
   </script>

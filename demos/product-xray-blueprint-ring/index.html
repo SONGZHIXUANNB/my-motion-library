@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="zh-CN" translate="no" class="notranslate">
+<head>
+  <meta charset="UTF-8" />
+  <title>实拍主体 3D 环形全息透视标尺 · product-xray-blueprint-ring</title>
+  <link rel="stylesheet" href="../_lib/demo-shell.css" />
+  <style>
+    .bg-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: brightness(0.76) contrast(1.08); will-change: transform; }
+    .vig { position: absolute; inset: 0; background: radial-gradient(circle at 50% 50%, transparent 22%, rgba(5,8,14,0.74) 100%); pointer-events: none; }
+    .hdr {
+      position: absolute; top: 20px; left: 36px; z-index: 25;
+      display: inline-flex; align-items: center; gap: 7px; padding: 4px 12px; border-radius: 999px;
+      background: rgba(10, 14, 22, 0.80); border: 1px solid var(--border-strong);
+      font-family: var(--mono); font-size: 8.5px; font-weight: 800; letter-spacing: 0.16em; color: var(--accent-bright);
+    }
+    .dot { width: 5px; height: 5px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 8px var(--accent-glow); }
+
+    .ring-stage {
+      position: absolute; left: 50%; top: 51%;
+      width: 370px; height: 370px; margin-left: -185px; margin-top: -185px; z-index: 15;
+      pointer-events: none; will-change: transform, opacity;
+    }
+    .ring-svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+    .core-tag {
+      position: absolute; left: 50%; bottom: 24px; transform: translateX(-50%); z-index: 25;
+      padding: 5px 14px; border-radius: 999px;
+      background: rgba(10, 14, 22, 0.84); border: 1.5px solid var(--accent);
+      font-family: var(--mono); font-size: 8.5px; font-weight: 900; letter-spacing: 0.18em; color: var(--accent-bright);
+    }
+
+    .sp-card {
+      position: absolute; width: 224px; padding: 11px 14px; border-radius: 12px; z-index: 22;
+      background: rgba(10, 14, 22, 0.84); border: 1.5px solid rgba(255,255,255,0.20);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+      will-change: transform, opacity;
+    }
+    .sp-card.hot {
+      border-color: var(--accent);
+      box-shadow: 0 16px 38px rgba(0, 0, 0, 0.56), 0 0 20px var(--accent-soft);
+    }
+    .sp-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px; }
+    .sp-id { font-family: var(--mono); font-size: 8px; font-weight: 900; color: var(--accent-bright); letter-spacing: 0.14em; }
+    .sp-val { font-family: var(--mono); font-size: 8.5px; font-weight: 900; color: var(--accent-ink); background: var(--accent); padding: 2px 7px; border-radius: 999px; }
+    .sp-t { font-size: 14.5px; font-weight: 900; color: #FFFFFF; }
+    .sp-d { font-size: 9.5px; color: #CBD5E1; margin-top: 3px; }
+  </style>
+</head>
+<body>
+  <div id="viewport">
+    <div id="stage">
+      <img class="bg-img" id="bgImg" src="./assets/02_optics.jpg" alt="Optics" />
+      <div class="vig"></div>
+      <div class="hdr" id="hdr"><span class="dot"></span>OPTICAL TELEMETRY · 3D 环形精密透视</div>
+
+      <div class="ring-stage" id="ringStage">
+        <svg class="ring-svg" id="ringOuter" viewBox="0 0 720 720">
+          <circle cx="360" cy="360" r="326" fill="none" stroke="var(--border-strong)" stroke-width="3" stroke-dasharray="10 14"/>
+          <circle cx="360" cy="360" r="296" fill="none" stroke="var(--accent-bright)" stroke-width="5" stroke-dasharray="180 620" stroke-linecap="round"/>
+        </svg>
+        <svg class="ring-svg" id="ringInner" viewBox="0 0 720 720">
+          <circle cx="360" cy="360" r="236" fill="none" stroke="rgba(255,255,255,0.32)" stroke-width="2" stroke-dasharray="4 10"/>
+          <circle cx="360" cy="360" r="218" fill="none" stroke="var(--secondary)" stroke-width="4.5" stroke-dasharray="120 480" stroke-linecap="round"/>
+        </svg>
+      </div>
+
+      <div class="core-tag" id="coreTag">CORE OPTICS · 0.01mm</div>
+
+      <div class="sp-card" id="sp0" style="left:40px;top:108px;">
+        <div class="sp-top"><span class="sp-id">SPEC 01</span><span class="sp-val">7 LAYER</span></div>
+        <div class="sp-t">非球面多层镀膜</div><div class="sp-d">消除边缘色散 · 极致通透</div>
+      </div>
+      <div class="sp-card" id="sp1" style="right:40px;top:108px;">
+        <div class="sp-top"><span class="sp-id">SPEC 02</span><span class="sp-val">0.02 sec</span></div>
+        <div class="sp-t">磁浮音圈对焦</div><div class="sp-d">全域静音追焦 · 零拉风箱</div>
+      </div>
+      <div class="sp-card" id="sp2" style="right:40px;bottom:56px;">
+        <div class="sp-top"><span class="sp-id">SPEC 03</span><span class="sp-val">IP68 PRO</span></div>
+        <div class="sp-t">全密封防尘结构</div><div class="sp-d">全天候极端环境稳定工作</div>
+      </div>
+    </div>
+  </div>
+  <script src="../_lib/skins.js"></script>
+  <script src="../_lib/demo-shell.js"></script>
+  <script>
+    const bgImg = document.getElementById("bgImg"), hdr = document.getElementById("hdr");
+    const ringStage = document.getElementById("ringStage"), ringOuter = document.getElementById("ringOuter"), ringInner = document.getElementById("ringInner");
+    const coreTag = document.getElementById("coreTag");
+    const sps = [0, 1, 2].map((i) => document.getElementById("sp" + i));
+
+    const clamp01 = (v) => DemoShell.clamp(v, 0, 1);
+    const easeOutCubic = (x) => 1 - Math.pow(1 - clamp01(x), 3);
+
+    DemoShell.register({
+      durationSec: 6.0,
+      render(t) {
+        const u = clamp01(t / 6.0);
+        const enterP = easeOutCubic(u / 0.16);
+        bgImg.style.transform = `scale(${(1.03 + u * 0.075).toFixed(4)})`;
+        hdr.style.opacity = coreTag.style.opacity = ringStage.style.opacity = enterP.toFixed(3);
+        ringStage.style.transform = `perspective(800px) rotateX(16deg) scale(${(0.78 + enterP * 0.22 + u * 0.04).toFixed(4)})`;
+        ringOuter.style.transform = `rotate(${(t * 14).toFixed(2)}deg)`;
+        ringInner.style.transform = `rotate(${(-t * 20).toFixed(2)}deg)`;
+
+        sps.forEach((el, idx) => {
+          const startU = 0.16 + idx * 0.18;
+          const p = easeOutCubic((u - startU) / 0.18);
+          const isHot = u >= startU && (idx === 2 || u < startU + 0.18);
+          el.classList.toggle("hot", isHot);
+          el.style.opacity = p.toFixed(3);
+          el.style.transform = `translate3d(0, ${((1 - p) * 14 + Math.sin(t * 1.5 + idx * 1.2) * 2.8).toFixed(1)}px, 0)`;
+        });
+      },
+    });
+  </script>
+</body>
+</html>

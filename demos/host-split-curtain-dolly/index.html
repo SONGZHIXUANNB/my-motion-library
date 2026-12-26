@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="zh-CN" translate="no" class="notranslate">
+<head>
+  <meta charset="UTF-8" />
+  <title>人物推轨分屏与画卷拉开 · host-split-curtain-dolly</title>
+  <link rel="stylesheet" href="../_lib/demo-shell.css" />
+  <style>
+    .right-pane {
+      position: absolute; top: 0; bottom: 0; right: 0; left: 100%;
+      overflow: hidden; background: var(--bg);
+    }
+    .reel-layer { position: absolute; inset: 0; opacity: 0; will-change: opacity; }
+    .reel-layer img { width: 100%; height: 100%; object-fit: cover; display: block; will-change: transform; }
+    .right-scrim {
+      position: absolute; inset: 0;
+      background: linear-gradient(180deg, rgba(6,9,15,0.42) 0%, transparent 40%, rgba(6,9,15,0.84) 100%);
+    }
+    .prog-bar {
+      position: absolute; top: 20px; left: 24px; right: 24px;
+      display: flex; gap: 6px;
+    }
+    .prog-seg { flex: 1; height: 3px; border-radius: 2px; background: rgba(255,255,255,0.22); overflow: hidden; }
+    .prog-fill { height: 100%; width: 0%; background: var(--accent-bright); }
+
+    .reel-card {
+      position: absolute; left: 24px; right: 24px; bottom: 24px;
+      padding: 15px 18px; border-radius: 13px;
+      background: rgba(10, 14, 22, 0.80); border: 1px solid var(--border-strong);
+      will-change: transform, opacity;
+    }
+    .rc-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px; }
+    .rc-tag { font-family: var(--mono); font-size: 8.5px; font-weight: 900; letter-spacing: 0.16em; color: var(--accent-bright); }
+    .rc-idx { font-family: var(--mono); font-size: 8px; font-weight: 700; color: #94A3B8; }
+    .rc-title { font-size: 22px; font-weight: 900; color: #FFFFFF; line-height: 1.15; }
+    .rc-desc { font-size: 11px; color: #CBD5E1; margin-top: 5px; }
+
+    .left-pane {
+      position: absolute; top: 0; bottom: 0; left: 0; width: 100%;
+      overflow: hidden; background: #0E121B; z-index: 10;
+    }
+    .left-pane img {
+      width: 100%; height: 100%; object-fit: cover; object-position: 50% 22%;
+      display: block; will-change: transform;
+    }
+    .left-scrim {
+      position: absolute; inset: 0;
+      background: linear-gradient(180deg, rgba(8,10,16,0.16) 0%, transparent 46%, rgba(8,10,16,0.88) 100%);
+    }
+    .host-meta {
+      position: absolute; left: 22px; right: 22px; bottom: 24px;
+      display: flex; flex-direction: column; gap: 6px;
+    }
+    .wave-pill {
+      display: inline-flex; align-items: center; gap: 3px; align-self: flex-start;
+      padding: 4px 10px; border-radius: 999px;
+      background: rgba(10, 14, 22, 0.80); border: 1px solid var(--border-strong);
+    }
+    .wbar { width: 2.5px; height: 8px; border-radius: 99px; background: var(--accent-bright); }
+    .wtxt { font-family: var(--mono); font-size: 7.5px; font-weight: 800; letter-spacing: 0.1em; color: #F8FAFC; margin-left: 4px; white-space: nowrap; }
+    .host-name { font-size: 17px; font-weight: 900; color: #FFFFFF; text-shadow: 0 4px 14px rgba(0,0,0,0.65); }
+
+    .seam {
+      position: absolute; top: 0; bottom: 0; right: 0; width: 2px;
+      background: linear-gradient(180deg, transparent, var(--accent-bright) 30%, #FFFFFF 50%, var(--accent-bright) 70%, transparent);
+      box-shadow: 0 0 14px var(--accent-glow);
+    }
+  </style>
+</head>
+<body>
+  <div id="viewport">
+    <div id="stage">
+      <div class="right-pane" id="rightPane">
+        <div class="reel-layer" id="rl0"><img id="ri0" src="./assets/01_arch.jpg" alt="Scene 1" /></div>
+        <div class="reel-layer" id="rl1"><img id="ri1" src="./assets/05_supercar.jpg" alt="Scene 2" /></div>
+        <div class="reel-layer" id="rl2"><img id="ri2" src="./assets/06_hardware.jpg" alt="Scene 3" /></div>
+        <div class="right-scrim"></div>
+        <div class="prog-bar" id="progBar">
+          <div class="prog-seg"><div class="prog-fill" id="pf0"></div></div>
+          <div class="prog-seg"><div class="prog-fill" id="pf1"></div></div>
+          <div class="prog-seg"><div class="prog-fill" id="pf2"></div></div>
+        </div>
+        <div class="reel-card" id="reelCard">
+          <div class="rc-top"><span class="rc-tag" id="rcTag">SCENE 01 · ARCHITECTURAL STAGE</span><span class="rc-idx" id="rcIdx">01 / 03</span></div>
+          <div class="rc-title" id="rcTitle">空间秩序与光影张力</div>
+          <div class="rc-desc" id="rcDesc">建筑级景深构图，赋予镜头呼吸感</div>
+        </div>
+      </div>
+
+      <div class="left-pane" id="leftPane">
+        <img id="hostImg" src="./assets/host_studio.jpg" alt="Studio Presenter" />
+        <div class="left-scrim"></div>
+        <div class="host-meta">
+          <div class="wave-pill">
+            <span class="wbar" id="wb0"></span><span class="wbar" id="wb1"></span><span class="wbar" id="wb2"></span><span class="wbar" id="wb3"></span><span class="wbar" id="wb4"></span>
+            <span class="wtxt">LIVE KEYNOTE COMMENTARY</span>
+          </div>
+          <div class="host-name">苏晚晴 · 视觉总监</div>
+        </div>
+        <div class="seam" id="seam"></div>
+      </div>
+    </div>
+  </div>
+  <script src="../_lib/skins.js"></script>
+  <script src="../_lib/demo-shell.js"></script>
+  <script>
+    const reels = [
+      { index: "01", tag: "ARCHITECTURAL STAGE", title: "空间秩序与光影张力", desc: "建筑级景深构图，赋予镜头呼吸感" },
+      { index: "02", tag: "FLAGSHIP MOBILITY",   title: "空气动力流体美学",   desc: "高反差商业布光，直出影院级质感" },
+      { index: "03", tag: "PRECISION CRAFT",     title: "微米级雕塑细节",     desc: "钛金属与光学棱镜的真实物理反射" },
+    ];
+    const leftPane = document.getElementById("leftPane");
+    const rightPane = document.getElementById("rightPane");
+    const hostImg = document.getElementById("hostImg");
+    const seam = document.getElementById("seam");
+    const progBar = document.getElementById("progBar");
+    const reelCard = document.getElementById("reelCard");
+    const rcTag = document.getElementById("rcTag"), rcIdx = document.getElementById("rcIdx");
+    const rcTitle = document.getElementById("rcTitle"), rcDesc = document.getElementById("rcDesc");
+    const rls = [0, 1, 2].map((i) => document.getElementById("rl" + i));
+    const ris = [0, 1, 2].map((i) => document.getElementById("ri" + i));
+    const pfs = [0, 1, 2].map((i) => document.getElementById("pf" + i));
+    const wbs = [0, 1, 2, 3, 4].map((i) => document.getElementById("wb" + i));
+
+    const clamp01 = (v) => DemoShell.clamp(v, 0, 1);
+    const easeOutCubic = (x) => 1 - Math.pow(1 - clamp01(x), 3);
+    const easeInOutQuart = (x) => { const v = clamp01(x); return v < 0.5 ? 8*v*v*v*v : 1 - Math.pow(-2*v+2, 4)/2; };
+
+    DemoShell.register({
+      durationSec: 6.4,
+      render(t) {
+        const u = clamp01(t / 6.4);
+        const splitP = easeInOutQuart((u - 0.14) / 0.22);
+        const hostW = 100 - splitP * 62;
+
+        leftPane.style.width = hostW.toFixed(2) + "%";
+        leftPane.style.boxShadow = splitP > 0.02 ? "16px 0 42px rgba(0,0,0,0.65)" : "none";
+        rightPane.style.left = hostW.toFixed(2) + "%";
+        seam.style.opacity = splitP.toFixed(3);
+        progBar.style.opacity = splitP.toFixed(3);
+
+        hostImg.style.transform = `scale(${(1.02 + u * 0.06).toFixed(4)})`;
+
+        wbs.forEach((b, i) => {
+          b.style.height = (3.5 + Math.abs(Math.sin(t * 7.5 + i * 1.15)) * 8.5).toFixed(1) + "px";
+        });
+
+        const reelU = clamp01((u - 0.26) / 0.72);
+        const reelPos = reelU * 2;
+        const activeIdx = Math.min(2, Math.round(reelPos));
+        const cur = reels[activeIdx];
+
+        rls.forEach((el, idx) => {
+          const dist = Math.abs(reelPos - idx);
+          const w = Math.exp(-(dist * dist) / 0.26);
+          el.style.opacity = clamp01(w).toFixed(3);
+          ris[idx].style.transform = `scale(${(1.04 + u * 0.07 + (1 - w) * 0.04).toFixed(4)})`;
+          pfs[idx].style.width = (clamp01(reelPos - idx + 0.5) * 100).toFixed(1) + "%";
+        });
+
+        const capIn = easeOutCubic((u - 0.30) / 0.14);
+        reelCard.style.opacity = (capIn * splitP).toFixed(3);
+        reelCard.style.transform = `translateY(${((1 - capIn) * 16).toFixed(1)}px)`;
+        rcTag.textContent = `SCENE ${cur.index} · ${cur.tag}`;
+        rcIdx.textContent = `0${activeIdx + 1} / 03`;
+        rcTitle.textContent = cur.title;
+        rcDesc.textContent = cur.desc;
+      },
+    });
+  </script>
+</body>
+</html>

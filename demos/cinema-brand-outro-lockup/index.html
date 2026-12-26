@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="zh-CN" translate="no" class="notranslate">
+<head>
+  <meta charset="UTF-8" />
+  <title>旗舰发布会电影级片尾品牌定版 · cinema-brand-outro-lockup</title>
+  <link rel="stylesheet" href="../_lib/demo-shell.css" />
+  <style>
+    #stage { display: flex; align-items: center; justify-content: center; }
+    .aura {
+      position: absolute; left: 50%; top: 46%; width: 520px; height: 280px; margin-left: -260px; margin-top: -140px;
+      border-radius: 50%; background: radial-gradient(circle, var(--accent-glow) 0%, transparent 66%);
+      pointer-events: none;
+    }
+    .filament {
+      position: absolute; left: 50%; top: 36%; height: 1.5px; transform: translateX(-50%);
+      background: linear-gradient(90deg, transparent, var(--accent-bright) 35%, #FFFFFF 50%, var(--accent-bright) 65%, transparent);
+      pointer-events: none;
+    }
+    .lockup {
+      position: relative; z-index: 10; display: flex; flex-direction: column; align-items: center; text-align: center;
+      will-change: transform;
+    }
+    .mark-wrap { position: relative; width: 66px; height: 66px; display: flex; align-items: center; justify-content: center; }
+    .ripple { position: absolute; inset: 0; border-radius: 16px; border: 1.8px solid var(--accent-bright); pointer-events: none; }
+    .mark {
+      width: 54px; height: 54px; border-radius: 14px;
+      background: linear-gradient(135deg, var(--accent-bright), var(--accent));
+      box-shadow: 0 12px 32px var(--accent-glow), inset 0 1px 3px rgba(255,255,255,0.55);
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--mono); font-size: 27px; font-weight: 900; color: var(--accent-ink);
+    }
+    .bname { margin-top: 18px; font-family: var(--mono); font-size: 42px; font-weight: 900; color: var(--text); }
+    .tag { margin-top: 10px; font-size: 15.5px; font-weight: 700; color: var(--text-2); letter-spacing: 0.12em; }
+    .ctas { display: flex; gap: 10px; margin-top: 24px; }
+    .cta {
+      padding: 6px 14px; border-radius: 999px;
+      background: var(--surface-glass); border: 1px solid var(--border-strong);
+      color: var(--text); font-size: 10px; font-weight: 800; letter-spacing: 0.06em;
+    }
+    .cta.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+  </style>
+</head>
+<body>
+  <div id="viewport">
+    <div id="stage">
+      <div class="aura" id="aura"></div>
+      <div class="filament" id="filament"></div>
+      <div class="lockup" id="lockup">
+        <div class="mark-wrap">
+          <div class="ripple" id="ripple"></div>
+          <div class="mark" id="mark">A</div>
+        </div>
+        <div class="bname" id="bname">APEX STUDIO</div>
+        <div class="tag" id="tag">以电影秩序，重塑每一秒商业表达</div>
+        <div class="ctas">
+          <span class="cta primary" id="c0">✦ 关注解锁更多干货</span>
+          <span class="cta" id="c1">↗ 探索完整方案</span>
+          <span class="cta" id="c2">2026 CINEMA EDITION</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="../_lib/skins.js"></script>
+  <script src="../_lib/demo-shell.js"></script>
+  <script>
+    const aura = document.getElementById("aura"), filament = document.getElementById("filament");
+    const lockup = document.getElementById("lockup"), ripple = document.getElementById("ripple"), mark = document.getElementById("mark");
+    const bname = document.getElementById("bname"), tag = document.getElementById("tag");
+    const cs = [0, 1, 2].map((i) => document.getElementById("c" + i));
+
+    const clamp01 = (v) => DemoShell.clamp(v, 0, 1);
+    const easeOutCubic = (x) => 1 - Math.pow(1 - clamp01(x), 3);
+    const easeInOutQuart = (x) => { const v = clamp01(x); return v < 0.5 ? 8*v*v*v*v : 1 - Math.pow(-2*v+2, 4)/2; };
+
+    DemoShell.register({
+      durationSec: 4.8,
+      render(t, _p, skin) {
+        const u = clamp01(t / 4.8);
+        const convP = easeInOutQuart(u / 0.24);
+        const logoP = easeOutCubic((u - 0.14) / 0.22);
+        const ripP = clamp01((u - 0.20) / 0.34);
+        const nameP = easeOutCubic((u - 0.26) / 0.26);
+        const tagP = easeOutCubic((u - 0.40) / 0.22);
+
+        aura.style.opacity = ((skin.isLight ? 0.16 : 0.30) * logoP * (0.92 + Math.sin(t * 2.0) * 0.08)).toFixed(3);
+        filament.style.width = (740 - convP * 380).toFixed(0) + "px";
+        filament.style.opacity = (convP * (0.85 - u * 0.35)).toFixed(3);
+
+        lockup.style.transform = `scale(${(0.98 + u * 0.055).toFixed(4)})`;
+        mark.style.opacity = logoP.toFixed(3);
+        mark.style.transform = `rotate(${(45 - logoP * 45).toFixed(2)}deg) scale(${(0.72 + logoP * 0.28).toFixed(4)})`;
+
+        ripple.style.opacity = (ripP > 0 && ripP < 1 ? (1 - ripP) * 0.78 : 0).toFixed(3);
+        ripple.style.transform = `rotate(45deg) scale(${(1 + ripP * 0.95).toFixed(3)})`;
+
+        bname.style.opacity = nameP.toFixed(3);
+        bname.style.letterSpacing = (0.32 - nameP * 0.14).toFixed(3) + "em";
+        bname.style.transform = `translateY(${((1 - nameP) * 14).toFixed(1)}px)`;
+
+        tag.style.opacity = tagP.toFixed(3);
+        tag.style.transform = `translateY(${((1 - tagP) * 10).toFixed(1)}px)`;
+
+        cs.forEach((el, pi) => {
+          const pp = easeOutCubic((u - 0.50 - pi * 0.06) / 0.18);
+          el.style.opacity = pp.toFixed(3);
+          el.style.transform = `translateY(${((1 - pp) * 10).toFixed(1)}px)`;
+        });
+      },
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="zh-CN" translate="no" class="notranslate">
+<head>
+  <meta charset="UTF-8" />
+  <title>人物居中双翼对称展开 PK 裁决台 · host-dual-wing-versus-panel</title>
+  <link rel="stylesheet" href="../_lib/demo-shell.css" />
+  <style>
+    .top-bar {
+      position: absolute; top: 20px; left: 0; right: 0; z-index: 30;
+      display: flex; justify-content: center;
+    }
+    .eye-pill {
+      padding: 4px 14px; border-radius: 999px;
+      background: var(--surface-glass); border: 1px solid var(--border-strong);
+      font-family: var(--mono); font-size: 8.5px; font-weight: 800; letter-spacing: 0.16em; color: var(--accent-bright);
+    }
+    .halo {
+      position: absolute; left: 50%; top: 56%;
+      width: 360px; height: 360px; margin-left: -180px; margin-top: -180px;
+      border-radius: 50%; background: radial-gradient(circle, var(--accent-glow) 0%, transparent 66%);
+      opacity: 0.30; pointer-events: none;
+    }
+    body.light .halo { opacity: 0.18; }
+
+    .wing {
+      position: absolute; top: 76px; bottom: 58px; width: 306px;
+      border-radius: 14px; overflow: hidden; padding: 17px 18px;
+      background: var(--surface-glass); border: 1.5px solid var(--border);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.34);
+      display: flex; flex-direction: column; justify-content: space-between;
+      will-change: transform, opacity;
+    }
+    .wing.left { left: 32px; z-index: 12; }
+    .wing.right { right: 32px; z-index: 18; background: var(--surface-2); }
+    .wing.right.crowned {
+      border-color: var(--accent);
+      box-shadow: 0 18px 46px rgba(0, 0, 0, 0.52), 0 0 26px var(--accent-soft);
+    }
+
+    .w-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 6px; }
+    .w-tag { font-family: var(--mono); font-size: 7.5px; font-weight: 800; letter-spacing: 0.14em; color: var(--muted); }
+    .wing.right .w-tag { color: var(--accent-bright); }
+    .w-title { font-size: 19px; font-weight: 900; color: var(--text); margin-top: 4px; }
+    .verdict-pill {
+      padding: 4px 10px; border-radius: 999px; white-space: nowrap;
+      background: var(--accent); color: var(--accent-ink);
+      font-size: 8.5px; font-weight: 900;
+    }
+
+    .rows { display: flex; flex-direction: column; gap: 14px; }
+    .r-top { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 5px; }
+    .r-name { font-size: 10.5px; font-weight: 700; color: var(--text-2); }
+    .r-val { font-family: var(--mono); font-size: 12.5px; font-weight: 900; color: var(--muted); }
+    .wing.right .r-val { color: var(--accent-bright); }
+    .r-track { height: 7px; border-radius: 999px; background: var(--bg); border: 1px solid var(--border); overflow: hidden; }
+    .r-fill { height: 100%; width: 0%; border-radius: 999px; background: linear-gradient(90deg, rgba(148,163,184,0.35), rgba(148,163,184,0.68)); }
+    .wing.right .r-fill { background: linear-gradient(90deg, var(--accent), var(--accent-bright)); box-shadow: 0 0 10px var(--accent-glow); }
+
+    .w-foot {
+      border-top: 1px solid var(--border); padding-top: 8px;
+      display: flex; justify-content: space-between;
+      font-family: var(--mono); font-size: 7.5px; font-weight: 800; color: var(--muted);
+    }
+    .wing.right .w-foot { color: var(--accent-bright); }
+    .glint {
+      position: absolute; inset: 0; pointer-events: none;
+      background: linear-gradient(112deg, transparent 36%, rgba(255,255,255,0.22) 50%, transparent 64%);
+    }
+
+    .host-wrap {
+      position: absolute; left: 50%; bottom: -10px;
+      width: 330px; height: 438px; margin-left: -165px; z-index: 22;
+      display: flex; align-items: flex-end; justify-content: center;
+      pointer-events: none; transform-origin: 50% 100%;
+      will-change: transform, opacity;
+    }
+    .host-wrap img {
+      height: 100%; width: auto; object-fit: contain; display: block;
+      filter: drop-shadow(0 14px 32px rgba(0, 0, 0, 0.68)) drop-shadow(0 0 16px var(--accent-soft));
+    }
+
+    .vs-pill {
+      position: absolute; left: 50%; bottom: 20px; transform: translateX(-50%); z-index: 30;
+      padding: 4px 14px; border-radius: 999px;
+      background: rgba(10, 14, 22, 0.88); border: 1.5px solid var(--accent);
+      font-family: var(--mono); font-size: 10px; font-weight: 900; letter-spacing: 0.14em; color: var(--accent-bright);
+    }
+  </style>
+</head>
+<body>
+  <div id="viewport">
+    <div id="stage">
+      <div class="top-bar" id="topBar"><span class="eye-pill">BILATERAL VERDICT · 真人双翼裁决台</span></div>
+      <div class="halo"></div>
+
+      <div class="wing left" id="wingL">
+        <div class="w-head">
+          <div><div class="w-tag">OPTION A · LEGACY</div><div class="w-title">传统人工流程</div></div>
+        </div>
+        <div class="rows">
+          <div id="lr0"><div class="r-top"><span class="r-name">交付周期</span><span class="r-val">3–5 天</span></div><div class="r-track"><div class="r-fill" id="lf0"></div></div></div>
+          <div id="lr1"><div class="r-top"><span class="r-name">画质一致性</span><span class="r-val">人工波动</span></div><div class="r-track"><div class="r-fill" id="lf1"></div></div></div>
+          <div id="lr2"><div class="r-top"><span class="r-name">单条边际成本</span><span class="r-val">高昂外包</span></div><div class="r-track"><div class="r-fill" id="lf2"></div></div></div>
+        </div>
+        <div class="w-foot"><span>SIDE A</span><span>BASELINE</span></div>
+      </div>
+
+      <div class="wing right" id="wingR">
+        <div class="w-head">
+          <div><div class="w-tag">OPTION B · NEXT-GEN</div><div class="w-title">新一代智能引擎</div></div>
+          <span class="verdict-pill" id="verdictPill">✓ 优胜推荐</span>
+        </div>
+        <div class="rows">
+          <div id="rr0"><div class="r-top"><span class="r-name">交付周期</span><span class="r-val">15 分钟</span></div><div class="r-track"><div class="r-fill" id="rf0"></div></div></div>
+          <div id="rr1"><div class="r-top"><span class="r-name">画质一致性</span><span class="r-val">广播级锁定</span></div><div class="r-track"><div class="r-fill" id="rf1"></div></div></div>
+          <div id="rr2"><div class="r-top"><span class="r-name">单条边际成本</span><span class="r-val">近乎为零</span></div><div class="r-track"><div class="r-fill" id="rf2"></div></div></div>
+        </div>
+        <div class="w-foot"><span>SIDE B</span><span>VERDICT: RECOMMENDED</span></div>
+        <div class="glint" id="glint"></div>
+      </div>
+
+      <div class="host-wrap" id="hostWrap">
+        <img src="./assets/host_cutout.png" alt="Host Judge" />
+      </div>
+
+      <div class="vs-pill" id="vsPill">A ◀ VS ▶ B</div>
+    </div>
+  </div>
+  <script src="../_lib/skins.js"></script>
+  <script src="../_lib/demo-shell.js"></script>
+  <script>
+    const topBar = document.getElementById("topBar");
+    const wingL = document.getElementById("wingL"), wingR = document.getElementById("wingR");
+    const verdictPill = document.getElementById("verdictPill"), glint = document.getElementById("glint");
+    const hostWrap = document.getElementById("hostWrap"), vsPill = document.getElementById("vsPill");
+    const lRows = [0,1,2].map(i => ({ r: document.getElementById("lr"+i), f: document.getElementById("lf"+i), pct: [38, 52, 34][i] }));
+    const rRows = [0,1,2].map(i => ({ r: document.getElementById("rr"+i), f: document.getElementById("rf"+i), pct: [96, 98, 94][i] }));
+
+    const clamp01 = (v) => DemoShell.clamp(v, 0, 1);
+    const easeOutCubic = (x) => 1 - Math.pow(1 - clamp01(x), 3);
+    const easeOutBack = (x) => { const v = clamp01(x); const c1 = 1.4, c3 = c1 + 1; return 1 + c3 * Math.pow(v - 1, 3) + c1 * Math.pow(v - 1, 2); };
+    const easeInOutQuart = (x) => { const v = clamp01(x); return v < 0.5 ? 8*v*v*v*v : 1 - Math.pow(-2*v+2, 4)/2; };
+
+    DemoShell.register({
+      durationSec: 6.4,
+      render(t) {
+        const u = clamp01(t / 6.4);
+        const enterP = easeOutCubic(u / 0.14);
+        const spread = easeInOutQuart((u - 0.06) / 0.20);
+        const verdictP = easeOutCubic((u - 0.56) / 0.18);
+        const verdictBack = easeOutBack((u - 0.56) / 0.20);
+
+        topBar.style.opacity = enterP.toFixed(3);
+        vsPill.style.opacity = spread.toFixed(3);
+
+        const hostScale = 1.0 + u * 0.042;
+        const hostY = Math.sin(t * 1.2) * 2.8;
+        hostWrap.style.opacity = enterP.toFixed(3);
+        hostWrap.style.transform = `translate3d(0, ${hostY.toFixed(1)}px, 0) scale(${hostScale.toFixed(4)})`;
+
+        // Left Wing (Option A - Recedes on verdict)
+        const lSlide = (1 - spread) * 130;
+        const lRotY = 16 + 5 * verdictP;
+        const lFloatY = Math.sin(t * 1.4) * 3.2;
+        wingL.style.opacity = (spread * (1 - 0.50 * verdictP)).toFixed(3);
+        wingL.style.transform = `perspective(920px) translate3d(${lSlide.toFixed(1)}px, ${lFloatY.toFixed(1)}px, ${(-verdictP * 22).toFixed(1)}px) rotateY(${lRotY.toFixed(2)}deg) scale(${(1 - 0.045 * verdictP).toFixed(4)})`;
+
+        // Right Wing (Option B - Crowns forward on verdict)
+        const rSlide = (1 - spread) * -130;
+        const rRotY = -16 + 8 * verdictP;
+        const rFloatY = Math.sin(t * 1.4 + 1.5) * 3.2;
+        wingR.classList.toggle("crowned", verdictP > 0.2);
+        wingR.style.opacity = spread.toFixed(3);
+        wingR.style.transform = `perspective(920px) translate3d(${rSlide.toFixed(1)}px, ${rFloatY.toFixed(1)}px, ${(verdictP * 22).toFixed(1)}px) rotateY(${rRotY.toFixed(2)}deg) scale(${(1 + 0.045 * verdictP).toFixed(4)})`;
+
+        verdictPill.style.opacity = verdictP.toFixed(3);
+        verdictPill.style.transform = `scale(${(0.8 + verdictBack * 0.2).toFixed(3)})`;
+
+        for (let i = 0; i < 3; i++) {
+          const rp = easeOutCubic((u - 0.22 - i * 0.10) / 0.22);
+          lRows[i].r.style.opacity = rp.toFixed(3);
+          lRows[i].r.style.transform = `translateY(${((1 - rp) * 8).toFixed(1)}px)`;
+          lRows[i].f.style.width = (lRows[i].pct * rp).toFixed(1) + "%";
+
+          rRows[i].r.style.opacity = rp.toFixed(3);
+          rRows[i].r.style.transform = `translateY(${((1 - rp) * 8).toFixed(1)}px)`;
+          rRows[i].f.style.width = (rRows[i].pct * rp).toFixed(1) + "%";
+        }
+
+        const gp = clamp01((u - 0.64) / 0.22);
+        glint.style.transform = `translateX(${(-130 + easeInOutQuart(gp) * 280).toFixed(1)}%)`;
+        glint.style.opacity = (gp > 0 && gp < 1 ? Math.sin(gp * Math.PI) * 0.85 : 0).toFixed(3);
+      },
+    });
+  </script>
+</body>
+</html>

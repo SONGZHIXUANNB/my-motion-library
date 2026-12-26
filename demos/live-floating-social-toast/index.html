@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="zh-CN" translate="no" class="notranslate">
+<head>
+  <meta charset="UTF-8" />
+  <title>实景悬浮爆款口碑通知胶囊群 · live-floating-social-toast</title>
+  <link rel="stylesheet" href="../_lib/demo-shell.css" />
+  <style>
+    .bg-img {
+      position: absolute; inset: -20px; width: calc(100% + 40px); height: calc(100% + 40px);
+      object-fit: cover; filter: blur(7px) brightness(0.42) saturate(1.1); opacity: 0.92;
+      will-change: transform;
+    }
+    body.light .bg-img { filter: blur(8px) brightness(1.06); opacity: 0.28; }
+    .hdr {
+      position: absolute; top: 22px; left: 42px; right: 42px; z-index: 25;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .eye {
+      display: inline-flex; align-items: center; gap: 7px; padding: 4px 12px; border-radius: 999px;
+      background: var(--surface-glass); border: 1px solid var(--border-strong);
+      font-family: var(--mono); font-size: 8.5px; font-weight: 800; letter-spacing: 0.16em; color: var(--accent-bright);
+    }
+    .dot { width: 5px; height: 5px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 8px var(--accent-glow); }
+    .sum-pill {
+      padding: 5px 13px; border-radius: 999px; background: var(--accent); color: var(--accent-ink);
+      font-size: 9.5px; font-weight: 900;
+    }
+
+    .toast {
+      position: absolute; width: 406px; padding: 14px 17px; border-radius: 14px;
+      background: var(--surface-glass); border: 1.5px solid var(--border);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.42);
+      display: flex; align-items: center; gap: 13px;
+      will-change: transform, opacity;
+    }
+    .toast.hi { border-color: var(--border-strong); }
+    .av {
+      flex-shrink: 0; width: 38px; height: 38px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), var(--accent-bright));
+      color: var(--accent-ink); display: flex; align-items: center; justify-content: center;
+      font-family: var(--mono); font-size: 16px; font-weight: 900;
+      box-shadow: 0 5px 14px var(--accent-soft);
+    }
+    .toast.alt .av { background: linear-gradient(135deg, var(--secondary), var(--accent)); }
+    .t-body { flex: 1; min-width: 0; }
+    .t-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; gap: 6px; }
+    .t-who { display: flex; align-items: center; gap: 6px; }
+    .t-name { font-size: 11.5px; font-weight: 900; color: var(--text); }
+    .t-plat {
+      font-family: var(--mono); font-size: 7px; font-weight: 800; color: var(--accent-bright);
+      background: var(--accent-soft); padding: 2px 6px; border-radius: 999px;
+    }
+    .t-like { font-family: var(--mono); font-size: 10px; font-weight: 900; color: var(--accent-bright); }
+    .t-txt { font-size: 12.5px; font-weight: 700; color: var(--text-2); line-height: 1.4; }
+  </style>
+</head>
+<body>
+  <div id="viewport">
+    <div id="stage">
+      <img class="bg-img" id="bgImg" src="./assets/03_studio.jpg" alt="Studio" />
+      <div class="hdr" id="hdr">
+        <span class="eye"><span class="dot"></span>LIVE BUZZ · 全网真实反响实时汇总</span>
+        <span class="sum-pill" id="sumPill">98.6% 正向好评 · 24h 全网刷屏</span>
+      </div>
+      <div id="toastsRoot"></div>
+    </div>
+  </div>
+  <script src="../_lib/skins.js"></script>
+  <script src="../_lib/demo-shell.js"></script>
+  <script>
+    const toasts = [
+      { badge: "L", author: "设计总监 · Lin", platform: "DESIGN HUB", text: "这质感完全不像模板做的，直接电影成片标准！", likes: 2840, left: 48,  top: 86,  rotY: 8 },
+      { badge: "K", author: "科技评测 · Ken", platform: "TECH DAILY", text: "15 分钟出一条 4K 商业大片，效率直接拉满",     likes: 5120, left: 492, top: 112, rotY: -8 },
+      { badge: "M", author: "品牌主理 · Mia", platform: "BRAND LAB",  text: "音效和 3D 运镜严丝合缝，甲方一遍就过稿",     likes: 3690, left: 82,  top: 268, rotY: 6 },
+      { badge: "V", author: "视频制片 · Leo", platform: "STUDIO PRO", text: "横竖屏一键切换太香了，团队全员已换装",       likes: 4410, left: 462, top: 296, rotY: -6 },
+    ];
+    const bgImg = document.getElementById("bgImg"), hdr = document.getElementById("hdr");
+    const sumPill = document.getElementById("sumPill"), root = document.getElementById("toastsRoot");
+
+    const els = toasts.map((it, idx) => {
+      const el = document.createElement("div");
+      el.className = "toast" + (idx % 2 === 1 ? " hi alt" : "");
+      el.style.left = it.left + "px";
+      el.style.top = it.top + "px";
+      el.style.zIndex = String(15 + idx);
+      el.innerHTML = `
+        <div class="av">${it.badge}</div>
+        <div class="t-body">
+          <div class="t-top">
+            <div class="t-who"><span class="t-name">${it.author}</span><span class="t-plat">${it.platform}</span></div>
+            <span class="t-like" id="lk${idx}">♥ 0</span>
+          </div>
+          <div class="t-txt">“${it.text}”</div>
+        </div>
+      `;
+      root.appendChild(el);
+      return { el, lk: el.querySelector(".t-like"), it, idx };
+    });
+
+    const clamp01 = (v) => DemoShell.clamp(v, 0, 1);
+    const easeOutCubic = (x) => 1 - Math.pow(1 - clamp01(x), 3);
+    const easeOutBack = (x) => { const v = clamp01(x); const c1 = 1.45, c3 = c1 + 1; return 1 + c3 * Math.pow(v - 1, 3) + c1 * Math.pow(v - 1, 2); };
+
+    DemoShell.register({
+      durationSec: 5.4,
+      render(t) {
+        const u = clamp01(t / 5.4);
+        const enterP = easeOutCubic(u / 0.14);
+        bgImg.style.transform = `scale(${(1.04 + u * 0.07).toFixed(4)})`;
+        hdr.style.opacity = enterP.toFixed(3);
+        sumPill.style.opacity = easeOutCubic((u - 0.56) / 0.20).toFixed(3);
+
+        els.forEach(({ el, lk, it, idx }) => {
+          const startU = 0.12 + idx * 0.13;
+          const popP = easeOutBack((u - startU) / 0.16);
+          const opP = easeOutCubic((u - startU) / 0.10);
+          const likeP = easeOutCubic((u - startU - 0.06) / 0.28);
+          const floatY = Math.sin(t * 1.65 + idx * 1.45) * 4.5;
+
+          el.style.opacity = opP.toFixed(3);
+          el.style.transform = `perspective(900px) translate3d(0, ${((1 - opP) * 24 + floatY).toFixed(1)}px, 0) rotateY(${it.rotY}deg) scale(${(0.86 + popP * 0.14).toFixed(4)})`;
+          lk.textContent = "♥ " + Math.round(it.likes * (0.4 + 0.6 * likeP)).toLocaleString();
+        });
+      },
+    });
+  </script>
+</body>
+</html>

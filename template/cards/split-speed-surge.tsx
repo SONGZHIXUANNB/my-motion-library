@@ -1,20 +1,33 @@
 import React from 'react';
-import { AbsoluteFill, Easing, interpolate, spring, useCurrentFrame, useVideoConfig } from 'remotion';
+import { AbsoluteFill, Img, useCurrentFrame, useVideoConfig } from 'remotion';
 import { getSkin, SkinId } from '../skins';
 
 export const CONFIG = {
-  headerTag: 'THROUGHPUT SURGE · 核心效能倍增',
-  brandBadge: 'NOVA · PRO SERIES',
-  leftLabel: 'STANDARD',
-  rightLabel: 'NEW P-SERIES',
-  gainPercent: 15,
+  hostName: '苏晚晴 · 实测解读',
+  hostImage: '',
+  eyebrow: 'THROUGHPUT BENCHMARK · 同步实测对比',
+  headline: '新一代吞吐量全面超车',
+  baseLabel: '传统标准方案',
+  baseTarget: 1.0,
+  basePct: 32,
+  proLabel: 'APEX PRO 旗舰架构',
+  proTarget: 3.2,
+  proPct: 98,
+  surgeBadge: '★ +220% SURGE',
 };
 
 export const meta = {
   width: 1920,
   height: 1080,
   fps: 30,
-  durationInFrames: 126,
+  durationInFrames: 144,
+};
+
+const clamp01 = (v: number) => Math.max(0, Math.min(1, v));
+const easeOutCubic = (x: number) => 1 - Math.pow(1 - clamp01(x), 3);
+const easeInOutQuart = (x: number) => {
+  const v = clamp01(x);
+  return v < 0.5 ? 8 * v * v * v * v : 1 - Math.pow(-2 * v + 2, 4) / 2;
 };
 
 export default function SplitSpeedSurge({
@@ -25,32 +38,19 @@ export default function SplitSpeedSurge({
   skin?: SkinId;
 }) {
   const frame = useCurrentFrame();
-  const { fps } = useVideoConfig();
+  const { fps, durationInFrames } = useVideoConfig();
   const skin = getSkin(skinId);
 
-  const splitP = interpolate(frame, [0, 20], [0, 1], {
-    easing: Easing.inOut(Easing.cubic),
-    extrapolateLeft: 'clamp',
-    extrapolateRight: 'clamp',
-  });
-  const fill1 = interpolate(frame, [14, 22], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
-  const fill2 = interpolate(frame, [19, 27], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
-  const fill3 = interpolate(frame, [24, 32], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
+  const t = frame / fps;
+  const u = clamp01(frame / Math.max(1, durationInFrames - 1));
+  const enterP = easeOutCubic(u / 0.16);
+  const baseP = easeOutCubic((u - 0.14) / 0.34);
+  const proP = easeInOutQuart((u - 0.14) / 0.46);
+  const badgeP = easeOutCubic((u - 0.54) / 0.18);
 
-  // 100% synchronized bar + multiplier + big readout
-  const baseFill = interpolate(frame, [32, 66], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
-  const boostP = interpolate(frame, [66, 92], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
-  const climaxPop = spring({ frame: frame - 70, fps, config: { damping: 16, stiffness: 220 } });
-
-  const gain = config.gainPercent;
-  const leftBar = 74 * baseFill;
-  const rightBar = 74 * baseFill + Math.min(22, (gain / 15) * 18) * boostP;
-  const leftNum = Math.round(100 * baseFill);
-  const rightNum = Math.round(100 * baseFill + gain * boostP);
-  const rightMult = (1 * baseFill + (gain / 100) * boostP).toFixed(2);
-  const deltaNum = Math.round(gain * boostP);
-
-  const panelLeft = interpolate(splitP, [0, 1], [1920, 720]);
+  const hostScale = 1.02 + u * 0.065;
+  const liveBase = (config.baseTarget * baseP).toFixed(1);
+  const livePro = (config.proTarget * proP).toFixed(1);
 
   return (
     <AbsoluteFill
@@ -58,125 +58,135 @@ export default function SplitSpeedSurge({
       className="notranslate"
       style={{
         backgroundColor: skin.bg,
+        backgroundImage: `${skin.bgRadial}, linear-gradient(to right, ${skin.gridLine} 1px, transparent 1px), linear-gradient(to bottom, ${skin.gridLine} 1px, transparent 1px)`,
+        backgroundSize: '100% 100%, 64px 64px, 64px 64px',
         fontFamily: skin.fontSans,
-        color: skin.textPrimary,
+        display: 'grid',
+        gridTemplateColumns: '40% 60%',
+        overflow: 'hidden',
       }}
     >
-      {/* Left 40% Full-Height Live Presenter Slot */}
-      <div
-        style={{
-          position: 'absolute',
-          left: 0,
-          top: 0,
-          width: interpolate(splitP, [0, 1], [1920, 720]),
-          height: 1080,
-          background: `radial-gradient(circle at 50% 35%, ${skin.surfaceElevated}, ${skin.bg})`,
-          display: 'flex',
-          flexDirection: 'column',
-          alignItems: 'center',
-          justifyContent: 'center',
-          gap: 14,
-        }}
-      >
-        <div style={{ width: 160, height: 160, borderRadius: '50%', border: `2px dashed ${skin.borderStrong}`, display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: skin.fontMono, fontSize: 18, color: skin.textMuted }}>
-          40% HOST
+      {/* LEFT 40% FULL-HEIGHT STUDIO PRESENTER */}
+      <div style={{ position: 'relative', overflow: 'hidden', backgroundColor: '#0C1018' }}>
+        {config.hostImage ? (
+          <Img
+            src={config.hostImage}
+            style={{
+              width: '100%',
+              height: '100%',
+              objectFit: 'cover',
+              objectPosition: '50% 20%',
+              transform: `scale(${hostScale.toFixed(4)})`,
+            }}
+          />
+        ) : (
+          <AbsoluteFill style={{ background: `radial-gradient(circle at 50% 30%, ${skin.surfaceElevated}, ${skin.bg})` }} />
+        )}
+        <AbsoluteFill style={{ background: 'linear-gradient(180deg, rgba(6,9,15,0.12) 0%, transparent 48%, rgba(6,9,15,0.88) 100%)' }} />
+
+        <div style={{ position: 'absolute', left: 42, right: 42, bottom: 48, opacity: enterP }}>
+          <div style={{ display: 'inline-flex', alignItems: 'center', gap: 5, padding: '6px 14px', borderRadius: 999, backgroundColor: 'rgba(10,14,22,0.80)', border: `1px solid ${skin.borderStrong}`, marginBottom: 10 }}>
+            {[0, 1, 2, 3].map((b) => (
+              <span key={b} style={{ width: 4, height: 6 + Math.abs(Math.sin(t * 7.5 + b * 1.2)) * 13, borderRadius: 99, backgroundColor: skin.accentBright }} />
+            ))}
+            <span style={{ fontFamily: skin.fontMono, fontSize: 12, fontWeight: 800, color: '#F8FAFC', marginLeft: 6, letterSpacing: '0.1em' }}>LIVE</span>
+          </div>
+          <div style={{ fontSize: 32, fontWeight: 900, color: '#FFFFFF' }}>{config.hostName}</div>
         </div>
-        <div style={{ fontFamily: skin.fontMono, fontSize: 16, letterSpacing: '0.14em', color: skin.textMuted }}>
-          FULL-HEIGHT PRESENTER SLOT
-        </div>
+
+        {/* Vertical Luminous Seam */}
+        <div style={{ position: 'absolute', top: 0, right: 0, bottom: 0, width: 3, background: `linear-gradient(180deg, transparent, ${skin.accentBright}, transparent)`, boxShadow: `0 0 22px ${skin.accentGlow}` }} />
       </div>
 
-      {/* Right 60% Panel */}
+      {/* RIGHT 60% SYNCHRONIZED SPEED SURGE ARENA */}
       <div
         style={{
-          position: 'absolute',
-          left: panelLeft,
-          top: 0,
-          width: 1200,
-          height: 1080,
-          backgroundColor: skin.bg,
-          backgroundImage: `${skin.bgRadial}, linear-gradient(to right, ${skin.gridLine} 1px, transparent 1px), linear-gradient(to bottom, ${skin.gridLine} 1px, transparent 1px)`,
-          backgroundSize: '100% 100%, 56px 56px, 56px 56px',
-          borderLeft: `2px solid ${skin.accent}`,
-          boxShadow: `-20px 0 55px rgba(0,0,0,0.6), -2px 0 22px ${skin.accentGlow}`,
+          padding: '72px 84px',
+          display: 'flex',
+          flexDirection: 'column',
+          justifyContent: 'center',
+          gap: 36,
+          opacity: enterP,
+          transform: `scale(${(0.99 + u * 0.03).toFixed(4)})`,
         }}
       >
-        <div style={{ position: 'absolute', top: 48, left: 48, right: 56, display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-          <span style={{ fontFamily: skin.fontMono, fontSize: 16, letterSpacing: '0.16em', color: skin.textSecondary, fontWeight: 700 }}>
-            ● {config.headerTag}
-          </span>
-          <span style={{ fontFamily: skin.fontMono, fontSize: 14, color: skin.accent, border: `1px solid ${skin.borderStrong}`, backgroundColor: skin.accentSoft, padding: '5px 12px', borderRadius: 4 }}>
-            {config.brandBadge}
-          </span>
+        <div>
+          <div style={{ fontFamily: skin.fontMono, fontSize: 16, fontWeight: 900, letterSpacing: '0.2em', color: skin.accentBright }}>
+            {config.eyebrow}
+          </div>
+          <div style={{ fontSize: 54, fontWeight: 900, color: skin.textPrimary, marginTop: 10 }}>
+            {config.headline}
+          </div>
         </div>
 
-        <div style={{ position: 'absolute', left: 48, right: 56, top: 120, bottom: 110, display: 'flex', gap: 28, perspective: 1400 }}>
-          {/* Baseline Card */}
-          <div style={{ flex: 1, backgroundColor: skin.surface, border: `1px solid ${skin.border}`, borderRadius: 16, padding: 30, transform: 'rotateY(5deg)', display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
-            {fill1 < 0.45 ? (
-              <div style={{ height: 54, borderRadius: 8, backgroundColor: skin.surfaceElevated, border: `1px dashed ${skin.border}` }} />
-            ) : (
-              <div style={{ opacity: fill1 }}>
-                <div style={{ fontFamily: skin.fontMono, fontSize: 14, color: skin.secondary, letterSpacing: '0.16em', fontWeight: 700 }}>BASELINE · 01</div>
-                <div style={{ fontSize: 34, fontWeight: 900, marginTop: 4 }}>{config.leftLabel}</div>
-              </div>
-            )}
-            <div style={{ height: 290, borderRadius: 12, backgroundColor: skin.bg, border: `1px solid ${skin.border}`, display: 'flex', alignItems: 'center', justifyContent: 'center', opacity: fill2 }}>
-              <span style={{ fontFamily: skin.fontMono, fontSize: 22, color: skin.secondary }}>1.00x BENCHMARK</span>
-            </div>
-            <div style={{ opacity: fill3 }}>
-              <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 10, fontFamily: skin.fontMono, fontSize: 15 }}>
-                <span style={{ color: skin.textMuted }}>SCALE</span>
-                <span style={{ color: skin.secondary }}>{(1 * baseFill).toFixed(2)}x</span>
-              </div>
-              <div style={{ height: 24, backgroundColor: skin.bg, borderRadius: 6, overflow: 'hidden', border: `1px solid ${skin.border}` }}>
-                <div style={{ width: `${leftBar}%`, height: '100%', backgroundColor: skin.secondary }} />
-              </div>
-              <div style={{ fontFamily: skin.fontMono, fontSize: 72, fontWeight: 900, color: skin.secondary, marginTop: 18, lineHeight: 1 }}>
-                {leftNum}%
-              </div>
-            </div>
+        {/* Baseline Card */}
+        <div
+          style={{
+            padding: '32px 36px',
+            borderRadius: 22,
+            backgroundColor: skin.surfaceGlass,
+            border: `1.5px solid ${skin.border}`,
+            opacity: 1 - badgeP * 0.35,
+          }}
+        >
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', marginBottom: 16 }}>
+            <span style={{ fontSize: 26, fontWeight: 800, color: skin.textSecondary }}>{config.baseLabel}</span>
+            <span style={{ fontFamily: skin.fontMono, fontSize: 48, fontWeight: 900, color: skin.textMuted }}>{liveBase}×</span>
           </div>
+          <div style={{ height: 18, borderRadius: 999, backgroundColor: skin.bg, overflow: 'hidden', border: `1px solid ${skin.border}` }}>
+            <div style={{ width: `${(config.basePct * baseP).toFixed(1)}%`, height: '100%', borderRadius: 999, backgroundColor: skin.textMuted }} />
+          </div>
+        </div>
 
-          {/* Upgraded Card */}
-          <div style={{ flex: 1, backgroundColor: skin.surfaceElevated, border: `1.5px solid ${boostP > 0.05 ? skin.accent : skin.borderStrong}`, borderRadius: 16, padding: 30, transform: `rotateY(-5deg) scale(${1 + climaxPop * 0.02})`, display: 'flex', flexDirection: 'column', justifyContent: 'space-between', boxShadow: `0 22px 54px rgba(0,0,0,0.45), 0 0 ${14 + climaxPop * 26}px ${skin.accentSoft}` }}>
-            {fill2 < 0.45 ? (
-              <div style={{ height: 54, borderRadius: 8, backgroundColor: skin.surface, border: `1px dashed ${skin.borderStrong}` }} />
-            ) : (
-              <div style={{ opacity: fill2, display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
-                <div>
-                  <div style={{ fontFamily: skin.fontMono, fontSize: 14, color: skin.accent, letterSpacing: '0.16em', fontWeight: 700 }}>UPGRADED · 02</div>
-                  <div style={{ fontSize: 34, fontWeight: 900, marginTop: 4 }}>{config.rightLabel}</div>
-                </div>
-                {boostP > 0.05 && (
-                  <span style={{ fontFamily: skin.fontMono, fontSize: 13, fontWeight: 800, color: skin.accentContrastText, backgroundColor: skin.accent, padding: '6px 12px', borderRadius: 5 }}>
-                    FASTER
-                  </span>
-                )}
-              </div>
-            )}
-            <div style={{ height: 290, borderRadius: 12, backgroundColor: skin.bg, border: `1px solid ${skin.borderStrong}`, display: 'flex', alignItems: 'center', justifyContent: 'center', opacity: fill3 }}>
-              <span style={{ fontFamily: skin.fontMono, fontSize: 24, fontWeight: 800, color: skin.accent }}>{rightMult}x SURGE</span>
+        {/* Flagship Pro Surge Card */}
+        <div
+          style={{
+            position: 'relative',
+            overflow: 'hidden',
+            padding: '36px 38px',
+            borderRadius: 24,
+            backgroundColor: skin.surfaceElevated,
+            border: `2px solid ${skin.accent}`,
+            boxShadow: `0 28px 72px rgba(0,0,0,0.48), 0 0 42px ${skin.accentSoft}`,
+            transform: `translateY(${(Math.sin(t * 1.6) * 4 * badgeP).toFixed(1)}px) scale(${(1 + badgeP * 0.025).toFixed(4)})`,
+          }}
+        >
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 18 }}>
+            <div>
+              <div style={{ fontSize: 30, fontWeight: 900, color: skin.textPrimary }}>{config.proLabel}</div>
+              <span
+                style={{
+                  display: 'inline-block',
+                  marginTop: 10,
+                  padding: '5px 14px',
+                  borderRadius: 999,
+                  backgroundColor: skin.accent,
+                  color: skin.accentContrastText,
+                  fontFamily: skin.fontMono,
+                  fontSize: 15,
+                  fontWeight: 900,
+                  opacity: badgeP,
+                }}
+              >
+                {config.surgeBadge}
+              </span>
             </div>
-            <div style={{ opacity: fill3 }}>
-              <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 10, fontFamily: skin.fontMono, fontSize: 15 }}>
-                <span style={{ color: skin.textSecondary }}>UPGRADED SCALE</span>
-                <span style={{ color: skin.accent, fontWeight: 700 }}>{rightMult}x</span>
-              </div>
-              <div style={{ position: 'relative', height: 24, backgroundColor: skin.bg, borderRadius: 6, overflow: 'hidden', border: `1px solid ${skin.borderStrong}` }}>
-                <div style={{ position: 'absolute', left: '74%', top: 0, bottom: 0, width: 2, backgroundColor: skin.secondary, zIndex: 2 }} />
-                <div style={{ width: `${rightBar}%`, height: '100%', backgroundColor: skin.accent }} />
-              </div>
-              <div style={{ display: 'flex', alignItems: 'baseline', gap: 16, marginTop: 18 }}>
-                <span style={{ fontFamily: skin.fontMono, fontSize: 72, fontWeight: 900, color: skin.accent, lineHeight: 1 }}>
-                  {rightNum}%
-                </span>
-                {boostP > 0.05 && (
-                  <span style={{ fontFamily: skin.fontMono, fontSize: 28, fontWeight: 900, color: skin.accentContrastText, backgroundColor: skin.accent, padding: '6px 14px', borderRadius: 8 }}>
-                    +{deltaNum}%
-                  </span>
-                )}
-              </div>
+            <span style={{ fontFamily: skin.fontMono, fontSize: 92, fontWeight: 900, color: skin.accentBright, lineHeight: 0.95 }}>
+              {livePro}×
+            </span>
+          </div>
+          <div style={{ position: 'relative', height: 22, borderRadius: 999, backgroundColor: skin.bg, overflow: 'hidden', border: `1px solid ${skin.borderStrong}` }}>
+            <div
+              style={{
+                position: 'relative',
+                width: `${(config.proPct * proP).toFixed(1)}%`,
+                height: '100%',
+                borderRadius: 999,
+                background: `linear-gradient(90deg, ${skin.accent}, ${skin.accentBright})`,
+                boxShadow: `0 0 20px ${skin.accentGlow}`,
+              }}
+            >
+              <div style={{ position: 'absolute', right: 0, top: 0, bottom: 0, width: 28, borderRadius: 999, background: 'linear-gradient(90deg, transparent, #FFFFFF)' }} />
             </div>
           </div>
         </div>

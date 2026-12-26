@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="zh-CN" translate="no" class="notranslate">
+<head>
+  <meta charset="UTF-8" />
+  <title>人物裸眼 3D 破框悬浮相框亮相 · host-portal-frame-stepout</title>
+  <link rel="stylesheet" href="../_lib/demo-shell.css" />
+  <style>
+    .halo {
+      position: absolute; left: 28%; top: 50%;
+      width: 400px; height: 400px; margin-left: -200px; margin-top: -200px;
+      border-radius: 50%; background: radial-gradient(circle, var(--accent-glow) 0%, transparent 66%);
+      opacity: 0.30; pointer-events: none;
+    }
+    body.light .halo { opacity: 0.18; }
+
+    .layout {
+      position: absolute; inset: 40px 52px;
+      display: grid; grid-template-columns: 316px 1fr; gap: 48px; align-items: center;
+      will-change: transform;
+    }
+
+    .frame-host {
+      position: relative; width: 292px; height: 394px; justify-self: center;
+      will-change: transform, opacity;
+    }
+    .back-wire {
+      position: absolute; left: -14px; top: 58px; right: 14px; bottom: -12px;
+      border-radius: 16px; border: 1.5px solid var(--border-strong); opacity: 0.45;
+    }
+    .mag-box {
+      position: absolute; left: 0; right: 0; top: 58px; bottom: 0;
+      border-radius: 16px; overflow: hidden; z-index: 10;
+      background: var(--surface-2); border: 1.5px solid var(--accent);
+      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.56), 0 0 26px var(--accent-soft);
+    }
+    .mag-box img {
+      width: 100%; height: 100%; object-fit: cover; display: block;
+      filter: saturate(0.85) brightness(0.46) contrast(1.1);
+      will-change: transform;
+    }
+    body.light .mag-box img { filter: saturate(0.92) brightness(0.88); }
+    .mag-scrim {
+      position: absolute; inset: 0;
+      background: radial-gradient(circle at 50% 28%, var(--accent-soft) 0%, transparent 62%), linear-gradient(180deg, transparent 50%, rgba(7,10,16,0.82) 100%);
+    }
+    .mag-code {
+      position: absolute; top: 12px; left: 14px; right: 14px;
+      display: flex; justify-content: space-between;
+      font-family: var(--mono); font-size: 7.5px; font-weight: 800; letter-spacing: 0.16em;
+      color: rgba(248, 250, 252, 0.72);
+    }
+    .mag-sheen {
+      position: absolute; inset: 0; pointer-events: none;
+      background: linear-gradient(112deg, transparent 36%, rgba(255,255,255,0.22) 50%, transparent 64%);
+    }
+
+    /* Foreground presenter physically breaking ABOVE top edge of .mag-box */
+    .popout-host {
+      position: absolute; left: -14px; right: -14px; top: 0; bottom: 2px;
+      z-index: 22; display: flex; align-items: flex-end; justify-content: center;
+      pointer-events: none; border-radius: 0 0 15px 15px; overflow: hidden;
+    }
+    .popout-host img {
+      height: 97%; width: auto; object-fit: contain; display: block;
+      transform-origin: 50% 100%;
+      filter: drop-shadow(0 12px 26px rgba(0, 0, 0, 0.65)) drop-shadow(0 0 14px var(--accent-soft));
+    }
+
+    .frame-ribbon {
+      position: absolute; left: 14px; right: 14px; bottom: 14px; z-index: 26;
+      padding: 6px 12px; border-radius: 9px;
+      background: rgba(10, 14, 22, 0.84); border: 1px solid var(--border-strong);
+      display: flex; justify-content: space-between; align-items: center;
+      font-family: var(--mono); font-size: 7.5px; font-weight: 800; letter-spacing: 0.14em;
+    }
+    .frame-ribbon span:first-child { color: var(--accent-bright); }
+    .frame-ribbon span:last-child { color: #CBD5E1; }
+
+    .right-col { display: flex; flex-direction: column; gap: 16px; }
+    .issue-pill {
+      display: inline-flex; align-items: center; padding: 4px 11px; border-radius: 999px;
+      background: var(--accent-soft); border: 1px solid var(--border-strong);
+      font-family: var(--mono); font-size: 8.5px; font-weight: 900; letter-spacing: 0.16em; color: var(--accent-bright);
+    }
+    .sp-name { font-size: 52px; font-weight: 900; color: var(--text); line-height: 1.06; margin-top: 10px; }
+    .sp-role { font-family: var(--mono); font-size: 11px; font-weight: 800; letter-spacing: 0.18em; color: var(--accent-bright); margin-top: 6px; }
+    .sp-rule { height: 2px; border-radius: 2px; background: linear-gradient(90deg, var(--accent), transparent); margin-top: 12px; }
+
+    .creds { display: flex; flex-wrap: wrap; gap: 8px; }
+    .cred {
+      padding: 6px 12px; border-radius: 9px;
+      background: var(--surface-glass); border: 1px solid var(--border);
+      font-size: 11px; font-weight: 800; color: var(--text);
+    }
+    .cred:first-child { border-color: var(--border-strong); }
+    .cred b { color: var(--accent-bright); margin-right: 4px; }
+
+    .quote-box {
+      padding: 15px 18px; border-radius: 12px;
+      background: var(--surface-2); border: 1px solid var(--border); border-left: 3.5px solid var(--accent);
+      font-size: 14.5px; font-weight: 800; line-height: 1.5; color: var(--text);
+    }
+  </style>
+</head>
+<body>
+  <div id="viewport">
+    <div id="stage">
+      <div class="halo"></div>
+      <div class="layout" id="layout">
+        <div class="frame-host" id="frameHost">
+          <div class="back-wire"></div>
+          <div class="mag-box">
+            <img id="bgImg" src="./assets/01_arch.jpg" alt="Backdrop" />
+            <div class="mag-scrim"></div>
+            <div class="mag-code"><span>VOL. 2026 // 01</span><span>3D POP-OUT</span></div>
+            <div class="mag-sheen" id="sheen"></div>
+          </div>
+          <div class="popout-host">
+            <img id="hostImg" src="./assets/host_cutout.png" alt="Speaker" />
+          </div>
+          <div class="frame-ribbon"><span>● LIVE EDITION</span><span>KEYNOTE PROFILE</span></div>
+        </div>
+
+        <div class="right-col">
+          <div id="titleBlock">
+            <span class="issue-pill">FEATURED SPEAKER · 封面人物</span>
+            <div class="sp-name">陈景行</div>
+            <div class="sp-role">FOUNDER &amp; CHIEF ARCHITECT</div>
+            <div class="sp-rule" id="spRule"></div>
+          </div>
+          <div class="creds">
+            <span class="cred" id="cr0"><b>✦</b>12 年影视级视效架构</span>
+            <span class="cred" id="cr1"><b>✦</b>主导 50+ 旗舰商业发布</span>
+            <span class="cred" id="cr2"><b>✦</b>AI 创作流革新者</span>
+          </div>
+          <div class="quote-box" id="quoteBox">「真正的质感，源于每一帧克制而精准的呼吸感。」</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="../_lib/skins.js"></script>
+  <script src="../_lib/demo-shell.js"></script>
+  <script>
+    const layout = document.getElementById("layout");
+    const frameHost = document.getElementById("frameHost");
+    const bgImg = document.getElementById("bgImg");
+    const hostImg = document.getElementById("hostImg");
+    const sheen = document.getElementById("sheen");
+    const titleBlock = document.getElementById("titleBlock");
+    const spRule = document.getElementById("spRule");
+    const crs = [0, 1, 2].map((i) => document.getElementById("cr" + i));
+    const quoteBox = document.getElementById("quoteBox");
+
+    const clamp01 = (v) => DemoShell.clamp(v, 0, 1);
+    const easeOutCubic = (x) => 1 - Math.pow(1 - clamp01(x), 3);
+    const easeInOutQuart = (x) => { const v = clamp01(x); return v < 0.5 ? 8*v*v*v*v : 1 - Math.pow(-2*v+2, 4)/2; };
+
+    DemoShell.register({
+      durationSec: 5.6,
+      render(t) {
+        const u = clamp01(t / 5.6);
+        const enterP = easeOutCubic(u / 0.18);
+
+        layout.style.transform = `scale(${(0.99 + u * 0.036).toFixed(4)})`;
+
+        const rotY = 12 - u * 15 + Math.sin(t * 0.9) * 1.6;
+        const floatY = Math.sin(t * 1.35) * 4.5;
+        frameHost.style.opacity = enterP.toFixed(3);
+        frameHost.style.transform = `perspective(960px) translate3d(0, ${((1 - enterP) * 24 + floatY).toFixed(1)}px, 0) rotateY(${rotY.toFixed(2)}deg)`;
+
+        bgImg.style.transform = `scale(${(1.06 + u * 0.08).toFixed(4)})`;
+        hostImg.style.transform = `scale(${(1.0 + u * 0.04).toFixed(4)})`;
+
+        const sp = clamp01((u - 0.34) / 0.32);
+        sheen.style.transform = `translateX(${(-140 + easeInOutQuart(sp) * 290).toFixed(1)}%)`;
+        sheen.style.opacity = (sp > 0 && sp < 1 ? Math.sin(sp * Math.PI) * 0.8 : 0).toFixed(3);
+
+        const tp = easeOutCubic((u - 0.14) / 0.22);
+        titleBlock.style.opacity = tp.toFixed(3);
+        titleBlock.style.transform = `translateY(${((1 - tp) * 18).toFixed(1)}px)`;
+        spRule.style.width = (44 + tp * 116).toFixed(0) + "px";
+
+        crs.forEach((el, ci) => {
+          const cp = easeOutCubic((u - 0.26 - ci * 0.06) / 0.18);
+          el.style.opacity = cp.toFixed(3);
+          el.style.transform = `translateY(${((1 - cp) * 10).toFixed(1)}px)`;
+        });
+
+        const qp = easeOutCubic((u - 0.42) / 0.24);
+        quoteBox.style.opacity = qp.toFixed(3);
+        quoteBox.style.transform = `translateY(${((1 - qp) * 14).toFixed(1)}px)`;
+      },
+    });
+  </script>
+</body>
+</html>

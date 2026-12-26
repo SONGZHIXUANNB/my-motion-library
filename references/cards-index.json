@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-25T07:54:53.838Z",
-  "latestDate": "2026-12-25",
-  "count": 51,
+  "generatedAt": "2026-12-26T01:10:48.938Z",
+  "latestDate": "2026-12-26",
+  "count": 71,
   "projects": [
     "通用商业",
     "视频工作流"
@@ -13,6 +13,506 @@
     "royal-blue"
   ],
   "cards": [
+    {
+      "slug": "cinema-rack-focus-caption",
+      "title": "电影光学推焦动态字幕",
+      "project": "通用商业",
+      "category": "字幕花字",
+      "input": "文 + 场(可选)",
+      "semantics": [
+        "动态字幕",
+        "光学推焦",
+        "电影质感",
+        "高级口播"
+      ],
+      "energy": "低中",
+      "duration": "5.2s (156 frames)",
+      "createdAt": "2026-12-26 08:55",
+      "createdDate": "2026-12-26",
+      "summary": "Apple Music × 电影镜头拉焦美学的高级动态字幕引擎：彻底摒弃廉价弹跳与胶囊框，随 word-timestamps.json 逐词由 2.2px 柔焦平滑推至锐利纯白，关键词以主题色微光 + 1.5px 极细下划光丝克制强调，上一句柔和上浮虚化退入景深后景，支持透明直叠任意实拍底片",
+      "usage": "高端商业宣传片、旗舰发布会、科技评测与人物深度口播主字幕轨或金句段，可直接作为 Remotion Preview / 终版高级字幕组件",
+      "codePath": "template/cards/cinema-rack-focus-caption.tsx",
+      "demoPath": "demos/cinema-rack-focus-caption/index.html",
+      "recipePath": "references/cards/cinema-rack-focus-caption.md",
+      "aiPrompt": "请用「电影光学推焦动态字幕（`cinema-rack-focus-caption`）」对接 `word-timestamps.json` 渲染高级推焦字幕，重点光丝强调 `\"克制与呼吸\"` 与 `\"观众心拍之上\"`。",
+      "configSnippet": "```ts\n{\n  transparentBackdrop: false,\n  backdropImage: \"\",\n  onDarkFootage: true,\n  bottomOffsetPx: 126,\n  lensTag: \"f/1.4 · OPTICAL RACK FOCUS\",\n  lines: [\n    {\n      startSec: 0.15,\n      endSec: 2.50,\n      words: [\n        { text: \"真正高级的画面，\", startSec: 0.18, endSec: 0.85 },\n        { text: \"从不靠堆砌特效，\", startSec: 0.85, endSec: 1.52 },\n        { text: \"而是\", startSec: 1.52, endSec: 1.76 },\n        { text: \"克制与呼吸\", startSec: 1.76, endSec: 2.45, emphasis: true },\n      ],\n    },\n    {\n      startSec: 2.55,\n      endSec: 5.20,\n      words: [\n        { text: \"让每一帧光影，\", startSec: 2.60, endSec: 3.25 },\n        { text: \"精准落在\", startSec: 3.25, endSec: 3.68 },\n        { text: \"观众心拍之上\", startSec: 3.68, endSec: 4.68, emphasis: true },\n        { text: \"。\", startSec: 4.68, endSec: 5.10 },\n      ],\n    },\n  ],\n}\n```",
+      "isLatest": true
+    },
+    {
+      "slug": "cinema-brand-outro-lockup",
+      "title": "旗舰发布会电影级片尾品牌定版",
+      "project": "通用商业",
+      "category": "字幕花字",
+      "input": "文",
+      "semantics": [
+        "片尾定版",
+        "品牌收束",
+        "关注引导",
+        "发布会终镜"
+      ],
+      "energy": "中高",
+      "duration": "4.8s (144 frames)",
+      "createdAt": "2026-12-25 17:16",
+      "createdDate": "2026-12-25",
+      "summary": "商业大片压轴定版收束：双束高光丝带向中心汇聚点亮几何棱镜徽标与品牌字标，伴随横贯变形镜头微光与三枚行动指引胶囊优雅落定，保持悠长电影余韵呼吸",
+      "usage": "商业宣传片片尾 Logo 定版、品牌 Slogan 压轴、自媒体关注点赞收藏引导收口",
+      "codePath": "template/cards/cinema-brand-outro-lockup.tsx",
+      "demoPath": "demos/cinema-brand-outro-lockup/index.html",
+      "recipePath": "references/cards/cinema-brand-outro-lockup.md",
+      "aiPrompt": "请用「旗舰发布会电影级片尾品牌定版（`cinema-brand-outro-lockup`）」做片尾收束，品牌名写 `\"APEX STUDIO\"`，Slogan 写 `\"以电影秩序，重塑每一秒商业表达\"`。",
+      "configSnippet": "```ts\n{\n  brandMark: \"APEX\",\n  brandName: \"APEX STUDIO\",\n  tagline: \"以电影秩序，重塑每一秒商业表达\",\n  ctaPills: [\"✦ 关注解锁更多干货\", \"↗ 探索完整方案\", \"2026 CINEMA EDITION\"],\n}\n```",
+      "isLatest": false
+    },
+    {
+      "slug": "chapter-numeral-curtain-title",
+      "title": "巨型章节编号电影开篇幕",
+      "project": "通用商业",
+      "category": "字幕花字",
+      "input": "文",
+      "semantics": [
+        "章节切分",
+        "幕间标题",
+        "纪录片分章",
+        "节奏呼吸"
+      ],
+      "energy": "中",
+      "duration": "4.0s (120 frames)",
+      "createdAt": "2026-12-25 17:14",
+      "createdDate": "2026-12-25",
+      "summary": "巨型半透明背景章节数字（如 01）做反方向缓慢横移视差，前景居中浮现精致中英双语章节主标题、动态展开细金线与一句话导语，长视频与三幕大片分章神器",
+      "usage": "3–10 分钟长视频分章、商业宣传片三幕结构起承转合、高质感开篇定调",
+      "codePath": "template/cards/chapter-numeral-curtain-title.tsx",
+      "demoPath": "demos/chapter-numeral-curtain-title/index.html",
+      "recipePath": "references/cards/chapter-numeral-curtain-title.md",
+      "aiPrompt": "请用「巨型章节编号电影开篇幕（`chapter-numeral-curtain-title`）」做第 `\"01\"` 章开篇幕，主标题写 `\"重塑空间表达\"`，导语写 `\"当三维运镜与声音美学严丝合缝，每一帧都是电影。\"`。",
+      "configSnippet": "```ts\n{\n  numeral: \"01\",\n  eyebrow: \"CHAPTER ONE · 第一篇章\",\n  title: \"重塑空间表达\",\n  subtitle: \"当三维运镜与声音美学严丝合缝，每一帧都是电影。\",\n}\n```",
+      "isLatest": false
+    },
+    {
+      "slug": "cinema-bilingual-subtitle-bar",
+      "title": "电影级中英双语高级字幕条",
+      "project": "通用商业",
+      "category": "字幕花字",
+      "input": "文 + 场(可选)",
+      "semantics": [
+        "双语字幕",
+        "电影质感",
+        "高端访谈",
+        "审片字幕"
+      ],
+      "energy": "低中",
+      "duration": "5.2s (156 frames)",
+      "createdAt": "2026-12-25 17:12",
+      "createdDate": "2026-12-25",
+      "summary": "国际电影节与旗舰发布会标准双语字幕条：居中精致中文主轨自带重点词高光染色，下方配微字距等宽英文副轨与呼吸暗化底衬，优雅克制绝不抢戏",
+      "usage": "高端品牌宣传片、出海双语发布会、人物深度访谈与电影级审片预览版",
+      "codePath": "template/cards/cinema-bilingual-subtitle-bar.tsx",
+      "demoPath": "demos/cinema-bilingual-subtitle-bar/index.html",
+      "recipePath": "references/cards/cinema-bilingual-subtitle-bar.md",
+      "aiPrompt": "请用「电影级中英双语高级字幕条（`cinema-bilingual-subtitle-bar`）」在画面底部叠加中英双语电影字幕，高亮 `\"每一帧空间呼吸\"` 与 `\"电影级视觉秩序\"`。",
+      "configSnippet": "```ts\n{\n  transparentBackdrop: false,\n  backdropImage: \"\",\n  cues: [\n    {\n      startSec: 0.15,\n      endSec: 2.50,\n      zhLead: \"真正的高级感，藏在\",\n      zhAccent: \"每一帧空间呼吸\",\n      zhTail: \"之中。\",\n      en: \"TRUE LUXURY LIVES IN THE BREATH BETWEEN EVERY SINGLE FRAME.\",\n    },\n    {\n      startSec: 2.65,\n      endSec: 5.05,\n      zhLead: \"告别拼贴模板，建立属于你的\",\n      zhAccent: \"电影级视觉秩序\",\n      zhTail: \"。\",\n      en: \"BEYOND TEMPLATES — CRAFTING YOUR OWN CINEMATIC VISUAL ORDER.\",\n    },\n  ],\n}\n```",
+      "isLatest": false
+    },
+    {
+      "slug": "metric-callout-magnify-ribbon",
+      "title": "核心战绩数字破屏放大缎带",
+      "project": "通用商业",
+      "category": "强调标注",
+      "input": "文",
+      "semantics": [
+        "数据高潮",
+        "战绩宣告",
+        "核心指标",
+        "发布会王炸"
+      ],
+      "energy": "高",
+      "duration": "4.4s (132 frames)",
+      "createdAt": "2026-12-25 17:06",
+      "createdDate": "2026-12-25",
+      "summary": "宽银幕发光玻璃缎带自中心向左右优雅展开，超巨型核心战绩数字伴随同源跃升与背后光晕破界放大，左右翼对称托出基线对比与权威来源，发布会数字高潮神器",
+      "usage": "财报核心营收增速、旗舰产品王炸倍率（如 3.8× / 99.9%）、里程碑用户数重磅宣告",
+      "codePath": "template/cards/metric-callout-magnify-ribbon.tsx",
+      "demoPath": "demos/metric-callout-magnify-ribbon/index.html",
+      "recipePath": "references/cards/metric-callout-magnify-ribbon.md",
+      "aiPrompt": "请用「核心战绩数字破屏放大缎带（`metric-callout-magnify-ribbon`）」重磅宣告 `\"3.8×\"` 效率跃升，左翼写 `\"传统单条 1.0× 基准\"`，右翼写 `\"2026 全链路实测均值\"`。",
+      "configSnippet": "```ts\n{\n  eyebrow: \"KEYNOTE MILESTONE · 旗舰实测战绩\",\n  metricPrefix: \"\",\n  metricTarget: 3.8,\n  metricDecimals: 1,\n  metricSuffix: \"×\",\n  metricLabel: \"综合视频产出效率跃升\",\n  leftKicker: \"PREVIOUS BASELINE\",\n  leftText: \"传统单条 1.0× 基准\",\n  rightKicker: \"VERIFIED SOURCE\",\n  rightText: \"2026 全链路实测均值\",\n}\n```",
+      "isLatest": false
+    },
+    {
+      "slug": "myth-vs-reality-flip-strip",
+      "title": "常见误区划除 × 真相大字逆转条",
+      "project": "通用商业",
+      "category": "强调标注",
+      "input": "文",
+      "semantics": [
+        "反转",
+        "辟谣",
+        "纠偏",
+        "观点对撞"
+      ],
+      "energy": "高",
+      "duration": "4.8s (144 frames)",
+      "createdAt": "2026-12-25 17:04",
+      "createdDate": "2026-12-25",
+      "summary": "上栏「常见误区」被锋利警戒红线凌厉划穿并向后倾退压暗，下栏「真实答案」顺势沿 Z 轴前涌放大、亮出高光结论与数据佐证，口播反转最高燃的黄金结构",
+      "usage": "科普辟谣、反常识观点反转、打破行业认知误区、痛点拆解切入解决方案",
+      "codePath": "template/cards/myth-vs-reality-flip-strip.tsx",
+      "demoPath": "demos/myth-vs-reality-flip-strip/index.html",
+      "recipePath": "references/cards/myth-vs-reality-flip-strip.md",
+      "aiPrompt": "请用「常见误区划除 × 真相大字逆转条（`myth-vs-reality-flip-strip`）」划掉误区 `\"高端商业宣传片只能靠重金外包拍半个月\"`，前涌亮出真相 `\"关系驱动 + 电影声音引擎，1 人半天直出广播级成片\"`。",
+      "configSnippet": "```ts\n{\n  eyebrow: \"MYTH VS REALITY · 认知纠偏反转\",\n  mythTag: \"✕ 常见误区\",\n  mythText: \"“高端商业宣传片只能靠重金外包拍半个月”\",\n  realityTag: \"✓ 真实答案\",\n  realityText: \"关系驱动 + 电影声音引擎，1 人半天直出广播级成片\",\n  realityProof: \"实测效率 10× 跃升 · 16:9 / 9:16 同步交付\",\n}\n```",
+      "isLatest": false
+    },
+    {
+      "slug": "verdict-stamp-evidence-board",
+      "title": "多维证据链拍板印章裁决板",
+      "project": "通用商业",
+      "category": "强调标注",
+      "input": "文",
+      "semantics": [
+        "结论",
+        "证据链",
+        "实测认证",
+        "拍板定论"
+      ],
+      "energy": "高",
+      "duration": "5.2s (156 frames)",
+      "createdAt": "2026-12-25 17:02",
+      "createdDate": "2026-12-25",
+      "summary": "三张实证依据卡依次稳健铺开并逐一点亮核验绿勾，最终一枚带重量感回弹与波纹微光的金属质感「实测定论印章」重锤盖印，一锤定音建立强信任感",
+      "usage": "评测总结定案、三大理由说服成交、辟谣打假盖章、商业提案拍板收口",
+      "codePath": "template/cards/verdict-stamp-evidence-board.tsx",
+      "demoPath": "demos/verdict-stamp-evidence-board/index.html",
+      "recipePath": "references/cards/verdict-stamp-evidence-board.md",
+      "aiPrompt": "请用「多维证据链拍板印章裁决板（`verdict-stamp-evidence-board`）」依次列出三条实证依据，最后重锤盖下 `\"VERIFIED · 实测全项通过\"` 结论印章。",
+      "configSnippet": "```ts\n{\n  eyebrow: \"EVIDENCE BOARD · 三维实证定论\",\n  headline: \"经得起逐帧验证的交付标准\",\n  stampTitle: \"VERIFIED\",\n  stampSub: \"实测全项通过\",\n  evidences: [\n    { id: \"01\", title: \"画质编码规范\", metric: \"BT.709 100%\", desc: \"无损中转帧 + 全链路色彩校准\" },\n    { id: \"02\", title: \"音画峰值对齐\", metric: \"±0.01 sec\", desc: \"实测 10ms RMS 峰值扣偏移\" },\n    { id: \"03\", title: \"响度母带标准\", metric: \"-15.4 LUFS\", desc: \"人声智能闪避 · 零削波失真\" },\n  ],\n}\n```",
+      "isLatest": false
+    },
+    {
+      "slug": "editorial-highlighter-sweep",
+      "title": "杂志研报荧光高光划重点与圈注",
+      "project": "通用商业",
+      "category": "强调标注",
+      "input": "文",
+      "semantics": [
+        "划重点",
+        "研报引用",
+        "财经拆解",
+        "证据高亮"
+      ],
+      "energy": "中",
+      "duration": "5.6s (168 frames)",
+      "createdAt": "2026-12-25 17:00",
+      "createdDate": "2026-12-25",
+      "summary": "3D 微倾高质感研报/新闻页随相机缓推入画，荧光笔刷顺滑扫过核心论点，紧接着手绘椭圆光圈精准圈出关键数字并弹出批注便签，财经与深度科普第一高频神卡",
+      "usage": "财经研报拆解、权威论文/新闻原文引用、合同条款与干货书籍划重点",
+      "codePath": "template/cards/editorial-highlighter-sweep.tsx",
+      "demoPath": "demos/editorial-highlighter-sweep/index.html",
+      "recipePath": "references/cards/editorial-highlighter-sweep.md",
+      "aiPrompt": "请用「杂志研报荧光高光划重点与圈注（`editorial-highlighter-sweep`）」荧光划出 `\"单条商业大片交付周期压缩至传统流程的 1/10\"` 并手绘红圈标出 `\"3.8×\"`。",
+      "configSnippet": "```ts\n{\n  publication: \"GLOBAL INSIGHT REPORT // 2026 Q4\",\n  articleTitle: \"新一代商业视频制作范式深度调研\",\n  leadText: \"行业实测数据显示，采用自动化关系驱动与电影级声音引擎的团队，\",\n  highlightPhrase: \"单条商业大片交付周期压缩至传统流程的 1/10\",\n  midText: \"，且综合成片过稿率提升至 \",\n  circleMetric: \"3.8×\",\n  tailText: \"，彻底重构内容生产 ROI。\",\n  calloutTitle: \"核心结论\",\n  calloutNote: \"10× 交付提速 · 3.8× 过稿跃升\",\n}\n```",
+      "isLatest": false
+    },
+    {
+      "slug": "product-xray-blueprint-ring",
+      "title": "实拍主体 3D 环形全息透视标尺",
+      "project": "通用商业",
+      "category": "实景贴片",
+      "input": "图 + 文",
+      "semantics": [
+        "原理",
+        "精密工艺",
+        "科技透视",
+        "产品解析"
+      ],
+      "energy": "中高",
+      "duration": "6.0s (180 frames)",
+      "createdAt": "2026-12-25 16:56",
+      "createdDate": "2026-12-25",
+      "summary": "高清光学/硬件实拍正中展开双层旋转 3D 全息刻度环，伴随圆环慢旋与径向光标依次点亮三组精密内部工艺参数卡，呈现旗舰硬核工业美学",
+      "usage": "光学镜片、芯片架构、高端腕表/耳机/汽车核心结构参数透视讲解",
+      "codePath": "template/cards/product-xray-blueprint-ring.tsx",
+      "demoPath": "demos/product-xray-blueprint-ring/index.html",
+      "recipePath": "references/cards/product-xray-blueprint-ring.md",
+      "aiPrompt": "请用「实拍主体 3D 环形全息透视标尺（`product-xray-blueprint-ring`）」在产品实拍上叠加旋转双环透视标尺，依次点亮 `\"非球面多层镀膜\"`、`\"磁浮音圈对焦\"` 和 `\"全密封防尘结构\"`。",
+      "configSnippet": "```ts\n{\n  eyebrow: \"OPTICAL TELEMETRY · 3D 环形精密透视\",\n  centerTag: \"CORE OPTICS · 0.01mm\",\n  image: \"\",\n  specs: [\n    { id: \"01\", title: \"非球面多层镀膜\", val: \"7 LAYER\", desc: \"消除边缘色散 · 极致通透\" },\n    { id: \"02\", title: \"磁浮音圈对焦\", val: \"0.02 sec\", desc: \"全域静音追焦 · 零拉风箱\" },\n    { id: \"03\", title: \"全密封防尘结构\", val: \"IP68 PRO\", desc: \"全天候极端环境稳定工作\" },\n  ],\n}\n```",
+      "isLatest": false
+    },
+    {
+      "slug": "live-floating-social-toast",
+      "title": "实景悬浮爆款口碑通知胶囊群",
+      "project": "通用商业",
+      "category": "实景贴片",
+      "input": "场 + 文",
+      "semantics": [
+        "口碑",
+        "市场反响",
+        "热点爆发",
+        "社交证明"
+      ],
+      "energy": "中高",
+      "duration": "5.4s (162 frames)",
+      "createdAt": "2026-12-25 16:54",
+      "createdDate": "2026-12-25",
+      "summary": "柔和实拍底景上方，4 枚 VisionOS 流体磨砂通知与口碑热议胶囊错峰弹性浮现并伴随互动计数实时跃升与 3D 微漂，直观呈现市场爆火反响",
+      "usage": "展现新品全网刷屏口碑、用户真实好评汇总、行业热点爆发与社媒增长证明",
+      "codePath": "template/cards/live-floating-social-toast.tsx",
+      "demoPath": "demos/live-floating-social-toast/index.html",
+      "recipePath": "references/cards/live-floating-social-toast.md",
+      "aiPrompt": "请用「实景悬浮爆款口碑通知胶囊群（`live-floating-social-toast`）」在实拍背景上错峰弹出 4 条真实用户好评与热点反馈，并显示汇总指标 `\"98.6% 正向好评 · 24h 全网刷屏\"`。",
+      "configSnippet": "```ts\n{\n  eyebrow: \"LIVE BUZZ · 全网真实反响实时汇总\",\n  summaryMetric: \"98.6% 正向好评 · 24h 全网刷屏\",\n  image: \"\",\n  toasts: [\n    { id: \"01\", badge: \"D\", author: \"设计总监 · Lin\", platform: \"DESIGN HUB\", text: \"这质感完全不像 AI 做的，直接电影成片标准！\", likes: 2840 },\n    { id: \"02\", badge: \"K\", author: \"科技评测 · Ken\", platform: \"TECH DAILY\", text: \"15 分钟出一条 4K 商业大片，效率直接拉满\", likes: 5120 },\n    { id: \"03\", badge: \"M\", author: \"品牌主理 · Mia\", platform: \"BRAND LAB\", text: \"音效和 3D 运镜严丝合缝，甲方一遍就过稿\", likes: 3690 },\n    { id: \"04\", badge: \"V\", author: \"视频制片 · Leo\", platform: \"STUDIO PRO\", text: \"横竖屏一键切换太香了，团队全员已换装\", likes: 4410 },\n  ],\n}\n```",
+      "isLatest": false
+    },
+    {
+      "slug": "cinema-viewfinder-lock-hud",
+      "title": "电影监视器自动追焦锁定框",
+      "project": "通用商业",
+      "category": "实景贴片",
+      "input": "图 + 场",
+      "semantics": [
+        "实测",
+        "纪录片感",
+        "开场聚焦",
+        "电影监视器"
+      ],
+      "energy": "中",
+      "duration": "5.0s (150 frames)",
+      "createdAt": "2026-12-25 16:52",
+      "createdDate": "2026-12-25",
+      "summary": "ARRI/RED 电影机监视器级取景 HUD 叠加于高清实拍画面，自动追焦框先微幅搜寻再精准合焦锁绿，配实时曝光直方图、时间码与持续呼吸推镜",
+      "usage": "科技评测实测开场、汽车/硬件实拍近景特写、高级纪录片与幕后花絮视角",
+      "codePath": "template/cards/cinema-viewfinder-lock-hud.tsx",
+      "demoPath": "demos/cinema-viewfinder-lock-hud/index.html",
+      "recipePath": "references/cards/cinema-viewfinder-lock-hud.md",
+      "aiPrompt": "请用「电影监视器自动追焦锁定框（`cinema-viewfinder-lock-hud`）」在实拍画面上叠加电影机追焦锁框与实时参数条，锁定标签写 `\"SUBJECT LOCK · 旗舰实拍真机\"`。",
+      "configSnippet": "```ts\n{\n  cameraModel: \"ARRI ALEXA 35 · 4.6K RAW\",\n  lensSpec: \"50mm T1.4 · ISO 800 · 5600K\",\n  subjectLabel: \"SUBJECT LOCK · 旗舰实拍真机\",\n  image: \"\",\n}\n```",
+      "isLatest": false
+    },
+    {
+      "slug": "ar-spatial-callout-pin",
+      "title": "实景 3D 空间锚点引线标尺卡",
+      "project": "通用商业",
+      "category": "实景贴片",
+      "input": "图 + 文",
+      "semantics": [
+        "拆解",
+        "局部说明",
+        "空间标注",
+        "硬件细节"
+      ],
+      "energy": "中",
+      "duration": "6.0s (180 frames)",
+      "createdAt": "2026-12-25 16:50",
+      "createdDate": "2026-12-25",
+      "summary": "高清实拍主体持续极缓推镜，3 枚发光空间锚点顺次落定产品关键部位并绘出精密折线引出磨砂规格铭牌，实现 Apple 工业宣传片级 AR 零件拆解",
+      "usage": "消费电子/汽车/建筑/工业产品多部位细节标注、实拍画面精准指哪打哪讲解",
+      "codePath": "template/cards/ar-spatial-callout-pin.tsx",
+      "demoPath": "demos/ar-spatial-callout-pin/index.html",
+      "recipePath": "references/cards/ar-spatial-callout-pin.md",
+      "aiPrompt": "请用「实景 3D 空间锚点引线标尺卡（`ar-spatial-callout-pin`）」在实拍产品上依次标出 `\"蓝宝石光学棱镜\"`、`\"航空级钛合金骨架\"` 和 `\"悬浮声学阻尼底座\"` 三个空间锚点。",
+      "configSnippet": "```ts\n{\n  eyebrow: \"SPATIAL AR CALLOUT · 实景精密结构拆解\",\n  image: \"\",\n  pins: [\n    { id: \"01\", xPct: 36, yPct: 38, cardSide: \"left\",  title: \"蓝宝石光学棱镜\", spec: \"99.8% 透光率 · 抗反射镀膜\" },\n    { id: \"02\", xPct: 54, yPct: 52, cardSide: \"right\", title: \"航空级钛合金骨架\", spec: \"CNC 一体精雕 · 减重 32%\" },\n    { id: \"03\", xPct: 48, yPct: 72, cardSide: \"right\", title: \"悬浮声学阻尼底座\", spec: \"微米级减震 · 静音运行\" },\n  ],\n}\n```",
+      "isLatest": false
+    },
+    {
+      "slug": "host-spotlight-quote-cinema",
+      "title": "人物暗场追光 × 电影金句排版舞台",
+      "project": "通用商业",
+      "category": "人物互动",
+      "input": "人 + 文",
+      "semantics": [
+        "金句",
+        "情绪共鸣",
+        "纪录片感",
+        "深度观点"
+      ],
+      "energy": "低中",
+      "duration": "6.0s (180 frames)",
+      "createdAt": "2026-12-25 16:44",
+      "createdDate": "2026-12-25",
+      "summary": "纪录片级暗场明暗追光舞台：左侧实拍主讲人无硬框羽化融入深邃电影负空间，上方斜射柔和体积追光伴随微尘漂浮，右侧三行电影金句随竖向高光书签逐行浮现",
+      "usage": "深度观点金句、品牌价值观升华、人物纪录片式访谈与高潮前的克制情绪留白（极佳的节奏呼吸反差）",
+      "codePath": "template/cards/host-spotlight-quote-cinema.tsx",
+      "demoPath": "demos/host-spotlight-quote-cinema/index.html",
+      "recipePath": "references/cards/host-spotlight-quote-cinema.md",
+      "aiPrompt": "请用「人物暗场追光 × 电影金句排版舞台（`host-spotlight-quote-cinema`）」为 `\"苏晚晴\"` 打造纪录片追光金句画面，核心高亮句写 `\"克制与呼吸\"`。",
+      "configSnippet": "```ts\n{\n  chapterTag: \"EDITORIAL MONOLOGUE · 深度观点\",\n  line1: \"所有让人过目不忘的作品，\",\n  line2Prefix: \"从来不是堆砌特效，而是\",\n  line2Highlight: \"克制与呼吸\",\n  line3: \"让画面替你的观点说话。\",\n  author: \"苏晚晴\",\n  authorTitle: \"视觉导演 · 2026 年度对谈\",\n  hostImage: \"\",\n}\n```",
+      "isLatest": false
+    },
+    {
+      "slug": "host-glass-telemetry-cockpit",
+      "title": "人物置身 3D 弧形全息数据驾驶舱",
+      "project": "通用商业",
+      "category": "人物互动",
+      "input": "人(必需) + 文",
+      "semantics": [
+        "数据",
+        "科技感",
+        "深度解析",
+        "空间座舱"
+      ],
+      "energy": "高",
+      "duration": "6.4s (192 frames)",
+      "createdAt": "2026-12-25 16:42",
+      "createdDate": "2026-12-25",
+      "summary": "主讲人置身 VisionOS 风格 3D 弧形半透数据座舱中央，左右凹面微倾面板实时绘制增长曲线与精度圆环，下方悬浮多轨实时声谱条，面部零遮挡且随微幅头部视差呼吸",
+      "usage": "科技硬核解析、AI/芯片性能评测、财经增长数据拆解与高端技术发布会",
+      "codePath": "template/cards/host-glass-telemetry-cockpit.tsx",
+      "demoPath": "demos/host-glass-telemetry-cockpit/index.html",
+      "recipePath": "references/cards/host-glass-telemetry-cockpit.md",
+      "aiPrompt": "请用「人物置身 3D 弧形全息数据驾驶舱（`host-glass-telemetry-cockpit`）」环绕主讲人展示增长指标 `\"+248%\"` 与精度圆环 `\"99.4%\"`，并配底部实时声谱条。",
+      "configSnippet": "```ts\n{\n  cockpitTag: \"SPATIAL HUD · 实时全息数据驾驶舱\",\n  leftTitle: \"核心性能增长曲线\",\n  leftValuePrefix: \"+\",\n  leftValueNum: 248,\n  leftValueSuffix: \"%\",\n  leftCaption: \"跨代际吞吐量连续实测\",\n  rightTitle: \"系统综合准确率\",\n  rightPercent: 99.4,\n  rightStats: [\n    { label: \"实时帧率锁定\", val: \"60.0 FPS\" },\n    { label: \"渲染延迟\", val: \"4.2 ms\" },\n    { label: \"响度母带基准\", val: \"-15.4 LUFS\" },\n  ],\n  hostCutoutImage: \"\",\n  studioBackdropImage: \"\",\n}\n```",
+      "isLatest": false
+    },
+    {
+      "slug": "host-dual-wing-versus-panel",
+      "title": "人物居中双翼对称展开 PK 裁决台",
+      "project": "通用商业",
+      "category": "人物互动",
+      "input": "人(必需) + 文",
+      "semantics": [
+        "对比",
+        "裁决",
+        "优劣分析",
+        "避坑指南"
+      ],
+      "energy": "中高",
+      "duration": "6.4s (192 frames)",
+      "createdAt": "2026-12-25 16:40",
+      "createdDate": "2026-12-25",
+      "summary": "AI 抠像主讲人坐镇居中掌控全场，身后左右对称展开两翼 3D 凹面透明对比面板，三项指标同步对比拉满后优胜翼前倾加冕、劣势翼退暗，极具仲裁权威感",
+      "usage": "真人口播 A/B 深度对比、新旧方案优劣裁决、产品选购避坑指南与两派观点对撞",
+      "codePath": "template/cards/host-dual-wing-versus-panel.tsx",
+      "demoPath": "demos/host-dual-wing-versus-panel/index.html",
+      "recipePath": "references/cards/host-dual-wing-versus-panel.md",
+      "aiPrompt": "请用「人物居中双翼对称展开 PK 裁决台（`host-dual-wing-versus-panel`）」让主讲人居中，左右双翼对比 `\"传统人工流程\"` 与 `\"新一代智能引擎\"` 的交付周期、画质一致性与成本，最终右翼胜出。",
+      "configSnippet": "```ts\n{\n  eyebrow: \"BILATERAL VERDICT · 真人双翼裁决台\",\n  hostCutoutImage: \"\",\n  winnerSide: \"right\",\n  leftTitle: \"传统人工流程\",\n  leftTag: \"OPTION A · LEGACY\",\n  rightTitle: \"新一代智能引擎\",\n  rightTag: \"OPTION B · NEXT-GEN\",\n  verdictBadge: \"✓ 优胜推荐\",\n  rows: [\n    { name: \"交付周期\", leftVal: \"3–5 天\", leftPct: 38, rightVal: \"15 分钟\", rightPct: 96 },\n    { name: \"画质一致性\", leftVal: \"人工波动\", leftPct: 52, rightVal: \"广播级锁定\", rightPct: 98 },\n    { name: \"单条边际成本\", leftVal: \"高昂外包\", leftPct: 34, rightVal: \"近乎为零\", rightPct: 94 },\n  ],\n}\n```",
+      "isLatest": false
+    },
+    {
+      "slug": "host-portal-frame-stepout",
+      "title": "人物裸眼 3D 破框悬浮相框亮相",
+      "project": "通用商业",
+      "category": "人物互动",
+      "input": "人(必需) + 图 + 文",
+      "semantics": [
+        "亮相",
+        "人物名片",
+        "权威背书",
+        "破框 3D"
+      ],
+      "energy": "中高",
+      "duration": "5.6s (168 frames)",
+      "createdAt": "2026-12-25 16:38",
+      "createdDate": "2026-12-25",
+      "summary": "主讲人置身微倾 3D 磨砂杂志画框中，头肩前景抠像物理突破画框上缘形成裸眼 3D 立体景深，右侧同步展开杂志封面级身份铭牌与核心宣言，相机沿弧线持续微旋呼吸",
+      "usage": "创始人/专家高质感亮相、大咖背书开场、替代平庸底部姓名条的时尚封面级人物介绍",
+      "codePath": "template/cards/host-portal-frame-stepout.tsx",
+      "demoPath": "demos/host-portal-frame-stepout/index.html",
+      "recipePath": "references/cards/host-portal-frame-stepout.md",
+      "aiPrompt": "请用「人物裸眼 3D 破框悬浮相框亮相（`host-portal-frame-stepout`）」为 `\"陈景行\"` 做破框杂志封面级亮相，头衔写 `\"FOUNDER & CHIEF ARCHITECT\"`，宣言写 `\"真正的质感，源于每一帧克制而精准的呼吸感\"`。",
+      "configSnippet": "```ts\n{\n  issueTag: \"FEATURED SPEAKER · 封面人物\",\n  frameCode: \"VOL. 2026 // 01\",\n  name: \"陈景行\",\n  roleEn: \"FOUNDER & CHIEF ARCHITECT\",\n  credentials: [\"12 年影视级视效架构\", \"主导 50+ 旗舰商业发布\", \"AI 创作流革新者\"],\n  quote: \"「真正的质感，源于每一帧克制而精准的呼吸感。」\",\n  hostCutoutImage: \"\",\n  frameBackdropImage: \"\",\n}\n```",
+      "isLatest": false
+    },
+    {
+      "slug": "host-cinema-keynote-backdrop",
+      "title": "人物前景抠像 × 发布会巨幕投影联动",
+      "project": "通用商业",
+      "category": "人物互动",
+      "input": "人(必需) + 场 + 文",
+      "semantics": [
+        "发布会",
+        "宏观叙事",
+        "章节推进",
+        "视觉升维"
+      ],
+      "energy": "高",
+      "duration": "7.2s (216 frames)",
+      "createdAt": "2026-12-25 16:16",
+      "createdDate": "2026-12-25",
+      "summary": "将普通单机位口播瞬间升维为百万级发布会现场：AI 抠像主讲人立于前景舞台，身后曲面巨幕 LED 屏连换三幕电影大片与巨幅宣言，伴随顶部追光与反向 3D 视差",
+      "usage": "创始人年度演讲、品牌重磅发布、大主题定调与高燃观点输出，把普通口播拍出 Apple 发布会排面",
+      "codePath": "template/cards/host-cinema-keynote-backdrop.tsx",
+      "demoPath": "demos/host-cinema-keynote-backdrop/index.html",
+      "recipePath": "references/cards/host-cinema-keynote-backdrop.md",
+      "aiPrompt": "请用「人物前景抠像 × 发布会巨幕投影联动（`host-cinema-keynote-backdrop`）」把主讲人置入发布会巨幕前景，身后巨幕依次切换 `\"DESIGN\"`、`\"10×\"` 和 `\"NEXT ERA\"` 三个篇章。",
+      "configSnippet": "```ts\n{\n  stageTag: \"KEYNOTE LIVE · 旗舰发布会主舞台\",\n  hostCutoutImage: \"\",\n  acts: [\n    { index: \"01\", kicker: \"ACT I · 空间秩序\", giantText: \"DESIGN\", caption: \"重构电影级视觉表达\", image: \"\" },\n    { index: \"02\", kicker: \"ACT II · 性能代差\", giantText: \"10×\", caption: \"全链路自动化制作提效\", image: \"\" },\n    { index: \"03\", kicker: \"ACT III · 旗舰新境\", giantText: \"NEXT ERA\", caption: \"迈向商业大片新纪元\", image: \"\" },\n  ],\n}\n```",
+      "isLatest": false
+    },
+    {
+      "slug": "host-shoulder-hologram-deck",
+      "title": "人物肩侧 3D 悬浮卡片翻涌剧场",
+      "project": "通用商业",
+      "category": "人物互动",
+      "input": "人 + 图 + 文",
+      "semantics": [
+        "互动",
+        "递进",
+        "案例轮换",
+        "观点拆解"
+      ],
+      "energy": "中高",
+      "duration": "6.8s (204 frames)",
+      "createdAt": "2026-12-25 16:14",
+      "createdDate": "2026-12-25",
+      "summary": "主讲人以三分法居左自然侧望右侧，肩侧凌空悬浮一组 3D 微倾实拍玻璃卡堆，随口播节奏优雅抛牌归后、下一张沿 Z 轴前涌聚光并伴随实时声波呼吸",
+      "usage": "知识口播、产品三大核心卖点逐条抛卡拆解、财经研报与科技深度评论",
+      "codePath": "template/cards/host-shoulder-hologram-deck.tsx",
+      "demoPath": "demos/host-shoulder-hologram-deck/index.html",
+      "recipePath": "references/cards/host-shoulder-hologram-deck.md",
+      "aiPrompt": "请用「人物肩侧 3D 悬浮卡片翻涌剧场（`host-shoulder-hologram-deck`）」让讲者居左三分位，肩侧 3D 悬浮卡堆依次翻涌展示 `\"打破扁平 PPT 视觉疲劳\"`、`\"双层实拍 × 数据同频\"` 和 `\"丝滑抛牌零硬切连贯感\"`。",
+      "configSnippet": "```ts\n{\n  eyebrow: \"OVER-THE-SHOULDER · 3D HOLOGRAM DECK\",\n  hostName: \"主讲人视角\",\n  hostCutoutImage: \"\",\n  deck: [\n    { index: \"01\", tag: \"INSIGHT 01\", title: \"打破扁平 PPT 视觉疲劳\", metric: \"3D DEPTH\", desc: \"让核心画面直接悬浮于讲者肩侧空间\", image: \"\" },\n    { index: \"02\", tag: \"INSIGHT 02\", title: \"双层实拍 × 数据同频\", metric: \"LIVE SYNC\", desc: \"真实影像承载情绪，精炼指标锁住论点\", image: \"\" },\n    { index: \"03\", tag: \"INSIGHT 03\", title: \"丝滑抛牌零硬切连贯感\", metric: \"60 FPS\", desc: \"纯 GPU 合成 3D 翻涌，全程呼吸不僵死\", image: \"\" },\n  ],\n}\n```",
+      "isLatest": false
+    },
+    {
+      "slug": "host-split-curtain-dolly",
+      "title": "人物推轨分屏与画卷拉开",
+      "project": "通用商业",
+      "category": "人物互动",
+      "input": "人 + 图 + 文",
+      "semantics": [
+        "过渡",
+        "案例展示",
+        "图文并重",
+        "人物主导"
+      ],
+      "energy": "中",
+      "duration": "6.4s (192 frames)",
+      "createdAt": "2026-12-25 16:12",
+      "createdDate": "2026-12-25",
+      "summary": "全屏真人口播丝滑推轨停泊至左侧 38% 满高人像框，保留完整主讲气场；右侧 62% 电影画卷无缝拉开并顺滑轮播三幕实拍大片，双侧反向视差持续呼吸",
+      "usage": "真人口播无缝切入重磅产品实拍/案例展示、高端品牌访谈与深度测评，替代生硬跳切或缩成小圆角标",
+      "codePath": "template/cards/host-split-curtain-dolly.tsx",
+      "demoPath": "demos/host-split-curtain-dolly/index.html",
+      "recipePath": "references/cards/host-split-curtain-dolly.md",
+      "aiPrompt": "请用「人物推轨分屏与画卷拉开（`host-split-curtain-dolly`）」让真人口播平滑停泊左侧 38% 满高视窗，右侧 62% 电影画卷轮播展示 `\"空间秩序与光影张力\"`、`\"空气动力流体美学\"` 和 `\"微米级雕塑细节\"`。",
+      "configSnippet": "```ts\n{\n  hostName: \"林致远 · 创意总监\",\n  hostRole: \"LIVE KEYNOTE COMMENTARY\",\n  hostImage: \"\",\n  reels: [\n    { index: \"01\", tag: \"ARCHITECTURAL STAGE\", title: \"空间秩序与光影张力\", desc: \"建筑级景深构图，赋予镜头呼吸感\", image: \"\" },\n    { index: \"02\", tag: \"FLAGSHIP MOBILITY\", title: \"空气动力流体美学\", desc: \"高反差商业布光，直出影院级质感\", image: \"\" },\n    { index: \"03\", tag: \"PRECISION CRAFT\", title: \"微米级雕塑细节\", desc: \"钛金属与光学棱镜的真实物理反射\", image: \"\" },\n  ],\n}\n```",
+      "isLatest": false
+    },
+    {
+      "slug": "host-orbital-callout-ring",
+      "title": "人物居中 3D 环绕浮卡互动台",
+      "project": "通用商业",
+      "category": "人物互动",
+      "input": "人(必需) + 文",
+      "semantics": [
+        "列举",
+        "互动",
+        "卖点总览",
+        "空间环绕"
+      ],
+      "energy": "中高",
+      "duration": "7.2s (216 frames)",
+      "createdAt": "2026-12-25 16:10",
+      "createdDate": "2026-12-25",
+      "summary": "AI 抠像主讲人稳居前景 C 位，4 张磨砂 3D 浮卡沿空间椭圆轨道绕身前后穿插旋转，转至前景肩侧自动提亮放大并射出动态光丝锚定，营造 Apple 空间交互大片感",
+      "usage": "口播讲者站 C 位一口气串讲 3–4 个核心卖点、产品亮点总览、科技与商业发布会高能口播段落",
+      "codePath": "template/cards/host-orbital-callout-ring.tsx",
+      "demoPath": "demos/host-orbital-callout-ring/index.html",
+      "recipePath": "references/cards/host-orbital-callout-ring.md",
+      "aiPrompt": "请用「人物居中 3D 环绕浮卡互动台（`host-orbital-callout-ring`）」让主讲人居中，4 张 3D 卡片环绕人物前后穿插展示 `\"空间级视效架构\"`、`\"全链路语义驱动\"`、`\"影院级声场母带\"` 和 `\"全平台一键直出\"`。",
+      "configSnippet": "```ts\n{\n  eyebrow: \"SPATIAL KEYNOTE · 3D ORBITAL CALLOUT\",\n  speakerName: \"主讲人 · 旗舰视角\",\n  hostCutoutImage: \"\",\n  cards: [\n    { index: \"01\", tag: \"ARCHITECTURE\", title: \"空间级视效架构\", metric: \"4K 60fps\", detail: \"纯 GPU 合成管线 · 丝滑零顿挫\" },\n    { index: \"02\", tag: \"INTELLIGENCE\", title: \"全链路语义驱动\", metric: \"10× 提效\", detail: \"字级时间戳精准踩拍 · 零返工\" },\n    { index: \"03\", tag: \"ACOUSTICS\", title: \"影院级声场母带\", metric: \"-15.4 LUFS\", detail: \"人声智能闪避 · 立体声像联动\" },\n    { index: \"04\", tag: \"DELIVERY\", title: \"全平台一键直出\", metric: \"16:9 / 9:16\", detail: \"横竖屏安全区校准 · 商业即发\" },\n  ],\n}\n```",
+      "isLatest": false
+    },
     {
       "slug": "origami-folding-stage-reveal",
       "title": "3D 建筑折纸九宫展开与屏风剧场",
@@ -36,7 +536,7 @@
       "recipePath": "references/cards/origami-folding-stage-reveal.md",
       "aiPrompt": "请用「3D 建筑折纸九宫展开与屏风剧场（`origami-folding-stage-reveal`）」展开我的核心主视觉，把 `image`、`title` 和 `subline` 替换成我的实拍大片与文案。",
       "configSnippet": "```ts\n{\n  eyebrow: \"ARCHITECTURAL ORIGAMI · 3D HINGE UNFOLD\",\n  badge: \"UNFOLD · 09 PANELS\",\n  title: \"建筑级立体折艺展幕\",\n  subline: \"BAUHAUS GEOMETRY · SEAMLESS 3D UNFOLD\",\n  image: \"./assets/01_arch.jpg\",\n}\n```",
-      "isLatest": true
+      "isLatest": false
     },
     {
       "slug": "gravity-vortex-particle-morph",
@@ -61,7 +561,7 @@
       "recipePath": "references/cards/gravity-vortex-particle-morph.md",
       "aiPrompt": "请用「3D 引力星尘聚变与数字奇点雕塑（`gravity-vortex-particle-morph`）」引爆核心数据，把 `heroNumber`、`headline` 和 `subline` 替换成我的突破数字与标语。",
       "configSnippet": "```ts\n{\n  eyebrow: \"GRAVITY SINGULARITY · 3D PARTICLE MORPH\",\n  kicker: \"COMPUTE BREAKTHROUGH\",\n  heroNumber: \"100×\",\n  headline: \"重塑算力奇点\",\n  subline: \"520 节点并行协同 · 毫秒级实时聚变渲染\",\n  badges: [\"ZERO BOTTLENECK\", \"REAL-TIME 3D\", \"NEXT-GEN CORE\"],\n}\n```",
-      "isLatest": true
+      "isLatest": false
     },
     {
       "slug": "kinetic-typography-ribbon-3d",
@@ -86,7 +586,7 @@
       "recipePath": "references/cards/kinetic-typography-ribbon-3d.md",
       "aiPrompt": "请用「3D 空间交错巨字光带立体宣言（`kinetic-typography-ribbon-3d`）」呈现我的三句品牌口号，把 `slides` 的主标和中文释义替换成我的核心文案。",
       "configSnippet": "```ts\n{\n  eyebrow: \"KINETIC SPATIAL TYPOGRAPHY · 3D RIBBON\",\n  topMarquee: \"PRECISION · ARCHITECTURE · INNOVATION · FORM · LIGHT · \",\n  bottomMarquee: \"ENGINEERED FOR TOMORROW · BEYOND BOUNDARIES · PURE CRAFT · \",\n  slides: [\n    { index: \"01\", main: \"DESIGN BEYOND\", zh: \"突破既定边界的美学重构\" },\n    { index: \"02\", main: \"SPEED REDEFINED\", zh: \"毫秒级响应的次世代效能\" },\n    { index: \"03\", main: \"FUTURE IS NOW\", zh: \"此刻即见未来的商业范式\" },\n  ],\n}\n```",
-      "isLatest": true
+      "isLatest": false
     },
     {
       "slug": "cinema-filmstrip-parallax-wall",
@@ -111,7 +611,7 @@
       "recipePath": "references/cards/cinema-filmstrip-parallax-wall.md",
       "aiPrompt": "请用「IMAX 3D 多轨流光画卷墙与 C 位抽帧聚光（`cinema-filmstrip-parallax-wall`）」展示我的案例集，把 `featured` 里的两幅重点大片和 `galleryImages` 素材数组替换成我的图库。",
       "configSnippet": "```ts\n{\n  eyebrow: \"IMAX FILMSTRIP WALL · PARALLAX SPOTLIGHT\",\n  featured: [\n    { index: \"FRAME 01\", title: \"极速流光超跑\", tag: \"CONCEPT GT · FILM\", image: \"./assets/05_supercar.jpg\" },\n    { index: \"FRAME 02\", title: \"航空钛金雕塑\", tag: \"TITANIUM · MACRO\", image: \"./assets/06_hardware.jpg\" },\n  ],\n  galleryImages: [\n    \"./assets/01_arch.jpg\",\n    \"./assets/02_optics.jpg\",\n    \"./assets/03_studio.jpg\",\n    \"./assets/04_prism.jpg\",\n    \"./assets/05_supercar.jpg\",\n    \"./assets/06_hardware.jpg\",\n  ],\n}\n```",
-      "isLatest": true
+      "isLatest": false
     },
     {
       "slug": "topo-terrain-peak-scan",
@@ -136,7 +636,7 @@
       "recipePath": "references/cards/topo-terrain-peak-scan.md",
       "aiPrompt": "请用「3D 数字孪生等高线地形与峰值脉冲扫描（`topo-terrain-peak-scan`）」展示我的 3 个核心数据波峰，把 `headline` 和 `peaks` 里的数值与说明替换成我的业务指标。",
       "configSnippet": "```ts\n{\n  eyebrow: \"TOPOGRAPHIC TELEMETRY · 3D TERRAIN SCAN\",\n  headline: \"三轮增长主峰全景\",\n  peaks: [\n    { id: \"PEAK 01\", value: \"+340%\", label: \"首季爆发增速\", gx: 7, gy: 11 },\n    { id: \"PEAK 02\", value: \"1.2M\", label: \"核心生态规模\", gx: 15, gy: 8 },\n    { id: \"PEAK 03\", value: \"99.8%\", label: \"峰值稳定性\", gx: 22, gy: 12 },\n  ],\n}\n```",
-      "isLatest": true
+      "isLatest": false
     },
     {
       "slug": "liquid-glass-refraction-cards",
@@ -161,7 +661,7 @@
       "recipePath": "references/cards/liquid-glass-refraction-cards.md",
       "aiPrompt": "请用「VisionOS 流体玻璃折射悬浮卡阵（`liquid-glass-refraction-cards`）」展示我的产品三联特性，把 `leftCard`、`centerCard`（含实拍图）与 `rightCard` 替换成我的数据。",
       "configSnippet": "```ts\n{\n  eyebrow: \"SPATIAL LIQUID GLASS · OPTICAL REFRACTION\",\n  leftCard: { tag: \"NEURAL ENGINE\", score: \"96%\", caption: \"空间感知算力利用率\" },\n  centerCard: { tag: \"FLAGSHIP EDITION\", title: \"空间计算新纪元\", sub: \"航空钛金与蓝宝石一体成型\", image: \"./assets/06_hardware.jpg\" },\n  rightCard: {\n    tag: \"CORE METRICS\",\n    items: [\n      { label: \"光学透光率\", value: \"99.4%\", pct: 95 },\n      { label: \"帧间低延迟\", value: \"11 ms\", pct: 88 },\n      { label: \"色域覆盖率\", value: \"P3 100%\", pct: 100 },\n    ],\n  },\n}\n```",
-      "isLatest": true
+      "isLatest": false
     },
     {
       "slug": "architectural-depth-portal",
@@ -186,7 +686,7 @@
       "recipePath": "references/cards/architectural-depth-portal.md",
       "aiPrompt": "请用「无限 3D 建筑光廊变速穿梭揭幕（`architectural-depth-portal`）」做开场/压轴揭幕，把 `headline`、`subline` 和 `heroImage` 替换成我的品牌标语与核心大片。",
       "configSnippet": "```ts\n{\n  eyebrow: \"ARCHITECTURAL DEPTH PORTAL · SPEED RAMP\",\n  kicker: \"INTRODUCING THE NEXT GENERATION\",\n  headline: \"重塑空间秩序\",\n  subline: \"电影级光影雕塑 · 为极致体验而生\",\n  heroImage: \"./assets/05_supercar.jpg\",\n}\n```",
-      "isLatest": true
+      "isLatest": false
     },
     {
       "slug": "split-flap-kinetic-board",
@@ -211,7 +711,7 @@
       "recipePath": "references/cards/split-flap-kinetic-board.md",
       "aiPrompt": "请用「奢华机械翻页屏 3D 字符矩阵（`split-flap-kinetic-board`）」制作两段翻转金句，把 `phaseA` 和 `phaseB`（每行最多 10 个大写英文/数字字符）替换成我的核心标语。",
       "configSnippet": "```ts\n{\n  eyebrow: \"KINETIC SPLIT-FLAP · MECHANICAL DISPLAY\",\n  phaseA: [\"NEXT  ERA \", \"10X FASTER\"],\n  phaseB: [\"PURE CRAFT\", \"ZERO LIMIT\"],\n  footer: [\n    { label: \"PRECISION\", value: \"0.01 MM\" },\n    { label: \"DEPLOYMENT\", value: \"240+ CITIES\" },\n    { label: \"STATUS\", value: \"ONLINE\" },\n  ],\n}\n```",
-      "isLatest": true
+      "isLatest": false
     },
     {
       "slug": "bentogrid-spotlight-cinema",
@@ -236,7 +736,7 @@
       "recipePath": "references/cards/bentogrid-spotlight-cinema.md",
       "aiPrompt": "请用「Apple 级 3D 便当盒矩阵俯冲巡航（`bentogrid-spotlight-cinema`）」总结产品 6 大卖点，把 `tiles` 里的文案、数字和 3 张实拍图替换成我的产品素材。",
       "configSnippet": "```ts\n{\n  eyebrow: \"KEYNOTE BENTO MATRIX · 3D CAMERA TOUR\",\n  tiles: {\n    hero: { tag: \"5-AXIS TITANIUM\", title: \"一体精雕钛金\", image: \"./assets/06_hardware.jpg\" },\n    perf: { tag: \"COMPUTE BOOST\", value: \"3.8×\", sub: \"神经引擎吞吐实测\" },\n    optics: { tag: \"f/1.2 OPTICS\", title: \"镀膜光圈\", image: \"./assets/02_optics.jpg\" },\n    latency: { tag: \"ULTRA LOW LATENCY\", value: \"0.4 ms\", sub: \"全链路零感同步响应\" },\n    aero: { tag: \"AERO DYNAMICS\", title: \"雕塑级流光曲面\", image: \"./assets/05_supercar.jpg\" },\n    endurance: { tag: \"ENDURANCE\", value: \"48 HR\", sub: \"全天候持久续航\" },\n  },\n}\n```",
-      "isLatest": true
+      "isLatest": false
     },
     {
       "slug": "cinema-shutter-slice-morph",
@@ -261,7 +761,7 @@
       "recipePath": "references/cards/cinema-shutter-slice-morph.md",
       "aiPrompt": "请用「3D 电影百叶切片空间重构转场（`cinema-shutter-slice-morph`）」串联我的 3 张场景大片，把 `scenes` 中的标题与图片路径替换成我的素材。",
       "configSnippet": "```ts\n{\n  eyebrow: \"ANAMORPHIC SHUTTER · 3D SLICE MORPH\",\n  slices: 12,\n  scenes: [\n    { index: \"ACT 01\", title: \"空气动力学雕塑\", tag: \"CONCEPT GT · GALLERY\", image: \"./assets/05_supercar.jpg\" },\n    { index: \"ACT 02\", title: \"几何光影建筑\", tag: \"BAUHAUS · CONCRETE\", image: \"./assets/01_arch.jpg\" },\n    { index: \"ACT 03\", title: \"精密钛金美学\", tag: \"TITANIUM · OPTICS\", image: \"./assets/06_hardware.jpg\" },\n  ],\n}\n```",
-      "isLatest": true
+      "isLatest": false
     },
     {
       "slug": "orbital-globe-routes",
@@ -286,7 +786,7 @@
       "recipePath": "references/cards/orbital-globe-routes.md",
       "aiPrompt": "请用「3D 裸眼地球星轨与全球脉冲航线（`orbital-globe-routes`）」呈现我们的全球化布局，把标题和右侧 3 组 `kpis` 替换成我们的全球指标。",
       "configSnippet": "```ts\n{\n  eyebrow: \"GLOBAL INFRASTRUCTURE · ORBITAL TELEMETRY\",\n  headline: \"全球实时算力网络\",\n  subline: \"5 大核心洲际枢纽 · 跨洋骨干毫秒级互联\",\n  kpis: [\n    { label: \"GLOBAL NODES\", value: \"148+\", desc: \"覆盖 42 个国家与地区\" },\n    { label: \"AVG LATENCY\", value: \"18 ms\", desc: \"跨洲骨干智能路由\" },\n    { label: \"AVAILABILITY\", value: \"99.99%\", desc: \"全天候多活容灾\" },\n  ],\n}\n```",
-      "isLatest": true
+      "isLatest": false
     },
     {
       "slug": "kinetic-prism-monolith",
@@ -311,7 +811,7 @@
       "recipePath": "references/cards/kinetic-prism-monolith.md",
       "aiPrompt": "请用「3D 巨型棱柱四面翻转空间雕塑（`kinetic-prism-monolith`）」展示我的 4 个核心卖点，把 `faces` 的 4 组标题、指标与实拍 `image` 路径替换成我的素材。",
       "configSnippet": "```ts\n{\n  eyebrow: \"MONOLITH SERIES · 3D SPATIAL SHOWCASE\",\n  faces: [\n    { index: \"01\", title: \"空气动力学曲面\", subtitle: \"AERO SCULPTURE · FORM\", metric: \"0.19 Cd\", image: \"./assets/05_supercar.jpg\" },\n    { index: \"02\", title: \"航空钛金精雕\", subtitle: \"TITANIUM · SAPPHIRE\", metric: \"5-AXIS CNC\", image: \"./assets/06_hardware.jpg\" },\n    { index: \"03\", title: \"包豪斯空间秩序\", subtitle: \"ARCHITECTURAL · LIGHT\", metric: \"16:9 RATIO\", image: \"./assets/01_arch.jpg\" },\n    { index: \"04\", title: \"光学棱镜焦散场\", subtitle: \"OPTICAL · CAUSTICS\", metric: \"99.4% T%\", image: \"./assets/04_prism.jpg\" },\n  ],\n}\n```",
-      "isLatest": true
+      "isLatest": false
     },
     {
       "slug": "cinematic-z-corridor",
@@ -335,7 +835,7 @@
       "recipePath": "references/cards/cinematic-z-corridor.md",
       "aiPrompt": "请用「3D 纵深画廊实景高速穿梭（`cinematic-z-corridor`）」串起我的 4 张视觉大片，替换 `shots` 的图片与标题。",
       "configSnippet": "```ts\n{\n  eyebrow: \"3D Z-CORRIDOR · CINEMATIC FLYTHROUGH\",\n  shots: [\n    { label: \"01 · 建筑结构纵深\", image: \"./assets/01_arch.jpg\" },\n    { label: \"02 · 精密光学微距\", image: \"./assets/02_optics.jpg\" },\n    { label: \"03 · 沉浸创作空间\", image: \"./assets/03_studio.jpg\" },\n    { label: \"04 · 棱镜光影收束\", image: \"./assets/04_prism.jpg\" },\n  ],\n}\n```",
-      "isLatest": true
+      "isLatest": false
     },
     {
       "slug": "photo-loupe-inspection",
@@ -359,7 +859,7 @@
       "recipePath": "references/cards/photo-loupe-inspection.md",
       "aiPrompt": "请用「实拍大图 1.85× 光学镜片巡航特写（`photo-loupe-inspection`）」检视我的产品实拍图，替换 `image` 和 3 段 `stops` 细节说明。",
       "configSnippet": "```ts\n{\n  eyebrow: \"1.85× OPTICAL LOUPE · MACRO INSPECTION\",\n  image: \"./assets/02_optics.jpg\",\n  stops: [\n    { title: \"精密镁合金机身倒角\", desc: \"1.85× 光学镜片实时检视哑光金属拉丝质感\" },\n    { title: \"多层纳米抗反射光学镀膜\", desc: \"捕捉镜片边缘琥珀金与冷青双色高光色散\" },\n    { title: \"暗场明暗对比与焦外过渡\", desc: \"黑曜石底座微弱镜面反射 · 商业棚拍级锐度\" },\n  ],\n}\n```",
-      "isLatest": true
+      "isLatest": false
     },
     {
       "slug": "editorial-fan-spotlight",
@@ -383,7 +883,7 @@
       "recipePath": "references/cards/editorial-fan-spotlight.md",
       "aiPrompt": "请用「商业大片扇形发牌聚光轮播（`editorial-fan-spotlight`）」展示我的 4 张实拍素材图，替换 4 张图的 `image` 与 `caption`。",
       "configSnippet": "```ts\n{\n  eyebrow: \"EDITORIAL FAN DECK · SPOTLIGHT\",\n  cards: [\n    { tag: \"01 · ARCHITECTURE\", caption: \"聚光 01 · 包豪斯几何光影建筑切面\", image: \"./assets/01_arch.jpg\" },\n    { tag: \"02 · OPTICS LAB\", caption: \"聚光 02 · 电影级全画幅光学镀膜微距\", image: \"./assets/02_optics.jpg\" },\n    { tag: \"03 · DIRECTOR STUDIO\", caption: \"聚光 03 · 未来极简导演数字工作空间\", image: \"./assets/03_studio.jpg\" },\n    { tag: \"04 · LIGHT PRISM\", caption: \"聚光 04 · 水晶棱镜折射焦散光影静物\", image: \"./assets/04_prism.jpg\" },\n  ],\n}\n```",
-      "isLatest": true
+      "isLatest": false
     },
     {
       "slug": "world-canvas-rail",
@@ -408,7 +908,7 @@
       "recipePath": "references/cards/world-canvas-rail.md",
       "aiPrompt": "请用「3D 世界画布分站滑移与光丝引路（`world-canvas-rail`）」串联我的 4 张素材图，把 4 站标题与 `image` 路径替换成我的案例内容。",
       "configSnippet": "```ts\n{\n  eyebrow: \"3D WORLD CANVAS · GUIDING BEAM\",\n  stations: [\n    { index: \"01\", title: \"包豪斯几何光影\", tag: \"BAUHAUS · FORM\", image: \"./assets/01_arch.jpg\" },\n    { index: \"02\", title: \"电影级光学镀膜\", tag: \"OPTICS · MACRO\", image: \"./assets/02_optics.jpg\" },\n    { index: \"03\", title: \"未来导演工作台\", tag: \"STUDIO · SPACE\", image: \"./assets/03_studio.jpg\" },\n    { index: \"04\", title: \"水晶棱镜焦散场\", tag: \"PRISM · CAUSTICS\", image: \"./assets/04_prism.jpg\" },\n  ],\n}\n```",
-      "isLatest": true
+      "isLatest": false
     },
     {
       "slug": "network-constellation-graph",
@@ -917,25 +1417,26 @@
     {
       "slug": "behind-text-parallax",
       "title": "AI 抠像人后大字 3D 视差",
-      "project": "视频工作流",
+      "project": "通用商业",
       "category": "人物互动",
       "input": "人(必需) + 文",
       "semantics": [
-        "钩子",
-        "标题",
-        "产品亮相"
+        "人物开场",
+        "巨字视差",
+        "时尚大片",
+        "发布会景深"
       ],
       "energy": "中高",
-      "duration": "3.2s (96 frames)",
+      "duration": "4.2s (126 frames)",
       "createdAt": "2026-12-24 10:50",
       "createdDate": "2026-12-24",
-      "summary": "超大建筑感型号标题从 ROI 高精抠像人物头肩身后缓缓升起并伴随轻微横向视差漂移，人像层与底片 1:1 锁缩零重影，营造 Apple 发布会与时尚大片纵深",
-      "usage": "新章节开启、核心产品型号亮相或高质感人物开场，彻底替代廉价扫描线与文字压脸",
+      "summary": "超大建筑感双层巨字从真实 AI 抠像主讲人头肩身后缓缓升起并伴随反向横向 3D 视差漂移，配合影棚柔焦活底景与温暖轮廓光，打造 Apple 发布会级景深纵深",
+      "usage": "型号/主题重磅揭晓、高质感人物开场、时尚与商业宣传片核心概念定调",
       "codePath": "template/cards/behind-text-parallax.tsx",
       "demoPath": "demos/behind-text-parallax/index.html",
       "recipePath": "references/cards/behind-text-parallax.md",
-      "aiPrompt": "请用「AI 抠像人后大字 3D 视差（`behind-text-parallax`）」做第二幕开场，人后大字写 `\"A6P\"`，眉题写 `\"02 · NEXT-GEN ARCHITECTURE\"`。",
-      "configSnippet": "```ts\n{\n  giantTitle: \"A6P\",\n  eyebrow: \"02 · NEXT-GEN ARCHITECTURE\",\n  subtitle: \"SPATIAL VISION ARCHITECTURE\",\n}\n```",
+      "aiPrompt": "请用「AI 抠像人后大字 3D 视差（`behind-text-parallax`）」在主讲人头肩身后升起巨字 `\"APEX PRO\"`，眉标写 `\"02 · NEXT-GEN ARCHITECTURE\"`。",
+      "configSnippet": "```ts\n{\n  eyebrow: \"02 · NEXT-GEN ARCHITECTURE\",\n  subtitle: \"SPATIAL PARALLAX SYSTEM\",\n  giantWord: \"APEX PRO\",\n  hostCutoutImage: \"\",\n  backdropImage: \"\",\n}\n```",
       "isLatest": false
     },
     {
@@ -1063,26 +1564,26 @@
     {
       "slug": "popout-letterbox-crush",
       "title": "AI 抠像 3D 破框黑场挤压",
-      "project": "视频工作流",
+      "project": "通用商业",
       "category": "实景贴片",
-      "input": "人 + 场 + 文",
+      "input": "人(必需) + 场 + 文",
       "semantics": [
         "高潮",
-        "金句",
-        "强调",
-        "破框"
+        "破框 3D",
+        "电影遮幅",
+        "强张力金句"
       ],
       "energy": "高",
-      "duration": "3.0s (90 frames)",
+      "duration": "4.4s (132 frames)",
       "createdAt": "2026-12-23 17:29",
       "createdDate": "2026-12-23",
-      "summary": "上下深黑电影遮幅从顶底猛烈压缩至人物胸口形成高对比光学窄缝，AI 抠像人物头肩 3D 破框而出，黑场区炸出高张力金句",
-      "usage": "关键金句收束、品牌核心优势宣告、高张力节奏反转，需要用真人与黑场强对比制造电影预告片级冲击感时",
+      "summary": "上下深黑电影遮幅携发光细边从顶底猛烈压合形成高对比宽银幕光学窄缝，真实 AI 抠像主讲人头肩 3D 物理破出上黑边，底部黑场炸出高张力核心金句",
+      "usage": "口播情绪爆点、高反差观点破局、大片高潮前的窒息视觉聚焦",
       "codePath": "template/cards/popout-letterbox-crush.tsx",
       "demoPath": "demos/popout-letterbox-crush/index.html",
       "recipePath": "references/cards/popout-letterbox-crush.md",
-      "aiPrompt": "请用「AI 抠像 3D 破框黑场挤压（`popout-letterbox-crush`）」做高潮金句镜，主标写 `\"REAL COMPETITIVE\"`，高亮末词写 `\"EDGE\"`，黑场压到人物胸口并让人物破框浮出。",
-      "configSnippet": "```ts\n{\n  eyebrow: \"A6P // PROCESS BREAKTHROUGH\",\n  leftTag: \"02 // A6P SCANNING\",\n  headlineTop: \"REAL\",\n  headlineMid: \"COMPETITIVE\",\n  accentWord: \"EDGE\",\n  slitTopPct: 46.8,\n  slitBottomPct: 37.5,\n  cutoutSrc: \"\", // 实际项目传入 AI 抠像透明 PNG / 序列帧路径，留空显示内置矢量人像示意\n}\n```",
+      "aiPrompt": "请用「AI 抠像 3D 破框黑场挤压（`popout-letterbox-crush`）」做上下电影黑边挤压并让主讲人头肩 3D 破框，底黑场金句写 `\"让每一帧，都拥有大银幕的压迫感\"`。",
+      "configSnippet": "```ts\n{\n  kicker: \"CINEMA CLIMAX · 视觉焦点时刻\",\n  headline: \"让每一帧，都拥有大银幕的压迫感\",\n  hostCutoutImage: \"\",\n  backdropImage: \"\",\n}\n```",
       "isLatest": false
     },
     {
@@ -1160,49 +1661,51 @@
     {
       "slug": "ar-spec-hud",
       "title": "实景微倾 AR 规格铭牌",
-      "project": "视频工作流",
+      "project": "通用商业",
       "category": "实景贴片",
-      "input": "人(可选) + 文",
+      "input": "图 + 文",
       "semantics": [
-        "开场",
-        "亮相",
-        "产品介绍"
+        "规格参数",
+        "实景贴片",
+        "旗舰展示",
+        "AR 透视"
       ],
       "energy": "中",
-      "duration": "3.5s (105 frames)",
+      "duration": "4.8s (144 frames)",
       "createdAt": "2026-12-22 14:08",
       "createdDate": "2026-12-22",
-      "summary": "避开主体人物安全区，在画面右侧暗区浮现 10° 透视透明玻璃 AR 铭牌，配四角对焦框、扫描光带与错峰特性胶囊",
-      "usage": "展会探展、硬件开箱、实拍口播中首次亮出产品名称与核心规格参数",
+      "summary": "高清实拍主体左侧保留完整呼吸区，右侧暗区凌空浮现 10° 透视磨砂 AR 规格铭牌，配光学四角框、实时核心指标与错峰特性胶囊，镜面微光掠过并全程持续推镜呼吸",
+      "usage": "旗舰硬件/汽车/建筑实拍画面叠加核心规格参数，不遮挡左半主角且质感媲美官方发布会",
       "codePath": "template/cards/ar-spec-hud.tsx",
       "demoPath": "demos/ar-spec-hud/index.html",
       "recipePath": "references/cards/ar-spec-hud.md",
-      "aiPrompt": "请用「实景微倾 AR 规格铭牌（`ar-spec-hud`）」在右侧实景暗区亮相，主标题写 `\"P-SERIES\"`，特性标签写 `\"HIGH-SPEED\"`、`\"NEXT ERA\"`、`\"PRECISION\"`。",
-      "configSnippet": "```ts\n{\n  liveBadge: \"NOVA · PRO SERIES\",\n  topTag: \"NEWLY UPGRADED\",\n  metaRight: \"FLAGSHIP SERIES\",\n  heroTitle: \"P-SERIES\",\n  specs: [\"HIGH-SPEED\", \"NEXT ERA\", \"PRECISION\"],\n}\n```",
+      "aiPrompt": "请用「实景微倾 AR 规格铭牌（`ar-spec-hud`）」在实拍右侧浮现 10° 透视规格铭牌，核心指标写 `\"0.01 mm\"`，特性胶囊写 `\"航空钛合金一体精雕\"`、`\"零延迟 60fps 响应\"` 与 `\"全天候静音运行\"`。",
+      "configSnippet": "```ts\n{\n  badge: \"APEX · PRO SERIES\",\n  kicker: \"FLAGSHIP SPECIFICATION\",\n  title: \"微米级精密架构\",\n  metric: \"0.01 mm\",\n  metricSub: \"全链路光学精度锁定\",\n  chips: [\"航空钛合金一体精雕\", \"零延迟 60fps 响应\", \"全天候静音运行\"],\n  image: \"\",\n}\n```",
       "isLatest": false
     },
     {
       "slug": "laser-slash-headline",
       "title": "破晓光刃金句冲击",
-      "project": "视频工作流",
+      "project": "通用商业",
       "category": "字幕花字",
-      "input": "场 + 文",
+      "input": "文 + 场(可选)",
       "semantics": [
         "钩子",
-        "金句",
-        "强调"
+        "金句冲击",
+        "破局宣言",
+        "高燃开场"
       ],
       "energy": "高",
-      "duration": "2.0s (60 frames)",
+      "duration": "3.6s (108 frames)",
       "createdAt": "2026-12-22 14:08",
       "createdDate": "2026-12-22",
-      "summary": "一道锐利光学光刃携微尘粒子斜切画面，瞬间引爆超大斜体主关键词与底部能量下划线，2 秒内拉满视觉张力",
-      "usage": "1.5–2.5 秒高燃短金句、品牌核心宣言、产品定位王牌卖点与强转折冲击点",
+      "summary": "高反差商业实拍暗场中，一道 -4° 变形镜头破晓光刃凌厉斜斩而过，劈开上下双行重磅电影金句并激起宽银幕眩光，随后持续呼吸微推稳稳定调",
+      "usage": "商业大片黄金 3 秒破局开场、发布会重磅宣言、高潮反转金句炸屏",
       "codePath": "template/cards/laser-slash-headline.tsx",
       "demoPath": "demos/laser-slash-headline/index.html",
       "recipePath": "references/cards/laser-slash-headline.md",
-      "aiPrompt": "请用「破晓光刃金句冲击（`laser-slash-headline`）」在 2 秒短句里冲击亮相，顶标写 `\"NEXT ERA\"`，主大字写 `\"BREAKTHROUGH\"`，副标写 `\"电影级商业质感 · 重塑表达边界\"`。",
-      "configSnippet": "```ts\n{\n  kicker: \"NEXT ERA\",\n  headline: \"BREAKTHROUGH\",\n  subline: \"电影级商业质感 · 重塑表达边界\",\n}\n```",
+      "aiPrompt": "请用「破晓光刃金句冲击（`laser-slash-headline`）」在实拍暗场上用光刃劈开双行宣言 `\"不止于快，\"` 与 `\"重新定义电影级标准\"`。",
+      "configSnippet": "```ts\n{\n  eyebrow: \"BREAKING PARADIGM · 破局宣言\",\n  topLine: \"不止于快，\",\n  bottomLine: \"重新定义电影级标准\",\n  subline: \"NEXT-GEN CINEMATIC COMMERCIAL ENGINE\",\n  image: \"\",\n}\n```",
       "isLatest": false
     },
     {
@@ -1231,25 +1734,26 @@
     {
       "slug": "split-speed-surge",
       "title": "40/60 满高分屏同步量比",
-      "project": "视频工作流",
+      "project": "通用商业",
       "category": "数据信息图",
       "input": "人(可选) + 文",
       "semantics": [
         "对比",
-        "数据",
-        "升级"
+        "性能飙升",
+        "倍率超车",
+        "真人口播数据"
       ],
-      "energy": "中",
-      "duration": "4.2s (126 frames)",
+      "energy": "高",
+      "duration": "4.8s (144 frames)",
       "createdAt": "2026-12-22 14:08",
       "createdDate": "2026-12-22",
-      "summary": "左 40% 满高保留真人口播气场，右 60% 骨架填充展开双卡量比，进度条、倍率与大数字 100% 同拍超车飙升",
-      "usage": "速度提升 +15%、效率翻倍、新旧版本性能对比，替代反复缩成角落小框的网课感",
+      "summary": "左 40% 满高保留真人口播实拍气场与实时声波，右 60% 展开发光双轨同步量比面板，进度条、倍率数字与领跑徽章 100% 同源飙升超车且全程持续呼吸",
+      "usage": "真人口播同步讲性能提升倍率、新旧方案速度/吞吐量直观飙升对比",
       "codePath": "template/cards/split-speed-surge.tsx",
       "demoPath": "demos/split-speed-surge/index.html",
       "recipePath": "references/cards/split-speed-surge.md",
-      "aiPrompt": "请用「40/60 满高分屏同步量比（`split-speed-surge`）」左留真人、右比 `\"STANDARD\"` 与 `\"NEW P-SERIES\"`，提升幅度填 `15`（即 `100% → 115% +15%`）。",
-      "configSnippet": "```ts\n{\n  headerTag: \"THROUGHPUT SURGE · 核心效能倍增\",\n  brandBadge: \"NOVA · PRO SERIES\",\n  leftLabel: \"STANDARD\",\n  rightLabel: \"NEW P-SERIES\",\n  gainPercent: 15,\n}\n```",
+      "aiPrompt": "请用「40/60 满高分屏同步量比（`split-speed-surge`）」左 40% 放真人口播，右 60% 同步飙升对比 `\"1.0×\"` 与 `\"3.2×\"` 吞吐倍率。",
+      "configSnippet": "```ts\n{\n  hostName: \"苏晚晴 · 实测解读\",\n  hostImage: \"\",\n  eyebrow: \"THROUGHPUT BENCHMARK · 同步实测对比\",\n  headline: \"新一代吞吐量全面超车\",\n  baseLabel: \"传统标准方案\",\n  baseTarget: 1.0,\n  basePct: 32,\n  proLabel: \"APEX PRO 旗舰架构\",\n  proTarget: 3.2,\n  proPct: 98,\n  surgeBadge: \"★ +220% SURGE\",\n}\n```",
       "isLatest": false
     }
   ]

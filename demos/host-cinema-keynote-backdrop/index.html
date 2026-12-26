@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="zh-CN" translate="no" class="notranslate">
+<head>
+  <meta charset="UTF-8" />
+  <title>人物前景抠像 × 发布会巨幕投影联动 · host-cinema-keynote-backdrop</title>
+  <link rel="stylesheet" href="../_lib/demo-shell.css" />
+  <style>
+    #stage { background: #05070C; background-image: none; }
+
+    .led-wall {
+      position: absolute; left: 28px; right: 28px; top: 22px; bottom: 68px;
+      border-radius: 14px; overflow: hidden;
+      border: 1.5px solid var(--border-strong);
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.85), 0 0 36px var(--accent-soft);
+      background: var(--bg);
+      will-change: transform;
+    }
+    .act-layer { position: absolute; inset: 0; opacity: 0; will-change: opacity; }
+    .act-layer img {
+      position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+      filter: saturate(1.15) brightness(0.54) contrast(1.1);
+      will-change: transform;
+    }
+    .act-scrim {
+      position: absolute; inset: 0;
+      background: radial-gradient(circle at 50% 44%, var(--accent-soft) 0%, transparent 58%), linear-gradient(180deg, rgba(6,9,16,0.34) 0%, rgba(6,9,16,0.72) 100%);
+    }
+    .act-typo {
+      position: absolute; inset: 0;
+      display: flex; flex-direction: column; align-items: center; justify-content: flex-start;
+      padding-top: 24px; will-change: transform;
+    }
+    .act-kicker {
+      font-family: var(--mono); font-size: 11px; font-weight: 800; letter-spacing: 0.32em;
+      color: var(--accent-bright);
+    }
+    .act-giant {
+      font-size: 118px; font-weight: 900; line-height: 0.92; letter-spacing: 0.06em;
+      color: #FFFFFF; margin-top: 8px;
+      text-shadow: 0 14px 40px rgba(0,0,0,0.68), 0 0 30px var(--accent-glow);
+    }
+    .scanlines {
+      position: absolute; inset: 0; pointer-events: none;
+      background-image: repeating-linear-gradient(0deg, rgba(255,255,255,0.03) 0px, rgba(255,255,255,0.03) 1px, transparent 1px, transparent 3px);
+    }
+
+    .spot-cone {
+      position: absolute; top: -40px; width: 220px; height: 490px;
+      background: linear-gradient(180deg, var(--accent-glow) 0%, transparent 78%);
+      transform-origin: 50% 0%;
+      clip-path: polygon(42% 0%, 58% 0%, 100% 100%, 0% 100%);
+      opacity: 0.22; pointer-events: none;
+    }
+    .spot-l { left: 24%; }
+    .spot-r { right: 24%; }
+
+    .stage-floor {
+      position: absolute; left: 0; right: 0; bottom: 0; height: 76px;
+      background: linear-gradient(180deg, rgba(6,9,16,0.92) 0%, #05070C 100%);
+      border-top: 1px solid var(--border-strong); pointer-events: none;
+    }
+    .floor-glow {
+      position: absolute; left: 18%; right: 18%; top: 0; height: 36px;
+      background: radial-gradient(ellipse at 50% 0%, var(--accent-soft) 0%, transparent 72%);
+    }
+    .rim-halo {
+      position: absolute; left: 50%; bottom: 60px;
+      width: 340px; height: 340px; margin-left: -170px;
+      border-radius: 50%; background: radial-gradient(circle, var(--accent-glow) 0%, transparent 66%);
+      opacity: 0.30; pointer-events: none;
+    }
+
+    .host-wrap {
+      position: absolute; left: 50%; bottom: -12px;
+      width: 340px; height: 410px; margin-left: -170px; z-index: 20;
+      display: flex; align-items: flex-end; justify-content: center;
+      pointer-events: none; transform-origin: 50% 100%;
+      will-change: transform, opacity;
+    }
+    .host-wrap img {
+      height: 100%; width: auto; object-fit: contain; display: block;
+      filter: drop-shadow(0 16px 36px rgba(0,0,0,0.85)) drop-shadow(0 0 18px var(--accent-soft));
+    }
+
+    .hud-bot {
+      position: absolute; left: 42px; right: 42px; bottom: 20px; z-index: 30;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .hud-l { display: flex; align-items: center; gap: 10px; }
+    .stage-pill {
+      padding: 4px 10px; border-radius: 999px;
+      background: var(--accent); color: var(--accent-ink);
+      font-family: var(--mono); font-size: 8px; font-weight: 900; letter-spacing: 0.14em;
+    }
+    .act-cap { font-size: 12.5px; font-weight: 800; color: #F8FAFC; }
+    .ind-row { display: flex; gap: 6px; }
+    .ind { height: 4px; width: 10px; border-radius: 99px; background: rgba(255,255,255,0.22); }
+    .ind.active { width: 28px; background: var(--accent-bright); }
+  </style>
+</head>
+<body>
+  <div id="viewport">
+    <div id="stage">
+      <div class="led-wall" id="ledWall">
+        <div class="act-layer" id="a0">
+          <img id="ai0" src="./assets/01_arch.jpg" alt="Act 1" />
+          <div class="act-scrim"></div>
+          <div class="act-typo" id="at0"><div class="act-kicker">ACT I · 空间秩序</div><div class="act-giant">DESIGN</div></div>
+        </div>
+        <div class="act-layer" id="a1">
+          <img id="ai1" src="./assets/05_supercar.jpg" alt="Act 2" />
+          <div class="act-scrim"></div>
+          <div class="act-typo" id="at1"><div class="act-kicker">ACT II · 性能代差</div><div class="act-giant">10×</div></div>
+        </div>
+        <div class="act-layer" id="a2">
+          <img id="ai2" src="./assets/06_hardware.jpg" alt="Act 3" />
+          <div class="act-scrim"></div>
+          <div class="act-typo" id="at2"><div class="act-kicker">ACT III · 旗舰新境</div><div class="act-giant">NEXT ERA</div></div>
+        </div>
+        <div class="scanlines"></div>
+      </div>
+
+      <div class="spot-cone spot-l" id="spotL"></div>
+      <div class="spot-cone spot-r" id="spotR"></div>
+
+      <div class="stage-floor"><div class="floor-glow"></div></div>
+      <div class="rim-halo" id="rimHalo"></div>
+
+      <div class="host-wrap" id="hostWrap">
+        <img src="./assets/host_cutout.png" alt="Keynote Host" />
+      </div>
+
+      <div class="hud-bot" id="hudBot">
+        <div class="hud-l">
+          <span class="stage-pill">KEYNOTE LIVE · 旗舰发布会主舞台</span>
+          <span class="act-cap" id="actCap">重构电影级视觉表达</span>
+        </div>
+        <div class="ind-row">
+          <span class="ind active" id="ind0"></span>
+          <span class="ind" id="ind1"></span>
+          <span class="ind" id="ind2"></span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="../_lib/skins.js"></script>
+  <script src="../_lib/demo-shell.js"></script>
+  <script>
+    const captions = ["重构电影级视觉表达", "全链路自动化制作提效", "迈向商业大片新纪元"];
+    const ledWall = document.getElementById("ledWall");
+    const spotL = document.getElementById("spotL"), spotR = document.getElementById("spotR");
+    const rimHalo = document.getElementById("rimHalo");
+    const hostWrap = document.getElementById("hostWrap");
+    const hudBot = document.getElementById("hudBot");
+    const actCap = document.getElementById("actCap");
+    const acts = [0, 1, 2].map((i) => ({
+      el: document.getElementById("a" + i),
+      img: document.getElementById("ai" + i),
+      typo: document.getElementById("at" + i),
+      ind: document.getElementById("ind" + i),
+    }));
+
+    const clamp01 = (v) => DemoShell.clamp(v, 0, 1);
+    const easeOutCubic = (x) => 1 - Math.pow(1 - clamp01(x), 3);
+    const easeInOutQuart = (x) => { const v = clamp01(x); return v < 0.5 ? 8*v*v*v*v : 1 - Math.pow(-2*v+2, 4)/2; };
+
+    DemoShell.register({
+      durationSec: 7.2,
+      render(t) {
+        const u = clamp01(t / 7.2);
+        const enterP = easeOutCubic(u / 0.12);
+
+        const t1 = easeInOutQuart((u - 0.30) / 0.14);
+        const t2 = easeInOutQuart((u - 0.64) / 0.14);
+        const actPhase = t1 + t2;
+        const activeIdx = Math.min(2, Math.round(actPhase));
+
+        const wallX = 16 - u * 32;
+        const wallScale = 1.02 + u * 0.05;
+        ledWall.style.transform = `perspective(1000px) translate3d(${wallX.toFixed(1)}px, 0, -32px) scale(${wallScale.toFixed(4)})`;
+
+        const hostX = -10 + u * 20;
+        const hostScale = 1.0 + u * 0.065;
+        const hostY = Math.sin(t * 1.15) * 2.5;
+        hostWrap.style.opacity = enterP.toFixed(3);
+        hostWrap.style.transform = `translate3d(${hostX.toFixed(1)}px, ${hostY.toFixed(1)}px, 0) scale(${hostScale.toFixed(4)})`;
+
+        const swing = Math.sin(t * 0.9) * 4;
+        spotL.style.transform = `rotate(${(-14 + swing).toFixed(2)}deg)`;
+        spotR.style.transform = `rotate(${(14 - swing).toFixed(2)}deg)`;
+        spotL.style.opacity = spotR.style.opacity = (0.22 * enterP).toFixed(3);
+        rimHalo.style.opacity = (0.30 * enterP).toFixed(3);
+        hudBot.style.opacity = enterP.toFixed(3);
+
+        acts.forEach((a, idx) => {
+          const dist = Math.abs(actPhase - idx);
+          const w = clamp01(Math.exp(-(dist * dist) / 0.18));
+          a.el.style.opacity = w.toFixed(3);
+          a.img.style.transform = `scale(${(1.04 + u * 0.06).toFixed(4)})`;
+          a.typo.style.transform = `translate3d(0, ${((1 - w) * 28).toFixed(1)}px, 0)`;
+          a.ind.classList.toggle("active", idx === activeIdx);
+        });
+        actCap.textContent = captions[activeIdx];
+      },
+    });
+  </script>
+</body>
+</html>

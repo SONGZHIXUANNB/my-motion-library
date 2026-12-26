@@ -119,5 +119,9 @@ window.applyMotionSkin = function (skinId) {
   r.setProperty("--text", s.text);
   r.setProperty("--text-2", s.text2);
   r.setProperty("--muted", s.muted);
+  document.documentElement.classList.toggle("light", !!s.isLight);
+  if (document.body) {
+    document.body.classList.toggle("light", !!s.isLight);
+  }
   return s;
 };

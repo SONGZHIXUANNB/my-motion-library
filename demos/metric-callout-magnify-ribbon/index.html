@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="zh-CN" translate="no" class="notranslate">
+<head>
+  <meta charset="UTF-8" />
+  <title>核心战绩数字破屏放大缎带 · metric-callout-magnify-ribbon</title>
+  <link rel="stylesheet" href="../_lib/demo-shell.css" />
+  <style>
+    #stage { display: flex; align-items: center; justify-content: center; }
+    .halo {
+      position: absolute; left: 50%; top: 50%;
+      width: 500px; height: 280px; margin-left: -250px; margin-top: -140px;
+      border-radius: 50%; background: radial-gradient(circle, var(--accent-glow) 0%, transparent 66%);
+      pointer-events: none;
+    }
+    .ribbon {
+      position: relative; width: 100%; height: 240px;
+      background: var(--surface-glass);
+      border-top: 1.5px solid var(--border-strong); border-bottom: 1.5px solid var(--border-strong);
+      box-shadow: 0 22px 58px rgba(0,0,0,0.45), 0 0 28px var(--accent-soft);
+      display: grid; grid-template-columns: 1fr 1.5fr 1fr; align-items: center; padding: 0 46px;
+      will-change: transform, clip-path;
+    }
+    .wing-l { border-right: 1px solid var(--border); padding-right: 22px; text-align: right; }
+    .wing-r { border-left: 1px solid var(--border); padding-left: 22px; text-align: left; }
+    .wk { font-family: var(--mono); font-size: 7.5px; font-weight: 800; letter-spacing: 0.16em; color: var(--muted); }
+    .wing-r .wk { color: var(--accent-bright); }
+    .wt { font-size: 14.5px; font-weight: 900; color: var(--text-2); margin-top: 5px; }
+    .wing-r .wt { color: var(--text); }
+
+    .center { display: flex; flex-direction: column; align-items: center; text-align: center; will-change: transform, opacity; }
+    .eye { font-family: var(--mono); font-size: 8.5px; font-weight: 900; letter-spacing: 0.22em; color: var(--accent-bright); }
+    .num {
+      font-family: var(--mono); font-size: 108px; font-weight: 900; line-height: 0.96; letter-spacing: -0.03em;
+      color: var(--accent-bright); margin-top: 6px;
+      text-shadow: 0 10px 30px rgba(0,0,0,0.58), 0 0 24px var(--accent-glow);
+    }
+    body.light .num { text-shadow: 0 6px 18px rgba(37,99,235,0.22); }
+    .lbl { font-size: 15.5px; font-weight: 900; color: var(--text); margin-top: 7px; letter-spacing: 0.04em; }
+  </style>
+</head>
+<body>
+  <div id="viewport">
+    <div id="stage">
+      <div class="halo" id="halo"></div>
+      <div class="ribbon" id="ribbon">
+        <div class="wing-l" id="wL"><div class="wk">PREVIOUS BASELINE</div><div class="wt">传统单条 1.0× 基准</div></div>
+        <div class="center" id="ctr">
+          <div class="eye">KEYNOTE MILESTONE · 旗舰实测战绩</div>
+          <div class="num" id="num">0.0×</div>
+          <div class="lbl">综合视频产出效率跃升</div>
+        </div>
+        <div class="wing-r" id="wR"><div class="wk">VERIFIED SOURCE</div><div class="wt">2026 全链路实测均值</div></div>
+      </div>
+    </div>
+  </div>
+  <script src="../_lib/skins.js"></script>
+  <script src="../_lib/demo-shell.js"></script>
+  <script>
+    const halo = document.getElementById("halo"), ribbon = document.getElementById("ribbon");
+    const wL = document.getElementById("wL"), wR = document.getElementById("wR");
+    const ctr = document.getElementById("ctr"), num = document.getElementById("num");
+
+    const clamp01 = (v) => DemoShell.clamp(v, 0, 1);
+    const easeOutCubic = (x) => 1 - Math.pow(1 - clamp01(x), 3);
+    const easeOutBack = (x) => { const v = clamp01(x); const c1 = 1.35, c3 = c1 + 1; return 1 + c3 * Math.pow(v - 1, 3) + c1 * Math.pow(v - 1, 2); };
+    const easeInOutQuart = (x) => { const v = clamp01(x); return v < 0.5 ? 8*v*v*v*v : 1 - Math.pow(-2*v+2, 4)/2; };
+
+    DemoShell.register({
+      durationSec: 4.4,
+      render(t, _p, skin) {
+        const u = clamp01(t / 4.4);
+        const ribbonP = easeInOutQuart(u / 0.24);
+        const numP = easeOutCubic((u - 0.16) / 0.38);
+        const pop = easeOutBack((u - 0.14) / 0.26);
+        const wp = easeOutCubic((u - 0.44) / 0.22);
+
+        const ins = ((1 - ribbonP) * 50).toFixed(2);
+        ribbon.style.clipPath = `inset(0 ${ins}% 0 ${ins}%)`;
+        ribbon.style.transform = `scale(${(0.99 + u * 0.048).toFixed(4)})`;
+
+        halo.style.opacity = ((skin.isLight ? 0.20 : 0.36) * (0.4 + numP * 0.6) * (0.92 + Math.sin(t * 2.2) * 0.08)).toFixed(3);
+        ctr.style.opacity = clamp01(numP * 4).toFixed(3);
+        ctr.style.transform = `scale(${(0.76 + pop * 0.24).toFixed(4)})`;
+        num.textContent = (3.8 * numP).toFixed(1) + "×";
+
+        wL.style.opacity = wR.style.opacity = wp.toFixed(3);
+        wL.style.transform = `translate3d(${((1 - wp) * 18).toFixed(1)}px, 0, 0)`;
+        wR.style.transform = `translate3d(${((1 - wp) * -18).toFixed(1)}px, 0, 0)`;
+      },
+    });
+  </script>
+</body>
+</html>

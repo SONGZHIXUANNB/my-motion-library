@@ -5,81 +5,102 @@
   <title>实景微倾 AR 规格铭牌 · ar-spec-hud</title>
   <link rel="stylesheet" href="../_lib/demo-shell.css" />
   <style>
-    #stage { perspective: 900px; }
+    .bg-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 35% 50%; will-change: transform; }
+    .scrim { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(6,9,15,0.10) 0%, rgba(6,9,15,0.28) 46%, rgba(6,9,15,0.84) 100%); pointer-events: none; }
     .live-pill {
-      position: absolute; top: 26px; left: 36px; display: flex; align-items: center; gap: 7px;
-      padding: 5px 11px; border-radius: 5px; background: var(--surface); border: 1px solid var(--border);
-      font-family: var(--mono); font-size: 10px; font-weight: 700; letter-spacing: 0.14em;
+      position: absolute; top: 22px; left: 34px;
+      display: inline-flex; align-items: center; gap: 7px; padding: 4px 12px; border-radius: 999px;
+      background: rgba(10, 14, 22, 0.80); border: 1px solid var(--border-strong);
+      font-family: var(--mono); font-size: 8.5px; font-weight: 900; letter-spacing: 0.16em; color: var(--accent-bright);
     }
-    .live-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 8px var(--accent); }
-    .subject-hint {
-      position: absolute; left: 110px; top: 100px; width: 280px; height: 360px; border-radius: 16px;
-      border: 1px dashed var(--border); display: flex; flex-direction: column; align-items: center; justify-content: center;
-      color: var(--muted); font-size: 11px; font-family: var(--mono); gap: 8px; opacity: 0.55;
-    }
-    .ar-wrap { position: absolute; top: 138px; right: 56px; width: 325px; }
+    .dot { width: 5px; height: 5px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 8px var(--accent-glow); }
+
     .ar-card {
-      position: relative; background: var(--surface); border: 1.5px solid var(--border-strong); border-radius: 12px;
-      padding: 18px 20px; overflow: hidden; box-shadow: 0 18px 42px rgba(0,0,0,0.45), 0 0 22px var(--accent-soft);
+      position: absolute; right: 42px; top: 50%; width: 350px; margin-top: -162px;
+      padding: 22px 24px; border-radius: 16px; overflow: hidden;
+      background: rgba(10, 14, 22, 0.84); border: 1.5px solid var(--border-strong);
+      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.58), 0 0 26px var(--accent-soft);
+      display: flex; flex-direction: column; gap: 13px;
+      will-change: transform, opacity;
     }
-    .c { position: absolute; width: 12px; height: 12px; }
-    .tl { top: 6px; left: 6px; border-top: 2px solid var(--accent); border-left: 2px solid var(--accent); }
-    .tr { top: 6px; right: 6px; border-top: 2px solid var(--accent); border-right: 2px solid var(--accent); }
-    .bl { bottom: 6px; left: 6px; border-bottom: 2px solid var(--accent); border-left: 2px solid var(--accent); }
-    .br { bottom: 6px; right: 6px; border-bottom: 2px solid var(--accent); border-right: 2px solid var(--accent); }
-    .scan { position: absolute; left: 0; right: 0; height: 2px; background: linear-gradient(90deg, transparent, var(--accent), transparent); box-shadow: 0 0 12px var(--accent); }
-    .top-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
-    .tag { font-family: var(--mono); font-size: 9px; font-weight: 800; letter-spacing: 0.16em; color: var(--accent); background: var(--accent-soft); padding: 3px 8px; border-radius: 4px; }
-    .meta { font-family: var(--mono); font-size: 9px; color: var(--muted); }
-    .hero { font-size: 38px; font-weight: 900; line-height: 1; letter-spacing: -0.02em; color: var(--text); }
-    .specs { display: flex; gap: 6px; margin-top: 14px; flex-wrap: wrap; }
-    .pill { font-family: var(--mono); font-size: 9px; font-weight: 700; padding: 4px 8px; border-radius: 4px; background: var(--surface-2); border: 1px solid var(--secondary); color: var(--secondary); }
-    .pill.primary { border-color: var(--accent); color: var(--accent); }
+    .c-tl,.c-tr,.c-bl,.c-br { position: absolute; width: 10px; height: 10px; border-style: solid; border-color: var(--accent-bright); border-width: 0; }
+    .c-tl { top: 8px; left: 8px; border-top-width: 1.5px; border-left-width: 1.5px; }
+    .c-tr { top: 8px; right: 8px; border-top-width: 1.5px; border-right-width: 1.5px; }
+    .c-bl { bottom: 8px; left: 8px; border-bottom-width: 1.5px; border-left-width: 1.5px; }
+    .c-br { bottom: 8px; right: 8px; border-bottom-width: 1.5px; border-right-width: 1.5px; }
+
+    .kicker { font-family: var(--mono); font-size: 8px; font-weight: 900; letter-spacing: 0.18em; color: var(--accent-bright); }
+    .title { font-size: 22px; font-weight: 900; color: #FFFFFF; margin-top: 3px; }
+    .m-box { padding: 10px 14px; border-radius: 10px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.12); }
+    .m-val { font-family: var(--mono); font-size: 34px; font-weight: 900; color: var(--accent-bright); line-height: 1; }
+    .m-sub { font-size: 10px; color: #CBD5E1; margin-top: 4px; font-weight: 700; }
+    .chips { display: flex; flex-direction: column; gap: 7px; }
+    .chip {
+      display: flex; align-items: center; gap: 9px; padding: 7px 11px; border-radius: 8px;
+      background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.12);
+      font-size: 11px; font-weight: 800; color: #F8FAFC;
+    }
+    .chip:first-child { border-color: var(--border-strong); }
+    .chip b { font-family: var(--mono); color: var(--accent-bright); font-size: 9.5px; }
+    .sheen {
+      position: absolute; inset: 0; pointer-events: none;
+      background: linear-gradient(112deg, transparent 36%, rgba(255,255,255,0.20) 50%, transparent 64%);
+    }
   </style>
 </head>
 <body>
   <div id="viewport">
     <div id="stage">
-      <div class="live-pill" id="live"><span class="live-dot"></span>APEX · PRO SERIES</div>
-      <div class="subject-hint"><span>[ 实拍人物安全区 ]</span><span>ZERO OCCLUSION</span></div>
-      <div class="ar-wrap" id="wrap">
-        <div class="ar-card">
-          <div class="c tl"></div><div class="c tr"></div><div class="c bl"></div><div class="c br"></div>
-          <div class="scan" id="scan"></div>
-          <div class="top-row"><span class="tag">NEWLY UPGRADED</span><span class="meta">SHEET LASER</span></div>
-          <div class="hero">P-SERIES</div>
-          <div class="specs">
-            <span class="pill primary" id="s0">HIGH-SPEED</span>
-            <span class="pill" id="s1">THIN SHEET</span>
-            <span class="pill" id="s2">PRECISION</span>
-          </div>
+      <img class="bg-img" id="bgImg" src="./assets/06_hardware.jpg" alt="Hardware" />
+      <div class="scrim"></div>
+      <div class="live-pill" id="live"><span class="dot"></span>APEX · PRO SERIES</div>
+      <div class="ar-card" id="arCard">
+        <div class="c-tl"></div><div class="c-tr"></div><div class="c-bl"></div><div class="c-br"></div>
+        <div><div class="kicker">FLAGSHIP SPECIFICATION</div><div class="title">微米级精密架构</div></div>
+        <div class="m-box"><div class="m-val">0.01 mm</div><div class="m-sub">全链路光学精度锁定</div></div>
+        <div class="chips">
+          <div class="chip" id="ch0"><b>01</b><span>航空钛合金一体精雕</span></div>
+          <div class="chip" id="ch1"><b>02</b><span>零延迟 60fps 响应</span></div>
+          <div class="chip" id="ch2"><b>03</b><span>全天候静音运行</span></div>
         </div>
+        <div class="sheen" id="sheen"></div>
       </div>
     </div>
   </div>
   <script src="../_lib/skins.js"></script>
   <script src="../_lib/demo-shell.js"></script>
   <script>
-    const live = document.getElementById("live");
-    const wrap = document.getElementById("wrap");
-    const scan = document.getElementById("scan");
-    const pills = [0, 1, 2].map((i) => document.getElementById("s" + i));
+    const bgImg = document.getElementById("bgImg"), live = document.getElementById("live");
+    const arCard = document.getElementById("arCard"), sheen = document.getElementById("sheen");
+    const chs = [0, 1, 2].map((i) => document.getElementById("ch" + i));
+    const clamp01 = (v) => DemoShell.clamp(v, 0, 1);
+    const easeOutCubic = (x) => 1 - Math.pow(1 - clamp01(x), 3);
+    const easeInOutQuart = (x) => { const v = clamp01(x); return v < 0.5 ? 8*v*v*v*v : 1 - Math.pow(-2*v+2, 4)/2; };
+
     DemoShell.register({
-      durationSec: 3.5,
+      durationSec: 4.8,
       render(t) {
-        live.style.opacity = DemoShell.clamp(t / 0.4, 0, 1);
-        const en = DemoShell.spring(t, 0.35, 0.55);
-        const fy = Math.sin(t * 2.2) * 3;
-        wrap.style.opacity = DemoShell.clamp(en, 0, 1);
-        wrap.style.transform = `translate3d(${(1 - en) * 44}px, ${fy}px, 0) rotateY(-10deg) rotateX(3deg)`;
-        const sp = DemoShell.clamp((t - 0.5) / 1.1, 0, 1);
-        scan.style.top = (-10 + sp * 120) + "%";
-        scan.style.opacity = sp > 0 && sp < 1 ? Math.sin(sp * Math.PI) : 0;
-        pills.forEach((el, i) => {
-          const p = DemoShell.spring(t, 0.8 + i * 0.2, 0.38);
-          el.style.opacity = DemoShell.clamp(p, 0, 1);
-          el.style.transform = `translateY(${(1 - p) * 8}px)`;
+        const u = clamp01(t / 4.8);
+        const enterP = easeOutCubic(u / 0.18);
+        const cardP = easeOutCubic((u - 0.08) / 0.22);
+
+        bgImg.style.transform = `scale(${(1.03 + u * 0.072).toFixed(4)})`;
+        live.style.opacity = enterP.toFixed(3);
+
+        const floatY = Math.sin(t * 1.45) * 3.8;
+        const rotY = -10 + Math.sin(t * 0.9) * 1.4;
+        arCard.style.opacity = cardP.toFixed(3);
+        arCard.style.transform = `perspective(920px) translate3d(${((1 - cardP) * 36).toFixed(1)}px, ${floatY.toFixed(1)}px, 0) rotateY(${rotY.toFixed(2)}deg)`;
+
+        chs.forEach((el, ci) => {
+          const cp = easeOutCubic((u - 0.24 - ci * 0.08) / 0.18);
+          el.style.opacity = cp.toFixed(3);
+          el.style.transform = `translate3d(${((1 - cp) * 16).toFixed(1)}px, 0, 0)`;
         });
+
+        const gp = clamp01((u - 0.48) / 0.26);
+        sheen.style.transform = `translateX(${(-130 + easeInOutQuart(gp) * 280).toFixed(1)}%)`;
+        sheen.style.opacity = (gp > 0 && gp < 1 ? Math.sin(gp * Math.PI) * 0.8 : 0).toFixed(3);
       },
     });
   </script>

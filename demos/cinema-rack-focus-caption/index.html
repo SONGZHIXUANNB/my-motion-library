@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="zh-CN" translate="no" class="notranslate">
+<head>
+  <meta charset="UTF-8" />
+  <title>电影光学推焦动态字幕 · cinema-rack-focus-caption</title>
+  <link rel="stylesheet" href="../_lib/demo-shell.css" />
+  <style>
+    #stage { background: #06080E; background-image: none; }
+    body.light #stage { background: #F4F7FB; background-image: none; }
+
+    .bg-img {
+      position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+      filter: brightness(0.54) contrast(1.06) saturate(0.95);
+      will-change: transform;
+    }
+    body.light .bg-img {
+      filter: brightness(1.18) contrast(0.92) saturate(0.72);
+    }
+
+    .scrim {
+      position: absolute; inset: 0;
+      background:
+        linear-gradient(180deg, rgba(6,8,14,0.42) 0%, rgba(6,8,14,0) 24%, rgba(6,8,14,0) 36%, rgba(6,8,14,0.72) 66%, rgba(6,8,14,0.96) 100%);
+      pointer-events: none;
+    }
+    body.light .scrim {
+      background:
+        linear-gradient(180deg, rgba(244,247,251,0.82) 0%, rgba(244,247,251,0.18) 22%, rgba(244,247,251,0.22) 38%, rgba(244,247,251,0.82) 62%, rgba(244,247,251,0.98) 100%);
+    }
+
+    .lens-tag {
+      position: absolute; top: 21px; left: 36px; z-index: 12;
+      display: inline-flex; align-items: center; gap: 7px;
+      font-family: var(--mono); font-size: 8.5px; font-weight: 800; letter-spacing: 0.22em;
+      color: rgba(248, 250, 252, 0.82);
+    }
+    body.light .lens-tag { color: rgba(15, 23, 42, 0.82); }
+    .lens-dot {
+      width: 5px; height: 5px; border-radius: 50%;
+      background: var(--accent); box-shadow: 0 0 8px var(--accent-glow);
+    }
+
+    .caption-stage {
+      position: absolute; left: 56px; right: 56px; bottom: 63px; height: 112px; z-index: 20;
+      display: flex; align-items: flex-end; justify-content: center;
+      pointer-events: none;
+    }
+    .cap-line {
+      position: absolute; bottom: 0; left: 0; right: 0;
+      display: flex; justify-content: center; align-items: baseline; flex-wrap: wrap;
+      transform-origin: center bottom;
+      will-change: transform, opacity, filter;
+    }
+    .cap-word {
+      position: relative; display: inline-block;
+      font-size: 27px; font-weight: 600; line-height: 1.38; letter-spacing: 0.012em;
+      color: #F8FAFC;
+      text-shadow: 0 3px 14px rgba(0, 0, 0, 0.78);
+      will-change: transform, opacity, filter;
+    }
+    body.light .cap-word {
+      color: #0F172A;
+      text-shadow: none;
+    }
+    .cap-word.emp {
+      font-weight: 800;
+      padding: 0 2px;
+    }
+    .cap-word.emp.lit {
+      color: var(--accent-bright);
+      text-shadow: 0 3px 16px rgba(0, 0, 0, 0.72), 0 0 18px var(--accent-glow);
+    }
+    body.light .cap-word.emp.lit {
+      color: var(--accent);
+      text-shadow: none;
+    }
+    .emp-line {
+      position: absolute; left: 2px; right: 2px; bottom: 1px; height: 1.8px; border-radius: 2px;
+      background: linear-gradient(90deg, transparent 0%, var(--accent) 28%, var(--accent-bright) 100%);
+      box-shadow: 0 0 10px var(--accent-glow);
+      transform-origin: left center;
+      transform: scaleX(0);
+      opacity: 0;
+    }
+    body.light .emp-line {
+      box-shadow: none;
+    }
+
+    .focus-rail {
+      position: absolute; left: 50%; bottom: 21px; transform: translateX(-50%);
+      width: 196px; z-index: 15;
+      display: flex; flex-direction: column; align-items: center; gap: 5px;
+      opacity: 0.84; pointer-events: none;
+    }
+    .rail-track {
+      position: relative; width: 100%; height: 1.5px;
+      background: rgba(255, 255, 255, 0.22); border-radius: 2px;
+    }
+    body.light .rail-track { background: rgba(15, 23, 42, 0.20); }
+    .rail-fill {
+      position: absolute; left: 0; top: 0; bottom: 0; width: 0%;
+      background: linear-gradient(90deg, transparent, var(--accent));
+    }
+    .rail-dot {
+      position: absolute; top: -2.2px; left: 0%; width: 5.8px; height: 5.8px;
+      border-radius: 50%; transform: translateX(-50%);
+      background: var(--accent-bright); box-shadow: 0 0 8px var(--accent-glow);
+    }
+    .rail-labels {
+      width: 100%; display: flex; justify-content: space-between;
+      font-family: var(--mono); font-size: 7.5px; font-weight: 800; letter-spacing: 0.16em;
+      color: rgba(255, 255, 255, 0.62);
+    }
+    body.light .rail-labels { color: rgba(15, 23, 42, 0.64); }
+  </style>
+</head>
+<body>
+  <div id="viewport">
+    <div id="stage">
+      <img class="bg-img" id="bgImg" src="./assets/01_arch.jpg" alt="Architecture Scene" />
+      <div class="scrim"></div>
+      <div class="lens-tag"><span class="lens-dot"></span>f/1.4 · OPTICAL RACK FOCUS</div>
+
+      <div class="caption-stage" id="captionStage"></div>
+
+      <div class="focus-rail">
+        <div class="rail-track">
+          <div class="rail-fill" id="railFill"></div>
+          <div class="rail-dot" id="railDot"></div>
+        </div>
+        <div class="rail-labels"><span>0.8m</span><span>1.4m · FOCUS</span><span>∞</span></div>
+      </div>
+    </div>
+  </div>
+  <script src="../_lib/skins.js"></script>
+  <script src="../_lib/demo-shell.js"></script>
+  <script>
+    const lines = [
+      {
+        start: 0.15, end: 2.50,
+        words: [
+          { text: "真正高级的画面，", start: 0.18, end: 0.85 },
+          { text: "从不靠堆砌特效，", start: 0.85, end: 1.52 },
+          { text: "而是", start: 1.52, end: 1.76 },
+          { text: "克制与呼吸", start: 1.76, end: 2.45, emp: true },
+        ],
+      },
+      {
+        start: 2.55, end: 5.20,
+        words: [
+          { text: "让每一帧光影，", start: 2.60, end: 3.25 },
+          { text: "精准落在", start: 3.25, end: 3.68 },
+          { text: "观众心拍之上", start: 3.68, end: 4.68, emp: true },
+          { text: "。", start: 4.68, end: 5.10 },
+        ],
+      },
+    ];
+
+    const stageEl = document.getElementById("captionStage");
+    const bgImg = document.getElementById("bgImg");
+    const railFill = document.getElementById("railFill");
+    const railDot = document.getElementById("railDot");
+
+    const lineNodes = lines.map((ln) => {
+      const lineEl = document.createElement("div");
+      lineEl.className = "cap-line";
+      const words = ln.words.map((w) => {
+        const wEl = document.createElement("span");
+        wEl.className = "cap-word" + (w.emp ? " emp" : "");
+        wEl.textContent = w.text;
+        let empLine = null;
+        if (w.emp) {
+          empLine = document.createElement("span");
+          empLine.className = "emp-line";
+          wEl.appendChild(empLine);
+        }
+        lineEl.appendChild(wEl);
+        return { wEl, empLine, w };
+      });
+      stageEl.appendChild(lineEl);
+      return { lineEl, words, ln };
+    });
+
+    const clamp01 = (v) => DemoShell.clamp(v, 0, 1);
+    const easeOutCubic = (x) => 1 - Math.pow(1 - clamp01(x), 3);
+    const easeOutQuart = (x) => 1 - Math.pow(1 - clamp01(x), 4);
+    const easeInOutCubic = (x) => {
+      const v = clamp01(x);
+      return v < 0.5 ? 4 * v * v * v : 1 - Math.pow(-2 * v + 2, 3) / 2;
+    };
+
+    DemoShell.register({
+      durationSec: 5.2,
+      render(t) {
+        const u = clamp01(t / 5.2);
+        bgImg.style.transform = `translate3d(${(-u * 7).toFixed(1)}px, 0, 0) scale(${(1.03 + u * 0.065).toFixed(4)})`;
+
+        let activeIdx = 0;
+        lines.forEach((ln, i) => { if (t >= ln.start - 0.12) activeIdx = i; });
+        const focalP = clamp01((activeIdx / Math.max(1, lines.length - 1)) * 0.72 + u * 0.28);
+        railFill.style.width = (focalP * 100).toFixed(1) + "%";
+        railDot.style.left = (focalP * 100).toFixed(1) + "%";
+
+        lineNodes.forEach(({ lineEl, words, ln }, idx) => {
+          const nextLn = lines[idx + 1];
+          const enterP = easeOutCubic((t - (ln.start - 0.34)) / 0.56);
+          const recedeStart = nextLn ? nextLn.start - 0.12 : ln.end + 99;
+          const recedeP = nextLn ? easeInOutCubic((t - recedeStart) / 0.62) : 0;
+
+          const breathY = Math.sin(t * 1.05 + idx) * 1.5;
+          const yPos = (1 - enterP) * 15 - recedeP * 44 + breathY;
+          const sc = 1 - recedeP * 0.16;
+          const lineBlur = (1 - enterP) * 2.4 + recedeP * 1.6;
+          const lineOpacity = enterP * (1 - recedeP * 0.72);
+
+          lineEl.style.opacity = lineOpacity.toFixed(3);
+          lineEl.style.transform = `translate3d(0, ${yPos.toFixed(1)}px, 0) scale(${sc.toFixed(4)})`;
+          lineEl.style.filter = lineBlur > 0.06 ? `blur(${lineBlur.toFixed(2)}px)` : "none";
+
+          words.forEach(({ wEl, empLine, w }) => {
+            const focusP = easeOutCubic((t - w.start) / 0.36);
+            const empP = w.emp ? easeOutQuart((t - w.start) / 0.44) : 0;
+
+            const wordOp = 0.32 + 0.68 * focusP;
+            const wordBlur = (1 - focusP) * 1.4;
+            const wordY = (1 - focusP) * 2.4;
+
+            wEl.style.opacity = wordOp.toFixed(3);
+            wEl.style.transform = `translate3d(0, ${wordY.toFixed(1)}px, 0)`;
+            wEl.style.filter = wordBlur > 0.05 ? `blur(${wordBlur.toFixed(2)}px)` : "none";
+            wEl.style.letterSpacing = (w.emp ? 0.055 * empP : 0.012).toFixed(4) + "em";
+            wEl.classList.toggle("lit", Boolean(w.emp && focusP > 0.06));
+
+            if (empLine) {
+              empLine.style.transform = `scaleX(${empP.toFixed(4)})`;
+              empLine.style.opacity = ((1 - recedeP * 0.65) * Math.min(1, empP * 1.4)).toFixed(3);
+            }
+          });
+        });
+      },
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="zh-CN" translate="no" class="notranslate">
+<head>
+  <meta charset="UTF-8" />
+  <title>人物居中 3D 环绕浮卡互动台 · host-orbital-callout-ring</title>
+  <link rel="stylesheet" href="../_lib/demo-shell.css" />
+  <style>
+    .halo {
+      position: absolute; left: 50%; top: 54%;
+      width: 400px; height: 400px; margin-left: -200px; margin-top: -200px;
+      border-radius: 50%;
+      background: radial-gradient(circle, var(--accent-glow) 0%, transparent 66%);
+      opacity: 0.34; pointer-events: none; z-index: 2;
+    }
+    body.light .halo { opacity: 0.22; }
+    .orbit-svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 3; }
+    .tether-svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 20; }
+
+    .hdr {
+      position: absolute; top: 20px; left: 36px; right: 36px; z-index: 35;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .hdr-l {
+      display: inline-flex; align-items: center; gap: 7px;
+      padding: 4px 12px; border-radius: 999px;
+      background: var(--surface-glass); border: 1px solid var(--border-strong);
+      font-family: var(--mono); font-size: 8.5px; font-weight: 800; letter-spacing: 0.16em; color: var(--accent-bright);
+    }
+    .hdr-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 8px var(--accent-glow); }
+    .hdr-r {
+      padding: 4px 12px; border-radius: 999px;
+      background: var(--surface-glass); border: 1px solid var(--border);
+      font-size: 9px; font-weight: 800; color: var(--text-2);
+    }
+
+    .host-wrap {
+      position: absolute; left: 50%; bottom: -8px;
+      width: 360px; height: 468px; margin-left: -180px;
+      z-index: 15;
+      display: flex; align-items: flex-end; justify-content: center;
+      pointer-events: none; transform-origin: 50% 100%;
+      will-change: transform, opacity;
+    }
+    .host-wrap img {
+      height: 100%; width: auto; object-fit: contain; display: block;
+      filter: drop-shadow(0 12px 28px rgba(0, 0, 0, 0.62)) drop-shadow(0 0 18px var(--accent-soft));
+    }
+
+    .orb-card {
+      position: absolute; left: 50%; top: 50%;
+      width: 222px; min-height: 128px; margin-left: -111px; margin-top: -64px;
+      border-radius: 13px; padding: 13px 15px;
+      background: var(--surface-2); border: 1.5px solid var(--border);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.36);
+      display: flex; flex-direction: column; justify-content: space-between; gap: 7px;
+      overflow: hidden; will-change: transform, opacity;
+    }
+    .orb-card.front-focus {
+      border-color: var(--accent);
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.52), 0 0 24px var(--accent-soft);
+    }
+    .oc-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+    .oc-pill {
+      font-family: var(--mono); font-size: 7.5px; font-weight: 900; letter-spacing: 0.12em;
+      padding: 3px 8px; border-radius: 999px;
+      background: var(--accent-soft); color: var(--accent-bright);
+    }
+    .orb-card.front-focus .oc-pill { background: var(--accent); color: var(--accent-ink); }
+    .oc-metric { font-family: var(--mono); font-size: 9px; font-weight: 900; color: var(--accent-bright); }
+    .oc-title { font-size: 16px; font-weight: 900; color: var(--text); line-height: 1.18; }
+    .oc-detail { font-size: 9.5px; color: var(--text-2); line-height: 1.4; margin-top: 3px; }
+    .oc-bar { height: 2px; border-radius: 2px; background: linear-gradient(90deg, var(--accent), transparent); }
+  </style>
+</head>
+<body>
+  <div id="viewport">
+    <div id="stage">
+      <div class="halo" id="halo"></div>
+      <svg class="orbit-svg" id="orbitSvg" viewBox="0 0 960 540">
+        <ellipse cx="480" cy="274" rx="355" ry="86" fill="none" stroke="var(--border-strong)" stroke-width="1.2" stroke-dasharray="5 7"/>
+        <ellipse cx="480" cy="274" rx="260" ry="60" fill="none" stroke="var(--border)" stroke-width="1"/>
+      </svg>
+
+      <div class="hdr" id="hdr">
+        <span class="hdr-l"><span class="hdr-dot"></span>SPATIAL KEYNOTE · 3D ORBITAL CALLOUT</span>
+        <span class="hdr-r">主讲人 · 旗舰视角</span>
+      </div>
+
+      <div class="host-wrap" id="hostWrap">
+        <img src="./assets/host_cutout.png" alt="Keynote Host" />
+      </div>
+
+      <svg class="tether-svg" id="tetherSvg" viewBox="0 0 960 540">
+        <path id="tetherPath" fill="none" stroke="var(--accent-bright)" stroke-width="1.6" stroke-dasharray="4 4" stroke-opacity="0.88"/>
+        <circle id="tetherStart" r="4" fill="var(--accent-bright)"/>
+        <circle id="tetherRing" r="10" fill="none" stroke="var(--accent-glow)" stroke-width="1.4"/>
+        <circle id="tetherEnd" r="3.5" fill="#FFFFFF"/>
+      </svg>
+
+      <div id="cardsRoot"></div>
+    </div>
+  </div>
+  <script src="../_lib/skins.js"></script>
+  <script src="../_lib/demo-shell.js"></script>
+  <script>
+    const cardsData = [
+      { index: "01", tag: "ARCHITECTURE", title: "空间级视效架构", metric: "4K 60fps", detail: "纯 GPU 合成管线 · 丝滑零顿挫" },
+      { index: "02", tag: "INTELLIGENCE", title: "全链路语义驱动", metric: "10× 提效", detail: "字级时间戳精准踩拍 · 零返工" },
+      { index: "03", tag: "ACOUSTICS",    title: "影院级声场母带", metric: "-15.4 LUFS", detail: "人声智能闪避 · 立体声像联动" },
+      { index: "04", tag: "DELIVERY",     title: "全平台一键直出", metric: "16:9 / 9:16", detail: "横竖屏安全区校准 · 商业即发" },
+    ];
+
+    const root = document.getElementById("cardsRoot");
+    const hdr = document.getElementById("hdr");
+    const halo = document.getElementById("halo");
+    const orbitSvg = document.getElementById("orbitSvg");
+    const hostWrap = document.getElementById("hostWrap");
+    const tetherSvg = document.getElementById("tetherSvg");
+    const tetherPath = document.getElementById("tetherPath");
+    const tetherStart = document.getElementById("tetherStart");
+    const tetherRing = document.getElementById("tetherRing");
+    const tetherEnd = document.getElementById("tetherEnd");
+
+    const els = cardsData.map((c) => {
+      const d = document.createElement("div");
+      d.className = "orb-card";
+      d.innerHTML = `
+        <div class="oc-top"><span class="oc-pill">${c.index} · ${c.tag}</span><span class="oc-metric">${c.metric}</span></div>
+        <div><div class="oc-title">${c.title}</div><div class="oc-detail">${c.detail}</div></div>
+        <div class="oc-bar"></div>
+      `;
+      root.appendChild(d);
+      return d;
+    });
+
+    const clamp01 = (v) => DemoShell.clamp(v, 0, 1);
+    const easeOutCubic = (x) => 1 - Math.pow(1 - clamp01(x), 3);
+    const easeInOutQuart = (x) => { const v = clamp01(x); return v < 0.5 ? 8*v*v*v*v : 1 - Math.pow(-2*v+2, 4)/2; };
+
+    DemoShell.register({
+      durationSec: 7.2,
+      render(t) {
+        const u = clamp01(t / 7.2);
+        const enterP = easeOutCubic(u / 0.14);
+
+        const s1 = easeInOutQuart((u - 0.18) / 0.18);
+        const s2 = easeInOutQuart((u - 0.42) / 0.18);
+        const s3 = easeInOutQuart((u - 0.66) / 0.18);
+        const orbitDeg = -(s1 + s2 + s3) * 90 - u * 18;
+        const baseRad = 0.82;
+
+        hdr.style.opacity = enterP.toFixed(3);
+        orbitSvg.style.opacity = (enterP * 0.72).toFixed(3);
+        halo.style.transform = `scale(${(0.95 + Math.sin(t * 1.4) * 0.05).toFixed(3)})`;
+
+        const hostScale = 1.0 + u * 0.045;
+        const hostFloatY = Math.sin(t * 1.2) * 2.8;
+        hostWrap.style.opacity = enterP.toFixed(3);
+        hostWrap.style.transform = `translate3d(0, ${hostFloatY.toFixed(1)}px, 0) scale(${hostScale.toFixed(4)})`;
+
+        let bestFocus = 0, bestX = 240, bestY = 0;
+
+        els.forEach((el, i) => {
+          const theta = baseRad + (i * Math.PI * 2) / 4 + (orbitDeg * Math.PI) / 180;
+          const x = Math.sin(theta) * 348;
+          const z = Math.cos(theta) * 220;
+          const y = Math.cos(theta) * 42 + 22 + Math.sin(t * 1.6 + i * 1.4) * 4.5;
+          const depthNorm = (z + 220) / 440;
+          const focusW = Math.pow(clamp01(depthNorm), 2.4);
+          if (focusW > bestFocus) { bestFocus = focusW; bestX = x; bestY = y; }
+
+          const isFront = z >= 0;
+          const zIdx = isFront ? 22 + Math.round(focusW * 10) : 4 + Math.round(depthNorm * 8);
+          const sc = 0.66 + depthNorm * 0.42;
+          const op = enterP * (0.28 + depthNorm * 0.72);
+          const rotY = (-x / 336) * 20;
+
+          el.classList.toggle("front-focus", focusW > 0.65);
+          el.style.zIndex = String(zIdx);
+          el.style.opacity = op.toFixed(3);
+          el.style.transform = `perspective(900px) translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) rotateY(${rotY.toFixed(2)}deg) scale(${sc.toFixed(4)})`;
+        });
+
+        const ax0 = 480 + (bestX >= 0 ? 58 : -58);
+        const ay0 = 268;
+        const ax1 = 480 + bestX + (bestX >= 0 ? -112 : 112);
+        const ay1 = 270 + bestY;
+        const cx = (ax0 + ax1) * 0.5;
+        const cy = Math.min(ay0, ay1) - 34;
+
+        tetherSvg.style.opacity = (enterP * bestFocus).toFixed(3);
+        tetherPath.setAttribute("d", `M ${ax0.toFixed(1)} ${ay0.toFixed(1)} Q ${cx.toFixed(1)} ${cy.toFixed(1)} ${ax1.toFixed(1)} ${ay1.toFixed(1)}`);
+        tetherStart.setAttribute("cx", ax0.toFixed(1));
+        tetherStart.setAttribute("cy", ay0.toFixed(1));
+        tetherRing.setAttribute("cx", ax0.toFixed(1));
+        tetherRing.setAttribute("cy", ay0.toFixed(1));
+        tetherEnd.setAttribute("cx", ax1.toFixed(1));
+        tetherEnd.setAttribute("cy", ay1.toFixed(1));
+      },
+    });
+  </script>
+</body>
+</html>

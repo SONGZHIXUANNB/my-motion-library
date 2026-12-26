@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="zh-CN" translate="no" class="notranslate">
+<head>
+  <meta charset="UTF-8" />
+  <title>杂志研报荧光高光划重点与圈注 · editorial-highlighter-sweep</title>
+  <link rel="stylesheet" href="../_lib/demo-shell.css" />
+  <style>
+    #stage { display: flex; align-items: center; justify-content: center; }
+    .sheet {
+      position: relative; width: 710px; padding: 30px 38px 34px; border-radius: 16px;
+      background: #131824; border: 1.5px solid var(--border-strong);
+      box-shadow: 0 24px 62px rgba(0,0,0,0.46), 0 0 24px var(--accent-soft);
+      will-change: transform, opacity;
+    }
+    body.light .sheet { background: #FFFFFF; }
+    .sh-top {
+      display: flex; justify-content: space-between; align-items: center;
+      padding-bottom: 12px; border-bottom: 1.5px solid var(--border); margin-bottom: 18px;
+      font-family: var(--mono);
+    }
+    .pub { font-size: 8.5px; font-weight: 900; letter-spacing: 0.18em; color: var(--accent-bright); }
+    .pg { font-size: 8px; font-weight: 700; color: var(--muted); }
+    .title { font-size: 23px; font-weight: 900; color: var(--text); margin-bottom: 16px; }
+    .para { font-size: 19.5px; font-weight: 700; color: var(--text-2); line-height: 1.74; }
+    .hl-wrap { position: relative; display: inline; padding: 2px 6px; color: var(--text); font-weight: 900; }
+    .hl-bg {
+      position: absolute; inset: 1px 0; border-radius: 5px;
+      background: var(--accent-soft); border-bottom: 2.5px solid var(--accent);
+      z-index: 0;
+    }
+    .hl-txt { position: relative; z-index: 1; }
+    .circ-wrap {
+      position: relative; display: inline-block; padding: 0 10px;
+      font-family: var(--mono); font-size: 27px; font-weight: 900; color: var(--accent-bright);
+    }
+    .circ-svg {
+      position: absolute; left: -6px; top: -6px; width: calc(100% + 12px); height: calc(100% + 12px);
+      overflow: visible; pointer-events: none;
+    }
+    .note-box {
+      margin-top: 22px; display: inline-flex; align-items: center; gap: 10px;
+      padding: 9px 16px; border-radius: 10px;
+      background: var(--surface-2); border: 1.5px solid var(--accent);
+      box-shadow: 0 10px 26px rgba(0,0,0,0.34), 0 0 16px var(--accent-soft);
+    }
+    .note-tag {
+      padding: 3px 9px; border-radius: 999px; background: var(--accent); color: var(--accent-ink);
+      font-size: 8.5px; font-weight: 900;
+    }
+    .note-txt { font-size: 12px; font-weight: 900; color: var(--text); }
+  </style>
+</head>
+<body>
+  <div id="viewport">
+    <div id="stage">
+      <div class="sheet" id="sheet">
+        <div class="sh-top"><span class="pub">GLOBAL INSIGHT REPORT // 2026 Q4</span><span class="pg">PAGE 04 · VERIFIED EXCERPT</span></div>
+        <div class="title">新一代商业视频制作范式深度调研</div>
+        <div class="para">
+          行业实测数据显示，采用自动化关系驱动与电影级声音引擎的团队，<span class="hl-wrap"><span class="hl-bg" id="hlBg"></span><span class="hl-txt">单条商业大片交付周期压缩至传统流程的 1/10</span></span>，且综合成片过稿率提升至
+          <span class="circ-wrap">3.8×<svg class="circ-svg" viewBox="0 0 180 96"><path id="circPath" d="M 22 24 C 58 2, 148 4, 166 42 C 180 74, 128 94, 68 90 C 12 86, 2 52, 32 18" fill="none" stroke="var(--accent)" stroke-width="7" stroke-linecap="round" stroke-dasharray="480" stroke-dashoffset="480"/></svg></span>，彻底重构内容生产 ROI。
+        </div>
+        <div class="note-box" id="noteBox"><span class="note-tag">核心结论</span><span class="note-txt">10× 交付提速 · 3.8× 过稿跃升</span></div>
+      </div>
+    </div>
+  </div>
+  <script src="../_lib/skins.js"></script>
+  <script src="../_lib/demo-shell.js"></script>
+  <script>
+    const sheet = document.getElementById("sheet"), hlBg = document.getElementById("hlBg");
+    const circPath = document.getElementById("circPath"), noteBox = document.getElementById("noteBox");
+
+    const clamp01 = (v) => DemoShell.clamp(v, 0, 1);
+    const easeOutCubic = (x) => 1 - Math.pow(1 - clamp01(x), 3);
+    const easeInOutQuart = (x) => { const v = clamp01(x); return v < 0.5 ? 8*v*v*v*v : 1 - Math.pow(-2*v+2, 4)/2; };
+
+    DemoShell.register({
+      durationSec: 5.6,
+      render(t) {
+        const u = clamp01(t / 5.6);
+        const enterP = easeOutCubic(u / 0.16);
+        const hlP = easeInOutQuart((u - 0.20) / 0.24);
+        const circleP = easeInOutQuart((u - 0.44) / 0.20);
+        const noteP = easeOutCubic((u - 0.56) / 0.18);
+
+        const sc = 0.96 + u * 0.08;
+        const rx = 5.5 - u * 3.5;
+        const ry = -4.5 + u * 3.2 + Math.sin(t * 0.8) * 0.8;
+        const fy = Math.sin(t * 1.2) * 3;
+
+        sheet.style.opacity = enterP.toFixed(3);
+        sheet.style.transform = `perspective(960px) translate3d(0, ${((1 - enterP) * 24 + fy).toFixed(1)}px, 0) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) scale(${sc.toFixed(4)})`;
+
+        hlBg.style.clipPath = `inset(0 ${((1 - hlP) * 100).toFixed(1)}% 0 0)`;
+        circPath.setAttribute("stroke-dashoffset", (480 * (1 - circleP)).toFixed(1));
+        noteBox.style.opacity = noteP.toFixed(3);
+        noteBox.style.transform = `translate3d(${((1 - noteP) * 18).toFixed(1)}px, 0, 0)`;
+      },
+    });
+  </script>
+</body>
+</html>
